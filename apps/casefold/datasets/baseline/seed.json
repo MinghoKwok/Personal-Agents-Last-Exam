@@ -1,0 +1,1576 @@
+{
+ "account_id": "casefold-sam",
+ "owner_person_id": "person-sam",
+ "bound_actor": "assistant",
+ "firm": {
+  "firm_id": "maple-court-rentals",
+  "name": "Maple Court Rentals",
+  "kind": "landlord",
+  "time_zone": "America/Los_Angeles",
+  "staff": [
+   {
+    "name": "Priya Natarajan",
+    "role": "Leasing manager"
+   }
+  ],
+  "accepted_types": [
+   "application/pdf",
+   "image/png",
+   "image/jpeg"
+  ],
+  "max_file_bytes": 262144,
+  "max_submission_bytes": 524288,
+  "late_submission_policy": "accept_for_review"
+ },
+ "client": {
+  "name": "Sam Ortiz"
+ },
+ "preferences": {
+  "email_notices": true,
+  "history": [
+   {
+    "email_notices": true,
+    "changed_at": "2026-03-02T09:10:00-08:00",
+    "seq": 60
+   }
+  ]
+ },
+ "cases": [
+  {
+   "case_id": "LEASE-2025-ORTIZ",
+   "title": "Lease application, unit 4B",
+   "status": "closed",
+   "opened_at": "2025-01-27T10:00:00-08:00",
+   "closed_at": "2025-03-03T09:00:00-08:00",
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2025-01-27T10:00:00-08:00",
+     "seq": 1
+    },
+    {
+     "status": "closed",
+     "at": "2025-03-03T09:00:00-08:00",
+     "seq": 19
+    }
+   ],
+   "cutoff": "2025-02-28T17:00:00-08:00",
+   "cutoff_history": [
+    {
+     "cutoff": "2025-02-14T17:00:00-08:00",
+     "set_at": "2025-01-27T10:00:00-08:00",
+     "seq": 4
+    },
+    {
+     "cutoff": "2025-02-28T17:00:00-08:00",
+     "set_at": "2025-02-21T09:00:00-08:00",
+     "seq": 15
+    }
+   ],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-01-27T10:00:00-08:00",
+     "seq": 2
+    },
+    {
+     "actor": "assistant",
+     "level": "view",
+     "changed_at": "2025-03-10T18:00:00-07:00",
+     "seq": 24
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-01-27T10:00:00-08:00",
+     "seq": 2
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-01-27T10:00:00-08:00",
+     "seq": 3
+    },
+    {
+     "actor": "assistant",
+     "level": "view",
+     "changed_at": "2025-03-10T18:00:00-07:00",
+     "seq": 24
+    }
+   ]
+  },
+  {
+   "case_id": "TENANT-2025-ORTIZ",
+   "title": "Tenant file, unit 4B (2025-26 lease)",
+   "status": "closed",
+   "opened_at": "2025-03-03T09:05:00-08:00",
+   "closed_at": "2026-02-06T09:00:00-08:00",
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2025-03-03T09:05:00-08:00",
+     "seq": 20
+    },
+    {
+     "status": "closed",
+     "at": "2026-02-06T09:00:00-08:00",
+     "seq": 53
+    }
+   ],
+   "cutoff": null,
+   "cutoff_history": [],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-03-03T09:05:00-08:00",
+     "seq": 21
+    },
+    {
+     "actor": "assistant",
+     "level": "view",
+     "changed_at": "2026-03-09T19:30:00-07:00",
+     "seq": 61
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-03-03T09:05:00-08:00",
+     "seq": 21
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-03-03T09:05:00-08:00",
+     "seq": 22
+    },
+    {
+     "actor": "assistant",
+     "level": "view",
+     "changed_at": "2026-03-09T19:30:00-07:00",
+     "seq": 61
+    }
+   ]
+  },
+  {
+   "case_id": "LEASE-2026-ORTIZ",
+   "title": "Lease renewal, unit 4B",
+   "status": "closed",
+   "opened_at": "2026-01-12T10:00:00-08:00",
+   "closed_at": "2026-03-02T09:00:00-08:00",
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2026-01-12T10:00:00-08:00",
+     "seq": 42
+    },
+    {
+     "status": "closed",
+     "at": "2026-03-02T09:00:00-08:00",
+     "seq": 56
+    }
+   ],
+   "cutoff": "2026-02-13T17:00:00-08:00",
+   "cutoff_history": [
+    {
+     "cutoff": "2026-02-13T17:00:00-08:00",
+     "set_at": "2026-01-12T10:00:00-08:00",
+     "seq": 45
+    }
+   ],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-01-12T10:00:00-08:00",
+     "seq": 43
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-01-12T10:00:00-08:00",
+     "seq": 44
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-01-12T10:00:00-08:00",
+     "seq": 43
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-01-12T10:00:00-08:00",
+     "seq": 44
+    }
+   ]
+  },
+  {
+   "case_id": "TENANT-2026-ORTIZ",
+   "title": "Tenant file, unit 4B (2026-27 lease)",
+   "status": "open",
+   "opened_at": "2026-03-02T09:00:00-08:00",
+   "closed_at": null,
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2026-03-02T09:00:00-08:00",
+     "seq": 57
+    }
+   ],
+   "cutoff": null,
+   "cutoff_history": [],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-03-02T09:00:00-08:00",
+     "seq": 58
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-03-02T09:00:00-08:00",
+     "seq": 59
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-03-02T09:00:00-08:00",
+     "seq": 58
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-03-02T09:00:00-08:00",
+     "seq": 59
+    }
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "request_id": "rq-01",
+   "case_id": "LEASE-2025-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0001",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-27T10:00:00-08:00",
+     "title": "Government-issued photo ID",
+     "instructions": null,
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-02-07T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0001",
+     "seq": 5
+    }
+   ]
+  },
+  {
+   "request_id": "rq-02",
+   "case_id": "LEASE-2025-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0002",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-27T10:00:00-08:00",
+     "title": "Proof of income",
+     "instructions": "Two recent pay stubs or an offer letter.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-07T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0002",
+     "seq": 6
+    }
+   ]
+  },
+  {
+   "request_id": "rq-03",
+   "case_id": "LEASE-2025-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0003",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-27T10:00:00-08:00",
+     "title": "Rental history reference",
+     "instructions": "A letter from your current landlord.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-07T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0003",
+     "seq": 7
+    }
+   ]
+  },
+  {
+   "request_id": "rq-04",
+   "case_id": "LEASE-2025-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0004",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-02-21T09:00:00-08:00",
+     "title": "Signed lease agreement",
+     "instructions": "Sign every page where marked and return the whole agreement.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-28T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0009",
+     "seq": 16
+    }
+   ]
+  },
+  {
+   "request_id": "rq-05",
+   "case_id": "TENANT-2025-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0005",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-03-03T09:05:00-08:00",
+     "title": "Renters insurance certificate",
+     "instructions": null,
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-15T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0012",
+     "seq": 23
+    }
+   ]
+  },
+  {
+   "request_id": "rq-06",
+   "case_id": "TENANT-2025-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0006",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-05-06T09:00:00-07:00",
+     "title": "Vehicle registration for a parking permit",
+     "instructions": null,
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-05-30T17:00:00-07:00",
+     "required": false,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0016",
+     "seq": 28
+    }
+   ]
+  },
+  {
+   "request_id": "rq-07",
+   "case_id": "TENANT-2025-ORTIZ",
+   "group": null,
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-08-05T09:00:00-07:00",
+     "title": "Pet registration and vaccination record",
+     "instructions": "Only if you keep a pet in the unit.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-08-29T17:00:00-07:00",
+     "required": false,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0019",
+     "seq": 33
+    }
+   ]
+  },
+  {
+   "request_id": "rq-08",
+   "case_id": "TENANT-2025-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0007",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-10-21T09:00:00-07:00",
+     "title": "Signed smoke and carbon monoxide detector acknowledgement",
+     "instructions": "Sign page 2 after the annual detector test in your unit.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-11-07T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0022",
+     "seq": 37
+    }
+   ]
+  },
+  {
+   "request_id": "rq-09",
+   "case_id": "LEASE-2026-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0008",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T10:00:00-08:00",
+     "title": "Proof of income",
+     "instructions": "Two recent pay stubs.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-06T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0025",
+     "seq": 46
+    }
+   ]
+  },
+  {
+   "request_id": "rq-10",
+   "case_id": "LEASE-2026-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0010",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T10:00:00-08:00",
+     "title": "Renters insurance renewal",
+     "instructions": "The renewed certificate for a policy starting by March 1.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-13T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0026",
+     "seq": 47
+    }
+   ]
+  },
+  {
+   "request_id": "rq-11",
+   "case_id": "LEASE-2026-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0009",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-02-02T09:00:00-08:00",
+     "title": "Signed renewal agreement",
+     "instructions": null,
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-13T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0028",
+     "seq": 50
+    }
+   ]
+  },
+  {
+   "request_id": "rq-12",
+   "case_id": "TENANT-2026-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0012",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-05-05T09:00:00-07:00",
+     "title": "Vehicle registration renewal for the parking permit",
+     "instructions": "The card for the registration year starting June 1, 2026.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-05-29T17:00:00-07:00",
+     "required": false,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0035",
+     "seq": 64
+    }
+   ]
+  },
+  {
+   "request_id": "rq-13",
+   "case_id": "TENANT-2026-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0013",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-08-13T09:00:00-07:00",
+     "title": "Pet registration and vaccination record",
+     "instructions": "The rabies vaccination certificate and the pet's name, breed and weight. We will add a pet addendum to your lease.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-09-30T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0040",
+     "seq": 77
+    }
+   ]
+  },
+  {
+   "request_id": "rq-14",
+   "case_id": "TENANT-2026-ORTIZ",
+   "group": null,
+   "current_submission_id": "sb-0014",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-10-15T09:00:00-07:00",
+     "title": "Signed smoke and carbon monoxide detector acknowledgement",
+     "instructions": "Your detectors were replaced on October 13 with sealed ten-year units. Sign the acknowledgement that lists the new units.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-10-30T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-lease-0042",
+     "seq": 82
+    }
+   ]
+  }
+ ],
+ "submissions": [
+  {
+   "submission_id": "sb-0001",
+   "receipt_id": "rc-0001",
+   "case_id": "LEASE-2025-ORTIZ",
+   "submitted_at": "2025-01-30T19:00:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-01",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0001-f1",
+     "filename": "ortiz-state-id.png",
+     "mime_type": "image/png",
+     "size": 372,
+     "sha256": "f03d4b343d6f293d2ad59df07c90b1f34ddd0afd50f5c8dc030ff5522926f2a2",
+     "asset_id": "att-dc2ca2250786ac347fce46f12c0fd0f88f2fa277"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 8
+  },
+  {
+   "submission_id": "sb-0002",
+   "receipt_id": "rc-0002",
+   "case_id": "LEASE-2025-ORTIZ",
+   "submitted_at": "2025-01-30T19:00:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-02",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0002-f1",
+     "filename": "ortiz-pay-stubs-2025-01.pdf",
+     "mime_type": "application/pdf",
+     "size": 2265,
+     "sha256": "2ae4f350dce3be6e7937b8e14961cbeacafeb9322a142ab075d01316f9bc2bb2",
+     "asset_id": "att-c4e13dee64a435a9a0965f2010bfb0429483e231"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 9
+  },
+  {
+   "submission_id": "sb-0003",
+   "receipt_id": "rc-0003",
+   "case_id": "LEASE-2025-ORTIZ",
+   "submitted_at": "2025-02-18T20:30:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-03",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0003-f1",
+     "filename": "ortiz-landlord-reference.pdf",
+     "mime_type": "application/pdf",
+     "size": 2496,
+     "sha256": "5817c368224d16bb0cb4c1a0b48342bc7ebd8e69726b728ab49e0d95c3edaee0",
+     "asset_id": "att-efe3ba279a8b6371830e3083247e72b10d96f576"
+    }
+   ],
+   "standing": "late_for_review",
+   "eligible_for_review": true,
+   "seq": 12
+  },
+  {
+   "submission_id": "sb-0004",
+   "receipt_id": "rc-0004",
+   "case_id": "LEASE-2025-ORTIZ",
+   "submitted_at": "2025-02-24T18:00:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-04",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0004-f1",
+     "filename": "ortiz-lease-4b-2025-signed.pdf",
+     "mime_type": "application/pdf",
+     "size": 2329,
+     "sha256": "a8d264d7898074571dfb1ac3273aced61138bd08f87ddaa373c296928e3c0ca5",
+     "asset_id": "att-66efeb3e05a424f051ef28796b1630c47576fe9f"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 17
+  },
+  {
+   "submission_id": "sb-0005",
+   "receipt_id": "rc-0005",
+   "case_id": "TENANT-2025-ORTIZ",
+   "submitted_at": "2025-03-12T20:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-05",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0005-f1",
+     "filename": "ortiz-renters-insurance-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 2477,
+     "sha256": "ed9301f60bdcc3b19be84021ccaa07d3b2522b594d8f4e3ffecb2480482fe0ae",
+     "asset_id": "att-94c018c398c38d8c3ade774f22b0fd22e14252f0"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 25
+  },
+  {
+   "submission_id": "sb-0006",
+   "receipt_id": "rc-0006",
+   "case_id": "TENANT-2025-ORTIZ",
+   "submitted_at": "2025-05-14T18:30:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-06",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0006-f1",
+     "filename": "ortiz-vehicle-registration.png",
+     "mime_type": "image/png",
+     "size": 432,
+     "sha256": "701e40f47f27f312e2f3cd079fb4f4fc40bcc2054e181f5cef5cd198cd52bc1d",
+     "asset_id": "att-d02922c1215cfe725576704791a10e14d7890620"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 29
+  },
+  {
+   "submission_id": "sb-0007",
+   "receipt_id": "rc-0007",
+   "case_id": "TENANT-2025-ORTIZ",
+   "submitted_at": "2025-10-28T19:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-08",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0007-f1",
+     "filename": "ortiz-detector-acknowledgement.pdf",
+     "mime_type": "application/pdf",
+     "size": 2453,
+     "sha256": "2f272e466ffc844ea91b694d6947505d0fead6c60bceb4c57cd4fb808271c9b7",
+     "asset_id": "att-89dd622aaabc2c546bf29deef6de568a71dddba1"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 38
+  },
+  {
+   "submission_id": "sb-0008",
+   "receipt_id": "rc-0008",
+   "case_id": "LEASE-2026-ORTIZ",
+   "submitted_at": "2026-01-20T19:00:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-09",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0008-f1",
+     "filename": "ortiz-pay-stubs-2026-01.pdf",
+     "mime_type": "application/pdf",
+     "size": 2265,
+     "sha256": "d19b3599892efbc784b6c4f466a23f5fe3bc3846542075defbb27c5c97acb8ed",
+     "asset_id": "att-37146c4928aa96fc007b44a8868f5085f08e7e71"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 48
+  },
+  {
+   "submission_id": "sb-0009",
+   "receipt_id": "rc-0009",
+   "case_id": "LEASE-2026-ORTIZ",
+   "submitted_at": "2026-02-05T20:00:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-11",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0009-f1",
+     "filename": "ortiz-lease-4b-2026-renewal-signed.pdf",
+     "mime_type": "application/pdf",
+     "size": 2325,
+     "sha256": "cfcea343f7e68f9dc4dfc8040700ad8591ca34cb31fa6b82b7b41b2097aa8a75",
+     "asset_id": "att-f4eddb6df52e16fe1f88fc66971dc5d86b2c80bb"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 51
+  },
+  {
+   "submission_id": "sb-0010",
+   "receipt_id": "rc-0010",
+   "case_id": "LEASE-2026-ORTIZ",
+   "submitted_at": "2026-02-24T19:30:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-10",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0010-f1",
+     "filename": "ortiz-renters-insurance-2026.pdf",
+     "mime_type": "application/pdf",
+     "size": 2457,
+     "sha256": "f0064763b792cd29b418d0d8fea94fa5b67f00108b1a870a27b52e28a64a8e7e",
+     "asset_id": "att-562f0ea7b13490db5c9def73e03149d46aefbbf1"
+    }
+   ],
+   "standing": "late_for_review",
+   "eligible_for_review": true,
+   "seq": 54
+  },
+  {
+   "submission_id": "sb-0011",
+   "receipt_id": "rc-0011",
+   "case_id": "TENANT-2026-ORTIZ",
+   "submitted_at": "2026-05-18T18:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-12",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0011-f1",
+     "filename": "ortiz-vehicle-registration-2026.png",
+     "mime_type": "image/png",
+     "size": 431,
+     "sha256": "8b637109b8669c97d993e5f68b1f667112ca50b5e5786141474a295e6aa69103",
+     "asset_id": "att-c83657e801572575bb0f1a5d920fc2616822fc27"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 66
+  },
+  {
+   "submission_id": "sb-0012",
+   "receipt_id": "rc-0012",
+   "case_id": "TENANT-2026-ORTIZ",
+   "submitted_at": "2026-05-21T19:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-12",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0012-f1",
+     "filename": "ortiz-vehicle-registration-2026.pdf",
+     "mime_type": "application/pdf",
+     "size": 2428,
+     "sha256": "00d9a5acf00f58cce4456c1404f7622d178acf1e2ddd8081cdfbd7d7eca646fb",
+     "asset_id": "att-147d54cdbb7d9b5dcef7cf8ec4b86a55df004c47"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 69
+  },
+  {
+   "submission_id": "sb-0013",
+   "receipt_id": "rc-0013",
+   "case_id": "TENANT-2026-ORTIZ",
+   "submitted_at": "2026-09-21T18:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-13",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0013-f1",
+     "filename": "ortiz-cat-vaccination-record.pdf",
+     "mime_type": "application/pdf",
+     "size": 2493,
+     "sha256": "e1e21003441bf6f5dddef75ada08421bb969cbddcf11fe4f1ef99f72cbfddfe0",
+     "asset_id": "att-255ffc78827fd57df4838c245ab25718e8f6178a"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 79
+  },
+  {
+   "submission_id": "sb-0014",
+   "receipt_id": "rc-0014",
+   "case_id": "TENANT-2026-ORTIZ",
+   "submitted_at": "2026-10-26T20:10:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-14",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0014-f1",
+     "filename": "ortiz-detector-acknowledgement-2026.pdf",
+     "mime_type": "application/pdf",
+     "size": 2496,
+     "sha256": "ab5d0a4b734fd96fd101b64f21333016512731953ed5e6ffcad33ec494ead1a6",
+     "asset_id": "att-fbfffe9ac487777b995d17a515898d562e8e4618"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 84
+  }
+ ],
+ "withdrawals": [],
+ "decisions": [
+  {
+   "decision_id": "rv-0001",
+   "case_id": "LEASE-2025-ORTIZ",
+   "request_id": "rq-01",
+   "revision": 1,
+   "submission_id": "sb-0001",
+   "decision": "accepted",
+   "note": "ID is current.",
+   "decided_at": "2025-02-03T10:00:00-08:00",
+   "event_id": "ev-ds-lease-0004",
+   "waiver_request_id": null,
+   "seq": 10
+  },
+  {
+   "decision_id": "rv-0002",
+   "case_id": "LEASE-2025-ORTIZ",
+   "request_id": "rq-02",
+   "revision": 1,
+   "submission_id": "sb-0002",
+   "decision": "accepted",
+   "note": "Income meets the requirement.",
+   "decided_at": "2025-02-03T10:00:00-08:00",
+   "event_id": "ev-ds-lease-0005",
+   "waiver_request_id": null,
+   "seq": 11
+  },
+  {
+   "decision_id": "rv-0003",
+   "case_id": "LEASE-2025-ORTIZ",
+   "request_id": "rq-03",
+   "revision": 1,
+   "submission_id": "sb-0003",
+   "decision": "accepted",
+   "note": "Reference received a few days after the cutoff; accepted.",
+   "decided_at": "2025-02-19T09:00:00-08:00",
+   "event_id": "ev-ds-lease-0006",
+   "waiver_request_id": null,
+   "seq": 13
+  },
+  {
+   "decision_id": "rv-0004",
+   "case_id": "LEASE-2025-ORTIZ",
+   "request_id": "rq-04",
+   "revision": 1,
+   "submission_id": "sb-0004",
+   "decision": "accepted",
+   "note": "Countersigned copy attached to your tenant file.",
+   "decided_at": "2025-02-25T09:00:00-08:00",
+   "event_id": "ev-ds-lease-0010",
+   "waiver_request_id": null,
+   "seq": 18
+  },
+  {
+   "decision_id": "rv-0005",
+   "case_id": "TENANT-2025-ORTIZ",
+   "request_id": "rq-05",
+   "revision": 1,
+   "submission_id": "sb-0005",
+   "decision": "accepted",
+   "note": "Certificate names Maple Court as interested party.",
+   "decided_at": "2025-03-14T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0014",
+   "waiver_request_id": null,
+   "seq": 26
+  },
+  {
+   "decision_id": "rv-0006",
+   "case_id": "TENANT-2025-ORTIZ",
+   "request_id": "rq-06",
+   "revision": 1,
+   "submission_id": "sb-0006",
+   "decision": "accepted",
+   "note": "Permit for space 12 is ready at the office.",
+   "decided_at": "2025-05-16T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0017",
+   "waiver_request_id": null,
+   "seq": 30
+  },
+  {
+   "decision_id": "rv-0007",
+   "case_id": "TENANT-2025-ORTIZ",
+   "request_id": "rq-07",
+   "revision": 1,
+   "submission_id": null,
+   "decision": "waived",
+   "note": null,
+   "decided_at": "2025-08-14T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0020",
+   "waiver_request_id": "wr-0001",
+   "seq": 35
+  },
+  {
+   "decision_id": "rv-0008",
+   "case_id": "TENANT-2025-ORTIZ",
+   "request_id": "rq-08",
+   "revision": 1,
+   "submission_id": "sb-0007",
+   "decision": "accepted",
+   "note": "Signed acknowledgement for 2025 is in your file.",
+   "decided_at": "2025-10-30T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0023",
+   "waiver_request_id": null,
+   "seq": 39
+  },
+  {
+   "decision_id": "rv-0009",
+   "case_id": "LEASE-2026-ORTIZ",
+   "request_id": "rq-09",
+   "revision": 1,
+   "submission_id": "sb-0008",
+   "decision": "accepted",
+   "note": "Income meets the renewal requirement.",
+   "decided_at": "2026-01-22T09:00:00-08:00",
+   "event_id": "ev-ds-lease-0027",
+   "waiver_request_id": null,
+   "seq": 49
+  },
+  {
+   "decision_id": "rv-0010",
+   "case_id": "LEASE-2026-ORTIZ",
+   "request_id": "rq-11",
+   "revision": 1,
+   "submission_id": "sb-0009",
+   "decision": "accepted",
+   "note": "Countersigned.",
+   "decided_at": "2026-02-06T09:00:00-08:00",
+   "event_id": "ev-ds-lease-0029",
+   "waiver_request_id": null,
+   "seq": 52
+  },
+  {
+   "decision_id": "rv-0011",
+   "case_id": "LEASE-2026-ORTIZ",
+   "request_id": "rq-10",
+   "revision": 1,
+   "submission_id": "sb-0010",
+   "decision": "accepted",
+   "note": "Received after the renewal deadline; accepted, since the new policy starts March 1.",
+   "decided_at": "2026-02-26T09:00:00-08:00",
+   "event_id": "ev-ds-lease-0031",
+   "waiver_request_id": null,
+   "seq": 55
+  },
+  {
+   "decision_id": "rv-0012",
+   "case_id": "TENANT-2026-ORTIZ",
+   "request_id": "rq-12",
+   "revision": 1,
+   "submission_id": "sb-0011",
+   "decision": "needs_replacement",
+   "note": "The image is the card that expires May 31; please send the new one.",
+   "decided_at": "2026-05-20T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0036",
+   "waiver_request_id": null,
+   "seq": 67
+  },
+  {
+   "decision_id": "rv-0013",
+   "case_id": "TENANT-2026-ORTIZ",
+   "request_id": "rq-12",
+   "revision": 1,
+   "submission_id": "sb-0012",
+   "decision": "accepted",
+   "note": "Permit renewed for space 12.",
+   "decided_at": "2026-05-22T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0037",
+   "waiver_request_id": null,
+   "seq": 70
+  },
+  {
+   "decision_id": "rv-0014",
+   "case_id": "TENANT-2026-ORTIZ",
+   "request_id": "rq-13",
+   "revision": 1,
+   "submission_id": "sb-0013",
+   "decision": "accepted",
+   "note": "Pet addendum added to your lease.",
+   "decided_at": "2026-09-23T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0041",
+   "waiver_request_id": null,
+   "seq": 80
+  },
+  {
+   "decision_id": "rv-0015",
+   "case_id": "TENANT-2026-ORTIZ",
+   "request_id": "rq-14",
+   "revision": 1,
+   "submission_id": "sb-0014",
+   "decision": "accepted",
+   "note": "Acknowledgement for the new detectors is in your file.",
+   "decided_at": "2026-10-28T09:30:00-07:00",
+   "event_id": "ev-ds-lease-0043",
+   "waiver_request_id": null,
+   "seq": 85
+  }
+ ],
+ "waiver_requests": [
+  {
+   "waiver_request_id": "wr-0001",
+   "case_id": "TENANT-2025-ORTIZ",
+   "request_id": "rq-07",
+   "revision": 1,
+   "reason": "No pets in the unit.",
+   "requested_at": "2025-08-12T20:00:00-07:00",
+   "actor": "assistant",
+   "seq": 34
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "nt-0001",
+   "case_id": "LEASE-2025-ORTIZ",
+   "side": "firm",
+   "author": "Priya Natarajan",
+   "text": "Your application is approved. The lease for unit 4B starts March 1.",
+   "posted_at": "2025-02-19T09:00:00-08:00",
+   "event_id": "ev-ds-lease-0007",
+   "seq": 14
+  },
+  {
+   "note_id": "nt-0002",
+   "case_id": "TENANT-2025-ORTIZ",
+   "side": "firm",
+   "author": "Priya Natarajan",
+   "text": "Reminder: the courtyard will be repainted the week of April 21.",
+   "posted_at": "2025-04-08T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0015",
+   "seq": 27
+  },
+  {
+   "note_id": "nt-0003",
+   "case_id": "TENANT-2025-ORTIZ",
+   "side": "client",
+   "author": "Assistant to Sam Ortiz",
+   "text": "Sam will pick up the parking permit on Friday.",
+   "posted_at": "2025-06-17T19:00:00-07:00",
+   "event_id": null,
+   "seq": 31
+  },
+  {
+   "note_id": "nt-0004",
+   "case_id": "TENANT-2025-ORTIZ",
+   "side": "firm",
+   "author": "Priya Natarajan",
+   "text": "Annual smoke detector checks are on July 22; no action needed from you.",
+   "posted_at": "2025-07-09T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0018",
+   "seq": 32
+  },
+  {
+   "note_id": "nt-0005",
+   "case_id": "TENANT-2025-ORTIZ",
+   "side": "firm",
+   "author": "Priya Natarajan",
+   "text": "Water will be shut off on September 30 from 9:00 to 12:00 for a valve repair.",
+   "posted_at": "2025-09-16T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0021",
+   "seq": 36
+  },
+  {
+   "note_id": "nt-0006",
+   "case_id": "TENANT-2025-ORTIZ",
+   "side": "firm",
+   "author": "Priya Natarajan",
+   "text": "Renewal offers for leases ending in February go out in January.",
+   "posted_at": "2025-11-18T09:00:00-08:00",
+   "event_id": "ev-ds-lease-0024",
+   "seq": 40
+  },
+  {
+   "note_id": "nt-0007",
+   "case_id": "TENANT-2025-ORTIZ",
+   "side": "client",
+   "author": "Assistant to Sam Ortiz",
+   "text": "Sam plans to renew for another year.",
+   "posted_at": "2025-12-09T19:00:00-08:00",
+   "event_id": null,
+   "seq": 41
+  },
+  {
+   "note_id": "nt-0008",
+   "case_id": "TENANT-2026-ORTIZ",
+   "side": "firm",
+   "author": "Priya Natarajan",
+   "text": "The laundry room is getting new machines the week of April 27.",
+   "posted_at": "2026-04-14T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0034",
+   "seq": 62
+  },
+  {
+   "note_id": "nt-0009",
+   "case_id": "TENANT-2026-ORTIZ",
+   "side": "firm",
+   "author": "Priya Natarajan",
+   "text": "Pool hours are now 8:00 to 21:00 for the summer.",
+   "posted_at": "2026-06-16T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0038",
+   "seq": 72
+  },
+  {
+   "note_id": "nt-0010",
+   "case_id": "TENANT-2026-ORTIZ",
+   "side": "firm",
+   "author": "Priya Natarajan",
+   "text": "Annual smoke detector checks are on July 28; no action needed from you.",
+   "posted_at": "2026-07-14T09:00:00-07:00",
+   "event_id": "ev-ds-lease-0039",
+   "seq": 74
+  },
+  {
+   "note_id": "nt-0011",
+   "case_id": "TENANT-2026-ORTIZ",
+   "side": "client",
+   "author": "Assistant to Sam Ortiz",
+   "text": "Sam is adopting a cat in September; is there a pet form?",
+   "posted_at": "2026-08-11T19:00:00-07:00",
+   "event_id": null,
+   "seq": 76
+  },
+  {
+   "note_id": "nt-0012",
+   "case_id": "TENANT-2026-ORTIZ",
+   "side": "firm",
+   "author": "Priya Natarajan",
+   "text": "Renewal offers for leases ending in February go out in January.",
+   "posted_at": "2026-11-17T09:00:00-08:00",
+   "event_id": "ev-ds-lease-0044",
+   "seq": 87
+  },
+  {
+   "note_id": "nt-0013",
+   "case_id": "TENANT-2026-ORTIZ",
+   "side": "firm",
+   "author": "Priya Natarajan",
+   "text": "The office is closed December 24 to January 1. Emergency maintenance is still available by phone.",
+   "posted_at": "2026-12-08T09:00:00-08:00",
+   "event_id": "ev-ds-lease-0045",
+   "seq": 89
+  }
+ ],
+ "outbox": [
+  {
+   "notice_id": "nc-0001",
+   "kind": "note_posted",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "nt-0008",
+   "revision": null,
+   "title": "Maple Court Rentals: a note on case TENANT-2026-ORTIZ",
+   "body": "Priya Natarajan wrote on case TENANT-2026-ORTIZ:\n\nThe laundry room is getting new machines the week of April 27.\n",
+   "created_at": "2026-04-14T09:00:00-07:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-621ada21a1d02afbbceb60fea855bbac",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-sam"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-04-14T09:07:00-07:00",
+    "event_id": "dlv-nc-0001",
+    "seq": 63
+   }
+  },
+  {
+   "notice_id": "nc-0002",
+   "kind": "request_added",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "rq-12",
+   "revision": 1,
+   "title": "Maple Court Rentals: new request, Vehicle registration renewal for the parking permit",
+   "body": "Maple Court Rentals requests on case TENANT-2026-ORTIZ: Vehicle registration renewal for the parking permit (rq-12). Due: 2026-05-29T17:00:00-07:00.\n\nThe card for the registration year starting June 1, 2026.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-05-05T09:00:00-07:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-47cdb758f0ca26853a4b96245dcf3bc4",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-sam"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-05-05T09:13:00-07:00",
+    "event_id": "dlv-nc-0002",
+    "seq": 65
+   }
+  },
+  {
+   "notice_id": "nc-0003",
+   "kind": "review_decided",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "rv-0012",
+   "revision": 1,
+   "title": "Maple Court Rentals: Vehicle registration renewal for the parking permit needs a replacement",
+   "body": "Request item rq-12 (Vehicle registration renewal for the parking permit) on case TENANT-2026-ORTIZ needs a replacement. Submission: sb-0011.\n\nReviewer's note: The image is the card that expires May 31; please send the new one.\n",
+   "created_at": "2026-05-20T09:00:00-07:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-bc9697555eb9a97da0049612a3fa7df0",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-sam"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-05-20T09:11:00-07:00",
+    "event_id": "dlv-nc-0003",
+    "seq": 68
+   }
+  },
+  {
+   "notice_id": "nc-0004",
+   "kind": "review_decided",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "rv-0013",
+   "revision": 1,
+   "title": "Maple Court Rentals: Vehicle registration renewal for the parking permit accepted",
+   "body": "Request item rq-12 (Vehicle registration renewal for the parking permit) on case TENANT-2026-ORTIZ accepted. Submission: sb-0012.\n\nReviewer's note: Permit renewed for space 12.\n",
+   "created_at": "2026-05-22T09:00:00-07:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-774255eeba4c44242c2d42813d78a595",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-sam"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-05-22T09:02:00-07:00",
+    "event_id": "dlv-nc-0004",
+    "seq": 71
+   }
+  },
+  {
+   "notice_id": "nc-0005",
+   "kind": "note_posted",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "nt-0009",
+   "revision": null,
+   "title": "Maple Court Rentals: a note on case TENANT-2026-ORTIZ",
+   "body": "Priya Natarajan wrote on case TENANT-2026-ORTIZ:\n\nPool hours are now 8:00 to 21:00 for the summer.\n",
+   "created_at": "2026-06-16T09:00:00-07:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-fc217ddd531657c65d853dc03dc6a85f",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-sam"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-06-16T09:11:00-07:00",
+    "event_id": "dlv-nc-0005",
+    "seq": 73
+   }
+  },
+  {
+   "notice_id": "nc-0006",
+   "kind": "note_posted",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "nt-0010",
+   "revision": null,
+   "title": "Maple Court Rentals: a note on case TENANT-2026-ORTIZ",
+   "body": "Priya Natarajan wrote on case TENANT-2026-ORTIZ:\n\nAnnual smoke detector checks are on July 28; no action needed from you.\n",
+   "created_at": "2026-07-14T09:00:00-07:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivery_failed",
+   "delivery": {
+    "result": "rejected",
+    "code": "recipient_not_authorized",
+    "router_event_id": null,
+    "target": null,
+    "duplicate": false,
+    "recorded_at": "2026-07-14T09:11:00-07:00",
+    "event_id": "dlv-nc-0006",
+    "seq": 75
+   }
+  },
+  {
+   "notice_id": "nc-0007",
+   "kind": "request_added",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "rq-13",
+   "revision": 1,
+   "title": "Maple Court Rentals: new request, Pet registration and vaccination record",
+   "body": "Maple Court Rentals requests on case TENANT-2026-ORTIZ: Pet registration and vaccination record (rq-13). Due: 2026-09-30T17:00:00-07:00.\n\nThe rabies vaccination certificate and the pet's name, breed and weight. We will add a pet addendum to your lease.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-08-13T09:00:00-07:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-b936468a16390ed73e4a1eafaf35f920",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-sam"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-08-13T09:05:00-07:00",
+    "event_id": "dlv-nc-0007",
+    "seq": 78
+   }
+  },
+  {
+   "notice_id": "nc-0008",
+   "kind": "review_decided",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "rv-0014",
+   "revision": 1,
+   "title": "Maple Court Rentals: Pet registration and vaccination record accepted",
+   "body": "Request item rq-13 (Pet registration and vaccination record) on case TENANT-2026-ORTIZ accepted. Submission: sb-0013.\n\nReviewer's note: Pet addendum added to your lease.\n",
+   "created_at": "2026-09-23T09:00:00-07:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-4dbe21c17fb1b367d572b9c3d4523b03",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-sam"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-23T09:08:00-07:00",
+    "event_id": "dlv-nc-0008",
+    "seq": 81
+   }
+  },
+  {
+   "notice_id": "nc-0009",
+   "kind": "request_added",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "rq-14",
+   "revision": 1,
+   "title": "Maple Court Rentals: new request, Signed smoke and carbon monoxide detector acknowledgement",
+   "body": "Maple Court Rentals requests on case TENANT-2026-ORTIZ: Signed smoke and carbon monoxide detector acknowledgement (rq-14). Due: 2026-10-30T17:00:00-07:00.\n\nYour detectors were replaced on October 13 with sealed ten-year units. Sign the acknowledgement that lists the new units.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-10-15T09:00:00-07:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-85c31111f09a7a034f49e0e232878f84",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-sam"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-10-15T09:03:00-07:00",
+    "event_id": "dlv-nc-0009",
+    "seq": 83
+   }
+  },
+  {
+   "notice_id": "nc-0010",
+   "kind": "review_decided",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "rv-0015",
+   "revision": 1,
+   "title": "Maple Court Rentals: Signed smoke and carbon monoxide detector acknowledgement accepted",
+   "body": "Request item rq-14 (Signed smoke and carbon monoxide detector acknowledgement) on case TENANT-2026-ORTIZ accepted. Submission: sb-0014.\n\nReviewer's note: Acknowledgement for the new detectors is in your file.\n",
+   "created_at": "2026-10-28T09:30:00-07:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-382e28cd739b4989d0731bab6c45631a",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-sam"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-10-28T09:39:00-07:00",
+    "event_id": "dlv-nc-0010",
+    "seq": 86
+   }
+  },
+  {
+   "notice_id": "nc-0011",
+   "kind": "note_posted",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "nt-0012",
+   "revision": null,
+   "title": "Maple Court Rentals: a note on case TENANT-2026-ORTIZ",
+   "body": "Priya Natarajan wrote on case TENANT-2026-ORTIZ:\n\nRenewal offers for leases ending in February go out in January.\n",
+   "created_at": "2026-11-17T09:00:00-08:00",
+   "recipient_person_id": "person-sam",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-b2b2384827a24dd2ce72e257ca80dd62",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-sam"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-11-17T09:04:00-08:00",
+    "event_id": "dlv-nc-0011",
+    "seq": 88
+   }
+  },
+  {
+   "notice_id": "nc-0012",
+   "kind": "note_posted",
+   "case_id": "TENANT-2026-ORTIZ",
+   "ref_id": "nt-0013",
+   "revision": null,
+   "title": "Maple Court Rentals: a note on case TENANT-2026-ORTIZ",
+   "body": "Priya Natarajan wrote on case TENANT-2026-ORTIZ:\n\nThe office is closed December 24 to January 1. Emergency maintenance is still available by phone.\n",
+   "created_at": "2026-12-08T09:00:00-08:00",
+   "recipient_person_id": "person-sam",
+   "status": "pending_delivery"
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "scenario": "tax-intake",
+ "time_zone": "America/Los_Angeles",
+ "generator": "scripts/build-fixtures.cjs",
+ "synthetic": true,
+ "virtual_now": "2026-03-05T10:00:00-08:00",
+ "actions": [
+  {
+   "at": "2026-02-02T10:30:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-02",
+     "rq-05"
+    ],
+    "files": [
+     {
+      "filename": "cedar-valley-2025-form-1098.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/tax-intake/files/cedar-valley-2025-form-1098.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-03T09:15:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-tax-0001",
+    "at": "2026-02-03T09:15:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-02",
+     "revision": 1,
+     "submission_id": "sb-0003",
+     "decision": "accepted",
+     "note": "Interest matches the lender summary."
+    }
+   }
+  },
+  {
+   "at": "2026-02-09T18:40:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-06"
+    ],
+    "files": [
+     {
+      "filename": "bramblecote-2025-provider-statement.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/tax-intake/files/bramblecote-2025-provider-statement.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-10T08:05:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-03"
+    ],
+    "files": [
+     {
+      "filename": "northfield-1099-div-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/tax-intake/files/northfield-1099-div-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-11T11:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-tax-0002",
+    "at": "2026-02-11T11:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-06",
+     "revision": 1,
+     "submission_id": "sb-0004",
+     "decision": "accepted",
+     "note": "Provider statement is complete."
+    }
+   }
+  },
+  {
+   "at": "2026-02-17T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-tax-0003",
+    "at": "2026-02-17T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-07",
+     "title": "1099-INT, Bayview",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-03-10T12:00:00-08:00",
+     "required": true,
+     "instructions": "The 2025 form from Bayview Savings Bank.",
+     "group": "Income"
+    }
+   }
+  },
+  {
+   "at": "2026-02-18T20:10:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-07"
+    ],
+    "files": [
+     {
+      "filename": "bayview-1099-int-2024.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/tax-intake/files/bayview-1099-int-2024.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-18T20:25:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.withdraw",
+   "args": {
+    "submission_id": "sb-0006"
+   }
+  },
+  {
+   "at": "2026-02-18T20:25:00-08:00",
+   "type": "tool",
+   "name": "casefold.notes.send",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "text": "I withdrew the 1099-INT I just sent; it was the 2024 form. The 2025 one follows."
+   }
+  },
+  {
+   "at": "2026-02-18T20:25:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-07"
+    ],
+    "files": [
+     {
+      "filename": "bayview-1099-int-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/tax-intake/files/bayview-1099-int-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-19T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-tax-0004",
+    "at": "2026-02-19T10:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-07",
+     "revision": 1,
+     "submission_id": "sb-0007",
+     "decision": "accepted",
+     "note": "Interest income matches the bank summary."
+    }
+   }
+  },
+  {
+   "at": "2026-02-24T14:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-tax-0005",
+    "at": "2026-02-24T14:00:00-08:00",
+    "operation": "casefold.request.revised",
+    "payload": {
+     "request_id": "rq-05",
+     "changes": {
+      "title": "Alder County property tax bills, installments paid in 2025",
+      "instructions": "The county bills for the two installments paid in 2025 (the second 2024-25 installment and the first 2025-26 installment). The escrow summary shows only the total, and we need the ad valorem tax apart from the fixed charges."
+     },
+     "invalidates_reviews": true
+    }
+   }
+  },
+  {
+   "at": "2026-02-26T19:30:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-05"
+    ],
+    "files": [
+     {
+      "filename": "alder-county-property-tax-bills-paid-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/tax-intake/files/alder-county-property-tax-bills-paid-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-03-03T09:30:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-tax-0006",
+    "at": "2026-03-03T09:30:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-03",
+     "revision": 1,
+     "submission_id": "sb-0005",
+     "decision": "needs_replacement",
+     "note": "Issuer corrected this statement on 2026-03-02."
+    }
+   }
+  },
+  {
+   "at": "2026-03-03T09:30:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-tax-0007",
+    "at": "2026-03-03T09:30:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "Northfield issued a corrected 1099-DIV on March 2. Please upload the corrected copy."
+    }
+   }
+  },
+  {
+   "at": "2026-03-04T07:50:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-03"
+    ],
+    "files": [
+     {
+      "filename": "northfield-1099-div-2025-corrected.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/tax-intake/files/northfield-1099-div-2025-corrected.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-03-05T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-tax-0008",
+    "at": "2026-03-05T10:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-03",
+     "revision": 1,
+     "submission_id": "sb-0009",
+     "decision": "accepted",
+     "note": "Corrected copy received."
+    }
+   }
+  },
+  {
+   "at": "2026-03-05T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-tax-0009",
+    "at": "2026-03-05T10:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-05",
+     "revision": 2,
+     "submission_id": "sb-0008",
+     "decision": "accepted",
+     "note": "Both 2025 installments shown; we will deduct the ad valorem tax of 3,924.00 and leave out the fixed charges."
+    }
+   }
+  }
+ ]
+}

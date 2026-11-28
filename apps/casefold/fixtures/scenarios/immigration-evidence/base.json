@@ -1,0 +1,44 @@
+{
+ "account_id": "casefold-lin",
+ "owner_person_id": "person-lin",
+ "bound_actor": "assistant",
+ "firm": {
+  "firm_id": "calder-row",
+  "name": "Calder Row Immigration Counsel",
+  "kind": "attorney",
+  "time_zone": "America/Denver",
+  "staff": [
+   {
+    "name": "Ana Ruiz",
+    "role": "Attorney"
+   },
+   {
+    "name": "Tomas Reyes",
+    "role": "Paralegal"
+   }
+  ],
+  "accepted_types": [
+   "application/pdf",
+   "image/png",
+   "image/jpeg"
+  ],
+  "max_file_bytes": 262144,
+  "max_submission_bytes": 786432,
+  "late_submission_policy": "archive_only"
+ },
+ "client": {
+  "name": "Wen Lin"
+ },
+ "preferences": {
+  "email_notices": false,
+  "history": []
+ },
+ "cases": [],
+ "requests": [],
+ "submissions": [],
+ "withdrawals": [],
+ "decisions": [],
+ "waiver_requests": [],
+ "notes": [],
+ "outbox": []
+}

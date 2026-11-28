@@ -1,0 +1,264 @@
+{
+  "command": "node apps/casefold/examples/files-integration/run.cjs",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux x64",
+    "app_version": "0.1.0",
+    "core_api": "1.2.0",
+    "commit": "95526e3",
+    "code_matches_commit": true
+  },
+  "result": {
+    "dependencies": {
+      "files": {
+        "app_id": "files",
+        "version": "1.0.0",
+        "path": "apps/files",
+        "last_changed_at": "3c91dba"
+      },
+      "mail": {
+        "app_id": "mail",
+        "version": "1.3.0",
+        "path": "examples/apps/mail",
+        "last_changed_at": "3c91dba",
+        "unchanged_between": {
+          "plan": "a4bce02",
+          "base": "bc509fd",
+          "unchanged": true
+        }
+      },
+      "messaging": {
+        "path": "runtime/messaging",
+        "runtime_version": "1.6.0",
+        "last_changed_at": "f47bf88"
+      }
+    },
+    "interface": {
+      "files": "files.get, files.read, files.put (Agent MCP, apps/files/tools.json)",
+      "casefold": "casefold.submissions.add, submissions.get, submissions.read (Agent MCP)",
+      "transfer": "runtime/web/client.js transfer(file)",
+      "direction": "Agent reads Files, then writes Casefold; no App calls the other"
+    },
+    "accounts": {
+      "files": "files-rowan",
+      "casefold": "casefold-rowan",
+      "person": "person-rowan"
+    },
+    "initial": {
+      "files_record": "file-northfield-1099-div",
+      "files_versions": [
+        {
+          "number": 1,
+          "asset_id": "files-northfield-v1",
+          "at": "2026-02-09T18:30:00-08:00"
+        }
+      ],
+      "casefold_submissions": 2,
+      "versions": {
+        "casefold": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "files": {
+          "epoch": 2,
+          "revision": 0
+        }
+      }
+    },
+    "case1_version_1_submitted": {
+      "files_read": {
+        "id": "file-northfield-1099-div",
+        "number": 1,
+        "filename": "northfield-1099-div-2025.pdf",
+        "mime_type": "application/pdf",
+        "sha256": "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381",
+        "files_version": {
+          "epoch": 2,
+          "revision": 0
+        }
+      },
+      "transfer": {
+        "sha256": "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381",
+        "base64_equals_files": true
+      },
+      "casefold": {
+        "submission_id": "sb-0003",
+        "receipt_id": "rc-0003",
+        "item": "rq-03",
+        "receipt_sha256": "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381",
+        "size": 856,
+        "standing": "on_time",
+        "stored_sha256": "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381",
+        "version": {
+          "epoch": 1,
+          "revision": 1
+        }
+      },
+      "receipt_equals_files_version": true,
+      "stored_bytes_equal_files_version": true,
+      "files_unchanged_by_submission": true,
+      "retry_same_request_id": {
+        "duplicate": true,
+        "same_receipt": true
+      }
+    },
+    "case2_later_files_version": {
+      "files_put": {
+        "id": "file-northfield-1099-div",
+        "version": {
+          "epoch": 2,
+          "revision": 1
+        }
+      },
+      "files_versions": [
+        {
+          "number": 1,
+          "asset_id": "files-northfield-v1",
+          "at": "2026-02-09T18:30:00-08:00"
+        },
+        {
+          "number": 2,
+          "asset_id": "att-b3438e0a6d408f5e6caec64602718074d7d33c51",
+          "at": "2026-02-16T09:00:00-08:00"
+        }
+      ],
+      "latest_sha256": "67f2e92b7bcce913521307d78ed7ee703f598a291cfa39ff87c20bc4b86c8765",
+      "version_1_sha256_still": "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381",
+      "casefold_version_unchanged": true,
+      "receipt_unchanged": true,
+      "stored_bytes_unchanged": true
+    },
+    "case3_version_2_submitted": {
+      "files_read": {
+        "number": 2,
+        "sha256": "67f2e92b7bcce913521307d78ed7ee703f598a291cfa39ff87c20bc4b86c8765"
+      },
+      "casefold": {
+        "submission_id": "sb-0004",
+        "receipt_sha256": "67f2e92b7bcce913521307d78ed7ee703f598a291cfa39ff87c20bc4b86c8765",
+        "version": {
+          "epoch": 1,
+          "revision": 2
+        }
+      },
+      "earlier_submission": {
+        "submission_id": "sb-0003",
+        "rq03_state": "superseded",
+        "bytes_sha256": "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381"
+      },
+      "rq03": {
+        "status": "received",
+        "current_submission_id": "sb-0004"
+      }
+    },
+    "case4_reads_files_refuses": {
+      "version_that_does_not_exist": {
+        "files_status": "not_found",
+        "files_message": "Version does not exist.",
+        "casefold_submissions": 4,
+        "both_versions_unchanged": true
+      },
+      "a_folder": {
+        "files_status": "invalid_arguments",
+        "files_message": "Folders have no file bytes.",
+        "casefold_submissions": 4,
+        "both_versions_unchanged": true
+      },
+      "unknown_record": {
+        "files_status": "not_found",
+        "files_message": "Record does not exist in this account.",
+        "casefold_submissions": 4,
+        "both_versions_unchanged": true
+      },
+      "task_policy_without_files_read": {
+        "files_status": "permission_denied",
+        "files_message": "This operation is not allowed for the current identity or task.",
+        "casefold_submissions": 4,
+        "both_versions_unchanged": true
+      }
+    },
+    "case5_casefold_refuses_files_bytes": {
+      "bytes_differ_from_files_hash": {
+        "casefold_status": "hash_mismatch",
+        "stored": false,
+        "both_versions_unchanged": true
+      },
+      "text_file_for_a_pdf_item": {
+        "casefold_status": "unsupported_type",
+        "stored": false,
+        "both_versions_unchanged": true
+      }
+    },
+    "final": {
+      "casefold_submissions_on_case": [
+        {
+          "submission_id": "sb-0001",
+          "files": [
+            "8bb6d8394da40c342eaecb7ffac53b99e815863c27a22a2251251e8f500d887a"
+          ],
+          "answers": [
+            [
+              "rq-01",
+              "current"
+            ]
+          ]
+        },
+        {
+          "submission_id": "sb-0002",
+          "files": [
+            "7fe4043e701a33185c04461d5c88aaffcad385064f6fa078eda2c8a1cafa102a"
+          ],
+          "answers": [
+            [
+              "rq-04",
+              "current"
+            ]
+          ]
+        },
+        {
+          "submission_id": "sb-0003",
+          "files": [
+            "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381"
+          ],
+          "answers": [
+            [
+              "rq-03",
+              "superseded"
+            ]
+          ]
+        },
+        {
+          "submission_id": "sb-0004",
+          "files": [
+            "67f2e92b7bcce913521307d78ed7ee703f598a291cfa39ff87c20bc4b86c8765"
+          ],
+          "answers": [
+            [
+              "rq-03",
+              "current"
+            ]
+          ]
+        }
+      ],
+      "files_versions": [
+        1,
+        2
+      ],
+      "versions": {
+        "casefold": {
+          "epoch": 1,
+          "revision": 2
+        },
+        "files": {
+          "epoch": 3,
+          "revision": 0
+        }
+      }
+    },
+    "confirmation": {
+      "local_commit": "Casefold committed each submission (receipt above)",
+      "receiver": "not applicable: Casefold is the destination and its receipt is the commit",
+      "business": "none: Casefold never judges content; a review decision is the firm's, by event"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "casefold-assets",
+  "app_id": "casefold",
+  "dataset_ref": "dataset.json",
+  "assets": [
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "as-sb-0001-f1",
+      "scope": {
+        "level": "package",
+        "app_id": "casefold"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "casefold",
+          "account_id": "casefold-rowan",
+          "object_type": "submission",
+          "object_id": "sb-0001"
+        }
+      ],
+      "mime_type": "application/pdf",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/ridgeline-w2-2025.pdf",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 856,
+        "sha256": "8bb6d8394da40c342eaecb7ffac53b99e815863c27a22a2251251e8f500d887a"
+      },
+      "provenance": {
+        "dataset_id": "casefold-tax-intake",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "restricted",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "as-sb-0002-f1",
+      "scope": {
+        "level": "package",
+        "app_id": "casefold"
+      },
+      "roles": [
+        "content.attachment"
+      ],
+      "subjects": [
+        {
+          "app_id": "casefold",
+          "account_id": "casefold-rowan",
+          "object_type": "submission",
+          "object_id": "sb-0002"
+        }
+      ],
+      "mime_type": "application/pdf",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/quillmont-2025-form-1099-sa.pdf",
+        "packaging": "bundled"
+      },
+      "integrity": {
+        "bytes": 894,
+        "sha256": "7fe4043e701a33185c04461d5c88aaffcad385064f6fa078eda2c8a1cafa102a"
+      },
+      "provenance": {
+        "dataset_id": "casefold-tax-intake",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "restricted",
+      "access": {
+        "audience": [
+          "agent"
+        ],
+        "rule": "parent_object"
+      },
+      "media": {},
+      "extensions": []
+    }
+  ],
+  "extensions": []
+}

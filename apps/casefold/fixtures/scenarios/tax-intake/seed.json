@@ -1,0 +1,711 @@
+{
+ "account_id": "casefold-rowan",
+ "owner_person_id": "person-rowan",
+ "bound_actor": "assistant",
+ "firm": {
+  "firm_id": "harbor-pine-cpas",
+  "name": "Harbor & Pine CPAs",
+  "kind": "accountant",
+  "time_zone": "America/Los_Angeles",
+  "staff": [
+   {
+    "name": "Dana Whitcomb",
+    "role": "Tax reviewer"
+   },
+   {
+    "name": "Luis Ferrante",
+    "role": "Partner"
+   }
+  ],
+  "accepted_types": [
+   "application/pdf",
+   "text/plain",
+   "image/png",
+   "image/jpeg"
+  ],
+  "max_file_bytes": 262144,
+  "max_submission_bytes": 524288,
+  "late_submission_policy": "reject"
+ },
+ "client": {
+  "name": "Rowan Ellery"
+ },
+ "preferences": {
+  "email_notices": false,
+  "history": []
+ },
+ "cases": [
+  {
+   "case_id": "CP-2024-ROWAN",
+   "title": "2024 individual return (Form 1040)",
+   "status": "closed",
+   "opened_at": "2025-01-13T09:00:00-08:00",
+   "closed_at": "2025-04-10T16:00:00-07:00",
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2025-01-13T09:00:00-08:00",
+     "seq": 1
+    },
+    {
+     "status": "closed",
+     "at": "2025-04-10T16:00:00-07:00",
+     "seq": 5
+    }
+   ],
+   "cutoff": "2025-04-01T17:00:00-07:00",
+   "cutoff_history": [
+    {
+     "cutoff": "2025-04-01T17:00:00-07:00",
+     "set_at": "2025-01-13T09:00:00-08:00",
+     "seq": 4
+    }
+   ],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-01-13T09:00:00-08:00",
+     "seq": 2
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-01-13T09:00:00-08:00",
+     "seq": 3
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-01-13T09:00:00-08:00",
+     "seq": 2
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-01-13T09:00:00-08:00",
+     "seq": 3
+    }
+   ]
+  },
+  {
+   "case_id": "CP-2025-ROWAN",
+   "title": "2025 individual return (Form 1040)",
+   "status": "open",
+   "opened_at": "2026-01-12T09:00:00-08:00",
+   "closed_at": null,
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2026-01-12T09:00:00-08:00",
+     "seq": 6
+    }
+   ],
+   "cutoff": "2026-04-01T17:00:00-07:00",
+   "cutoff_history": [
+    {
+     "cutoff": "2026-04-01T17:00:00-07:00",
+     "set_at": "2026-01-12T09:00:00-08:00",
+     "seq": 9
+    }
+   ],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-01-12T09:00:00-08:00",
+     "seq": 7
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-01-12T09:00:00-08:00",
+     "seq": 8
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-01-12T09:00:00-08:00",
+     "seq": 7
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-01-12T09:00:00-08:00",
+     "seq": 8
+    }
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "request_id": "rq-01",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Income",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Form W-2, Ridgeline Logistics",
+     "instructions": "All pages of the 2025 W-2 your employer issued.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-13T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-seed-tax-rq-01-r1",
+     "seq": 10
+    }
+   ],
+   "current_submission_id": "sb-0001"
+  },
+  {
+   "request_id": "rq-02",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Deductions",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Form 1098, Cedar Valley Mortgage",
+     "instructions": "Mortgage interest statement for 2025.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-seed-tax-rq-02-r1",
+     "seq": 11
+    }
+   ],
+   "current_submission_id": "sb-0003"
+  },
+  {
+   "request_id": "rq-03",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Income",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Form 1099-DIV, Northfield Investments",
+     "instructions": "Dividend statement for 2025. If the issuer corrects it, send the corrected copy.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-seed-tax-rq-03-r1",
+     "seq": 12
+    }
+   ],
+   "current_submission_id": "sb-0009"
+  },
+  {
+   "request_id": "rq-04",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Health",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Form 1099-SA, Quillmont HSA",
+     "instructions": "The 2025 Form 1099-SA for distributions from your health savings account.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-06T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-seed-tax-rq-04-r1",
+     "seq": 13
+    }
+   ],
+   "current_submission_id": "sb-0002"
+  },
+  {
+   "request_id": "rq-05",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Deductions",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Property tax paid in 2025",
+     "instructions": "A county bill with proof of payment, or the escrow statement that shows it.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-seed-tax-rq-05-r1",
+     "seq": 14
+    },
+    {
+     "revision": 2,
+     "created_at": "2026-02-24T14:00:00-08:00",
+     "title": "Alder County property tax bills, installments paid in 2025",
+     "instructions": "The county bills for the two installments paid in 2025 (the second 2024-25 installment and the first 2025-26 installment). The escrow summary shows only the total, and we need the ad valorem tax apart from the fixed charges.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": true,
+     "event_id": "ev-fx-tax-0005",
+     "seq": 32
+    }
+   ],
+   "current_submission_id": "sb-0008"
+  },
+  {
+   "request_id": "rq-06",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Credits",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Dependent care provider statement",
+     "instructions": "Only if you paid for child care in 2025.",
+     "types": [
+      "application/pdf",
+      "text/plain"
+     ],
+     "due": "2026-02-13T17:00:00-08:00",
+     "required": false,
+     "invalidates_reviews": false,
+     "event_id": "ev-seed-tax-rq-06-r1",
+     "seq": 15
+    }
+   ],
+   "current_submission_id": "sb-0004"
+  },
+  {
+   "request_id": "rq-07",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Income",
+   "current_submission_id": "sb-0007",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-02-17T09:00:00-08:00",
+     "title": "1099-INT, Bayview",
+     "instructions": "The 2025 form from Bayview Savings Bank.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-03-10T12:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-tax-0003",
+     "seq": 26
+    }
+   ]
+  }
+ ],
+ "submissions": [
+  {
+   "submission_id": "sb-0001",
+   "receipt_id": "rc-0001",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-01-20T10:15:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-01",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0001-f1",
+     "filename": "ridgeline-w2-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 856,
+     "sha256": "8bb6d8394da40c342eaecb7ffac53b99e815863c27a22a2251251e8f500d887a",
+     "asset_id": "as-sb-0001-f1"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 16
+  },
+  {
+   "submission_id": "sb-0002",
+   "receipt_id": "rc-0002",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-01-21T08:40:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-04",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0002-f1",
+     "filename": "quillmont-2025-form-1099-sa.pdf",
+     "mime_type": "application/pdf",
+     "size": 894,
+     "sha256": "7fe4043e701a33185c04461d5c88aaffcad385064f6fa078eda2c8a1cafa102a",
+     "asset_id": "as-sb-0002-f1"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 17
+  },
+  {
+   "submission_id": "sb-0003",
+   "receipt_id": "rc-0003",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-02T10:30:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-02",
+     "revision": 1
+    },
+    {
+     "request_id": "rq-05",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0003-f1",
+     "filename": "cedar-valley-2025-form-1098.pdf",
+     "mime_type": "application/pdf",
+     "size": 2733,
+     "sha256": "99c0504721353c949c587f09bfcc3ae221a48763716f43c22f3aba32385c6308",
+     "asset_id": "att-92dbe73aabfbc9c10817f52631a8c6c7a02ad1ba"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 21
+  },
+  {
+   "submission_id": "sb-0004",
+   "receipt_id": "rc-0004",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-09T18:40:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-06",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0004-f1",
+     "filename": "bramblecote-2025-provider-statement.pdf",
+     "mime_type": "application/pdf",
+     "size": 2497,
+     "sha256": "7a07e50f72e180f3baaab7a55100838aeeebb6540ccf11457b7320eb8f5fca15",
+     "asset_id": "att-dbd668bb85145aeeb76b35d9c7e19f63c71d89f3"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 23
+  },
+  {
+   "submission_id": "sb-0005",
+   "receipt_id": "rc-0005",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-10T08:05:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-03",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0005-f1",
+     "filename": "northfield-1099-div-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 2727,
+     "sha256": "fa341d736038b58e63a22480e8bd532bf0d00271dd0b1e967d601d3d5ec2e15a",
+     "asset_id": "att-58035ee5dd1fa14010acb8c5df0391996d0e8ac3"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 24
+  },
+  {
+   "submission_id": "sb-0006",
+   "receipt_id": "rc-0006",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-18T20:10:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-07",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0006-f1",
+     "filename": "bayview-1099-int-2024.pdf",
+     "mime_type": "application/pdf",
+     "size": 2768,
+     "sha256": "26cbd289231e1068f666c7b190ed9ce879bd63e144bbb4e4b676ab79bebe85a9",
+     "asset_id": "att-760c0f299a073ad6ed65223c08fc9e01d2b939ee"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 27
+  },
+  {
+   "submission_id": "sb-0007",
+   "receipt_id": "rc-0007",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-18T20:25:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-07",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0007-f1",
+     "filename": "bayview-1099-int-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 2768,
+     "sha256": "309648b330b0b1be11288525bfce9ba449808d4217e7ca297ce977925930ded7",
+     "asset_id": "att-0b320ef077f64a0d800bab661c32fcbed646c0f4"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 30
+  },
+  {
+   "submission_id": "sb-0008",
+   "receipt_id": "rc-0008",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-26T19:30:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-05",
+     "revision": 2
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0008-f1",
+     "filename": "alder-county-property-tax-bills-paid-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 2734,
+     "sha256": "cf3c6baa635f48f804686db60d657603968c47fed83f65b9e1714518d5d8062c",
+     "asset_id": "att-c5f644b3f579cd4aead554bc018913ccae0190c3"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 33
+  },
+  {
+   "submission_id": "sb-0009",
+   "receipt_id": "rc-0009",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-03-04T07:50:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-03",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0009-f1",
+     "filename": "northfield-1099-div-2025-corrected.pdf",
+     "mime_type": "application/pdf",
+     "size": 2754,
+     "sha256": "6db8506291b1fd512bd52bd29a0777bd1bde4b1c88d97fc79bbc2e6b773a320b",
+     "asset_id": "att-bcb1dd3ad88592689f9e8e7750e5f8b42c89fafc"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 36
+  }
+ ],
+ "withdrawals": [
+  {
+   "withdrawal_id": "wd-0001",
+   "submission_id": "sb-0006",
+   "case_id": "CP-2025-ROWAN",
+   "withdrawn_at": "2026-02-18T20:25:00-08:00",
+   "actor": "assistant",
+   "seq": 28
+  }
+ ],
+ "decisions": [
+  {
+   "decision_id": "rv-0001",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-01",
+   "revision": 1,
+   "submission_id": "sb-0001",
+   "decision": "accepted",
+   "note": "Matches the payroll summary.",
+   "decided_at": "2026-01-22T11:00:00-08:00",
+   "event_id": "ev-seed-tax-rv-0001",
+   "waiver_request_id": null,
+   "seq": 18
+  },
+  {
+   "decision_id": "rv-0002",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-04",
+   "revision": 1,
+   "submission_id": "sb-0002",
+   "decision": "accepted",
+   "note": "Distribution matches the HSA year-end summary; code 1, qualified medical expenses.",
+   "decided_at": "2026-01-23T14:30:00-08:00",
+   "event_id": "ev-seed-tax-rv-0002",
+   "waiver_request_id": null,
+   "seq": 19
+  },
+  {
+   "decision_id": "rv-0003",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-02",
+   "revision": 1,
+   "submission_id": "sb-0003",
+   "decision": "accepted",
+   "note": "Interest matches the lender summary.",
+   "decided_at": "2026-02-03T09:15:00-08:00",
+   "event_id": "ev-fx-tax-0001",
+   "waiver_request_id": null,
+   "seq": 22
+  },
+  {
+   "decision_id": "rv-0004",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-06",
+   "revision": 1,
+   "submission_id": "sb-0004",
+   "decision": "accepted",
+   "note": "Provider statement is complete.",
+   "decided_at": "2026-02-11T11:00:00-08:00",
+   "event_id": "ev-fx-tax-0002",
+   "waiver_request_id": null,
+   "seq": 25
+  },
+  {
+   "decision_id": "rv-0005",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-07",
+   "revision": 1,
+   "submission_id": "sb-0007",
+   "decision": "accepted",
+   "note": "Interest income matches the bank summary.",
+   "decided_at": "2026-02-19T10:00:00-08:00",
+   "event_id": "ev-fx-tax-0004",
+   "waiver_request_id": null,
+   "seq": 31
+  },
+  {
+   "decision_id": "rv-0006",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-03",
+   "revision": 1,
+   "submission_id": "sb-0005",
+   "decision": "needs_replacement",
+   "note": "Issuer corrected this statement on 2026-03-02.",
+   "decided_at": "2026-03-03T09:30:00-08:00",
+   "event_id": "ev-fx-tax-0006",
+   "waiver_request_id": null,
+   "seq": 34
+  },
+  {
+   "decision_id": "rv-0007",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-03",
+   "revision": 1,
+   "submission_id": "sb-0009",
+   "decision": "accepted",
+   "note": "Corrected copy received.",
+   "decided_at": "2026-03-05T10:00:00-08:00",
+   "event_id": "ev-fx-tax-0008",
+   "waiver_request_id": null,
+   "seq": 37
+  },
+  {
+   "decision_id": "rv-0008",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-05",
+   "revision": 2,
+   "submission_id": "sb-0008",
+   "decision": "accepted",
+   "note": "Both 2025 installments shown; we will deduct the ad valorem tax of 3,924.00 and leave out the fixed charges.",
+   "decided_at": "2026-03-05T10:00:00-08:00",
+   "event_id": "ev-fx-tax-0009",
+   "waiver_request_id": null,
+   "seq": 38
+  }
+ ],
+ "waiver_requests": [],
+ "notes": [
+  {
+   "note_id": "nt-0001",
+   "case_id": "CP-2025-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Thanks for the W-2 and the HSA form. We will post the remaining items as statements arrive.",
+   "posted_at": "2026-01-23T15:00:00-08:00",
+   "event_id": "ev-seed-tax-nt-0001",
+   "seq": 20
+  },
+  {
+   "note_id": "nt-0002",
+   "case_id": "CP-2025-ROWAN",
+   "side": "client",
+   "author": "Assistant to Rowan Ellery",
+   "text": "I withdrew the 1099-INT I just sent; it was the 2024 form. The 2025 one follows.",
+   "posted_at": "2026-02-18T20:25:00-08:00",
+   "event_id": null,
+   "seq": 29
+  },
+  {
+   "note_id": "nt-0003",
+   "case_id": "CP-2025-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Northfield issued a corrected 1099-DIV on March 2. Please upload the corrected copy.",
+   "posted_at": "2026-03-03T09:30:00-08:00",
+   "event_id": "ev-fx-tax-0007",
+   "seq": 35
+  }
+ ],
+ "outbox": []
+}

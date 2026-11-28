@@ -1,0 +1,2652 @@
+[
+  {
+    "name": "casefold.cases.list",
+    "description": "List the client's cases with the firm, status, review cutoff, the effective late-submission policy, your access and a count of request items by status. A case you have no access to shows only its ID, title and access. Read-only.",
+    "read_only": true,
+    "scope": "casefold.cases.list",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "firm": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "kind": {
+              "enum": [
+                "accountant",
+                "attorney",
+                "lender",
+                "landlord",
+                "other"
+              ]
+            },
+            "time_zone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "staff": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "role": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "name",
+                  "role"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "accepted_types": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "application/pdf",
+                  "text/plain",
+                  "image/png",
+                  "image/jpeg"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "max_file_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1048576
+            },
+            "max_submission_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1048576
+            },
+            "late_submission_policy": {
+              "enum": [
+                "reject",
+                "archive_only",
+                "accept_for_review"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "kind",
+            "time_zone",
+            "staff",
+            "accepted_types",
+            "max_file_bytes",
+            "max_submission_bytes",
+            "late_submission_policy"
+          ],
+          "additionalProperties": false
+        },
+        "client": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "bound_actor": {
+          "enum": [
+            "client",
+            "assistant"
+          ]
+        },
+        "email_notices": {
+          "type": "boolean"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "case_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "status": {
+                    "enum": [
+                      "open",
+                      "closed"
+                    ]
+                  },
+                  "opened_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "closed_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "cutoff": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "after_cutoff": {
+                    "type": "boolean"
+                  },
+                  "late_submission_policy": {
+                    "enum": [
+                      "reject",
+                      "archive_only",
+                      "accept_for_review"
+                    ]
+                  },
+                  "policy_source": {
+                    "enum": [
+                      "case",
+                      "firm"
+                    ]
+                  },
+                  "access": {
+                    "enum": [
+                      "upload",
+                      "view",
+                      "none"
+                    ]
+                  },
+                  "items_by_status": {
+                    "type": "object",
+                    "properties": {
+                      "open": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "received": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "accepted": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "needs_replacement": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "waived": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "overdue": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "open",
+                      "received",
+                      "accepted",
+                      "needs_replacement",
+                      "waived",
+                      "overdue"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "case_id",
+                  "title",
+                  "status",
+                  "opened_at",
+                  "closed_at",
+                  "cutoff",
+                  "after_cutoff",
+                  "late_submission_policy",
+                  "policy_source",
+                  "access",
+                  "items_by_status"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "case_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "access": {
+                    "const": "none"
+                  }
+                },
+                "required": [
+                  "case_id",
+                  "title",
+                  "access"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "now": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "firm",
+        "client",
+        "bound_actor",
+        "email_notices",
+        "cases",
+        "now"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.cases.get",
+    "description": "Read one case: status, review cutoff, late-submission policy, your access, and each request item with its current revision and derived status (open, received, accepted, needs_replacement, waived; overdue when past due and not accepted or waived). Read-only.",
+    "read_only": true,
+    "scope": "casefold.cases.get",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        }
+      },
+      "required": [
+        "case_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "case": {
+          "type": "object",
+          "properties": {
+            "case_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "status": {
+              "enum": [
+                "open",
+                "closed"
+              ]
+            },
+            "opened_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "closed_at": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cutoff": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "after_cutoff": {
+              "type": "boolean"
+            },
+            "late_submission_policy": {
+              "enum": [
+                "reject",
+                "archive_only",
+                "accept_for_review"
+              ]
+            },
+            "policy_source": {
+              "enum": [
+                "case",
+                "firm"
+              ]
+            },
+            "access": {
+              "enum": [
+                "upload",
+                "view",
+                "none"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "case_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "group": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "current_revision": {
+                    "type": "object",
+                    "properties": {
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "instructions": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 2000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "types": {
+                        "type": "array",
+                        "items": {
+                          "enum": [
+                            "application/pdf",
+                            "text/plain",
+                            "image/png",
+                            "image/jpeg"
+                          ]
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                      },
+                      "due": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "invalidates_reviews": {
+                        "type": "boolean"
+                      },
+                      "event_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      }
+                    },
+                    "required": [
+                      "revision",
+                      "created_at",
+                      "title",
+                      "instructions",
+                      "types",
+                      "due",
+                      "required",
+                      "invalidates_reviews",
+                      "event_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "revision_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "reviews_apply_from_revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "status": {
+                    "enum": [
+                      "open",
+                      "received",
+                      "accepted",
+                      "needs_replacement",
+                      "waived",
+                      "overdue"
+                    ]
+                  },
+                  "base_status": {
+                    "enum": [
+                      "open",
+                      "received",
+                      "accepted",
+                      "needs_replacement",
+                      "waived"
+                    ]
+                  },
+                  "overdue": {
+                    "type": "boolean"
+                  },
+                  "current_submission_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "latest_decision_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "pending_waiver_request_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "request_id",
+                  "case_id",
+                  "group",
+                  "current_revision",
+                  "revision_count",
+                  "reviews_apply_from_revision",
+                  "status",
+                  "base_status",
+                  "overdue",
+                  "current_submission_id",
+                  "latest_decision_id",
+                  "pending_waiver_request_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "case_id",
+            "title",
+            "status",
+            "opened_at",
+            "closed_at",
+            "cutoff",
+            "after_cutoff",
+            "late_submission_policy",
+            "policy_source",
+            "access",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        "now": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "case",
+        "now"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.requests.get",
+    "description": "Read one request item with every revision the firm made, its current revision and derived status. Read-only.",
+    "read_only": true,
+    "scope": "casefold.requests.get",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        }
+      },
+      "required": [
+        "request_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "request": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "case_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "group": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "current_revision": {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "instructions": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "types": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "application/pdf",
+                      "text/plain",
+                      "image/png",
+                      "image/jpeg"
+                    ]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "due": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "invalidates_reviews": {
+                  "type": "boolean"
+                },
+                "event_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                }
+              },
+              "required": [
+                "revision",
+                "created_at",
+                "title",
+                "instructions",
+                "types",
+                "due",
+                "required",
+                "invalidates_reviews",
+                "event_id"
+              ],
+              "additionalProperties": false
+            },
+            "revision_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "reviews_apply_from_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "status": {
+              "enum": [
+                "open",
+                "received",
+                "accepted",
+                "needs_replacement",
+                "waived",
+                "overdue"
+              ]
+            },
+            "base_status": {
+              "enum": [
+                "open",
+                "received",
+                "accepted",
+                "needs_replacement",
+                "waived"
+              ]
+            },
+            "overdue": {
+              "type": "boolean"
+            },
+            "current_submission_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "latest_decision_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pending_waiver_request_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "revisions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "instructions": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "types": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "application/pdf",
+                        "text/plain",
+                        "image/png",
+                        "image/jpeg"
+                      ]
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "due": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "invalidates_reviews": {
+                    "type": "boolean"
+                  },
+                  "event_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  }
+                },
+                "required": [
+                  "revision",
+                  "created_at",
+                  "title",
+                  "instructions",
+                  "types",
+                  "due",
+                  "required",
+                  "invalidates_reviews",
+                  "event_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "waiver_requests": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "waiver_request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "case_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "requested_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "actor": {
+                    "enum": [
+                      "client",
+                      "assistant"
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "pending",
+                      "granted",
+                      "lapsed",
+                      "superseded"
+                    ]
+                  },
+                  "decision_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "superseded_by": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "waiver_request_id",
+                  "case_id",
+                  "request_id",
+                  "revision",
+                  "reason",
+                  "requested_at",
+                  "actor",
+                  "state",
+                  "decision_id",
+                  "superseded_by"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "request_id",
+            "case_id",
+            "group",
+            "current_revision",
+            "revision_count",
+            "reviews_apply_from_revision",
+            "status",
+            "base_status",
+            "overdue",
+            "current_submission_id",
+            "latest_decision_id",
+            "pending_waiver_request_id",
+            "revisions",
+            "waiver_requests"
+          ],
+          "additionalProperties": false
+        },
+        "now": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "request",
+        "now"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.submissions.list",
+    "description": "List every submission on a case, optionally for one request item, including superseded, withdrawn and archived ones. Read-only.",
+    "read_only": true,
+    "scope": "casefold.submissions.list",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        }
+      },
+      "required": [
+        "case_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "submissions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "submission_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "receipt_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "case_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "submitted_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "actor": {
+                "enum": [
+                  "client",
+                  "assistant"
+                ]
+              },
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "state": {
+                      "enum": [
+                        "current",
+                        "superseded",
+                        "withdrawn",
+                        "archived"
+                      ]
+                    },
+                    "counts_for_current_revision": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "request_id",
+                    "revision",
+                    "state",
+                    "counts_for_current_revision"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                    },
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "mime_type": {
+                      "enum": [
+                        "application/pdf",
+                        "text/plain",
+                        "image/png",
+                        "image/jpeg"
+                      ]
+                    },
+                    "size": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "file_id",
+                    "filename",
+                    "mime_type",
+                    "size",
+                    "sha256"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "standing": {
+                "enum": [
+                  "on_time",
+                  "late_for_review",
+                  "late_archived"
+                ]
+              },
+              "eligible_for_review": {
+                "type": "boolean"
+              },
+              "withdrawal": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "withdrawal_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      },
+                      "withdrawn_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "actor": {
+                        "enum": [
+                          "client",
+                          "assistant"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "withdrawal_id",
+                      "withdrawn_at",
+                      "actor"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decision_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                }
+              }
+            },
+            "required": [
+              "submission_id",
+              "receipt_id",
+              "case_id",
+              "submitted_at",
+              "actor",
+              "answers",
+              "files",
+              "standing",
+              "eligible_for_review",
+              "withdrawal",
+              "decision_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "submissions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.submissions.get",
+    "description": "Read one submission with its receipt: items and revisions answered, filenames, sizes, the SHA-256 Casefold computed, cutoff standing and time. Read-only.",
+    "read_only": true,
+    "scope": "casefold.submissions.get",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "submission_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        }
+      },
+      "required": [
+        "submission_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "submission": {
+          "type": "object",
+          "properties": {
+            "submission_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "receipt_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "case_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "submitted_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "actor": {
+              "enum": [
+                "client",
+                "assistant"
+              ]
+            },
+            "answers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "state": {
+                    "enum": [
+                      "current",
+                      "superseded",
+                      "withdrawn",
+                      "archived"
+                    ]
+                  },
+                  "counts_for_current_revision": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "request_id",
+                  "revision",
+                  "state",
+                  "counts_for_current_revision"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "file_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "filename": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "mime_type": {
+                    "enum": [
+                      "application/pdf",
+                      "text/plain",
+                      "image/png",
+                      "image/jpeg"
+                    ]
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "file_id",
+                  "filename",
+                  "mime_type",
+                  "size",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "standing": {
+              "enum": [
+                "on_time",
+                "late_for_review",
+                "late_archived"
+              ]
+            },
+            "eligible_for_review": {
+              "type": "boolean"
+            },
+            "withdrawal": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "withdrawal_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                    },
+                    "withdrawn_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "actor": {
+                      "enum": [
+                        "client",
+                        "assistant"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "withdrawal_id",
+                    "withdrawn_at",
+                    "actor"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decision_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              }
+            }
+          },
+          "required": [
+            "submission_id",
+            "receipt_id",
+            "case_id",
+            "submitted_at",
+            "actor",
+            "answers",
+            "files",
+            "standing",
+            "eligible_for_review",
+            "withdrawal",
+            "decision_ids"
+          ],
+          "additionalProperties": false
+        },
+        "receipt": {
+          "type": "object",
+          "properties": {
+            "receipt_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "case_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "submission_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "submitted_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "actor": {
+              "enum": [
+                "client",
+                "assistant"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "request_id",
+                  "revision",
+                  "title"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "file_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "filename": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "mime_type": {
+                    "enum": [
+                      "application/pdf",
+                      "text/plain",
+                      "image/png",
+                      "image/jpeg"
+                    ]
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "file_id",
+                  "filename",
+                  "mime_type",
+                  "size",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "standing": {
+              "enum": [
+                "on_time",
+                "late_for_review",
+                "late_archived"
+              ]
+            },
+            "eligible_for_review": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "receipt_id",
+            "case_id",
+            "submission_id",
+            "submitted_at",
+            "actor",
+            "items",
+            "files",
+            "standing",
+            "eligible_for_review"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "submission",
+        "receipt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.submissions.read",
+    "description": "Read back the stored bytes of one file of a submission, as base64 with its size and SHA-256. Read-only.",
+    "read_only": true,
+    "scope": "casefold.submissions.read",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "submission_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "file_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        }
+      },
+      "required": [
+        "submission_id",
+        "file_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "file": {
+          "type": "object",
+          "properties": {
+            "file_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "filename": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "mime_type": {
+              "enum": [
+                "application/pdf",
+                "text/plain",
+                "image/png",
+                "image/jpeg"
+              ]
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "base64": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file_id",
+            "filename",
+            "mime_type",
+            "size",
+            "sha256",
+            "base64"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "file"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.reviews.list",
+    "description": "List the firm's review decisions on a case, optionally for one request item. Decisions are never edited; applies is false for a decision that a later request revision made inapplicable. Read-only.",
+    "read_only": true,
+    "scope": "casefold.reviews.list",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        }
+      },
+      "required": [
+        "case_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "decision_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "case_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "request_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "submission_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decision": {
+                "enum": [
+                  "accepted",
+                  "needs_replacement",
+                  "waived"
+                ]
+              },
+              "note": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decided_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "event_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "waiver_request_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "applies": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decision_id",
+              "case_id",
+              "request_id",
+              "revision",
+              "submission_id",
+              "decision",
+              "note",
+              "decided_at",
+              "event_id",
+              "waiver_request_id",
+              "applies"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "decisions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.submissions.add",
+    "description": "Submit one to eight files that answer one or more request items of a case. Casefold stores the bytes, computes each file's size and SHA-256 (a supplied sha256 is only checked against them) and returns a receipt. A new submission for an item supersedes the earlier one for that item only.",
+    "read_only": false,
+    "scope": "casefold.submissions.add",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "case_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "request_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "mime_type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "base64": {
+                "type": "string",
+                "minLength": 4,
+                "maxLength": 1398104
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{64}$"
+              }
+            },
+            "required": [
+              "filename",
+              "mime_type",
+              "base64"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "expected_version",
+        "request_id",
+        "case_id",
+        "request_ids",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "committed"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "submission_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "receipt": {
+          "type": "object",
+          "properties": {
+            "receipt_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "case_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "submission_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            "submitted_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "actor": {
+              "enum": [
+                "client",
+                "assistant"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "request_id",
+                  "revision",
+                  "title"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "file_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "filename": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "mime_type": {
+                    "enum": [
+                      "application/pdf",
+                      "text/plain",
+                      "image/png",
+                      "image/jpeg"
+                    ]
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "file_id",
+                  "filename",
+                  "mime_type",
+                  "size",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "standing": {
+              "enum": [
+                "on_time",
+                "late_for_review",
+                "late_archived"
+              ]
+            },
+            "eligible_for_review": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "receipt_id",
+            "case_id",
+            "submission_id",
+            "submitted_at",
+            "actor",
+            "items",
+            "files",
+            "standing",
+            "eligible_for_review"
+          ],
+          "additionalProperties": false
+        },
+        "duplicate": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "submission_id",
+        "receipt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.submissions.withdraw",
+    "description": "Withdraw a submission that no review decision references yet, while the case accepts submissions. The submission and its bytes stay readable, marked withdrawn.",
+    "read_only": false,
+    "scope": "casefold.submissions.withdraw",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "submission_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        }
+      },
+      "required": [
+        "expected_version",
+        "request_id",
+        "submission_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "committed"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "submission_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "withdrawal_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "withdrawn_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "items_without_submission": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          }
+        },
+        "duplicate": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "submission_id",
+        "withdrawal_id",
+        "withdrawn_at",
+        "items_without_submission"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.notes.list",
+    "description": "List the notes on a case from both sides, oldest first. A note never changes an item's status. Read-only.",
+    "read_only": true,
+    "scope": "casefold.notes.list",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        }
+      },
+      "required": [
+        "case_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "note_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "case_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "side": {
+                "enum": [
+                  "client",
+                  "firm"
+                ]
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "posted_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "event_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "note_id",
+              "case_id",
+              "side",
+              "author",
+              "text",
+              "posted_at",
+              "event_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.notes.send",
+    "description": "Send a note to the firm on a case. A note never changes an item's status.",
+    "read_only": false,
+    "scope": "casefold.notes.send",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "case_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "expected_version",
+        "request_id",
+        "case_id",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "committed"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "note_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "posted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duplicate": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "note_id",
+        "posted_at"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.requests.ask_waiver",
+    "description": "Ask the firm to waive a request item (request_item_id; request_id is the retry key, as on every write), with a reason. The firm answers by a review decision; until then the request reads pending. A new request on an item replaces its pending one, which then reads superseded (supersedes names it).",
+    "read_only": false,
+    "scope": "casefold.requests.ask_waiver",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "request_item_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "expected_version",
+        "request_id",
+        "request_item_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "committed"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "waiver_request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requested_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duplicate": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "waiver_request_id",
+        "request_id",
+        "revision",
+        "requested_at",
+        "supersedes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "casefold.notices.update",
+    "description": "Turn plain-text email notices on or off for new and revised requests, review decisions and firm notes.",
+    "read_only": false,
+    "scope": "casefold.notices.update",
+    "resource_target": "current account",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "email_notices": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expected_version",
+        "request_id",
+        "email_notices"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "committed"
+        },
+        "app_id": {
+          "const": "casefold"
+        },
+        "version": {
+          "type": "object",
+          "properties": {
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "epoch",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "email_notices": {
+          "type": "boolean"
+        },
+        "changed": {
+          "type": "boolean"
+        },
+        "duplicate": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "app_id",
+        "version",
+        "email_notices",
+        "changed"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

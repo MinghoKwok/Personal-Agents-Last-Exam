@@ -1,0 +1,16 @@
+{
+ "people": [
+  {
+   "person_id": "person-sam",
+   "name": "Sam Ortiz"
+  }
+ ],
+ "accounts": [
+  {
+   "app_id": "casefold",
+   "account_id": "casefold-sam",
+   "owner_person_id": "person-sam"
+  }
+ ],
+ "objects": {}
+}

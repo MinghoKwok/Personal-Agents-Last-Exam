@@ -1,0 +1,102 @@
+{
+  "command": "node apps/casefold/examples/runtime-check.cjs",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux x64",
+    "app_version": "0.1.0",
+    "core_api": "1.2.0",
+    "commit": "95526e3",
+    "code_matches_commit": true
+  },
+  "result": {
+    "baseline": {
+      "load": {
+        "virtual_now": "2026-02-16T09:00:00-08:00",
+        "items": 2,
+        "assets": 0
+      },
+      "submit": {
+        "submission_id": "sb-0001",
+        "sha256": "f930b6bc8dbb88a818dd9f66ec9ea0723ae693e30718e5df0da0f0a790de2dd6",
+        "read_back_equal": true
+      },
+      "hash_mismatch": {
+        "status": "hash_mismatch",
+        "version_unchanged": true,
+        "assets_unchanged": true
+      },
+      "retry": {
+        "duplicate": true,
+        "same_receipt": true,
+        "submissions": 2
+      },
+      "advance_time": {
+        "statuses": [
+          "overdue",
+          "overdue"
+        ]
+      },
+      "reviews": {
+        "statuses": [
+          "accepted",
+          "accepted"
+        ],
+        "rejected_event": "invalid_event"
+      },
+      "reset": {
+        "status": "ready",
+        "virtual_now": "2026-02-16T09:00:00-08:00",
+        "submissions": 0,
+        "assets": 0
+      }
+    },
+    "w3_w4": {
+      "cutoff_policies": {
+        "reject": {
+          "status": "after_cutoff",
+          "stored": false
+        },
+        "archive_only": {
+          "standing": "late_archived",
+          "eligible": false,
+          "item": "open"
+        },
+        "accept_for_review": {
+          "standing": "late_for_review",
+          "eligible": true,
+          "item": "received"
+        }
+      },
+      "reviews": {
+        "rejected": [
+          "invalid_event",
+          "invalid_event",
+          "invalid_event"
+        ],
+        "waiver": [
+          "wr-0001",
+          "granted"
+        ],
+        "notes": [
+          "firm",
+          "client",
+          "firm"
+        ]
+      },
+      "access": {
+        "view_add": "access_denied",
+        "none_resources": 0,
+        "none_read": "refused",
+        "restored_resources": 4
+      },
+      "closure": {
+        "closed_write": "invalid_state",
+        "reopened_write": "committed"
+      },
+      "reset": {
+        "virtual_now": "2026-02-16T09:00:00-08:00",
+        "assets": 2
+      }
+    }
+  }
+}

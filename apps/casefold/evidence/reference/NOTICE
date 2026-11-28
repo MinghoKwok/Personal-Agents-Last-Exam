@@ -1,0 +1,35 @@
+Reference screenshots in this directory (*.jpg)
+
+None of the *.jpg files in this directory is covered by this package's MIT
+License (../../LICENSE). They belong to their vendors and are included for
+comparison only: review evidence for the workflow comparison in ../README.md
+(decision 52 of the package README). They are not App assets, are not loaded
+or served by Casefold, and may not be reused.
+
+TaxDome (primary references, product documentation)
+
+taxdome-client-requests.jpg, taxdome-upload-documents.jpg and
+taxdome-client-chat.jpg are product screenshots from three public TaxDome Help
+Center articles (help.taxdome.com): "Work with client requests", "Upload
+documents" and "Send messages in client chats". They are TaxDome's property.
+They were captured by the contributor from the public help pages on 2026-11-28
+with an ordinary browser, saved as PDF, and each image was cropped from one
+page of its PDF by ../../scripts/reference-documentation.cjs. The PDFs are not
+in this repository; capture.json records each PDF's SHA-256, the page, the
+resolution and the crop box, and the article's title and breadcrumb (the PDFs
+do not print the article URL). The approved plan
+(proposals/environment/casefold-client-portal.md, line 128) expected reference
+screenshots from public product documentation; these are.
+
+SmartVault (secondary references, marketing pages)
+
+smartvault-client-home.jpg and smartvault-client-upload.jpg are screenshots of
+SmartVault's public marketing pages (https://www.smartvault.com/product/client-portal/
+and https://www.smartvault.com/product/smartrequest-ai/), taken by
+../../scripts/reference-capture.cjs on 2026-11-28. They are SmartVault's
+property. They show marketing pages, not product documentation, and are kept
+as secondary references.
+
+capture.json and references.json in this directory are the capture record and
+the comparison built from it; they are part of the package and under its MIT
+License.

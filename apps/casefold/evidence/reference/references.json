@@ -1,0 +1,304 @@
+{
+  "schema": "casefold.reference.v3",
+  "captured_on": "2026-11-28",
+  "probed_on": "2026-11-28",
+  "sources": [
+    {
+      "product": "TaxDome",
+      "role": "primary",
+      "kind": "product documentation",
+      "captured_by": "Captured by the contributor from public help pages on 2026-11-28 with an ordinary browser, saved as PDF (Chrome 157, Skia/PDF m157, US Letter).",
+      "method": "Each screenshot is one product image from the article, cropped with poppler pdftoppm 24.02.0: page rendered at 200 dpi, the recorded pixel box written as JPEG quality 80. scripts/reference-documentation.cjs repeats it from the same PDFs (recognised by SHA-256). The PDFs are not in the repository.",
+      "rights": "The TaxDome screenshots are TaxDome's property, taken from its public Help Center; they are not covered by this package's MIT license and are included for comparison only."
+    },
+    {
+      "product": "SmartVault",
+      "role": "secondary",
+      "kind": "public marketing pages",
+      "captured_by": "scripts/reference-capture.cjs",
+      "method": "Playwright Chromium (headless) through the environment's HTTPS proxy, viewport 1280x900 at scale 1; element screenshots as JPEG quality 70; requests spaced 10 s apart (robots.txt crawl delay). Host probes with curl.",
+      "rights": "The screenshots are of the vendors' public marketing pages and belong to the vendors; they are not covered by this package's MIT license and are kept only as review evidence for a workflow comparison."
+    }
+  ],
+  "status": "complete",
+  "statement": "Primary references: screenshots from three public TaxDome Help Center articles (product documentation, as plan line 128 asks), captured by the contributor from public help pages on 2026-11-28 with an ordinary browser, saved as PDF (Chrome 157, Skia/PDF m157, US Letter). Each is one product image cropped from the PDF by scripts/reference-documentation.cjs, with the PDF's SHA-256, page and crop box recorded. Secondary references: SmartVault's public marketing pages, captured by script on 2026-11-28. The plan names \"TaxDome, Clio for Clients or SmartVault\", so TaxDome and SmartVault meet it; Clio for Clients is not used: www.clio.com and help.clio.com answer with a Cloudflare bot challenge (challenges.cloudflare.com, refused by the network proxy), which is not solved by script. No reference image is invented; where no public page shows a view from the client's side, it is described from the public text for the reviewer to accept, as the plan says.",
+  "probes": [
+    {
+      "host": "taxdome.com",
+      "url": "https://taxdome.com/",
+      "http_status": 403,
+      "redirect": null,
+      "outcome": "bot challenge (Cloudflare); not solved",
+      "error": null
+    },
+    {
+      "host": "help.taxdome.com",
+      "url": "https://help.taxdome.com/",
+      "http_status": 403,
+      "redirect": null,
+      "outcome": "bot challenge (Cloudflare); not solved",
+      "error": null
+    },
+    {
+      "host": "www.clio.com",
+      "url": "https://www.clio.com/",
+      "http_status": 403,
+      "redirect": null,
+      "outcome": "bot challenge (Cloudflare); not solved",
+      "error": null
+    },
+    {
+      "host": "help.clio.com",
+      "url": "https://help.clio.com/",
+      "http_status": 302,
+      "redirect": "https://help.clio.com/hc",
+      "outcome": "redirect",
+      "error": null
+    },
+    {
+      "host": "www.smartvault.com",
+      "url": "https://www.smartvault.com/",
+      "http_status": 200,
+      "redirect": null,
+      "outcome": "reachable",
+      "error": null
+    },
+    {
+      "host": "support.smartvault.com",
+      "url": "https://support.smartvault.com/",
+      "http_status": 301,
+      "redirect": "http://help.smartvault.com/",
+      "outcome": "redirect",
+      "error": null
+    },
+    {
+      "host": "help.clio.com",
+      "url": "https://help.clio.com/hc",
+      "http_status": 301,
+      "redirect": "https://help.clio.com/hc/en-us",
+      "outcome": "redirect",
+      "error": null,
+      "via": "https://help.clio.com/"
+    },
+    {
+      "host": "help.smartvault.com",
+      "url": "https://help.smartvault.com/",
+      "http_status": null,
+      "redirect": null,
+      "outcome": "refused by the network proxy",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "via": "https://support.smartvault.com/"
+    },
+    {
+      "host": "help.clio.com",
+      "url": "https://help.clio.com/hc/en-us",
+      "http_status": 403,
+      "redirect": null,
+      "outcome": "bot challenge (Cloudflare); not solved",
+      "error": null,
+      "via": "https://help.clio.com/hc"
+    },
+    {
+      "host": "challenges.cloudflare.com",
+      "url": "https://challenges.cloudflare.com/",
+      "http_status": null,
+      "redirect": null,
+      "outcome": "refused by the network proxy",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "via": "the challenge pages above"
+    }
+  ],
+  "blocked_hosts": [
+    {
+      "host": "assets.calendly.com",
+      "result": "refused by the network proxy (requested by https://www.smartvault.com/product/document-collection-requests/)",
+      "serves": "a booking widget (not needed for the comparison)"
+    },
+    {
+      "host": "challenges.cloudflare.com",
+      "result": "refused by the network proxy",
+      "serves": "the Cloudflare challenge that taxdome.com, help.taxdome.com, www.clio.com and help.clio.com put in front of every page; without it no TaxDome or Clio page can be read from this environment. The TaxDome references were therefore captured by the contributor in an ordinary browser; Clio has none"
+    },
+    {
+      "host": "help.smartvault.com",
+      "result": "refused by the network proxy",
+      "serves": "SmartVault's help center (support.smartvault.com redirects here), where the client-side request list and messages would be documented"
+    },
+    {
+      "host": "player.vimeo.com",
+      "result": "refused by the network proxy (requested by https://www.smartvault.com/product/document-collection-requests/)",
+      "serves": "the SmartVault product videos, including the client portal walkthrough on the document-requests and client-portal pages"
+    },
+    {
+      "host": "www.googletagmanager.com",
+      "result": "refused by the network proxy (requested by https://www.smartvault.com/product/document-collection-requests/)",
+      "serves": "analytics (not needed for the comparison)"
+    }
+  ],
+  "comparisons": [
+    {
+      "workflow": "W1 Requested documents list",
+      "status": "captured",
+      "references": [
+        {
+          "role": "primary",
+          "product": "TaxDome",
+          "kind": "product documentation (public Help Center article)",
+          "article_title": "Work with client requests",
+          "breadcrumb": "Home • Work with clients • Gather information • Request and review client info • Client requests • Work with c…",
+          "source": "TaxDome Help Center (help.taxdome.com), public article; the PDF does not print the article URL, so the article is cited by its title and breadcrumb",
+          "source_pdf_sha256": "bfbffe323a106bf380d281c158e30f49d3c6c8a2b2b598f8a00429c7b1087392",
+          "page": 3,
+          "crop": "1254x342 at (250, 137), 200 dpi",
+          "screenshot": "reference/taxdome-client-requests.jpg",
+          "sha256": "aaf22dc32ccb3165acf745b17db2413c5f9fa805ce44b2fff54cd154a2d13413",
+          "size": "1254x342",
+          "shows": "A client account's Requests tab in the firm's web app (account \"Al Pacino\"): Active and Archived views, a \"New client request\" button, and the request table with the columns Name, Jobs, Last updated, Sign-in, Progress and Status, a \"Copy request link\" action and a row menu; two requests, both Completed (1/1 and 1/2). The round pointer mark on \"Last updated\" is part of the article's image.",
+          "quotes": [
+            "The circle displayed to the right of the Requests tab shows the number of requests with In progress and Pending statuses for an account.",
+            "Answered questions/Total number of questions",
+            "Completed if a client submitted their responses"
+          ],
+          "captured_on": "2026-11-28",
+          "captured_by": "Captured by the contributor from public help pages on 2026-11-28 with an ordinary browser, saved as PDF (Chrome 157, Skia/PDF m157, US Letter).",
+          "limit": "TaxDome documents the request list from the firm's side (a client account's Requests tab); the client sees requests elsewhere, as the chat article says: \"Your clients will see the request in their To-do list and in the Requests section.\""
+        },
+        {
+          "role": "secondary",
+          "product": "SmartVault",
+          "kind": "public marketing page",
+          "url": "https://www.smartvault.com/product/client-portal/",
+          "screenshot": "reference/smartvault-client-home.jpg",
+          "sha256": "b73a8604814018900a3d79f70950e7acff07b00bc2b3fcaf241a7c0e4b05907a",
+          "size": "1024x488",
+          "shows": "The client portal home screen (\"The Client Experience\"): Home, Upload Documents, View Files and Folders and Doc Requests in the navigation; cards for a secure upload, all past documents, and \"Document Requests Pending!\" with \"View & Respond to Requests\"; callouts \"Upload securely\", \"Find every file\", \"Respond to requests\".",
+          "quotes": [
+            "Upload documents, find past files, and answer your requests from one home screen, so your team spends less time on follow-ups.",
+            "Pending requests show up on the home screen, so clients know what is needed."
+          ],
+          "captured_on": "2026-11-28",
+          "captured_by": "Playwright Chromium (headless) through the environment's HTTPS proxy, viewport 1280x900 at scale 1; element screenshots as JPEG quality 70; requests spaced 10 s apart (robots.txt crawl delay). Host probes with curl.",
+          "limit": "A marketing page, not documentation; it shows the client home screen, not the request list behind \"View & Respond to Requests\" (that list is in help.smartvault.com and a player.vimeo.com video, both refused by the network proxy)."
+        }
+      ],
+      "implemented": [
+        "sequences/1-requests/01-case-list.jpg",
+        "sequences/1-requests/02-case.jpg"
+      ],
+      "differences": "TaxDome's list is the firm's table of questionnaire requests for one account: progress counts answered questions, the team sets one of four statuses (In progress, Pending, Completed, Archived), and each row has a sign-in setting, a linked job and a link to copy. Casefold is the client's view of one case: each requested document is an item with its current revision, due time, accepted types and revision history, and its status (open, received, accepted, needs replacement, waived, overdue) is derived from the records, never set by hand; the firm's changes arrive only as events. No jobs, copyable links, column settings, archive view or questionnaires (outside the approved scope). No branding or layout is copied."
+    },
+    {
+      "workflow": "W2 Upload page",
+      "status": "captured",
+      "references": [
+        {
+          "role": "primary",
+          "product": "TaxDome",
+          "kind": "product documentation (public Help Center article)",
+          "article_title": "Upload documents",
+          "breadcrumb": "Home • Work with clients • Manage documents • Upload documents • Upload documents",
+          "source": "TaxDome Help Center (help.taxdome.com), public article; the PDF does not print the article URL, so the article is cited by its title and breadcrumb",
+          "source_pdf_sha256": "90b036c00ee684a1d9b81609661a437ecddc5c573754895b286be3120cc1cf61",
+          "page": 2,
+          "crop": "1305x518 at (197, 1053), 200 dpi",
+          "screenshot": "reference/taxdome-upload-documents.jpg",
+          "sha256": "328ac3223357cc2c767285bac879fc543f8e73abb84a3af93d66d21461614c70",
+          "size": "1305x518",
+          "shows": "The web app's upload dialog \"Upload 1 Document\": the destination folder 2021, the file \"Payroll Timesheet- Dec 22.xlsx\" at 65% with a progress bar, the X that cancels the upload (outlined in red by the article) and Back.",
+          "quotes": [
+            "To cancel uploading while it is in progress, click X.",
+            "The maximum upload size of a single document is 200 Mb.",
+            "Uploaded images are automatically converted to PDF",
+            "Clients can access documents you upload to folders with the Client can view permissions."
+          ],
+          "captured_on": "2026-11-28",
+          "captured_by": "Captured by the contributor from public help pages on 2026-11-28 with an ordinary browser, saved as PDF (Chrome 157, Skia/PDF m157, US Letter).",
+          "limit": "The article documents uploads by the firm (web, desktop and mobile apps). Its \"Client view\" section has two figures, but they are empty in the PDF (the images had not loaded when the page was saved), so the capture has no client-side upload screenshot. The section says, in text: \"Clients can access documents you upload to folders with the Client can view permissions.\""
+        },
+        {
+          "role": "secondary",
+          "product": "SmartVault",
+          "kind": "public marketing page",
+          "url": "https://www.smartvault.com/product/smartrequest-ai/",
+          "screenshot": "reference/smartvault-client-upload.jpg",
+          "sha256": "55c2ee47bc35a607b4e0f599ec29d9e529ed14267c288110a440c7f06fd742e1",
+          "size": "329x228",
+          "shows": "Illustration of step 2, \"Clients Confirm and Upload\": a client questionnaire tab (Income) with the item \"W-2 Income: Upload W-2s from your employer(s)\", buttons \"Take a Photo\" and \"Select a File\", and the uploaded file marked \"Uploaded\".",
+          "quotes": [
+            "Clients open a secure link, confirm pre-filled information, and answer only the questions that match their situation.",
+            "Automated Reminders follow up until clients submit, so your team stops chasing."
+          ],
+          "captured_on": "2026-11-28",
+          "captured_by": "Playwright Chromium (headless) through the environment's HTTPS proxy, viewport 1280x900 at scale 1; element screenshots as JPEG quality 70; requests spaced 10 s apart (robots.txt crawl delay). Host probes with curl.",
+          "limit": "An illustration on a marketing page (its image text says \"Client uploading tax documents via SmartScan on mobile\"), not a product screenshot; it is the only client-side upload reference."
+        }
+      ],
+      "implemented": [
+        "sequences/2-submissions/01-choose.jpg",
+        "sequences/2-submissions/02-receipt.jpg"
+      ],
+      "differences": "TaxDome's dialog uploads files into a folder the firm chooses, with a progress bar and a cancel X; it accepts folders and zip files, converts images to PDF and offers settings such as notifying the client, asking for approval or locking a document to an unpaid invoice. In Casefold the client chooses files and ticks the request items each file answers (one upload can answer several items); the page shows the SHA-256 computed in the browser before sending and the receipt shows the one Casefold computed; each item limits the accepted types, and superseded, withdrawn and archived files stay in the history. No folders, zip unpacking, conversion, scanning, approvals or invoices."
+    },
+    {
+      "workflow": "W3 Secure messages",
+      "status": "captured",
+      "references": [
+        {
+          "role": "primary",
+          "product": "TaxDome",
+          "kind": "product documentation (public Help Center article)",
+          "article_title": "Send messages in client chats",
+          "breadcrumb": "Home • Work with clients • Communicate with clients • Send messages via client chats • Send messages in cli…",
+          "source": "TaxDome Help Center (help.taxdome.com), public article; the PDF does not print the article URL, so the article is cited by its title and breadcrumb",
+          "source_pdf_sha256": "68e5a0104dceb7f1dbf91a13e97e46697979b0f9ca900fa4d57ea628b6532ad8",
+          "page": 19,
+          "crop": "1305x770 at (197, 350), 200 dpi",
+          "screenshot": "reference/taxdome-client-chat.jpg",
+          "sha256": "7c024c7294096afbd51cbed938b09c7f2faeead979d8194107e1bbd60c942319",
+          "size": "1305x770",
+          "shows": "The firm's chat view: the thread list (thread title, account, last message, read checkmarks, task counts) and the open thread \"Starting your tax return\" with the account The Shield: two firm messages with green read checkmarks, the client contact Roman Reigns replying \"Noted\", and the editor with Attach, formatting, Shortcode and the \"Internal message (visible only for your team)\" switch. The red letters a, b and c are the article's labels for account name, contact name and thread title.",
+          "quotes": [
+            "Gray or green checkmarks appear next to each message you or any of the team members sent.",
+            "Clients cannot see whether you have read their messages.",
+            "visible only to team members and hidden from clients",
+            "is shown as the author of the message",
+            "Your clients will see the request in their To-do list and in the Requests section."
+          ],
+          "captured_on": "2026-11-28",
+          "captured_by": "Captured by the contributor from public help pages on 2026-11-28 with an ordinary browser, saved as PDF (Chrome 157, Skia/PDF m157, US Letter).",
+          "limit": "The screenshot is the firm's chat view, not the client's: internal messages are \"visible only to team members and hidden from clients\", and read checkmarks are shown to the firm only: \"Clients cannot see whether you have read their messages.\""
+        }
+      ],
+      "implemented": [
+        "sequences/3-reviews/08-notes.jpg"
+      ],
+      "differences": "TaxDome's chats are threads with rich text, attachments, embedded videos, requests and tasks, team-only internal messages, read checkmarks, editing, pinning and scheduled sending. Casefold notes are plain text on the case, from both sides, in order; a note never changes an item's status; no attachments (files go through submissions), formatting, read receipts, editing, deleting or scheduling. A note sent from a stale page is refused with stale_version and kept in the box to send again."
+    }
+  ],
+  "described": [
+    {
+      "workflow": "W3 Item-level review decisions",
+      "status": "described",
+      "source_url": "https://www.smartvault.com/product/document-collection-requests/",
+      "quote": "Stay on top of what’s submitted and what’s still needed",
+      "implemented": "sequences/3-reviews/02-needs-replacement.jpg",
+      "description": "SmartVault describes review as a firm-side view: the firm \"stay[s] on top of what's submitted and what's still needed\" with client status dashboards and notifications. No public page shows the client a per-item decision. Casefold shows each item's latest decision with the reviewer's note, keeps earlier decisions marked \"No longer applies\" after an invalidating revision, and lets the client resubmit after needs replacement."
+    },
+    {
+      "workflow": "W4 Late-submission policies and cutoff",
+      "status": "described",
+      "source_url": "https://www.smartvault.com/product/smartrequest-ai/",
+      "quote": "Automated Reminders follow up until clients submit, so your team stops chasing.",
+      "implemented": "sequences/4-cutoff-reject/02-rejected.jpg",
+      "description": "SmartVault describes deadlines only as reminders (\"Automated Reminders follow up until clients submit\"); no public page states a cutoff or what happens to a late file. Casefold makes the cutoff and the firm's policy (reject, archive only, accept for review) visible on the case, and the App decides each late submission."
+    },
+    {
+      "workflow": "W4 Access levels",
+      "status": "described",
+      "source_url": "https://www.smartvault.com/product/document-collection-requests/",
+      "quote": "Control who can view, edit, or upload files, whether they’re clients, staff, or third parties.",
+      "implemented": "sequences/4-access-closure/01-view.jpg",
+      "description": "SmartVault describes access as a firm setting: role-based access controls that \"control who can view, edit, or upload files\", and links that expire and require authentication. No public page shows the client what their own access is. Casefold shows the bound actor's access to each case (upload, view only, no access) with a banner, removes the write controls under view and closed cases, and the App refuses the writes itself."
+    }
+  ]
+}

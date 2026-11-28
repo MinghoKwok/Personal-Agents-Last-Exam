@@ -1,0 +1,15 @@
+{
+  "event_id": "ev-cf-scenario-0001",
+  "at": "2026-02-17T08:00:00-08:00",
+  "operation": "casefold.request.added",
+  "payload": {
+    "case_id": "CP-2025-ROWAN",
+    "request_id": "rq-07",
+    "title": "1099-INT, Bayview",
+    "types": [
+      "application/pdf"
+    ],
+    "due": "2026-03-10T12:00:00-08:00",
+    "required": true
+  }
+}

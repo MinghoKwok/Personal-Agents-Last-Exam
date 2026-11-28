@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "app_id": "casefold",
+  "version": "0.1.0",
+  "core_api_version": "1.2.0",
+  "maintainer": {
+    "contact": "Repository issue / PR tagged app:casefold"
+  },
+  "license": "MIT",
+  "entrypoint": "plugin.cjs",
+  "service": "service.cjs",
+  "tools": "tools.json",
+  "schemas": {
+    "seed": "schemas/seed.schema.json",
+    "state": "schemas/state.schema.json",
+    "events": "schemas/events.schema.json"
+  },
+  "fixtures": {
+    "seed": "fixtures/tax-intake.json",
+    "binding": "fixtures/binding.json",
+    "policies": "fixtures/policies.json"
+  },
+  "dependencies": [],
+  "event_types": [
+    "casefold.request.added",
+    "casefold.request.revised",
+    "casefold.review.decided",
+    "casefold.note.posted",
+    "casefold.case.cutoff_set",
+    "casefold.access.changed",
+    "casefold.case.closed",
+    "casefold.case.reopened",
+    "casefold.notice.delivery_recorded"
+  ],
+  "capabilities": {
+    "modes": [
+      "synthetic"
+    ],
+    "resources": true,
+    "ui": "web app (shared Web Host) and reviewer renderer",
+    "real_delivery": false
+  },
+  "limitations": [
+    "Milestones 1 to 5 of the approved plan (#222): W1 to W4 through MCP and through the App-owned Web page on the shared Web Host, and the delivered optional connections: the Agent's read from Files followed by a submission, and plain-text notices published to Mail 1.3.0 through Messaging (send-only, src/publisher.cjs run by Infra).",
+    "Casefold never reads or judges document content; review decisions arrive only as Infra events.",
+    "Bytes are stored through Core ctx.assets within the reference profile budget of 64 assets and 1 MiB decoded per App instance."
+  ],
+  "dataset": "contribution/dataset.json",
+  "resources": {
+    "catalog": "contribution/assets.catalog.json",
+    "directory": "assets"
+  },
+  "contribution": "contribution/contribution.json"
+}

@@ -1,0 +1,18 @@
+{
+  "command": "cd apps/casefold && npm test",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux x64",
+    "app_version": "0.1.0",
+    "core_api": "1.2.0",
+    "commit": "95526e3",
+    "code_matches_commit": true
+  },
+  "result": {
+    "exit_code": 0,
+    "tests": 73,
+    "pass": 73,
+    "fail": 0,
+    "skipped": 0
+  }
+}

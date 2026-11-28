@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2009 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+60 750 Td
+(SYNTHETIC SAMPLE for PALE Casefold tests. Not a real document.) '
+() '
+(Updated evidence of national importance) '
+() '
+(Beneficiary: Wen Lin \(fictional\)) '
+(Item 1: Adoption of the early-warning model by Oxbow Reach Water Utility \(fictional\)) '
+(Item 2: Citation in a state drought plan \(fictional\), 2026) '
+() '
+(Received 2023-07-13; revised and accepted after peer review; published online.) '
+(Copyright the authors. Published under the journal's standard license.) '
+(Section 1 sets out the problem; section 2 describes the model; section 3 reports field results.) '
+(Early-warning lead time improved from about three weeks to about seven weeks in the test basins.) '
+(Funding: regional water agencies and a university seed grant, acknowledged in the paper.) '
+(Figures and tables referred to on this page appear in the full paper.) '
+(Digital object identifier: 10.0000/placeholder.4413.) '
+(Corresponding author: as listed on the first page. Author affiliations are given in the footnote.) '
+(The abstract and first section are shown; the full text continues on the following pages.) '
+(A summary for water managers is given in the appendix.) '
+(This page is printed from the publisher's site; page numbers follow the journal issue.) '
+(Keywords: groundwater, drought, early warning, municipal water supply, stochastic models.) '
+(Conflicts of interest: none declared by the authors.) '
+(Reviewer and editor names are not shown on the published version.) '
+(Citation counts are taken from one scholarly index on the date shown and exclude self-citations.) '
+(The method was tested on monitoring wells in three basins over five drought seasons.) '
+(Data availability: model code and monitoring data are deposited in a public repository.) '
+(The approach needs only the well-level data that most utilities already collect.) '
+(Received 2022-04-16; revised and accepted after peer review; published online.) '
+(Digital object identifier: 10.0000/placeholder.7518.) '
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2372
+%%EOF

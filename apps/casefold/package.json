@@ -1,0 +1,29 @@
+{
+  "name": "@pale/app-casefold",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/business.test.cjs",
+    "example": "node examples/run.cjs",
+    "contracts": "node examples/build-contracts.cjs",
+    "contracts:check": "node examples/build-contracts.cjs --check",
+    "files": "node scripts/make-files.cjs && node scripts/build-fixtures.cjs",
+    "files:check": "node scripts/make-files.cjs --check && node scripts/build-catalog.cjs --check && node scripts/build-fixtures.cjs --check",
+    "catalog": "node scripts/build-catalog.cjs",
+    "dataset": "node scripts/generate-dataset.cjs && node scripts/coverage-report.cjs",
+    "dataset:check": "node scripts/generate-dataset.cjs --check && node scripts/select-history.cjs --verify && node scripts/coverage-report.cjs --check && node scripts/check-consistency.cjs",
+    "dataset:load": "node scripts/check-dataset.cjs",
+    "runtime-check": "node examples/runtime-check.cjs",
+    "integration:files": "node examples/files-integration/run.cjs",
+    "integration:mail": "node examples/mail-integration/run.cjs",
+    "integration": "node examples/files-integration/run.cjs && node examples/mail-integration/run.cjs",
+    "browser": "node tests/browser.test.cjs",
+    "evidence:reference": "node scripts/reference-capture.cjs && node scripts/reference-manifest.cjs",
+    "evidence:capture": "node tests/evidence.capture.cjs",
+    "evidence": "node scripts/reference-manifest.cjs && node tests/evidence.capture.cjs && node scripts/evidence-reports.cjs && node scripts/evidence-index.cjs"
+  }
+}

@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1914 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+60 750 Td
+(SYNTHETIC SAMPLE for PALE Casefold tests. Not a real document.) '
+() '
+(Authorization to file Form 4868 \(automatic extension\), tax year 2025 \(signed\)) '
+() '
+(Taxpayer: Rowan Ellery \(fictional\)) '
+(Estimated tax liability: 13,980.00) '
+(Total payments: 14,600.00) '
+(Payment with extension: 0.00) '
+(Signed: 2026-04-02) '
+() '
+(Under penalties of perjury, I declare that I have examined the return and to the best of my knowledge it is true, correct and complete.) '
+(Do not send this form to the IRS. The electronic return originator keeps it for three years.) '
+(ERO's EFIN/PIN: 000000 / 00000 \(placeholder\).) '
+(Retain with the client file; not to be transmitted with the return.) '
+(Identity verification: knowledge-based check completed by the signing service.) '
+(I have reviewed the summary of the return that the ERO gave me before signing.) '
+(If the return is rejected, the ERO will tell you within two days and explain how to correct it.) '
+(Part I amounts: adjusted gross income, total tax, federal income tax withheld and refund or amount owed.) '
+(Keep a copy of this authorization with your copy of the return.) '
+(I understand this authorization applies only to the return for the tax year shown.) '
+(I authorize the electronic return originator to enter or generate my signature on the return.) '
+(The amounts shown are from the return as prepared on the date of this authorization.) '
+(Taxpayer's signature: signed electronically \(synthetic placeholder\). Date: as shown above.) '
+(Practitioner PIN method: the taxpayer entered a five-digit self-selected PIN.) '
+(Spouse's signature: not applicable \(single filer\).) '
+(Form revision: current year. Page 1 of 1.) '
+(Signing service audit trail: document opened, reviewed and signed in one session.) '
+(I consent to allow my intermediate service provider and transmitter to send the return to the IRS.) '
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2277
+%%EOF

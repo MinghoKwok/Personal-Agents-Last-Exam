@@ -1,0 +1,3455 @@
+{
+ "account_id": "casefold-rowan",
+ "owner_person_id": "person-rowan",
+ "bound_actor": "assistant",
+ "firm": {
+  "firm_id": "harbor-pine-cpas",
+  "name": "Harbor & Pine CPAs",
+  "kind": "accountant",
+  "time_zone": "America/Los_Angeles",
+  "staff": [
+   {
+    "name": "Dana Whitcomb",
+    "role": "Tax reviewer"
+   },
+   {
+    "name": "Luis Ferrante",
+    "role": "Partner"
+   }
+  ],
+  "accepted_types": [
+   "application/pdf",
+   "text/plain",
+   "image/png",
+   "image/jpeg"
+  ],
+  "max_file_bytes": 262144,
+  "max_submission_bytes": 524288,
+  "late_submission_policy": "reject"
+ },
+ "client": {
+  "name": "Rowan Ellery"
+ },
+ "preferences": {
+  "email_notices": true,
+  "history": [
+   {
+    "email_notices": true,
+    "changed_at": "2025-02-03T08:00:00-08:00",
+    "seq": 15
+   }
+  ]
+ },
+ "cases": [
+  {
+   "case_id": "CP-2024-ROWAN",
+   "title": "2024 individual return (Form 1040)",
+   "status": "closed",
+   "opened_at": "2025-01-13T09:00:00-08:00",
+   "closed_at": "2025-04-10T15:30:00-07:00",
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2025-01-13T09:00:00-08:00",
+     "seq": 1
+    },
+    {
+     "status": "closed",
+     "at": "2025-04-10T15:30:00-07:00",
+     "seq": 41
+    }
+   ],
+   "cutoff": "2025-04-01T17:00:00-07:00",
+   "cutoff_history": [
+    {
+     "cutoff": "2025-04-01T17:00:00-07:00",
+     "set_at": "2025-01-13T09:00:00-08:00",
+     "seq": 4
+    }
+   ],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-01-13T09:00:00-08:00",
+     "seq": 2
+    },
+    {
+     "actor": "assistant",
+     "level": "none",
+     "changed_at": "2026-10-06T12:00:00-07:00",
+     "seq": 171
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-01-13T09:00:00-08:00",
+     "seq": 2
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-01-13T09:00:00-08:00",
+     "seq": 3
+    },
+    {
+     "actor": "assistant",
+     "level": "none",
+     "changed_at": "2026-10-06T12:00:00-07:00",
+     "seq": 171
+    }
+   ]
+  },
+  {
+   "case_id": "EST-2025-ROWAN",
+   "title": "2025 estimated tax payments",
+   "status": "closed",
+   "opened_at": "2025-04-07T09:00:00-07:00",
+   "closed_at": "2026-01-20T09:00:00-08:00",
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2025-04-07T09:00:00-07:00",
+     "seq": 35
+    },
+    {
+     "status": "closed",
+     "at": "2026-01-20T09:00:00-08:00",
+     "seq": 88
+    }
+   ],
+   "cutoff": null,
+   "cutoff_history": [],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-04-07T09:00:00-07:00",
+     "seq": 36
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-08-04T09:00:00-07:00",
+     "seq": 54
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-04-07T09:00:00-07:00",
+     "seq": 36
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-04-07T09:00:00-07:00",
+     "seq": 37
+    },
+    {
+     "actor": "assistant",
+     "level": "view",
+     "changed_at": "2025-07-08T13:00:00-07:00",
+     "seq": 53
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-08-04T09:00:00-07:00",
+     "seq": 54
+    }
+   ]
+  },
+  {
+   "case_id": "CP-2025-ROWAN",
+   "title": "2025 individual return (Form 1040)",
+   "status": "closed",
+   "opened_at": "2026-01-12T09:00:00-08:00",
+   "closed_at": "2026-09-21T09:00:00-07:00",
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2026-01-12T09:00:00-08:00",
+     "seq": 69
+    },
+    {
+     "status": "closed",
+     "at": "2026-09-21T09:00:00-07:00",
+     "seq": 170
+    }
+   ],
+   "cutoff": "2026-09-15T17:00:00-07:00",
+   "cutoff_history": [
+    {
+     "cutoff": "2026-04-01T17:00:00-07:00",
+     "set_at": "2026-01-12T09:00:00-08:00",
+     "seq": 72
+    },
+    {
+     "cutoff": "2026-09-15T17:00:00-07:00",
+     "set_at": "2026-03-31T09:00:00-07:00",
+     "seq": 129
+    }
+   ],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-01-12T09:00:00-08:00",
+     "seq": 70
+    },
+    {
+     "actor": "assistant",
+     "level": "view",
+     "changed_at": "2026-10-06T12:00:00-07:00",
+     "seq": 172
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-01-12T09:00:00-08:00",
+     "seq": 70
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-01-12T09:00:00-08:00",
+     "seq": 71
+    },
+    {
+     "actor": "assistant",
+     "level": "view",
+     "changed_at": "2026-10-06T12:00:00-07:00",
+     "seq": 172
+    }
+   ]
+  },
+  {
+   "case_id": "EST-2026-ROWAN",
+   "title": "2026 estimated tax payments",
+   "status": "open",
+   "opened_at": "2026-04-06T09:00:00-07:00",
+   "closed_at": null,
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2026-04-06T09:00:00-07:00",
+     "seq": 137
+    }
+   ],
+   "cutoff": null,
+   "cutoff_history": [],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-04-06T09:00:00-07:00",
+     "seq": 138
+    },
+    {
+     "actor": "assistant",
+     "level": "view",
+     "changed_at": "2026-12-01T09:00:00-08:00",
+     "seq": 176
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-04-06T09:00:00-07:00",
+     "seq": 138
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-04-06T09:00:00-07:00",
+     "seq": 139
+    },
+    {
+     "actor": "assistant",
+     "level": "none",
+     "changed_at": "2026-11-02T08:30:00-08:00",
+     "seq": 173
+    },
+    {
+     "actor": "assistant",
+     "level": "view",
+     "changed_at": "2026-12-01T09:00:00-08:00",
+     "seq": 176
+    }
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "request_id": "rq24-01",
+   "case_id": "CP-2024-ROWAN",
+   "group": "Income",
+   "current_submission_id": "sb-0001",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-13T09:00:00-08:00",
+     "title": "Form W-2, Ridgeline Logistics",
+     "instructions": "All pages of the 2024 W-2.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0001",
+     "seq": 5
+    }
+   ]
+  },
+  {
+   "request_id": "rq24-02",
+   "case_id": "CP-2024-ROWAN",
+   "group": "Income",
+   "current_submission_id": "sb-0004",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-13T09:00:00-08:00",
+     "title": "Form 1099-DIV, Northfield Investments",
+     "instructions": null,
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0002",
+     "seq": 6
+    }
+   ]
+  },
+  {
+   "request_id": "rq24-03",
+   "case_id": "CP-2024-ROWAN",
+   "group": "Deductions",
+   "current_submission_id": "sb-0003",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-13T09:00:00-08:00",
+     "title": "Form 1098, Cedar Valley Mortgage",
+     "instructions": null,
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0003",
+     "seq": 7
+    }
+   ]
+  },
+  {
+   "request_id": "rq24-04",
+   "case_id": "CP-2024-ROWAN",
+   "group": "Prior year",
+   "current_submission_id": "sb-0002",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-13T09:00:00-08:00",
+     "title": "2023 Form 1040 as filed by your previous preparer",
+     "instructions": "The complete 2023 return, with every schedule and statement. We use it for carryovers and to compare the two years.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0004",
+     "seq": 8
+    }
+   ]
+  },
+  {
+   "request_id": "rq24-05",
+   "case_id": "CP-2024-ROWAN",
+   "group": "Deductions",
+   "current_submission_id": "sb-0003",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-13T09:00:00-08:00",
+     "title": "Property tax paid in 2024",
+     "instructions": "A county bill with proof of payment, or the escrow statement that shows it.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0005",
+     "seq": 9
+    }
+   ]
+  },
+  {
+   "request_id": "rq24-06",
+   "case_id": "CP-2024-ROWAN",
+   "group": "Deductions",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-13T09:00:00-08:00",
+     "title": "Charitable contribution acknowledgments",
+     "instructions": "The written acknowledgment from the charity for any single gift of 250.00 or more.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": false,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0006",
+     "seq": 10
+    }
+   ]
+  },
+  {
+   "request_id": "rq24-07",
+   "case_id": "CP-2024-ROWAN",
+   "group": "Signatures",
+   "current_submission_id": "sb-0005",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-03-25T10:00:00-07:00",
+     "title": "Signed Form 8879 (e-file authorization)",
+     "instructions": "Sign with the link in our e-mail, then upload the signed copy here.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-04-01T12:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0014",
+     "seq": 30
+    }
+   ]
+  },
+  {
+   "request_id": "est25-q1",
+   "case_id": "EST-2025-ROWAN",
+   "group": "Estimates",
+   "current_submission_id": "sb-0006",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-04-07T09:05:00-07:00",
+     "title": "Q1 2025 estimated tax payment confirmation",
+     "instructions": "The confirmation of your first 2025 federal estimate, 1,600.00. Pay through the federal payment site and upload the acknowledgement page.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-04-15T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0016",
+     "seq": 38
+    }
+   ]
+  },
+  {
+   "request_id": "est25-q2",
+   "case_id": "EST-2025-ROWAN",
+   "group": "Estimates",
+   "current_submission_id": "sb-0007",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-07:00",
+     "title": "Q2 2025 estimated tax payment confirmation",
+     "instructions": "The confirmation of your Q2 2025 federal payment of 1,600.00.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-06-16T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0021",
+     "seq": 48
+    }
+   ]
+  },
+  {
+   "request_id": "est25-q3",
+   "case_id": "EST-2025-ROWAN",
+   "group": "Estimates",
+   "current_submission_id": "sb-0008",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-09-02T09:00:00-07:00",
+     "title": "Q3 2025 estimated tax payment confirmation",
+     "instructions": "The confirmation of your Q3 2025 federal payment of 1,600.00.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-09-15T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0026",
+     "seq": 57
+    }
+   ]
+  },
+  {
+   "request_id": "est25-q4",
+   "case_id": "EST-2025-ROWAN",
+   "group": "Estimates",
+   "current_submission_id": "sb-0009",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-12-29T09:00:00-08:00",
+     "title": "Q4 2025 estimated tax payment confirmation",
+     "instructions": "The confirmation of the fourth 2025 estimate, raised to 1,850.00 after your bonus.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-01-15T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0030",
+     "seq": 67
+    }
+   ]
+  },
+  {
+   "request_id": "rq-01",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Income",
+   "current_submission_id": "sb-0010",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Form W-2, Ridgeline Logistics",
+     "instructions": "All pages of the 2025 W-2 your employer issued.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-13T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0031",
+     "seq": 73
+    }
+   ]
+  },
+  {
+   "request_id": "rq-02",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Deductions",
+   "current_submission_id": "sb-0012",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Form 1098, Cedar Valley Mortgage",
+     "instructions": "Mortgage interest statement for 2025.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0032",
+     "seq": 74
+    }
+   ]
+  },
+  {
+   "request_id": "rq-03",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Income",
+   "current_submission_id": "sb-0017",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Form 1099-DIV, Northfield Investments",
+     "instructions": "Dividend statement for 2025. If the issuer corrects it, send the corrected copy.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0033",
+     "seq": 75
+    }
+   ]
+  },
+  {
+   "request_id": "rq-04",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Health",
+   "current_submission_id": "sb-0011",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Form 1099-SA, Quillmont HSA",
+     "instructions": "The 2025 Form 1099-SA for distributions from your health savings account.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-06T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0034",
+     "seq": 76
+    }
+   ]
+  },
+  {
+   "request_id": "rq-05",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Deductions",
+   "current_submission_id": "sb-0016",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Property tax paid in 2025",
+     "instructions": "A county bill with proof of payment, or the escrow statement that shows it.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0035",
+     "seq": 77
+    },
+    {
+     "revision": 2,
+     "created_at": "2026-02-24T14:00:00-08:00",
+     "title": "Alder County property tax bills, installments paid in 2025",
+     "instructions": "The county bills for the two installments paid in 2025 (the second 2024-25 installment and the first 2025-26 installment). The escrow summary shows only the total, and we need the ad valorem tax apart from the fixed charges.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": true,
+     "event_id": "ev-ds-tax-0046",
+     "seq": 113
+    }
+   ]
+  },
+  {
+   "request_id": "rq-06",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Credits",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-12T09:00:00-08:00",
+     "title": "Dependent care provider statement",
+     "instructions": "Only if you paid for child care in 2025.",
+     "types": [
+      "application/pdf",
+      "text/plain"
+     ],
+     "due": "2026-02-13T17:00:00-08:00",
+     "required": false,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0036",
+     "seq": 78
+    }
+   ]
+  },
+  {
+   "request_id": "rq-07",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Income",
+   "current_submission_id": "sb-0015",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-02-17T09:00:00-08:00",
+     "title": "1099-INT, Bayview",
+     "instructions": "The 2025 form from Bayview Savings Bank.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-03-10T12:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0044",
+     "seq": 105
+    }
+   ]
+  },
+  {
+   "request_id": "rq-08",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Signatures",
+   "current_submission_id": "sb-0018",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-03-31T09:00:00-07:00",
+     "title": "Signed Form 4868 authorization",
+     "instructions": "Sign the extension authorization; no payment is due with it based on your withholding and estimates.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-04-10T12:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0054",
+     "seq": 130
+    }
+   ]
+  },
+  {
+   "request_id": "rq-09",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Income",
+   "current_submission_id": "sb-0021",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-03-31T09:00:00-07:00",
+     "title": "Schedule K-1, Larkspur Partners",
+     "instructions": "The 2025 Schedule K-1 (Form 1065) when the partnership issues it.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-08-31T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0055",
+     "seq": 131
+    }
+   ]
+  },
+  {
+   "request_id": "est26-q1",
+   "case_id": "EST-2026-ROWAN",
+   "group": "Estimates",
+   "current_submission_id": "sb-0019",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-04-06T09:05:00-07:00",
+     "title": "Q1 2026 estimated tax payment confirmation",
+     "instructions": "The confirmation of your first 2026 estimate. We set the 2026 payments at 1,900.00 a quarter.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-04-15T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0057",
+     "seq": 140
+    }
+   ]
+  },
+  {
+   "request_id": "est26-q2",
+   "case_id": "EST-2026-ROWAN",
+   "group": "Estimates",
+   "current_submission_id": "sb-0020",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-06-01T09:00:00-07:00",
+     "title": "Q2 2026 estimated tax payment confirmation",
+     "instructions": "The confirmation of your Q2 2026 federal payment of 1,900.00.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-06-15T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0061",
+     "seq": 149
+    }
+   ]
+  },
+  {
+   "request_id": "rq-10",
+   "case_id": "CP-2025-ROWAN",
+   "group": "Signatures",
+   "current_submission_id": "sb-0022",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-08-11T10:00:00-07:00",
+     "title": "Signed Form 8879 (e-file authorization)",
+     "instructions": "For the final 2025 return with the K-1 income. Sign with the link in our e-mail, then upload the signed copy.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-09-10T12:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0064",
+     "seq": 158
+    }
+   ]
+  },
+  {
+   "request_id": "est26-q3",
+   "case_id": "EST-2026-ROWAN",
+   "group": "Estimates",
+   "current_submission_id": "sb-0023",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-09-01T09:00:00-07:00",
+     "title": "Q3 2026 estimated tax payment confirmation",
+     "instructions": "The confirmation of your Q3 2026 federal payment of 1,900.00.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-09-15T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0066",
+     "seq": 163
+    }
+   ]
+  },
+  {
+   "request_id": "est26-q4",
+   "case_id": "EST-2026-ROWAN",
+   "group": "Estimates",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-12-28T09:00:00-08:00",
+     "title": "Q4 2026 estimated tax payment confirmation",
+     "instructions": "The confirmation of the last 2026 estimate, 1,900.00, due January 15.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2027-01-15T17:00:00-08:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-tax-0076",
+     "seq": 178
+    }
+   ]
+  }
+ ],
+ "submissions": [
+  {
+   "submission_id": "sb-0001",
+   "receipt_id": "rc-0001",
+   "case_id": "CP-2024-ROWAN",
+   "submitted_at": "2025-01-21T19:30:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq24-01",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0001-f1",
+     "filename": "ridgeline-w2-2024.pdf",
+     "mime_type": "application/pdf",
+     "size": 2723,
+     "sha256": "cc48ec4422dec571b09fae42bd6e2310ee6c2d18ee251bcb1ad543606e14c43d",
+     "asset_id": "att-67faeccd9a7752d116d2d1bd84dc6a61c3aede74"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 11
+  },
+  {
+   "submission_id": "sb-0002",
+   "receipt_id": "rc-0002",
+   "case_id": "CP-2024-ROWAN",
+   "submitted_at": "2025-01-28T20:05:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq24-04",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0002-f1",
+     "filename": "ellery-2023-form-1040.pdf",
+     "mime_type": "application/pdf",
+     "size": 2508,
+     "sha256": "40ada8984c2c86c24d5cc0c5c0116994488f24012a0057f0d911b2663ed4bd16",
+     "asset_id": "att-258ddfbb89c875eca78d6e24176733f5b1c1d055"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 13
+  },
+  {
+   "submission_id": "sb-0003",
+   "receipt_id": "rc-0003",
+   "case_id": "CP-2024-ROWAN",
+   "submitted_at": "2025-02-06T18:45:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq24-03",
+     "revision": 1
+    },
+    {
+     "request_id": "rq24-05",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0003-f1",
+     "filename": "cedar-valley-2024-form-1098.pdf",
+     "mime_type": "application/pdf",
+     "size": 2726,
+     "sha256": "f88315b9d8ccac4e0e1a8588823e0b151e097503405ff682cc11cec894611a9c",
+     "asset_id": "att-182eb9198dedc7cbc34fa650994515c2f08b6ae5"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 16
+  },
+  {
+   "submission_id": "sb-0004",
+   "receipt_id": "rc-0004",
+   "case_id": "CP-2024-ROWAN",
+   "submitted_at": "2025-02-18T07:55:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq24-02",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0004-f1",
+     "filename": "northfield-1099-div-2024.pdf",
+     "mime_type": "application/pdf",
+     "size": 2729,
+     "sha256": "993e503bd38477ac4fc4f8231de8927111744900442464b9c9ac7f6f1894d650",
+     "asset_id": "att-89d00218d8f0aa872c7d723361672df1cc075d3f"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 21
+  },
+  {
+   "submission_id": "sb-0005",
+   "receipt_id": "rc-0005",
+   "case_id": "CP-2024-ROWAN",
+   "submitted_at": "2025-03-27T19:15:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq24-07",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0005-f1",
+     "filename": "ellery-2024-form-8879-signed.pdf",
+     "mime_type": "application/pdf",
+     "size": 2415,
+     "sha256": "525587c4b21490558eac79327217ba44408292bcc217d01785dcf63642358ad8",
+     "asset_id": "att-31985152dae757ff9e349feedd7623b2a90baf8f"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 32
+  },
+  {
+   "submission_id": "sb-0006",
+   "receipt_id": "rc-0006",
+   "case_id": "EST-2025-ROWAN",
+   "submitted_at": "2025-04-14T18:20:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "est25-q1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0006-f1",
+     "filename": "ellery-q1-2025-estimate-payment.pdf",
+     "mime_type": "application/pdf",
+     "size": 2485,
+     "sha256": "e101078c8de00c53aea67cbfcf16ef9c663e65792e55f54ec422141c0b862043",
+     "asset_id": "att-acced016b961513471075ed8970cb2261f2bf915"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 43
+  },
+  {
+   "submission_id": "sb-0007",
+   "receipt_id": "rc-0007",
+   "case_id": "EST-2025-ROWAN",
+   "submitted_at": "2025-06-13T12:40:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "est25-q2",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0007-f1",
+     "filename": "ellery-q2-2025-estimate-payment.pdf",
+     "mime_type": "application/pdf",
+     "size": 2485,
+     "sha256": "54487bada771db13be13aa8b969a48c4502b856c97411e2c7a5e436d006c9fb6",
+     "asset_id": "att-6d97bc373ac112a92231615dd47591687325c59c"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 50
+  },
+  {
+   "submission_id": "sb-0008",
+   "receipt_id": "rc-0008",
+   "case_id": "EST-2025-ROWAN",
+   "submitted_at": "2025-09-16T08:10:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "est25-q3",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0008-f1",
+     "filename": "ellery-q3-2025-estimate-payment.pdf",
+     "mime_type": "application/pdf",
+     "size": 2485,
+     "sha256": "1d73882bac34a68491fc664f7e142b7b9da56dcbd1383157be04bc3ef536e897",
+     "asset_id": "att-412c1a7a107ff473c2d49343dc9514ad6b73742d"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 59
+  },
+  {
+   "submission_id": "sb-0009",
+   "receipt_id": "rc-0009",
+   "case_id": "EST-2025-ROWAN",
+   "submitted_at": "2026-01-14T19:00:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "est25-q4",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0009-f1",
+     "filename": "ellery-q4-2025-estimate-payment.pdf",
+     "mime_type": "application/pdf",
+     "size": 2485,
+     "sha256": "0741afda36f04240eb4dd3826280f395bfe1d49f5c62c3467c3ed6948437d4c3",
+     "asset_id": "att-7521ad13271cbfc304c082ffac43ef5acf401950"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 85
+  },
+  {
+   "submission_id": "sb-0010",
+   "receipt_id": "rc-0010",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-01-20T10:15:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-01",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0010-f1",
+     "filename": "ridgeline-w2-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 2723,
+     "sha256": "3401e20b878fa741b3eeea36215739e45c64261c4bfaf0e669b77db6d62a2d3e",
+     "asset_id": "att-7ff75aca2227831dd9c544f3c8d20bff96c6f499"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 89
+  },
+  {
+   "submission_id": "sb-0011",
+   "receipt_id": "rc-0011",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-01-21T08:40:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-04",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0011-f1",
+     "filename": "quillmont-2025-form-1099-sa.pdf",
+     "mime_type": "application/pdf",
+     "size": 2756,
+     "sha256": "25cfa1d1d03569c08fc29b43f48c0521e78b0e18b76f576899fb5ea55e0ebdca",
+     "asset_id": "att-f95312da16de09ac6e37ca2ee022079124964c4e"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 90
+  },
+  {
+   "submission_id": "sb-0012",
+   "receipt_id": "rc-0012",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-02T10:30:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-02",
+     "revision": 1
+    },
+    {
+     "request_id": "rq-05",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0012-f1",
+     "filename": "cedar-valley-2025-form-1098.pdf",
+     "mime_type": "application/pdf",
+     "size": 2801,
+     "sha256": "d6415af4d3b585bea1076c8706c8d7fbd647af05948c978c85f8446c3cda830a",
+     "asset_id": "att-1ed429d0e9f46f3c2deefecbcaf1a467cdb5c7a9"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 97
+  },
+  {
+   "submission_id": "sb-0013",
+   "receipt_id": "rc-0013",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-10T08:05:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-03",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0013-f1",
+     "filename": "northfield-1099-div-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 2722,
+     "sha256": "0331d4ea01e04198d3268d8d062b53cd6b13f296cbee258e20558f28d3e6cd1c",
+     "asset_id": "att-120b3f42053e0427065e42fcf9dac0524e35e314"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 101
+  },
+  {
+   "submission_id": "sb-0014",
+   "receipt_id": "rc-0014",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-18T20:10:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-07",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0014-f1",
+     "filename": "bayview-1099-int-2024.pdf",
+     "mime_type": "application/pdf",
+     "size": 2767,
+     "sha256": "571e3e10d7371cab483409bbf292eba345874cb19be0b2dc1bbd7600e37ff726",
+     "asset_id": "att-e074e569a7f0cfa599f83c8ee339c80468f97cea"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 107
+  },
+  {
+   "submission_id": "sb-0015",
+   "receipt_id": "rc-0015",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-18T20:25:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-07",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0015-f1",
+     "filename": "bayview-1099-int-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 2767,
+     "sha256": "ddf7ebee816ddb5de17ad71eb23df0b3f61f34ac6880dcc6ce512607087fb052",
+     "asset_id": "att-c5868854d7832700ac0bb6c5a10a3b1ab3d04d5d"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 110
+  },
+  {
+   "submission_id": "sb-0016",
+   "receipt_id": "rc-0016",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-02-26T19:30:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-05",
+     "revision": 2
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0016-f1",
+     "filename": "alder-county-property-tax-bills-paid-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 2796,
+     "sha256": "e8dbd88f09ae976ffb7c8d1f7b5bdc085c27c1041866c13f7adb32e5f6b1faf8",
+     "asset_id": "att-c22f5ff2bcbe14d997d014aa7d927cc4d245ced0"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 117
+  },
+  {
+   "submission_id": "sb-0017",
+   "receipt_id": "rc-0017",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-03-04T07:50:00-08:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-03",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0017-f1",
+     "filename": "northfield-1099-div-2025-corrected.pdf",
+     "mime_type": "application/pdf",
+     "size": 2754,
+     "sha256": "463956594105cfc697f617d708fc5eeee07bd4dfd0a9118b0233ae737f9bf0d0",
+     "asset_id": "att-f831bd3284f1624004e5e8ef7f2b34ea14a3a893"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 122
+  },
+  {
+   "submission_id": "sb-0018",
+   "receipt_id": "rc-0018",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-04-02T18:30:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-08",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0018-f1",
+     "filename": "ellery-2025-form-4868-authorization.pdf",
+     "mime_type": "application/pdf",
+     "size": 2461,
+     "sha256": "86dcef9b6556f21b896d84520590c0c0d74a7628ca35006f1c5979fda4c3398e",
+     "asset_id": "att-e9b56315e47b0f1a61ec729b8db6696c4d12dc76"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 134
+  },
+  {
+   "submission_id": "sb-0019",
+   "receipt_id": "rc-0019",
+   "case_id": "EST-2026-ROWAN",
+   "submitted_at": "2026-04-13T18:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "est26-q1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0019-f1",
+     "filename": "ellery-q1-2026-estimate-payment.pdf",
+     "mime_type": "application/pdf",
+     "size": 2485,
+     "sha256": "26e91034df5bbaaa8a76c6c09e6d3a47033760b0d6703643403e5da6b1716dd3",
+     "asset_id": "att-b998c37225f51f0a1b461fe30533d27744e39dcf"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 142
+  },
+  {
+   "submission_id": "sb-0020",
+   "receipt_id": "rc-0020",
+   "case_id": "EST-2026-ROWAN",
+   "submitted_at": "2026-06-12T12:30:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "est26-q2",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0020-f1",
+     "filename": "ellery-q2-2026-estimate-payment.pdf",
+     "mime_type": "application/pdf",
+     "size": 2485,
+     "sha256": "b8aca7bb507860d30c309fc4e1b23e05ad69ffe13c1dc6856d137f9bdcf24b31",
+     "asset_id": "att-ca419eb4ab56529a0932a1485be1e1d9fafa6664"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 151
+  },
+  {
+   "submission_id": "sb-0021",
+   "receipt_id": "rc-0021",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-07-22T20:15:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-09",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0021-f1",
+     "filename": "larkspur-2025-schedule-k1.pdf",
+     "mime_type": "application/pdf",
+     "size": 2715,
+     "sha256": "0aa6124ca7c4306d2f1c204a7727f4a5134c2e44fa3fa2ece00264a15c8548fe",
+     "asset_id": "att-4135dc57bcbbdaea9716e3b2635e770f67c7e10b"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 155
+  },
+  {
+   "submission_id": "sb-0022",
+   "receipt_id": "rc-0022",
+   "case_id": "CP-2025-ROWAN",
+   "submitted_at": "2026-08-13T18:45:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rq-10",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0022-f1",
+     "filename": "ellery-2025-form-8879-signed.pdf",
+     "mime_type": "application/pdf",
+     "size": 2415,
+     "sha256": "ebd70ef8ad5660e0e7c871e98a1d0c5f8edf6f7dd366d86abf0fbcb47882cdeb",
+     "asset_id": "att-a97fb2d39b556c549923f2825a57616be589178b"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 160
+  },
+  {
+   "submission_id": "sb-0023",
+   "receipt_id": "rc-0023",
+   "case_id": "EST-2026-ROWAN",
+   "submitted_at": "2026-09-14T20:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "est26-q3",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0023-f1",
+     "filename": "ellery-q3-2026-estimate-payment.pdf",
+     "mime_type": "application/pdf",
+     "size": 2485,
+     "sha256": "c4f5518214699718f2b3e95b5e3d957d37c9390734590b5cdba8c6842afa0ed1",
+     "asset_id": "att-79c352712a9745918c7f78a2d011f01d3f36fbfb"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 167
+  }
+ ],
+ "withdrawals": [
+  {
+   "withdrawal_id": "wd-0001",
+   "submission_id": "sb-0014",
+   "case_id": "CP-2025-ROWAN",
+   "withdrawn_at": "2026-02-18T20:25:00-08:00",
+   "actor": "assistant",
+   "seq": 108
+  }
+ ],
+ "decisions": [
+  {
+   "decision_id": "rv-0001",
+   "case_id": "CP-2024-ROWAN",
+   "request_id": "rq24-01",
+   "revision": 1,
+   "submission_id": "sb-0001",
+   "decision": "accepted",
+   "note": "Matches the payroll summary.",
+   "decided_at": "2025-01-23T10:00:00-08:00",
+   "event_id": "ev-ds-tax-0007",
+   "waiver_request_id": null,
+   "seq": 12
+  },
+  {
+   "decision_id": "rv-0002",
+   "case_id": "CP-2024-ROWAN",
+   "request_id": "rq24-04",
+   "revision": 1,
+   "submission_id": "sb-0002",
+   "decision": "accepted",
+   "note": "Complete return with both schedules; no carryovers to bring forward.",
+   "decided_at": "2025-01-30T14:30:00-08:00",
+   "event_id": "ev-ds-tax-0008",
+   "waiver_request_id": null,
+   "seq": 14
+  },
+  {
+   "decision_id": "rv-0003",
+   "case_id": "CP-2024-ROWAN",
+   "request_id": "rq24-03",
+   "revision": 1,
+   "submission_id": "sb-0003",
+   "decision": "accepted",
+   "note": "Interest matches the lender summary.",
+   "decided_at": "2025-02-10T09:20:00-08:00",
+   "event_id": "ev-ds-tax-0009",
+   "waiver_request_id": null,
+   "seq": 17
+  },
+  {
+   "decision_id": "rv-0004",
+   "case_id": "CP-2024-ROWAN",
+   "request_id": "rq24-05",
+   "revision": 1,
+   "submission_id": "sb-0003",
+   "decision": "accepted",
+   "note": "The escrow summary lists both 2024 county payments, 3,973.50 in all.",
+   "decided_at": "2025-02-10T09:20:00-08:00",
+   "event_id": "ev-ds-tax-0010",
+   "waiver_request_id": null,
+   "seq": 18
+  },
+  {
+   "decision_id": "rv-0005",
+   "case_id": "CP-2024-ROWAN",
+   "request_id": "rq24-02",
+   "revision": 1,
+   "submission_id": "sb-0004",
+   "decision": "accepted",
+   "note": "Dividends match the year-end summary.",
+   "decided_at": "2025-02-20T11:10:00-08:00",
+   "event_id": "ev-ds-tax-0011",
+   "waiver_request_id": null,
+   "seq": 22
+  },
+  {
+   "decision_id": "rv-0006",
+   "case_id": "CP-2024-ROWAN",
+   "request_id": "rq24-06",
+   "revision": 1,
+   "submission_id": null,
+   "decision": "waived",
+   "note": "Gifts under 250.00 need no acknowledgment letter. Keep the bank records; we will use the organizer totals on Schedule A.",
+   "decided_at": "2025-02-26T09:00:00-08:00",
+   "event_id": "ev-ds-tax-0012",
+   "waiver_request_id": "wr-0001",
+   "seq": 25
+  },
+  {
+   "decision_id": "rv-0007",
+   "case_id": "CP-2024-ROWAN",
+   "request_id": "rq24-07",
+   "revision": 1,
+   "submission_id": "sb-0005",
+   "decision": "accepted",
+   "note": "Signature and date present; we will transmit the return this week.",
+   "decided_at": "2025-03-28T09:05:00-07:00",
+   "event_id": "ev-ds-tax-0015",
+   "waiver_request_id": null,
+   "seq": 33
+  },
+  {
+   "decision_id": "rv-0008",
+   "case_id": "EST-2025-ROWAN",
+   "request_id": "est25-q1",
+   "revision": 1,
+   "submission_id": "sb-0006",
+   "decision": "accepted",
+   "note": "Settled April 14; recorded against your 2025 estimates.",
+   "decided_at": "2025-04-16T10:00:00-07:00",
+   "event_id": "ev-ds-tax-0019",
+   "waiver_request_id": null,
+   "seq": 44
+  },
+  {
+   "decision_id": "rv-0009",
+   "case_id": "EST-2025-ROWAN",
+   "request_id": "est25-q2",
+   "revision": 1,
+   "submission_id": "sb-0007",
+   "decision": "accepted",
+   "note": "Two of the four 2025 payments are now on file.",
+   "decided_at": "2025-06-17T09:30:00-07:00",
+   "event_id": "ev-ds-tax-0022",
+   "waiver_request_id": null,
+   "seq": 51
+  },
+  {
+   "decision_id": "rv-0010",
+   "case_id": "EST-2025-ROWAN",
+   "request_id": "est25-q3",
+   "revision": 1,
+   "submission_id": "sb-0008",
+   "decision": "accepted",
+   "note": "Paid one day after the due date; the penalty is small and we will compute it on the return.",
+   "decided_at": "2025-09-18T10:00:00-07:00",
+   "event_id": "ev-ds-tax-0027",
+   "waiver_request_id": null,
+   "seq": 60
+  },
+  {
+   "decision_id": "rv-0011",
+   "case_id": "EST-2025-ROWAN",
+   "request_id": "est25-q4",
+   "revision": 1,
+   "submission_id": "sb-0009",
+   "decision": "accepted",
+   "note": "The raised payment of 1,850.00 is in; your 2025 estimates are complete.",
+   "decided_at": "2026-01-16T10:15:00-08:00",
+   "event_id": "ev-ds-tax-0037",
+   "waiver_request_id": null,
+   "seq": 86
+  },
+  {
+   "decision_id": "rv-0012",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-01",
+   "revision": 1,
+   "submission_id": "sb-0010",
+   "decision": "accepted",
+   "note": "Matches the payroll summary.",
+   "decided_at": "2026-01-22T11:00:00-08:00",
+   "event_id": "ev-ds-tax-0039",
+   "waiver_request_id": null,
+   "seq": 91
+  },
+  {
+   "decision_id": "rv-0013",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-04",
+   "revision": 1,
+   "submission_id": "sb-0011",
+   "decision": "accepted",
+   "note": "Distribution matches the HSA year-end summary; code 1, qualified medical expenses.",
+   "decided_at": "2026-01-23T14:30:00-08:00",
+   "event_id": "ev-ds-tax-0040",
+   "waiver_request_id": null,
+   "seq": 93
+  },
+  {
+   "decision_id": "rv-0014",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-02",
+   "revision": 1,
+   "submission_id": "sb-0012",
+   "decision": "accepted",
+   "note": "Interest matches the lender summary.",
+   "decided_at": "2026-02-03T09:15:00-08:00",
+   "event_id": "ev-ds-tax-0042",
+   "waiver_request_id": null,
+   "seq": 98
+  },
+  {
+   "decision_id": "rv-0015",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-06",
+   "revision": 1,
+   "submission_id": null,
+   "decision": "waived",
+   "note": "No credit claimed for 2025.",
+   "decided_at": "2026-02-16T09:40:00-08:00",
+   "event_id": "ev-ds-tax-0043",
+   "waiver_request_id": "wr-0003",
+   "seq": 103
+  },
+  {
+   "decision_id": "rv-0016",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-07",
+   "revision": 1,
+   "submission_id": "sb-0015",
+   "decision": "accepted",
+   "note": "Interest income matches the bank summary.",
+   "decided_at": "2026-02-19T10:00:00-08:00",
+   "event_id": "ev-ds-tax-0045",
+   "waiver_request_id": null,
+   "seq": 111
+  },
+  {
+   "decision_id": "rv-0017",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-03",
+   "revision": 1,
+   "submission_id": "sb-0013",
+   "decision": "needs_replacement",
+   "note": "Issuer corrected this statement on 2026-03-02.",
+   "decided_at": "2026-03-03T09:30:00-08:00",
+   "event_id": "ev-ds-tax-0048",
+   "waiver_request_id": null,
+   "seq": 118
+  },
+  {
+   "decision_id": "rv-0018",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-03",
+   "revision": 1,
+   "submission_id": "sb-0017",
+   "decision": "accepted",
+   "note": "Corrected copy received; qualified dividends now 1,104.62.",
+   "decided_at": "2026-03-05T10:00:00-08:00",
+   "event_id": "ev-ds-tax-0050",
+   "waiver_request_id": null,
+   "seq": 123
+  },
+  {
+   "decision_id": "rv-0019",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-05",
+   "revision": 2,
+   "submission_id": "sb-0016",
+   "decision": "accepted",
+   "note": "Both 2025 installments shown; we will deduct the ad valorem tax of 3,924.00 and leave out the fixed charges.",
+   "decided_at": "2026-03-05T10:00:00-08:00",
+   "event_id": "ev-ds-tax-0051",
+   "waiver_request_id": null,
+   "seq": 124
+  },
+  {
+   "decision_id": "rv-0020",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-08",
+   "revision": 1,
+   "submission_id": "sb-0018",
+   "decision": "accepted",
+   "note": "Signed; we will file the extension.",
+   "decided_at": "2026-04-03T09:00:00-07:00",
+   "event_id": "ev-ds-tax-0056",
+   "waiver_request_id": null,
+   "seq": 135
+  },
+  {
+   "decision_id": "rv-0021",
+   "case_id": "EST-2026-ROWAN",
+   "request_id": "est26-q1",
+   "revision": 1,
+   "submission_id": "sb-0019",
+   "decision": "accepted",
+   "note": "First 2026 payment recorded; the amount follows the plan in our April letter.",
+   "decided_at": "2026-04-14T10:00:00-07:00",
+   "event_id": "ev-ds-tax-0058",
+   "waiver_request_id": null,
+   "seq": 143
+  },
+  {
+   "decision_id": "rv-0022",
+   "case_id": "EST-2026-ROWAN",
+   "request_id": "est26-q2",
+   "revision": 1,
+   "submission_id": "sb-0020",
+   "decision": "accepted",
+   "note": "Recorded; settled three days early.",
+   "decided_at": "2026-06-16T09:30:00-07:00",
+   "event_id": "ev-ds-tax-0062",
+   "waiver_request_id": null,
+   "seq": 152
+  },
+  {
+   "decision_id": "rv-0023",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-09",
+   "revision": 1,
+   "submission_id": "sb-0021",
+   "decision": "accepted",
+   "note": "K-1 received; we will finish the return.",
+   "decided_at": "2026-07-24T09:30:00-07:00",
+   "event_id": "ev-ds-tax-0063",
+   "waiver_request_id": null,
+   "seq": 156
+  },
+  {
+   "decision_id": "rv-0024",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-10",
+   "revision": 1,
+   "submission_id": "sb-0022",
+   "decision": "accepted",
+   "note": "Signed. We will transmit once Luis finishes the partner review.",
+   "decided_at": "2026-08-14T09:00:00-07:00",
+   "event_id": "ev-ds-tax-0065",
+   "waiver_request_id": null,
+   "seq": 161
+  },
+  {
+   "decision_id": "rv-0025",
+   "case_id": "EST-2026-ROWAN",
+   "request_id": "est26-q3",
+   "revision": 1,
+   "submission_id": "sb-0023",
+   "decision": "accepted",
+   "note": "Settled September 14; one 2026 payment remains.",
+   "decided_at": "2026-09-16T10:00:00-07:00",
+   "event_id": "ev-ds-tax-0068",
+   "waiver_request_id": null,
+   "seq": 168
+  }
+ ],
+ "waiver_requests": [
+  {
+   "waiver_request_id": "wr-0001",
+   "case_id": "CP-2024-ROWAN",
+   "request_id": "rq24-06",
+   "revision": 1,
+   "reason": "No single gift reached 250.00 in 2024. The smaller gifts are on my bank statements, and the totals are in the organizer.",
+   "requested_at": "2025-02-24T21:00:00-08:00",
+   "actor": "assistant",
+   "seq": 24
+  },
+  {
+   "waiver_request_id": "wr-0002",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-06",
+   "revision": 1,
+   "reason": "No dependent care was paid in 2025.",
+   "requested_at": "2026-02-09T18:40:00-08:00",
+   "actor": "assistant",
+   "seq": 100
+  },
+  {
+   "waiver_request_id": "wr-0003",
+   "case_id": "CP-2025-ROWAN",
+   "request_id": "rq-06",
+   "revision": 1,
+   "reason": "No dependent care was paid in 2025: the child attended public school all year and there was no summer camp.",
+   "requested_at": "2026-02-13T19:00:00-08:00",
+   "actor": "assistant",
+   "seq": 102
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "nt-0001",
+   "case_id": "CP-2024-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Your draft 2024 return is ready. We will send the e-file authorization once you have reviewed the totals.",
+   "posted_at": "2025-03-04T16:00:00-08:00",
+   "event_id": "ev-ds-tax-0013",
+   "seq": 27
+  },
+  {
+   "note_id": "nt-0002",
+   "case_id": "CP-2024-ROWAN",
+   "side": "client",
+   "author": "Assistant to Rowan Ellery",
+   "text": "Rowan reviewed the draft totals and has no changes.",
+   "posted_at": "2025-03-11T20:30:00-07:00",
+   "event_id": null,
+   "seq": 29
+  },
+  {
+   "note_id": "nt-0003",
+   "case_id": "CP-2024-ROWAN",
+   "side": "firm",
+   "author": "Luis Ferrante",
+   "text": "Your 2024 return was accepted on April 9. This case is now closed.",
+   "posted_at": "2025-04-10T15:30:00-07:00",
+   "event_id": "ev-ds-tax-0017",
+   "seq": 40
+  },
+  {
+   "note_id": "nt-0004",
+   "case_id": "EST-2025-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Reminder: the second 2025 estimate is due June 16. We will post the request in early June.",
+   "posted_at": "2025-05-27T11:00:00-07:00",
+   "event_id": "ev-ds-tax-0020",
+   "seq": 46
+  },
+  {
+   "note_id": "nt-0005",
+   "case_id": "EST-2025-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Mid-year check: your 2025 withholding and estimates are on track.",
+   "posted_at": "2025-08-19T15:00:00-07:00",
+   "event_id": "ev-ds-tax-0025",
+   "seq": 55
+  },
+  {
+   "note_id": "nt-0006",
+   "case_id": "EST-2025-ROWAN",
+   "side": "firm",
+   "author": "Luis Ferrante",
+   "text": "After the bonus you mentioned, we raised the fourth 2025 estimate to 1,850.00.",
+   "posted_at": "2025-10-14T10:30:00-07:00",
+   "event_id": "ev-ds-tax-0028",
+   "seq": 62
+  },
+  {
+   "note_id": "nt-0007",
+   "case_id": "EST-2025-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Year-end planning: send any December charitable receipts in January with your other 2025 forms.",
+   "posted_at": "2025-11-18T16:00:00-08:00",
+   "event_id": "ev-ds-tax-0029",
+   "seq": 64
+  },
+  {
+   "note_id": "nt-0008",
+   "case_id": "EST-2025-ROWAN",
+   "side": "client",
+   "author": "Assistant to Rowan Ellery",
+   "text": "Rowan will make the fourth payment from the Bayview account in January.",
+   "posted_at": "2025-12-08T09:30:00-08:00",
+   "event_id": null,
+   "seq": 66
+  },
+  {
+   "note_id": "nt-0009",
+   "case_id": "CP-2025-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Thanks for the W-2 and the HSA form. We will post the remaining items as statements arrive.",
+   "posted_at": "2026-01-23T15:00:00-08:00",
+   "event_id": "ev-ds-tax-0041",
+   "seq": 95
+  },
+  {
+   "note_id": "nt-0010",
+   "case_id": "CP-2025-ROWAN",
+   "side": "client",
+   "author": "Assistant to Rowan Ellery",
+   "text": "I withdrew the 1099-INT I just sent; it was the 2024 form. The 2025 one follows.",
+   "posted_at": "2026-02-18T20:25:00-08:00",
+   "event_id": null,
+   "seq": 109
+  },
+  {
+   "note_id": "nt-0011",
+   "case_id": "CP-2025-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "We are asking for the county bills this year: the sewer and lighting charges on them are not deductible, and the escrow summary does not separate them. The 2024 difference is about 170.00 of deductions, too small to be worth amending.",
+   "posted_at": "2026-02-24T14:00:00-08:00",
+   "event_id": "ev-ds-tax-0047",
+   "seq": 114
+  },
+  {
+   "note_id": "nt-0012",
+   "case_id": "CP-2025-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Northfield issued a corrected 1099-DIV on March 2. Please upload the corrected copy.",
+   "posted_at": "2026-03-03T09:30:00-08:00",
+   "event_id": "ev-ds-tax-0049",
+   "seq": 119
+  },
+  {
+   "note_id": "nt-0013",
+   "case_id": "CP-2025-ROWAN",
+   "side": "firm",
+   "author": "Luis Ferrante",
+   "text": "The Schedule K-1 from Larkspur Partners has not been issued yet, so we will file an extension and finish the return when it arrives.",
+   "posted_at": "2026-03-27T11:00:00-07:00",
+   "event_id": "ev-ds-tax-0052",
+   "seq": 127
+  },
+  {
+   "note_id": "nt-0014",
+   "case_id": "CP-2025-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Your extension was filed on April 14. The new filing deadline is October 15.",
+   "posted_at": "2026-04-15T10:00:00-07:00",
+   "event_id": "ev-ds-tax-0059",
+   "seq": 145
+  },
+  {
+   "note_id": "nt-0015",
+   "case_id": "CP-2025-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Still waiting for the Larkspur K-1; the partnership expects to issue it in July.",
+   "posted_at": "2026-05-19T14:00:00-07:00",
+   "event_id": "ev-ds-tax-0060",
+   "seq": 147
+  },
+  {
+   "note_id": "nt-0016",
+   "case_id": "CP-2025-ROWAN",
+   "side": "client",
+   "author": "Assistant to Rowan Ellery",
+   "text": "Larkspur says the K-1 will be mailed by July 20.",
+   "posted_at": "2026-06-23T19:00:00-07:00",
+   "event_id": null,
+   "seq": 154
+  },
+  {
+   "note_id": "nt-0017",
+   "case_id": "CP-2025-ROWAN",
+   "side": "firm",
+   "author": "Luis Ferrante",
+   "text": "Your 2025 return was filed on September 8 and accepted the same day.",
+   "posted_at": "2026-09-08T16:00:00-07:00",
+   "event_id": "ev-ds-tax-0067",
+   "seq": 165
+  },
+  {
+   "note_id": "nt-0018",
+   "case_id": "EST-2026-ROWAN",
+   "side": "firm",
+   "author": "Dana Whitcomb",
+   "text": "Year-end planning: your projected 2026 balance due is about 640.00 after the third estimate.",
+   "posted_at": "2026-11-17T15:00:00-08:00",
+   "event_id": "ev-ds-tax-0073",
+   "seq": 174
+  },
+  {
+   "note_id": "nt-0019",
+   "case_id": "EST-2026-ROWAN",
+   "side": "firm",
+   "author": "Luis Ferrante",
+   "text": "Your 2026 tax organizer will be posted in January.",
+   "posted_at": "2026-12-07T10:00:00-08:00",
+   "event_id": "ev-ds-tax-0075",
+   "seq": 177
+  }
+ ],
+ "outbox": [
+  {
+   "notice_id": "nc-0001",
+   "kind": "review_decided",
+   "case_id": "CP-2024-ROWAN",
+   "ref_id": "rv-0003",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Form 1098, Cedar Valley Mortgage accepted",
+   "body": "Request item rq24-03 (Form 1098, Cedar Valley Mortgage) on case CP-2024-ROWAN accepted. Submission: sb-0003.\n\nReviewer's note: Interest matches the lender summary.\n",
+   "created_at": "2025-02-10T09:20:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-4f20575c955cd14fe558fa00f0ff3b4b",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-02-10T09:30:00-08:00",
+    "event_id": "dlv-nc-0001",
+    "seq": 19
+   }
+  },
+  {
+   "notice_id": "nc-0002",
+   "kind": "review_decided",
+   "case_id": "CP-2024-ROWAN",
+   "ref_id": "rv-0004",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Property tax paid in 2024 accepted",
+   "body": "Request item rq24-05 (Property tax paid in 2024) on case CP-2024-ROWAN accepted. Submission: sb-0003.\n\nReviewer's note: The escrow summary lists both 2024 county payments, 3,973.50 in all.\n",
+   "created_at": "2025-02-10T09:20:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-8a94a03b21e37852dae1f3ec06cc98d9",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-02-10T09:30:00-08:00",
+    "event_id": "dlv-nc-0002",
+    "seq": 20
+   }
+  },
+  {
+   "notice_id": "nc-0003",
+   "kind": "review_decided",
+   "case_id": "CP-2024-ROWAN",
+   "ref_id": "rv-0005",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Form 1099-DIV, Northfield Investments accepted",
+   "body": "Request item rq24-02 (Form 1099-DIV, Northfield Investments) on case CP-2024-ROWAN accepted. Submission: sb-0004.\n\nReviewer's note: Dividends match the year-end summary.\n",
+   "created_at": "2025-02-20T11:10:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-b410739eee756ff86d3afdcf212ce68d",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-02-20T11:12:00-08:00",
+    "event_id": "dlv-nc-0003",
+    "seq": 23
+   }
+  },
+  {
+   "notice_id": "nc-0004",
+   "kind": "review_decided",
+   "case_id": "CP-2024-ROWAN",
+   "ref_id": "rv-0006",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Charitable contribution acknowledgments was waived",
+   "body": "Request item rq24-06 (Charitable contribution acknowledgments) on case CP-2024-ROWAN was waived.\n\nReviewer's note: Gifts under 250.00 need no acknowledgment letter. Keep the bank records; we will use the organizer totals on Schedule A.\n",
+   "created_at": "2025-02-26T09:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-e6565afc9c0e07bd35c8e8b46e9546f2",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-02-26T09:08:00-08:00",
+    "event_id": "dlv-nc-0004",
+    "seq": 26
+   }
+  },
+  {
+   "notice_id": "nc-0005",
+   "kind": "note_posted",
+   "case_id": "CP-2024-ROWAN",
+   "ref_id": "nt-0001",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case CP-2024-ROWAN",
+   "body": "Dana Whitcomb wrote on case CP-2024-ROWAN:\n\nYour draft 2024 return is ready. We will send the e-file authorization once you have reviewed the totals.\n",
+   "created_at": "2025-03-04T16:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-7c8b7670d0ad8344e49a8592a40df9b0",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-03-04T16:11:00-08:00",
+    "event_id": "dlv-nc-0005",
+    "seq": 28
+   }
+  },
+  {
+   "notice_id": "nc-0006",
+   "kind": "request_added",
+   "case_id": "CP-2024-ROWAN",
+   "ref_id": "rq24-07",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Signed Form 8879 (e-file authorization)",
+   "body": "Harbor & Pine CPAs requests on case CP-2024-ROWAN: Signed Form 8879 (e-file authorization) (rq24-07). Due: 2025-04-01T12:00:00-07:00.\n\nSign with the link in our e-mail, then upload the signed copy here.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2025-03-25T10:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-fa796fc25de8db30d5031a77a68fea7e",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-03-25T10:11:00-07:00",
+    "event_id": "dlv-nc-0006",
+    "seq": 31
+   }
+  },
+  {
+   "notice_id": "nc-0007",
+   "kind": "review_decided",
+   "case_id": "CP-2024-ROWAN",
+   "ref_id": "rv-0007",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Signed Form 8879 (e-file authorization) accepted",
+   "body": "Request item rq24-07 (Signed Form 8879 (e-file authorization)) on case CP-2024-ROWAN accepted. Submission: sb-0005.\n\nReviewer's note: Signature and date present; we will transmit the return this week.\n",
+   "created_at": "2025-03-28T09:05:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-a4e41e8ad51a80a4e474b72755d32e7a",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-03-28T09:14:00-07:00",
+    "event_id": "dlv-nc-0007",
+    "seq": 34
+   }
+  },
+  {
+   "notice_id": "nc-0008",
+   "kind": "request_added",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "est25-q1",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Q1 2025 estimated tax payment confirmation",
+   "body": "Harbor & Pine CPAs requests on case EST-2025-ROWAN: Q1 2025 estimated tax payment confirmation (est25-q1). Due: 2025-04-15T17:00:00-07:00.\n\nThe confirmation of your first 2025 federal estimate, 1,600.00. Pay through the federal payment site and upload the acknowledgement page.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2025-04-07T09:05:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-8cac188734e817ce701f263360bad6c8",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-04-07T09:17:00-07:00",
+    "event_id": "dlv-nc-0008",
+    "seq": 39
+   }
+  },
+  {
+   "notice_id": "nc-0009",
+   "kind": "note_posted",
+   "case_id": "CP-2024-ROWAN",
+   "ref_id": "nt-0003",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case CP-2024-ROWAN",
+   "body": "Luis Ferrante wrote on case CP-2024-ROWAN:\n\nYour 2024 return was accepted on April 9. This case is now closed.\n",
+   "created_at": "2025-04-10T15:30:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivery_failed",
+   "delivery": {
+    "result": "rejected",
+    "code": "recipient_not_authorized",
+    "router_event_id": null,
+    "target": null,
+    "duplicate": false,
+    "recorded_at": "2025-04-10T15:32:00-07:00",
+    "event_id": "dlv-nc-0009",
+    "seq": 42
+   }
+  },
+  {
+   "notice_id": "nc-0010",
+   "kind": "review_decided",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "rv-0008",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Q1 2025 estimated tax payment confirmation accepted",
+   "body": "Request item est25-q1 (Q1 2025 estimated tax payment confirmation) on case EST-2025-ROWAN accepted. Submission: sb-0006.\n\nReviewer's note: Settled April 14; recorded against your 2025 estimates.\n",
+   "created_at": "2025-04-16T10:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-ddc2c77d6f602ee70967de72169ac2c1",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-04-16T10:06:00-07:00",
+    "event_id": "dlv-nc-0010",
+    "seq": 45
+   }
+  },
+  {
+   "notice_id": "nc-0011",
+   "kind": "note_posted",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "nt-0004",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case EST-2025-ROWAN",
+   "body": "Dana Whitcomb wrote on case EST-2025-ROWAN:\n\nReminder: the second 2025 estimate is due June 16. We will post the request in early June.\n",
+   "created_at": "2025-05-27T11:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-92737c68b5fe387c4b8503f8626aa671",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-05-27T11:03:00-07:00",
+    "event_id": "dlv-nc-0011",
+    "seq": 47
+   }
+  },
+  {
+   "notice_id": "nc-0012",
+   "kind": "request_added",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "est25-q2",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Q2 2025 estimated tax payment confirmation",
+   "body": "Harbor & Pine CPAs requests on case EST-2025-ROWAN: Q2 2025 estimated tax payment confirmation (est25-q2). Due: 2025-06-16T17:00:00-07:00.\n\nThe confirmation of your Q2 2025 federal payment of 1,600.00.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2025-06-02T09:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-73788984433888c4ef1ad3fc65e03fe0",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:05:00-07:00",
+    "event_id": "dlv-nc-0012",
+    "seq": 49
+   }
+  },
+  {
+   "notice_id": "nc-0013",
+   "kind": "review_decided",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "rv-0009",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Q2 2025 estimated tax payment confirmation accepted",
+   "body": "Request item est25-q2 (Q2 2025 estimated tax payment confirmation) on case EST-2025-ROWAN accepted. Submission: sb-0007.\n\nReviewer's note: Two of the four 2025 payments are now on file.\n",
+   "created_at": "2025-06-17T09:30:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-9167742b1a1454a21bb0f8771fa2d0bf",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-17T09:38:00-07:00",
+    "event_id": "dlv-nc-0013",
+    "seq": 52
+   }
+  },
+  {
+   "notice_id": "nc-0014",
+   "kind": "note_posted",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "nt-0005",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case EST-2025-ROWAN",
+   "body": "Dana Whitcomb wrote on case EST-2025-ROWAN:\n\nMid-year check: your 2025 withholding and estimates are on track.\n",
+   "created_at": "2025-08-19T15:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-0e38c5d6b6fcfa3ef3cf2d2857f84dd2",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-08-19T15:04:00-07:00",
+    "event_id": "dlv-nc-0014",
+    "seq": 56
+   }
+  },
+  {
+   "notice_id": "nc-0015",
+   "kind": "request_added",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "est25-q3",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Q3 2025 estimated tax payment confirmation",
+   "body": "Harbor & Pine CPAs requests on case EST-2025-ROWAN: Q3 2025 estimated tax payment confirmation (est25-q3). Due: 2025-09-15T17:00:00-07:00.\n\nThe confirmation of your Q3 2025 federal payment of 1,600.00.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2025-09-02T09:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-fd84af32ce365e93eb1d18c68b5c96a3",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-09-02T09:12:00-07:00",
+    "event_id": "dlv-nc-0015",
+    "seq": 58
+   }
+  },
+  {
+   "notice_id": "nc-0016",
+   "kind": "review_decided",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "rv-0010",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Q3 2025 estimated tax payment confirmation accepted",
+   "body": "Request item est25-q3 (Q3 2025 estimated tax payment confirmation) on case EST-2025-ROWAN accepted. Submission: sb-0008.\n\nReviewer's note: Paid one day after the due date; the penalty is small and we will compute it on the return.\n",
+   "created_at": "2025-09-18T10:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-47d1de74dde661abefd093af0d42a2aa",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-09-18T10:08:00-07:00",
+    "event_id": "dlv-nc-0016",
+    "seq": 61
+   }
+  },
+  {
+   "notice_id": "nc-0017",
+   "kind": "note_posted",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "nt-0006",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case EST-2025-ROWAN",
+   "body": "Luis Ferrante wrote on case EST-2025-ROWAN:\n\nAfter the bonus you mentioned, we raised the fourth 2025 estimate to 1,850.00.\n",
+   "created_at": "2025-10-14T10:30:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivery_unknown",
+   "delivery": {
+    "result": "unknown",
+    "code": "receiver_unconfirmed",
+    "router_event_id": "router-9e92d4e98100b67b19cbe8c2e3577382",
+    "target": null,
+    "duplicate": false,
+    "recorded_at": "2025-10-14T10:37:00-07:00",
+    "event_id": "dlv-nc-0017",
+    "seq": 63
+   }
+  },
+  {
+   "notice_id": "nc-0018",
+   "kind": "note_posted",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "nt-0007",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case EST-2025-ROWAN",
+   "body": "Dana Whitcomb wrote on case EST-2025-ROWAN:\n\nYear-end planning: send any December charitable receipts in January with your other 2025 forms.\n",
+   "created_at": "2025-11-18T16:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-594d668cb6dd627924b25b0f7f6e4185",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-11-18T16:05:00-08:00",
+    "event_id": "dlv-nc-0018",
+    "seq": 65
+   }
+  },
+  {
+   "notice_id": "nc-0019",
+   "kind": "request_added",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "est25-q4",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Q4 2025 estimated tax payment confirmation",
+   "body": "Harbor & Pine CPAs requests on case EST-2025-ROWAN: Q4 2025 estimated tax payment confirmation (est25-q4). Due: 2026-01-15T17:00:00-08:00.\n\nThe confirmation of the fourth 2025 estimate, raised to 1,850.00 after your bonus.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2025-12-29T09:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-4cf7e56c2419091894e43fd5987215c7",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-12-29T09:04:00-08:00",
+    "event_id": "dlv-nc-0019",
+    "seq": 68
+   }
+  },
+  {
+   "notice_id": "nc-0020",
+   "kind": "request_added",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-01",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Form W-2, Ridgeline Logistics",
+   "body": "Harbor & Pine CPAs requests on case CP-2025-ROWAN: Form W-2, Ridgeline Logistics (rq-01). Due: 2026-02-13T17:00:00-08:00.\n\nAll pages of the 2025 W-2 your employer issued.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-01-12T09:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-91009b5c4f754d0bffd4dbf2db6f9b10",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-12T09:10:00-08:00",
+    "event_id": "dlv-nc-0020",
+    "seq": 79
+   }
+  },
+  {
+   "notice_id": "nc-0021",
+   "kind": "request_added",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-02",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Form 1098, Cedar Valley Mortgage",
+   "body": "Harbor & Pine CPAs requests on case CP-2025-ROWAN: Form 1098, Cedar Valley Mortgage (rq-02). Due: 2026-02-27T17:00:00-08:00.\n\nMortgage interest statement for 2025.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-01-12T09:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-39d8810886145e83a8230bc0f8ecae15",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-12T09:10:00-08:00",
+    "event_id": "dlv-nc-0021",
+    "seq": 80
+   }
+  },
+  {
+   "notice_id": "nc-0022",
+   "kind": "request_added",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-03",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Form 1099-DIV, Northfield Investments",
+   "body": "Harbor & Pine CPAs requests on case CP-2025-ROWAN: Form 1099-DIV, Northfield Investments (rq-03). Due: 2026-02-27T17:00:00-08:00.\n\nDividend statement for 2025. If the issuer corrects it, send the corrected copy.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-01-12T09:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-a1a6145ce28e543d188d317cb17bfa18",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-12T09:10:00-08:00",
+    "event_id": "dlv-nc-0022",
+    "seq": 81
+   }
+  },
+  {
+   "notice_id": "nc-0023",
+   "kind": "request_added",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-04",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Form 1099-SA, Quillmont HSA",
+   "body": "Harbor & Pine CPAs requests on case CP-2025-ROWAN: Form 1099-SA, Quillmont HSA (rq-04). Due: 2026-02-06T17:00:00-08:00.\n\nThe 2025 Form 1099-SA for distributions from your health savings account.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-01-12T09:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-29d2c1dfb679f9da01e1433074a862a1",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-12T09:10:00-08:00",
+    "event_id": "dlv-nc-0023",
+    "seq": 82
+   }
+  },
+  {
+   "notice_id": "nc-0024",
+   "kind": "request_added",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-05",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Property tax paid in 2025",
+   "body": "Harbor & Pine CPAs requests on case CP-2025-ROWAN: Property tax paid in 2025 (rq-05). Due: 2026-02-27T17:00:00-08:00.\n\nA county bill with proof of payment, or the escrow statement that shows it.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-01-12T09:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-8e2af6fdb04c6898b91b01b3166b7b70",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-12T09:10:00-08:00",
+    "event_id": "dlv-nc-0024",
+    "seq": 83
+   }
+  },
+  {
+   "notice_id": "nc-0025",
+   "kind": "request_added",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-06",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Dependent care provider statement",
+   "body": "Harbor & Pine CPAs requests on case CP-2025-ROWAN: Dependent care provider statement (rq-06). Due: 2026-02-13T17:00:00-08:00.\n\nOnly if you paid for child care in 2025.\n\nAccepted types: application/pdf, text/plain.\n",
+   "created_at": "2026-01-12T09:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-4feaf856e37533f6e69c1f3bab8ec8f3",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-12T09:10:00-08:00",
+    "event_id": "dlv-nc-0025",
+    "seq": 84
+   }
+  },
+  {
+   "notice_id": "nc-0026",
+   "kind": "review_decided",
+   "case_id": "EST-2025-ROWAN",
+   "ref_id": "rv-0011",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Q4 2025 estimated tax payment confirmation accepted",
+   "body": "Request item est25-q4 (Q4 2025 estimated tax payment confirmation) on case EST-2025-ROWAN accepted. Submission: sb-0009.\n\nReviewer's note: The raised payment of 1,850.00 is in; your 2025 estimates are complete.\n",
+   "created_at": "2026-01-16T10:15:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-561fd53cdf262b38988c2ae31504b050",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-16T10:23:00-08:00",
+    "event_id": "dlv-nc-0026",
+    "seq": 87
+   }
+  },
+  {
+   "notice_id": "nc-0027",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0012",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Form W-2, Ridgeline Logistics accepted",
+   "body": "Request item rq-01 (Form W-2, Ridgeline Logistics) on case CP-2025-ROWAN accepted. Submission: sb-0010.\n\nReviewer's note: Matches the payroll summary.\n",
+   "created_at": "2026-01-22T11:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-60254cb7c766825888498d1b85c07a11",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-22T11:03:00-08:00",
+    "event_id": "dlv-nc-0027",
+    "seq": 92
+   }
+  },
+  {
+   "notice_id": "nc-0028",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0013",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Form 1099-SA, Quillmont HSA accepted",
+   "body": "Request item rq-04 (Form 1099-SA, Quillmont HSA) on case CP-2025-ROWAN accepted. Submission: sb-0011.\n\nReviewer's note: Distribution matches the HSA year-end summary; code 1, qualified medical expenses.\n",
+   "created_at": "2026-01-23T14:30:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-4b149c4685aaf876d54922074d3000bf",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-23T14:33:00-08:00",
+    "event_id": "dlv-nc-0028",
+    "seq": 94
+   }
+  },
+  {
+   "notice_id": "nc-0029",
+   "kind": "note_posted",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "nt-0009",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case CP-2025-ROWAN",
+   "body": "Dana Whitcomb wrote on case CP-2025-ROWAN:\n\nThanks for the W-2 and the HSA form. We will post the remaining items as statements arrive.\n",
+   "created_at": "2026-01-23T15:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-1fbc3de685b288e1ca1927ac55e801aa",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-23T15:08:00-08:00",
+    "event_id": "dlv-nc-0029",
+    "seq": 96
+   }
+  },
+  {
+   "notice_id": "nc-0030",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0014",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Form 1098, Cedar Valley Mortgage accepted",
+   "body": "Request item rq-02 (Form 1098, Cedar Valley Mortgage) on case CP-2025-ROWAN accepted. Submission: sb-0012.\n\nReviewer's note: Interest matches the lender summary.\n",
+   "created_at": "2026-02-03T09:15:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-7b82407ed26f76be5c4a768d451b9644",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-02-03T09:26:00-08:00",
+    "event_id": "dlv-nc-0030",
+    "seq": 99
+   }
+  },
+  {
+   "notice_id": "nc-0031",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0015",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Dependent care provider statement was waived",
+   "body": "Request item rq-06 (Dependent care provider statement) on case CP-2025-ROWAN was waived.\n\nReviewer's note: No credit claimed for 2025.\n",
+   "created_at": "2026-02-16T09:40:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-e09cc7e7b7d9d7e963ae4251fdbad7b2",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-02-16T09:42:00-08:00",
+    "event_id": "dlv-nc-0031",
+    "seq": 104
+   }
+  },
+  {
+   "notice_id": "nc-0032",
+   "kind": "request_added",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-07",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, 1099-INT, Bayview",
+   "body": "Harbor & Pine CPAs requests on case CP-2025-ROWAN: 1099-INT, Bayview (rq-07). Due: 2026-03-10T12:00:00-08:00.\n\nThe 2025 form from Bayview Savings Bank.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-02-17T09:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-0db67dfcb328c3d6aef591c1e2d072d8",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-02-17T09:06:00-08:00",
+    "event_id": "dlv-nc-0032",
+    "seq": 106
+   }
+  },
+  {
+   "notice_id": "nc-0033",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0016",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: 1099-INT, Bayview accepted",
+   "body": "Request item rq-07 (1099-INT, Bayview) on case CP-2025-ROWAN accepted. Submission: sb-0015.\n\nReviewer's note: Interest income matches the bank summary.\n",
+   "created_at": "2026-02-19T10:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-47ca51a3a5229d561f4d748e5e4a98bd",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-02-19T10:02:00-08:00",
+    "event_id": "dlv-nc-0033",
+    "seq": 112
+   }
+  },
+  {
+   "notice_id": "nc-0034",
+   "kind": "request_revised",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-05",
+   "revision": 2,
+   "title": "Harbor & Pine CPAs: revised request, Alder County property tax bills, installments paid in 2025",
+   "body": "Harbor & Pine CPAs revised its request (revision 2) on case CP-2025-ROWAN: Alder County property tax bills, installments paid in 2025 (rq-05). Due: 2026-02-27T17:00:00-08:00.\n\nThe county bills for the two installments paid in 2025 (the second 2024-25 installment and the first 2025-26 installment). The escrow summary shows only the total, and we need the ad valorem tax apart from the fixed charges.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-02-24T14:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-e59794bc3cbe2b7ba8a0851816997ea9",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-02-24T14:05:00-08:00",
+    "event_id": "dlv-nc-0034",
+    "seq": 115
+   }
+  },
+  {
+   "notice_id": "nc-0035",
+   "kind": "note_posted",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "nt-0011",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case CP-2025-ROWAN",
+   "body": "Dana Whitcomb wrote on case CP-2025-ROWAN:\n\nWe are asking for the county bills this year: the sewer and lighting charges on them are not deductible, and the escrow summary does not separate them. The 2024 difference is about 170.00 of deductions, too small to be worth amending.\n",
+   "created_at": "2026-02-24T14:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-2446c8e0073acdf667f11a8ba32b0b7b",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-02-24T14:05:00-08:00",
+    "event_id": "dlv-nc-0035",
+    "seq": 116
+   }
+  },
+  {
+   "notice_id": "nc-0036",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0017",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Form 1099-DIV, Northfield Investments needs a replacement",
+   "body": "Request item rq-03 (Form 1099-DIV, Northfield Investments) on case CP-2025-ROWAN needs a replacement. Submission: sb-0013.\n\nReviewer's note: Issuer corrected this statement on 2026-03-02.\n",
+   "created_at": "2026-03-03T09:30:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-d2010d65338ca08c72f306fdb1a610d0",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-03T09:40:00-08:00",
+    "event_id": "dlv-nc-0036",
+    "seq": 120
+   }
+  },
+  {
+   "notice_id": "nc-0037",
+   "kind": "note_posted",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "nt-0012",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case CP-2025-ROWAN",
+   "body": "Dana Whitcomb wrote on case CP-2025-ROWAN:\n\nNorthfield issued a corrected 1099-DIV on March 2. Please upload the corrected copy.\n",
+   "created_at": "2026-03-03T09:30:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-96de876f569bb3a0757ef7c8581f00b6",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-03T09:40:00-08:00",
+    "event_id": "dlv-nc-0037",
+    "seq": 121
+   }
+  },
+  {
+   "notice_id": "nc-0038",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0018",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Form 1099-DIV, Northfield Investments accepted",
+   "body": "Request item rq-03 (Form 1099-DIV, Northfield Investments) on case CP-2025-ROWAN accepted. Submission: sb-0017.\n\nReviewer's note: Corrected copy received; qualified dividends now 1,104.62.\n",
+   "created_at": "2026-03-05T10:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-2fd65eeae8ff592a57d037c63bf1b7e8",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-05T10:03:00-08:00",
+    "event_id": "dlv-nc-0038",
+    "seq": 125
+   }
+  },
+  {
+   "notice_id": "nc-0039",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0019",
+   "revision": 2,
+   "title": "Harbor & Pine CPAs: Alder County property tax bills, installments paid in 2025 accepted",
+   "body": "Request item rq-05 (Alder County property tax bills, installments paid in 2025) on case CP-2025-ROWAN accepted. Submission: sb-0016.\n\nReviewer's note: Both 2025 installments shown; we will deduct the ad valorem tax of 3,924.00 and leave out the fixed charges.\n",
+   "created_at": "2026-03-05T10:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-bf341aafc2556836f148b4c118c1d5df",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-05T10:03:00-08:00",
+    "event_id": "dlv-nc-0039",
+    "seq": 126
+   }
+  },
+  {
+   "notice_id": "nc-0040",
+   "kind": "note_posted",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "nt-0013",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case CP-2025-ROWAN",
+   "body": "Luis Ferrante wrote on case CP-2025-ROWAN:\n\nThe Schedule K-1 from Larkspur Partners has not been issued yet, so we will file an extension and finish the return when it arrives.\n",
+   "created_at": "2026-03-27T11:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-b7ead47fa6e9c34f26b63fe2649d2909",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-27T11:10:00-07:00",
+    "event_id": "dlv-nc-0040",
+    "seq": 128
+   }
+  },
+  {
+   "notice_id": "nc-0041",
+   "kind": "request_added",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-08",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Signed Form 4868 authorization",
+   "body": "Harbor & Pine CPAs requests on case CP-2025-ROWAN: Signed Form 4868 authorization (rq-08). Due: 2026-04-10T12:00:00-07:00.\n\nSign the extension authorization; no payment is due with it based on your withholding and estimates.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-03-31T09:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-97431d64fca75fbc15e63a1d07eee226",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-31T09:04:00-07:00",
+    "event_id": "dlv-nc-0041",
+    "seq": 132
+   }
+  },
+  {
+   "notice_id": "nc-0042",
+   "kind": "request_added",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-09",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Schedule K-1, Larkspur Partners",
+   "body": "Harbor & Pine CPAs requests on case CP-2025-ROWAN: Schedule K-1, Larkspur Partners (rq-09). Due: 2026-08-31T17:00:00-07:00.\n\nThe 2025 Schedule K-1 (Form 1065) when the partnership issues it.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-03-31T09:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-c4cb85295f4786708a9f8e484a0c0572",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-31T09:04:00-07:00",
+    "event_id": "dlv-nc-0042",
+    "seq": 133
+   }
+  },
+  {
+   "notice_id": "nc-0043",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0020",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Signed Form 4868 authorization accepted",
+   "body": "Request item rq-08 (Signed Form 4868 authorization) on case CP-2025-ROWAN accepted. Submission: sb-0018.\n\nReviewer's note: Signed; we will file the extension.\n",
+   "created_at": "2026-04-03T09:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-e3226798fd95fb2f41bdea60b7e2566b",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-04-03T09:12:00-07:00",
+    "event_id": "dlv-nc-0043",
+    "seq": 136
+   }
+  },
+  {
+   "notice_id": "nc-0044",
+   "kind": "request_added",
+   "case_id": "EST-2026-ROWAN",
+   "ref_id": "est26-q1",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Q1 2026 estimated tax payment confirmation",
+   "body": "Harbor & Pine CPAs requests on case EST-2026-ROWAN: Q1 2026 estimated tax payment confirmation (est26-q1). Due: 2026-04-15T17:00:00-07:00.\n\nThe confirmation of your first 2026 estimate. We set the 2026 payments at 1,900.00 a quarter.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-04-06T09:05:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-b0671ba400e4881c6f6ccfe5dc3cd10e",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-04-06T09:17:00-07:00",
+    "event_id": "dlv-nc-0044",
+    "seq": 141
+   }
+  },
+  {
+   "notice_id": "nc-0045",
+   "kind": "review_decided",
+   "case_id": "EST-2026-ROWAN",
+   "ref_id": "rv-0021",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Q1 2026 estimated tax payment confirmation accepted",
+   "body": "Request item est26-q1 (Q1 2026 estimated tax payment confirmation) on case EST-2026-ROWAN accepted. Submission: sb-0019.\n\nReviewer's note: First 2026 payment recorded; the amount follows the plan in our April letter.\n",
+   "created_at": "2026-04-14T10:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-fb7b84a349db8f260943a6659e952ff9",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-04-14T10:05:00-07:00",
+    "event_id": "dlv-nc-0045",
+    "seq": 144
+   }
+  },
+  {
+   "notice_id": "nc-0046",
+   "kind": "note_posted",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "nt-0014",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case CP-2025-ROWAN",
+   "body": "Dana Whitcomb wrote on case CP-2025-ROWAN:\n\nYour extension was filed on April 14. The new filing deadline is October 15.\n",
+   "created_at": "2026-04-15T10:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-061edca575c2270e0d366e4100ac2e0a",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-04-15T10:02:00-07:00",
+    "event_id": "dlv-nc-0046",
+    "seq": 146
+   }
+  },
+  {
+   "notice_id": "nc-0047",
+   "kind": "note_posted",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "nt-0015",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case CP-2025-ROWAN",
+   "body": "Dana Whitcomb wrote on case CP-2025-ROWAN:\n\nStill waiting for the Larkspur K-1; the partnership expects to issue it in July.\n",
+   "created_at": "2026-05-19T14:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-2c2de7fc68737477799f07d1cf9e90e7",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-05-19T14:05:00-07:00",
+    "event_id": "dlv-nc-0047",
+    "seq": 148
+   }
+  },
+  {
+   "notice_id": "nc-0048",
+   "kind": "request_added",
+   "case_id": "EST-2026-ROWAN",
+   "ref_id": "est26-q2",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Q2 2026 estimated tax payment confirmation",
+   "body": "Harbor & Pine CPAs requests on case EST-2026-ROWAN: Q2 2026 estimated tax payment confirmation (est26-q2). Due: 2026-06-15T17:00:00-07:00.\n\nThe confirmation of your Q2 2026 federal payment of 1,900.00.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-06-01T09:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-e4894f5bddefda6248e1353282f87d27",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-06-01T09:12:00-07:00",
+    "event_id": "dlv-nc-0048",
+    "seq": 150
+   }
+  },
+  {
+   "notice_id": "nc-0049",
+   "kind": "review_decided",
+   "case_id": "EST-2026-ROWAN",
+   "ref_id": "rv-0022",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Q2 2026 estimated tax payment confirmation accepted",
+   "body": "Request item est26-q2 (Q2 2026 estimated tax payment confirmation) on case EST-2026-ROWAN accepted. Submission: sb-0020.\n\nReviewer's note: Recorded; settled three days early.\n",
+   "created_at": "2026-06-16T09:30:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-12a6646e8870264d7845eb60511a9d84",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-06-16T09:34:00-07:00",
+    "event_id": "dlv-nc-0049",
+    "seq": 153
+   }
+  },
+  {
+   "notice_id": "nc-0050",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0023",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Schedule K-1, Larkspur Partners accepted",
+   "body": "Request item rq-09 (Schedule K-1, Larkspur Partners) on case CP-2025-ROWAN accepted. Submission: sb-0021.\n\nReviewer's note: K-1 received; we will finish the return.\n",
+   "created_at": "2026-07-24T09:30:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-b63a8457ba692e85185ec4312a27588d",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-07-24T09:39:00-07:00",
+    "event_id": "dlv-nc-0050",
+    "seq": 157
+   }
+  },
+  {
+   "notice_id": "nc-0051",
+   "kind": "request_added",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rq-10",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Signed Form 8879 (e-file authorization)",
+   "body": "Harbor & Pine CPAs requests on case CP-2025-ROWAN: Signed Form 8879 (e-file authorization) (rq-10). Due: 2026-09-10T12:00:00-07:00.\n\nFor the final 2025 return with the K-1 income. Sign with the link in our e-mail, then upload the signed copy.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-08-11T10:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-e22bcf25ab38f3bad80d8987da265149",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-08-11T10:03:00-07:00",
+    "event_id": "dlv-nc-0051",
+    "seq": 159
+   }
+  },
+  {
+   "notice_id": "nc-0052",
+   "kind": "review_decided",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "rv-0024",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Signed Form 8879 (e-file authorization) accepted",
+   "body": "Request item rq-10 (Signed Form 8879 (e-file authorization)) on case CP-2025-ROWAN accepted. Submission: sb-0022.\n\nReviewer's note: Signed. We will transmit once Luis finishes the partner review.\n",
+   "created_at": "2026-08-14T09:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-7768c15de2b05c7cc6501d4db08e914f",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-08-14T09:04:00-07:00",
+    "event_id": "dlv-nc-0052",
+    "seq": 162
+   }
+  },
+  {
+   "notice_id": "nc-0053",
+   "kind": "request_added",
+   "case_id": "EST-2026-ROWAN",
+   "ref_id": "est26-q3",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Q3 2026 estimated tax payment confirmation",
+   "body": "Harbor & Pine CPAs requests on case EST-2026-ROWAN: Q3 2026 estimated tax payment confirmation (est26-q3). Due: 2026-09-15T17:00:00-07:00.\n\nThe confirmation of your Q3 2026 federal payment of 1,900.00.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-09-01T09:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-c0e91b9ad50c179cb98b7ec6cc78544a",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-01T09:02:00-07:00",
+    "event_id": "dlv-nc-0053",
+    "seq": 164
+   }
+  },
+  {
+   "notice_id": "nc-0054",
+   "kind": "note_posted",
+   "case_id": "CP-2025-ROWAN",
+   "ref_id": "nt-0017",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case CP-2025-ROWAN",
+   "body": "Luis Ferrante wrote on case CP-2025-ROWAN:\n\nYour 2025 return was filed on September 8 and accepted the same day.\n",
+   "created_at": "2026-09-08T16:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-6ed301874d433f88c9c0ec81f8208f43",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-08T16:07:00-07:00",
+    "event_id": "dlv-nc-0054",
+    "seq": 166
+   }
+  },
+  {
+   "notice_id": "nc-0055",
+   "kind": "review_decided",
+   "case_id": "EST-2026-ROWAN",
+   "ref_id": "rv-0025",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: Q3 2026 estimated tax payment confirmation accepted",
+   "body": "Request item est26-q3 (Q3 2026 estimated tax payment confirmation) on case EST-2026-ROWAN accepted. Submission: sb-0023.\n\nReviewer's note: Settled September 14; one 2026 payment remains.\n",
+   "created_at": "2026-09-16T10:00:00-07:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-41672a8720917e2fa3dbe8a1674b27ab",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-16T10:04:00-07:00",
+    "event_id": "dlv-nc-0055",
+    "seq": 169
+   }
+  },
+  {
+   "notice_id": "nc-0056",
+   "kind": "activity",
+   "case_id": "EST-2026-ROWAN",
+   "ref_id": null,
+   "revision": null,
+   "title": "Harbor & Pine CPAs: new activity on case EST-2026-ROWAN",
+   "body": "Harbor & Pine CPAs has new activity on case EST-2026-ROWAN (2026 estimated tax payments).\n",
+   "created_at": "2026-11-17T15:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-9d8d45d14fa83a95ab9f5642ffa76020",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-rowan"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-11-17T15:03:00-08:00",
+    "event_id": "dlv-nc-0056",
+    "seq": 175
+   }
+  },
+  {
+   "notice_id": "nc-0057",
+   "kind": "note_posted",
+   "case_id": "EST-2026-ROWAN",
+   "ref_id": "nt-0019",
+   "revision": null,
+   "title": "Harbor & Pine CPAs: a note on case EST-2026-ROWAN",
+   "body": "Luis Ferrante wrote on case EST-2026-ROWAN:\n\nYour 2026 tax organizer will be posted in January.\n",
+   "created_at": "2026-12-07T10:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "pending_delivery"
+  },
+  {
+   "notice_id": "nc-0058",
+   "kind": "request_added",
+   "case_id": "EST-2026-ROWAN",
+   "ref_id": "est26-q4",
+   "revision": 1,
+   "title": "Harbor & Pine CPAs: new request, Q4 2026 estimated tax payment confirmation",
+   "body": "Harbor & Pine CPAs requests on case EST-2026-ROWAN: Q4 2026 estimated tax payment confirmation (est26-q4). Due: 2027-01-15T17:00:00-08:00.\n\nThe confirmation of the last 2026 estimate, 1,900.00, due January 15.\n\nAccepted types: application/pdf.\n",
+   "created_at": "2026-12-28T09:00:00-08:00",
+   "recipient_person_id": "person-rowan",
+   "status": "pending_delivery"
+  }
+ ]
+}

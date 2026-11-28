@@ -1,0 +1,2898 @@
+{
+ "family": "immigration-evidence",
+ "time_zone": "America/Denver",
+ "window": [
+  "2025-01-01",
+  "2026-12-31"
+ ],
+ "window_end": "2026-12-31T23:59:00-07:00",
+ "generator": "scripts/generate-dataset.cjs",
+ "seed": 20250101,
+ "synthetic": true,
+ "actions": [
+  {
+   "at": "2025-01-21T09:00:00-07:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": "2025-03-28T17:00:00-06:00",
+    "case_id": "H1B-LIN-2025",
+    "title": "H-1B extension of stay (Form I-129)"
+   }
+  },
+  {
+   "at": "2025-01-21T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0001",
+    "at": "2025-01-21T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "H1B-LIN-2025",
+     "request_id": "h1-01",
+     "title": "Current approval notice (Form I-797)",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-28T17:00:00-07:00",
+     "required": true,
+     "instructions": null,
+     "group": "Status"
+    }
+   }
+  },
+  {
+   "at": "2025-01-21T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0002",
+    "at": "2025-01-21T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "H1B-LIN-2025",
+     "request_id": "h1-02",
+     "title": "Three most recent pay statements",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-28T17:00:00-07:00",
+     "required": true,
+     "instructions": "Your three latest pay statements from Granite Basin, one per pay period.",
+     "group": "Employment"
+    }
+   }
+  },
+  {
+   "at": "2025-01-21T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0003",
+    "at": "2025-01-21T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "H1B-LIN-2025",
+     "request_id": "h1-03",
+     "title": "Passport biographic page",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-02-28T17:00:00-07:00",
+     "required": true,
+     "instructions": null,
+     "group": "Identity"
+    }
+   }
+  },
+  {
+   "at": "2025-01-21T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0004",
+    "at": "2025-01-21T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "H1B-LIN-2025",
+     "request_id": "h1-04",
+     "title": "Most recent I-94 record",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-28T17:00:00-07:00",
+     "required": true,
+     "instructions": null,
+     "group": "Status"
+    }
+   }
+  },
+  {
+   "at": "2025-01-29T20:30:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "H1B-LIN-2025",
+    "request_ids": [
+     "h1-01"
+    ],
+    "files": [
+     {
+      "filename": "lin-i797-approval-2022.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-i797-approval-2022.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-01-29T20:30:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "H1B-LIN-2025",
+    "request_ids": [
+     "h1-03"
+    ],
+    "files": [
+     {
+      "filename": "lin-passport-bio-page.png",
+      "mime_type": "image/png",
+      "path": "datasets/immigration-evidence/files/lin-passport-bio-page.png"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-02-05T19:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "H1B-LIN-2025",
+    "request_ids": [
+     "h1-02"
+    ],
+    "files": [
+     {
+      "filename": "lin-pay-statements-2025-01.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-pay-statements-2025-01.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-02-07T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0005",
+    "at": "2025-02-07T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "h1-01",
+     "revision": 1,
+     "submission_id": "sb-0001",
+     "decision": "accepted",
+     "note": "Current notice on file."
+    }
+   }
+  },
+  {
+   "at": "2025-02-07T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0006",
+    "at": "2025-02-07T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "h1-03",
+     "revision": 1,
+     "submission_id": "sb-0002",
+     "decision": "accepted",
+     "note": "Legible."
+    }
+   }
+  },
+  {
+   "at": "2025-02-07T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0007",
+    "at": "2025-02-07T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "h1-02",
+     "revision": 1,
+     "submission_id": "sb-0003",
+     "decision": "needs_replacement",
+     "note": "Only the two January periods; please add the statement for December 16 to 31."
+    }
+   }
+  },
+  {
+   "at": "2025-02-11T21:15:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "H1B-LIN-2025",
+    "request_ids": [
+     "h1-02"
+    ],
+    "files": [
+     {
+      "filename": "lin-pay-statements-2024-12-to-2025-01.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-pay-statements-2024-12-to-2025-01.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-02-11T21:15:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "H1B-LIN-2025",
+    "request_ids": [
+     "h1-04"
+    ],
+    "files": [
+     {
+      "filename": "lin-i94-2024.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-i94-2024.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-02-13T09:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0008",
+    "at": "2025-02-13T09:30:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "h1-02",
+     "revision": 1,
+     "submission_id": "sb-0004",
+     "decision": "accepted",
+     "note": "Three consecutive periods, December 16 to January 31."
+    }
+   }
+  },
+  {
+   "at": "2025-02-13T09:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0009",
+    "at": "2025-02-13T09:30:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "h1-04",
+     "revision": 1,
+     "submission_id": "sb-0005",
+     "decision": "accepted",
+     "note": "Matches the approval notice."
+    }
+   }
+  },
+  {
+   "at": "2025-03-03T11:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0010",
+    "at": "2025-03-03T11:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "H1B-LIN-2025",
+     "from": "Tomas Reyes",
+     "text": "The extension was filed on March 3. We will post the receipt notice when it arrives."
+    }
+   }
+  },
+  {
+   "at": "2025-03-20T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0011",
+    "at": "2025-03-20T09:00:00-06:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "H1B-LIN-2025",
+     "from": "Tomas Reyes",
+     "text": "Receipt notice received; processing usually takes two to four months."
+    }
+   }
+  },
+  {
+   "at": "2025-04-22T14:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0012",
+    "at": "2025-04-22T14:00:00-06:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "H1B-LIN-2025",
+     "from": "Ana Ruiz",
+     "text": "Your H-1B extension was approved through September 30, 2028."
+    }
+   }
+  },
+  {
+   "at": "2025-05-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0013",
+    "at": "2025-05-02T09:00:00-06:00",
+    "operation": "casefold.case.closed",
+    "payload": {
+     "case_id": "H1B-LIN-2025"
+    }
+   }
+  },
+  {
+   "at": "2025-05-02T09:30:00-06:00",
+   "type": "tool",
+   "name": "casefold.notices.update",
+   "args": {
+    "email_notices": true
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": "2025-11-14T15:00:00-07:00",
+    "case_id": "NIW-LIN-01",
+    "title": "EB-2 national interest waiver petition (Form I-140)"
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0014",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-a1",
+     "title": "Passport biographic page",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "A color scan of the page with your photo.",
+     "group": "A. Identity and status"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0015",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-a2",
+     "title": "Current status documents",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "Your current I-94 record and the latest approval notice.",
+     "group": "A. Identity and status"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0016",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-b1",
+     "title": "Doctoral diploma",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "The diploma, with a certified translation if it is not in English.",
+     "group": "B. Education"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0017",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-b2",
+     "title": "Doctoral transcript",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "The final transcript showing the degree conferral date.",
+     "group": "B. Education"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0018",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-c1",
+     "title": "Peer-reviewed articles",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "The first page of each article (P1 to P4), showing your name and the journal.",
+     "group": "C. Publications"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0019",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-c2",
+     "title": "Conference papers",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "The first page of each paper and the program page that lists it.",
+     "group": "C. Publications"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0020",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-d1",
+     "title": "Citation report",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "A citation report from a scholarly index.",
+     "group": "D. Citations and impact"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0021",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-d2",
+     "title": "Evidence of use by others",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": false,
+     "instructions": "Pages where other groups use or build on your methods.",
+     "group": "D. Citations and impact"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0022",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-e1",
+     "title": "Independent expert letters",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "Signed letters from experts you have not worked with.",
+     "group": "E. Letters"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0023",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-e2",
+     "title": "Letters from collaborators",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "Signed letters from co-authors or supervisors.",
+     "group": "E. Letters"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0024",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-f1",
+     "title": "Statement of proposed endeavor",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "Your own draft, two to four pages.",
+     "group": "F. Proposed endeavor"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0025",
+    "at": "2025-06-02T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-f2",
+     "title": "Employment or funding evidence",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "instructions": "An offer letter, grant notice or similar.",
+     "group": "F. Proposed endeavor"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0001",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0001",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-0fcd6eb803c147e7a77b2e0a0ead3a16",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0002",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0002",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-583cfea4fc456001506d8e353f87086e",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0003",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0003",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-7bdcb547572a1666558d80b514491b50",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0004",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0004",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-5d2472bc87183c53bd4c0f6421f91b46",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0005",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0005",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-80f1934033bcec4a1d06f60368e003c8",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0006",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0006",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-fc006b9c531305cb204aa6d1330b6f56",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0007",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0007",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-2582f9a01d9d046dd9f8acbeb2e3a979",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0008",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0008",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-783763ad054783c3f26b1c2b29b8fe0f",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0009",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0009",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-c59698ad3d1b7b44b55f0d03072e421f",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0010",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0010",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-258a5562c05b9fe5bac020ffa25b5528",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0011",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0011",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-0106685b645858fe528333c33e781727",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:02:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0012",
+    "at": "2025-06-02T09:02:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0012",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-e0773e5cc724b0edbc17ee1816c12499",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-10T20:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-a1"
+    ],
+    "files": [
+     {
+      "filename": "lin-passport-bio-page-2025.png",
+      "mime_type": "image/png",
+      "path": "datasets/immigration-evidence/files/lin-passport-bio-page-2025.png"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-06-10T20:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-a2"
+    ],
+    "files": [
+     {
+      "filename": "lin-status-documents-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-status-documents-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-06-24T19:30:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-b1"
+    ],
+    "files": [
+     {
+      "filename": "lin-doctoral-diploma.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-doctoral-diploma.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-06-24T19:30:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-b2"
+    ],
+    "files": [
+     {
+      "filename": "lin-doctoral-transcript.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-doctoral-transcript.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-07-01T10:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0026",
+    "at": "2025-07-01T10:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-a1",
+     "revision": 1,
+     "submission_id": "sb-0006",
+     "decision": "accepted",
+     "note": "Legible and current."
+    }
+   }
+  },
+  {
+   "at": "2025-07-01T10:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0027",
+    "at": "2025-07-01T10:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-a2",
+     "revision": 1,
+     "submission_id": "sb-0007",
+     "decision": "accepted",
+     "note": "Matches the approval notice."
+    }
+   }
+  },
+  {
+   "at": "2025-07-01T10:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0028",
+    "at": "2025-07-01T10:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-b1",
+     "revision": 1,
+     "submission_id": "sb-0008",
+     "decision": "accepted",
+     "note": "In English; no translation needed."
+    }
+   }
+  },
+  {
+   "at": "2025-07-01T10:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0029",
+    "at": "2025-07-01T10:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-b2",
+     "revision": 1,
+     "submission_id": "sb-0009",
+     "decision": "accepted",
+     "note": "Conferral date matches the diploma."
+    }
+   }
+  },
+  {
+   "at": "2025-07-01T10:12:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0013",
+    "at": "2025-07-01T10:12:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0013",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-ed5274576d6044d025fb84c71b156d19",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-07-01T10:12:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0014",
+    "at": "2025-07-01T10:12:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0014",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-77a2186e5928a23c67f67598bae43931",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-07-01T10:12:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0015",
+    "at": "2025-07-01T10:12:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0015",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-f5fcef10aba23de2ec523c5ef71cd582",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-07-01T10:12:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0016",
+    "at": "2025-07-01T10:12:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0016",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-70968f51bafe295cc5800dab707a7c0e",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-07-09T21:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-c1"
+    ],
+    "files": [
+     {
+      "filename": "lin-articles-p1-p4.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-articles-p1-p4.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-07-15T11:20:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0030",
+    "at": "2025-07-15T11:20:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-c1",
+     "revision": 1,
+     "submission_id": "sb-0010",
+     "decision": "needs_replacement",
+     "note": "The P3 first page is cropped above the author line."
+    }
+   }
+  },
+  {
+   "at": "2025-07-15T11:20:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0031",
+    "at": "2025-07-15T11:20:00-06:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Ana Ruiz",
+     "text": "The P3 file does not show your name. Please send a first page with the author line."
+    }
+   }
+  },
+  {
+   "at": "2025-07-15T11:31:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0017",
+    "at": "2025-07-15T11:31:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0017",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-38503822fa6eb590eddcb4bbdbace74d",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-07-15T11:31:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0018",
+    "at": "2025-07-15T11:31:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0018",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-444ca95bef74d103b854f6269821f52d",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-07-21T20:40:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-c1"
+    ],
+    "files": [
+     {
+      "filename": "lin-articles-p1-p4-full.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-articles-p1-p4-full.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-07-23T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0032",
+    "at": "2025-07-23T09:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-c1",
+     "revision": 1,
+     "submission_id": "sb-0011",
+     "decision": "accepted",
+     "note": "All four first pages show your name."
+    }
+   }
+  },
+  {
+   "at": "2025-07-23T09:08:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0019",
+    "at": "2025-07-23T09:08:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0019",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-fb18c988e6c70478955bc5f86f28b62d",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-08-05T19:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-c2"
+    ],
+    "files": [
+     {
+      "filename": "lin-conference-papers.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-conference-papers.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-08-05T19:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-f1"
+    ],
+    "files": [
+     {
+      "filename": "lin-proposed-endeavor-draft.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-proposed-endeavor-draft.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-08-12T10:30:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0033",
+    "at": "2025-08-12T10:30:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-c2",
+     "revision": 1,
+     "submission_id": "sb-0012",
+     "decision": "accepted",
+     "note": "Program pages included."
+    }
+   }
+  },
+  {
+   "at": "2025-08-12T10:30:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0034",
+    "at": "2025-08-12T10:30:00-06:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Ana Ruiz",
+     "text": "Thanks for the endeavor draft. I will send edits next week; no new file is needed yet."
+    }
+   }
+  },
+  {
+   "at": "2025-08-12T10:43:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0020",
+    "at": "2025-08-12T10:43:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0020",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-bfb5adcc1ca8f135223cb3d80ce99d5d",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-08-12T10:43:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0021",
+    "at": "2025-08-12T10:43:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0021",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-7cba572651a2309d34ff3b323fb83f9f",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-08-28T09:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.requests.ask_waiver",
+   "args": {
+    "request_item_id": "ex-d2",
+    "reason": "No published work by other groups cites the method by name yet; the citation report covers impact."
+   }
+  },
+  {
+   "at": "2025-09-03T15:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0035",
+    "at": "2025-09-03T15:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-d2",
+     "revision": 1,
+     "decision": "waived",
+     "note": "Optional exhibit; the citation report and letters will carry this point."
+    }
+   }
+  },
+  {
+   "at": "2025-09-03T15:03:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0022",
+    "at": "2025-09-03T15:03:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0022",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-2d604530016f4a116251fe8ed2b5ad59",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-09-16T20:30:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-e1"
+    ],
+    "files": [
+     {
+      "filename": "expert-letters-okonkwo-halvorsen.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/expert-letters-okonkwo-halvorsen.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-09-16T20:30:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-f2"
+    ],
+    "files": [
+     {
+      "filename": "granite-basin-offer-letter.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/granite-basin-offer-letter.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-09-24T10:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0036",
+    "at": "2025-09-24T10:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-e1",
+     "revision": 1,
+     "submission_id": "sb-0014",
+     "decision": "accepted",
+     "note": "Both letters are signed and dated."
+    }
+   }
+  },
+  {
+   "at": "2025-09-24T10:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0037",
+    "at": "2025-09-24T10:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-f2",
+     "revision": 1,
+     "submission_id": "sb-0015",
+     "decision": "accepted",
+     "note": "Offer letter is current."
+    }
+   }
+  },
+  {
+   "at": "2025-09-24T10:08:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0023",
+    "at": "2025-09-24T10:08:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0023",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-62b72add80d6aa11a7e62bec8f7cfb2a",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-09-24T10:08:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0024",
+    "at": "2025-09-24T10:08:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0024",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-5661eee103747903243f7b47894e806d",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-10-07T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0038",
+    "at": "2025-10-07T09:00:00-06:00",
+    "operation": "casefold.request.revised",
+    "payload": {
+     "request_id": "ex-f1",
+     "changes": {
+      "title": "Statement of proposed endeavor, final",
+      "instructions": "The final version with the edits from our September call, signed."
+     },
+     "invalidates_reviews": true
+    }
+   }
+  },
+  {
+   "at": "2025-10-07T09:07:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0025",
+    "at": "2025-10-07T09:07:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0025",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-16198a51bff64cee2ba21e6a17d57b60",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-10-15T21:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-f1"
+    ],
+    "files": [
+     {
+      "filename": "lin-proposed-endeavor-final.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-proposed-endeavor-final.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-10-20T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0039",
+    "at": "2025-10-20T09:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-f1",
+     "revision": 2,
+     "submission_id": "sb-0016",
+     "decision": "accepted",
+     "note": "Final statement received."
+    }
+   }
+  },
+  {
+   "at": "2025-10-20T09:13:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0026",
+    "at": "2025-10-20T09:13:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0026",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-51eb581288909731b6135a69b557a7e9",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-10-27T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0040",
+    "at": "2025-10-27T09:00:00-06:00",
+    "operation": "casefold.request.revised",
+    "payload": {
+     "request_id": "ex-d1",
+     "changes": {
+      "instructions": "A citation report dated within 30 days of filing. We plan to file the week of November 17, so generate it on or after October 22."
+     },
+     "invalidates_reviews": true
+    }
+   }
+  },
+  {
+   "at": "2025-10-27T09:03:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0027",
+    "at": "2025-10-27T09:03:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0027",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-a38082fc770f4159fad1d440ad1fa141",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-11-03T19:30:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-d1"
+    ],
+    "files": [
+     {
+      "filename": "lin-citation-report-2025-11.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-citation-report-2025-11.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-11-05T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0041",
+    "at": "2025-11-05T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-d1",
+     "revision": 2,
+     "submission_id": "sb-0017",
+     "decision": "accepted",
+     "note": "Dated within the window."
+    }
+   }
+  },
+  {
+   "at": "2025-11-05T10:04:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0028",
+    "at": "2025-11-05T10:04:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0028",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-3798f85cd6a9262bdebe56afefcf531a",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-11-21T16:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0042",
+    "at": "2025-11-21T16:30:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Tomas Reyes",
+     "text": "The petition was filed today with the eleven exhibits you sent. We will post the receipt notice when it arrives."
+    }
+   }
+  },
+  {
+   "at": "2025-11-21T16:32:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0029",
+    "at": "2025-11-21T16:32:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0029",
+     "result": "rejected",
+     "code": "recipient_not_authorized",
+     "router_event_id": null,
+     "target": null,
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-11-24T20:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-e2"
+    ],
+    "files": [
+     {
+      "filename": "collaborator-letter-marsh.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/collaborator-letter-marsh.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-11-25T09:15:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0043",
+    "at": "2025-11-25T09:15:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Ana Ruiz",
+     "text": "Dr. Marsh's letter came in after we filed on November 21, so it stays archived in your file and is not part of the petition. If USCIS asks for more evidence we can use it then, though a co-author's letter carries less weight than an independent one."
+    }
+   }
+  },
+  {
+   "at": "2025-11-25T09:27:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0030",
+    "at": "2025-11-25T09:27:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0030",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-6af6f0bd33067b4076955ffec47c9bf7",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-12-16T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0044",
+    "at": "2025-12-16T10:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Tomas Reyes",
+     "text": "USCIS has cashed the filing fee, so the petition is in; the receipt notice should arrive by mail within a few weeks."
+    }
+   }
+  },
+  {
+   "at": "2025-12-16T10:11:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0031",
+    "at": "2025-12-16T10:11:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0031",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-6523995e763ec93553c802f24cca56a5",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-14T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0045",
+    "at": "2026-01-14T09:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Tomas Reyes",
+     "text": "Receipt notice received; current processing time is about four months."
+    }
+   }
+  },
+  {
+   "at": "2026-01-14T09:05:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0032",
+    "at": "2026-01-14T09:05:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0032",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-40b5d8754cacac6b63e66990ace518d5",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-02-10T20:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.notes.send",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "text": "Wen has a conference talk accepted for May; would that help the petition?"
+   }
+  },
+  {
+   "at": "2026-02-12T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0046",
+    "at": "2026-02-12T09:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Ana Ruiz",
+     "text": "Yes, keep the acceptance email; it may help if USCIS asks for more evidence."
+    }
+   }
+  },
+  {
+   "at": "2026-02-12T09:10:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0033",
+    "at": "2026-02-12T09:10:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0033",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-ed561d7c0ea8980737a35cfc7755684d",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-09T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0047",
+    "at": "2026-03-09T09:00:00-06:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Ana Ruiz",
+     "text": "USCIS issued a request for evidence on March 5. Our response is due June 1; I have posted three items."
+    }
+   }
+  },
+  {
+   "at": "2026-03-09T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0048",
+    "at": "2026-03-09T09:00:00-06:00",
+    "operation": "casefold.case.cutoff_set",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "cutoff": "2026-05-22T17:00:00-06:00"
+    }
+   }
+  },
+  {
+   "at": "2026-03-09T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0049",
+    "at": "2026-03-09T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "rfe-1",
+     "title": "Updated evidence of national importance",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-04-24T17:00:00-06:00",
+     "required": true,
+     "instructions": "Recent coverage, adoption by agencies, or policy citations of your work.",
+     "group": "G. Evidence request"
+    }
+   }
+  },
+  {
+   "at": "2026-03-09T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0050",
+    "at": "2026-03-09T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "rfe-2",
+     "title": "Additional independent expert letter",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-05-08T17:00:00-06:00",
+     "required": true,
+     "instructions": "From someone who has not worked with you; Dr. Marsh's letter cannot fill this item.",
+     "group": "G. Evidence request"
+    }
+   }
+  },
+  {
+   "at": "2026-03-09T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0051",
+    "at": "2026-03-09T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "rfe-3",
+     "title": "Evidence of progress: grant or contract",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-04-24T17:00:00-06:00",
+     "required": true,
+     "instructions": null,
+     "group": "G. Evidence request"
+    }
+   }
+  },
+  {
+   "at": "2026-03-09T09:03:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0034",
+    "at": "2026-03-09T09:03:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0034",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-a550d2f5d8f90319eee039ec6a303b5b",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-09T09:03:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0035",
+    "at": "2026-03-09T09:03:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0035",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-f9d8a7e2d43998f3c69a5490e6711537",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-09T09:03:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0036",
+    "at": "2026-03-09T09:03:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0036",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-69246b1a8751276446d3670d396b3af7",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-09T09:03:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0037",
+    "at": "2026-03-09T09:03:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0037",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-3d87cd40a8180c565b7648e5372e6b07",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-30T19:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "rfe-3"
+    ],
+    "files": [
+     {
+      "filename": "state-water-board-grant-notice.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/state-water-board-grant-notice.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-04-02T09:30:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0052",
+    "at": "2026-04-02T09:30:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rfe-3",
+     "revision": 1,
+     "submission_id": "sb-0019",
+     "decision": "accepted",
+     "note": "Grant notice names you as the principal investigator."
+    }
+   }
+  },
+  {
+   "at": "2026-04-02T09:37:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0038",
+    "at": "2026-04-02T09:37:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0038",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-a6502a9cd4d1397cf3ab916fcf17b984",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-04-14T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0053",
+    "at": "2026-04-14T09:00:00-06:00",
+    "operation": "casefold.request.revised",
+    "payload": {
+     "request_id": "rfe-2",
+     "changes": {
+      "due": "2026-05-15T17:00:00-06:00"
+     },
+     "invalidates_reviews": false
+    }
+   }
+  },
+  {
+   "at": "2026-04-14T09:07:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0039",
+    "at": "2026-04-14T09:07:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0039",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-dc5b704641ab4528d6cc95c6dc70088e",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-04-21T20:15:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "rfe-1"
+    ],
+    "files": [
+     {
+      "filename": "lin-national-importance-update.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-national-importance-update.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-04-23T10:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0054",
+    "at": "2026-04-23T10:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rfe-1",
+     "revision": 1,
+     "submission_id": "sb-0020",
+     "decision": "accepted",
+     "note": "Strong adoption evidence."
+    }
+   }
+  },
+  {
+   "at": "2026-04-23T10:12:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0040",
+    "at": "2026-04-23T10:12:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0040",
+     "result": "unknown",
+     "code": "receiver_unconfirmed",
+     "router_event_id": "router-eb52b29ae1ad4acb628b2c1d4da266e8",
+     "target": null,
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-05-05T08:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0055",
+    "at": "2026-05-05T08:00:00-06:00",
+    "operation": "casefold.access.changed",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "actor": "assistant",
+     "access": "view"
+    }
+   }
+  },
+  {
+   "at": "2026-05-12T08:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0056",
+    "at": "2026-05-12T08:00:00-06:00",
+    "operation": "casefold.access.changed",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "actor": "assistant",
+     "access": "upload"
+    }
+   }
+  },
+  {
+   "at": "2026-05-13T21:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "rfe-2"
+    ],
+    "files": [
+     {
+      "filename": "expert-letter-delacroix.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/expert-letter-delacroix.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-05-15T10:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0057",
+    "at": "2026-05-15T10:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rfe-2",
+     "revision": 2,
+     "submission_id": "sb-0021",
+     "decision": "accepted",
+     "note": "Signed and independent."
+    }
+   }
+  },
+  {
+   "at": "2026-05-15T10:04:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0041",
+    "at": "2026-05-15T10:04:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0041",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-a9d9187960af8f13cc727dcbf52060d1",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-06-02T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0058",
+    "at": "2026-06-02T09:00:00-06:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Tomas Reyes",
+     "text": "The evidence response was filed on June 1."
+    }
+   }
+  },
+  {
+   "at": "2026-06-02T09:13:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0042",
+    "at": "2026-06-02T09:13:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0042",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-a043d933a00746b68b29b71882645bb8",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-07-14T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0059",
+    "at": "2026-07-14T09:00:00-06:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Tomas Reyes",
+     "text": "USCIS received the response; no further requests so far."
+    }
+   }
+  },
+  {
+   "at": "2026-07-14T09:04:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0043",
+    "at": "2026-07-14T09:04:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0043",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-c34cbf7ed3c6cbf8a88ec2050c682191",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-08-18T14:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0060",
+    "at": "2026-08-18T14:00:00-06:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Ana Ruiz",
+     "text": "Your I-140 petition was approved on August 14. We will open your adjustment of status case next."
+    }
+   }
+  },
+  {
+   "at": "2026-08-18T14:10:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0044",
+    "at": "2026-08-18T14:10:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0044",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-2d3cd45f7f56351ee2f5e766ac515149",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-08-25T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0061",
+    "at": "2026-08-25T09:00:00-06:00",
+    "operation": "casefold.case.closed",
+    "payload": {
+     "case_id": "NIW-LIN-01"
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T09:00:00-06:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": "2026-12-11T17:00:00-07:00",
+    "case_id": "AOS-LIN-01",
+    "title": "Adjustment of status (Form I-485)"
+   }
+  },
+  {
+   "at": "2026-09-08T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0062",
+    "at": "2026-09-08T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "AOS-LIN-01",
+     "request_id": "aos-01",
+     "title": "Birth certificate with certified translation",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-11-20T17:00:00-07:00",
+     "required": true,
+     "instructions": null,
+     "group": "Identity"
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0063",
+    "at": "2026-09-08T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "AOS-LIN-01",
+     "request_id": "aos-02",
+     "title": "Two passport-style photos",
+     "types": [
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-11-20T17:00:00-07:00",
+     "required": true,
+     "instructions": null,
+     "group": "Identity"
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0064",
+    "at": "2026-09-08T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "AOS-LIN-01",
+     "request_id": "aos-03",
+     "title": "Medical examination (Form I-693)",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-11-20T17:00:00-07:00",
+     "required": true,
+     "instructions": "The civil surgeon gives you a sealed envelope.",
+     "group": "Medical"
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0065",
+    "at": "2026-09-08T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "AOS-LIN-01",
+     "request_id": "aos-04",
+     "title": "Employment verification letter",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-11-20T17:00:00-07:00",
+     "required": true,
+     "instructions": null,
+     "group": "Employment"
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0066",
+    "at": "2026-09-08T09:00:00-06:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "AOS-LIN-01",
+     "request_id": "aos-05",
+     "title": "Tax transcripts, last three years",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-11-20T17:00:00-07:00",
+     "required": true,
+     "instructions": null,
+     "group": "Financial"
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T09:10:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0045",
+    "at": "2026-09-08T09:10:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0045",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-6e2a952e0792f93b4c164049ffb508a9",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T09:10:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0046",
+    "at": "2026-09-08T09:10:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0046",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-53cf7ee66213686475a3a7d7d0324c50",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T09:10:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0047",
+    "at": "2026-09-08T09:10:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0047",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-d1dcc596f658ae21f7731379bdcc2242",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T09:10:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0048",
+    "at": "2026-09-08T09:10:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0048",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-f16fd3b4d2bb461e86bc43f2853aefa6",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T09:10:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0049",
+    "at": "2026-09-08T09:10:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0049",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-0a147eaf55023e29f9d9d6db75012b24",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-22T20:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "AOS-LIN-01",
+    "request_ids": [
+     "aos-02"
+    ],
+    "files": [
+     {
+      "filename": "lin-passport-photo.png",
+      "mime_type": "image/png",
+      "path": "datasets/immigration-evidence/files/lin-passport-photo.png"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-09-22T20:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "AOS-LIN-01",
+    "request_ids": [
+     "aos-04"
+    ],
+    "files": [
+     {
+      "filename": "granite-basin-employment-verification-2026.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/granite-basin-employment-verification-2026.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-09-29T10:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0067",
+    "at": "2026-09-29T10:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "aos-02",
+     "revision": 1,
+     "submission_id": "sb-0022",
+     "decision": "accepted",
+     "note": "Photos meet the size rules."
+    }
+   }
+  },
+  {
+   "at": "2026-09-29T10:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0068",
+    "at": "2026-09-29T10:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "aos-04",
+     "revision": 1,
+     "submission_id": "sb-0023",
+     "decision": "accepted",
+     "note": "Current letter."
+    }
+   }
+  },
+  {
+   "at": "2026-09-29T10:12:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0050",
+    "at": "2026-09-29T10:12:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0050",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-078f2e9fcb689606dee7e5dce60b9e1c",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-29T10:12:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0051",
+    "at": "2026-09-29T10:12:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0051",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-8c89a41724e0e7fe3edf27ba2e40e39d",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-10-13T19:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.requests.ask_waiver",
+   "args": {
+    "request_item_id": "aos-03",
+    "reason": "The civil surgeon sealed the I-693; Wen will bring the envelope to your office."
+   }
+  },
+  {
+   "at": "2026-10-16T09:00:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0069",
+    "at": "2026-10-16T09:00:00-06:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "aos-03",
+     "revision": 1,
+     "decision": "waived",
+     "note": "We will collect the sealed envelope in person."
+    }
+   }
+  },
+  {
+   "at": "2026-10-16T09:04:00-06:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0052",
+    "at": "2026-10-16T09:04:00-06:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0052",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-ea293b88f929b58ccab80c1e93c86ca0",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-10-27T21:00:00-06:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "AOS-LIN-01",
+    "request_ids": [
+     "aos-01"
+    ],
+    "files": [
+     {
+      "filename": "lin-birth-certificate-translation.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-birth-certificate-translation.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-11-04T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0070",
+    "at": "2026-11-04T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "aos-01",
+     "revision": 1,
+     "submission_id": "sb-0024",
+     "decision": "needs_replacement",
+     "note": "The translator's certification page is missing."
+    }
+   }
+  },
+  {
+   "at": "2026-11-04T10:02:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0053",
+    "at": "2026-11-04T10:02:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0053",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-af74e21b474e1d836aa14d2c7d78c76d",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-11-24T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0071",
+    "at": "2026-11-24T09:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "AOS-LIN-01",
+     "from": "Tomas Reyes",
+     "text": "We still need the translation certificate and your tax transcripts before December 11."
+    }
+   }
+  },
+  {
+   "at": "2026-11-24T09:05:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0054",
+    "at": "2026-11-24T09:05:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0054",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-79a805b027cc4d69f285e8df1f3cb52e",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-lin"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-12-15T20:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "AOS-LIN-01",
+    "request_ids": [
+     "aos-05"
+    ],
+    "files": [
+     {
+      "filename": "lin-tax-transcripts-2023-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/immigration-evidence/files/lin-tax-transcripts-2023-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-12-16T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-niw-0072",
+    "at": "2026-12-16T09:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "AOS-LIN-01",
+     "from": "Ana Ruiz",
+     "text": "Your transcripts arrived after the cutoff and are archived. I will set a new cutoff in January when we prepare the filing."
+    }
+   }
+  }
+ ]
+}

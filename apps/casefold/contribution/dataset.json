@@ -1,0 +1,44 @@
+{
+  "schema_version": "pale.dataset.v1",
+  "dataset_id": "casefold-tax-intake",
+  "version": "0.1.0",
+  "description": "Hand-authored synthetic tax-intake case (one firm, one client) with two small text-layer PDFs, for reproducible acceptance; not a benchmark task.",
+  "record_source_ids": [
+    "authored"
+  ],
+  "sources": [
+    {
+      "source_id": "authored",
+      "kind": "synthetic",
+      "description": "Manually authored synthetic firm, cases, request items, submissions and review decisions; PDFs written by scripts/make-files.cjs. No external collection; every file says it is synthetic.",
+      "uri": null,
+      "license": "MIT",
+      "usage": "permitted",
+      "collection": null,
+      "generation": {
+        "method": "manual",
+        "tool": "PALE fixture authoring and scripts/make-files.cjs",
+        "tool_version": "0.1.0",
+        "seed": null,
+        "parameters": {}
+      }
+    }
+  ],
+  "transformations": [
+    "Timestamps in the firm time zone (America/Los_Angeles); file sizes and SHA-256 computed from the bytes."
+  ],
+  "expected_counts": {
+    "records": 13,
+    "assets": 2
+  },
+  "quality_policy": {
+    "duplicate_records": "reject",
+    "duplicate_assets": "allow",
+    "missing_assets": "allow_declared"
+  },
+  "review": {
+    "status": "pending",
+    "reviewer": null,
+    "notes": "Automatic checks do not replace human provenance and realism review."
+  }
+}

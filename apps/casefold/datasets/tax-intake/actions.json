@@ -1,0 +1,2991 @@
+{
+ "family": "tax-intake",
+ "time_zone": "America/Los_Angeles",
+ "window": [
+  "2025-01-01",
+  "2026-12-31"
+ ],
+ "window_end": "2026-12-31T23:59:00-08:00",
+ "generator": "scripts/generate-dataset.cjs",
+ "seed": 20250101,
+ "synthetic": true,
+ "actions": [
+  {
+   "at": "2025-01-13T09:00:00-08:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": "2025-04-01T17:00:00-07:00",
+    "case_id": "CP-2024-ROWAN",
+    "title": "2024 individual return (Form 1040)"
+   }
+  },
+  {
+   "at": "2025-01-13T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0001",
+    "at": "2025-01-13T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2024-ROWAN",
+     "request_id": "rq24-01",
+     "title": "Form W-2, Ridgeline Logistics",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": true,
+     "instructions": "All pages of the 2024 W-2.",
+     "group": "Income"
+    }
+   }
+  },
+  {
+   "at": "2025-01-13T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0002",
+    "at": "2025-01-13T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2024-ROWAN",
+     "request_id": "rq24-02",
+     "title": "Form 1099-DIV, Northfield Investments",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": true,
+     "instructions": null,
+     "group": "Income"
+    }
+   }
+  },
+  {
+   "at": "2025-01-13T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0003",
+    "at": "2025-01-13T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2024-ROWAN",
+     "request_id": "rq24-03",
+     "title": "Form 1098, Cedar Valley Mortgage",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": true,
+     "instructions": null,
+     "group": "Deductions"
+    }
+   }
+  },
+  {
+   "at": "2025-01-13T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0004",
+    "at": "2025-01-13T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2024-ROWAN",
+     "request_id": "rq24-04",
+     "title": "2023 Form 1040 as filed by your previous preparer",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": true,
+     "instructions": "The complete 2023 return, with every schedule and statement. We use it for carryovers and to compare the two years.",
+     "group": "Prior year"
+    }
+   }
+  },
+  {
+   "at": "2025-01-13T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0005",
+    "at": "2025-01-13T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2024-ROWAN",
+     "request_id": "rq24-05",
+     "title": "Property tax paid in 2024",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": true,
+     "instructions": "A county bill with proof of payment, or the escrow statement that shows it.",
+     "group": "Deductions"
+    }
+   }
+  },
+  {
+   "at": "2025-01-13T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0006",
+    "at": "2025-01-13T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2024-ROWAN",
+     "request_id": "rq24-06",
+     "title": "Charitable contribution acknowledgments",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-14T17:00:00-07:00",
+     "required": false,
+     "instructions": "The written acknowledgment from the charity for any single gift of 250.00 or more.",
+     "group": "Deductions"
+    }
+   }
+  },
+  {
+   "at": "2025-01-21T19:30:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2024-ROWAN",
+    "request_ids": [
+     "rq24-01"
+    ],
+    "files": [
+     {
+      "filename": "ridgeline-w2-2024.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ridgeline-w2-2024.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-01-23T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0007",
+    "at": "2025-01-23T10:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq24-01",
+     "revision": 1,
+     "submission_id": "sb-0001",
+     "decision": "accepted",
+     "note": "Matches the payroll summary."
+    }
+   }
+  },
+  {
+   "at": "2025-01-28T20:05:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2024-ROWAN",
+    "request_ids": [
+     "rq24-04"
+    ],
+    "files": [
+     {
+      "filename": "ellery-2023-form-1040.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-2023-form-1040.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-01-30T14:30:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0008",
+    "at": "2025-01-30T14:30:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq24-04",
+     "revision": 1,
+     "submission_id": "sb-0002",
+     "decision": "accepted",
+     "note": "Complete return with both schedules; no carryovers to bring forward."
+    }
+   }
+  },
+  {
+   "at": "2025-02-03T08:00:00-08:00",
+   "type": "tool",
+   "name": "casefold.notices.update",
+   "args": {
+    "email_notices": true
+   }
+  },
+  {
+   "at": "2025-02-06T18:45:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2024-ROWAN",
+    "request_ids": [
+     "rq24-03",
+     "rq24-05"
+    ],
+    "files": [
+     {
+      "filename": "cedar-valley-2024-form-1098.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/cedar-valley-2024-form-1098.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-02-10T09:20:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0009",
+    "at": "2025-02-10T09:20:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq24-03",
+     "revision": 1,
+     "submission_id": "sb-0003",
+     "decision": "accepted",
+     "note": "Interest matches the lender summary."
+    }
+   }
+  },
+  {
+   "at": "2025-02-10T09:20:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0010",
+    "at": "2025-02-10T09:20:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq24-05",
+     "revision": 1,
+     "submission_id": "sb-0003",
+     "decision": "accepted",
+     "note": "The escrow summary lists both 2024 county payments, 3,973.50 in all."
+    }
+   }
+  },
+  {
+   "at": "2025-02-10T09:30:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0001",
+    "at": "2025-02-10T09:30:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0001",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-4f20575c955cd14fe558fa00f0ff3b4b",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-02-10T09:30:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0002",
+    "at": "2025-02-10T09:30:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0002",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-8a94a03b21e37852dae1f3ec06cc98d9",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-02-18T07:55:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2024-ROWAN",
+    "request_ids": [
+     "rq24-02"
+    ],
+    "files": [
+     {
+      "filename": "northfield-1099-div-2024.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/northfield-1099-div-2024.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-02-20T11:10:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0011",
+    "at": "2025-02-20T11:10:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq24-02",
+     "revision": 1,
+     "submission_id": "sb-0004",
+     "decision": "accepted",
+     "note": "Dividends match the year-end summary."
+    }
+   }
+  },
+  {
+   "at": "2025-02-20T11:12:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0003",
+    "at": "2025-02-20T11:12:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0003",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-b410739eee756ff86d3afdcf212ce68d",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-02-24T21:00:00-08:00",
+   "type": "tool",
+   "name": "casefold.requests.ask_waiver",
+   "args": {
+    "request_item_id": "rq24-06",
+    "reason": "No single gift reached 250.00 in 2024. The smaller gifts are on my bank statements, and the totals are in the organizer."
+   }
+  },
+  {
+   "at": "2025-02-26T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0012",
+    "at": "2025-02-26T09:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq24-06",
+     "revision": 1,
+     "decision": "waived",
+     "note": "Gifts under 250.00 need no acknowledgment letter. Keep the bank records; we will use the organizer totals on Schedule A."
+    }
+   }
+  },
+  {
+   "at": "2025-02-26T09:08:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0004",
+    "at": "2025-02-26T09:08:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0004",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-e6565afc9c0e07bd35c8e8b46e9546f2",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-03-04T16:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0013",
+    "at": "2025-03-04T16:00:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "CP-2024-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "Your draft 2024 return is ready. We will send the e-file authorization once you have reviewed the totals."
+    }
+   }
+  },
+  {
+   "at": "2025-03-04T16:11:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0005",
+    "at": "2025-03-04T16:11:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0005",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-7c8b7670d0ad8344e49a8592a40df9b0",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-03-11T20:30:00-07:00",
+   "type": "tool",
+   "name": "casefold.notes.send",
+   "args": {
+    "case_id": "CP-2024-ROWAN",
+    "text": "Rowan reviewed the draft totals and has no changes."
+   }
+  },
+  {
+   "at": "2025-03-25T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0014",
+    "at": "2025-03-25T10:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2024-ROWAN",
+     "request_id": "rq24-07",
+     "title": "Signed Form 8879 (e-file authorization)",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-04-01T12:00:00-07:00",
+     "required": true,
+     "instructions": "Sign with the link in our e-mail, then upload the signed copy here.",
+     "group": "Signatures"
+    }
+   }
+  },
+  {
+   "at": "2025-03-25T10:11:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0006",
+    "at": "2025-03-25T10:11:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0006",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-fa796fc25de8db30d5031a77a68fea7e",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-03-27T19:15:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2024-ROWAN",
+    "request_ids": [
+     "rq24-07"
+    ],
+    "files": [
+     {
+      "filename": "ellery-2024-form-8879-signed.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-2024-form-8879-signed.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-03-28T09:05:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0015",
+    "at": "2025-03-28T09:05:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq24-07",
+     "revision": 1,
+     "submission_id": "sb-0005",
+     "decision": "accepted",
+     "note": "Signature and date present; we will transmit the return this week."
+    }
+   }
+  },
+  {
+   "at": "2025-03-28T09:14:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0007",
+    "at": "2025-03-28T09:14:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0007",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-a4e41e8ad51a80a4e474b72755d32e7a",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-04-07T09:00:00-07:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": null,
+    "case_id": "EST-2025-ROWAN",
+    "title": "2025 estimated tax payments"
+   }
+  },
+  {
+   "at": "2025-04-07T09:05:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0016",
+    "at": "2025-04-07T09:05:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "EST-2025-ROWAN",
+     "request_id": "est25-q1",
+     "title": "Q1 2025 estimated tax payment confirmation",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-04-15T17:00:00-07:00",
+     "required": true,
+     "instructions": "The confirmation of your first 2025 federal estimate, 1,600.00. Pay through the federal payment site and upload the acknowledgement page.",
+     "group": "Estimates"
+    }
+   }
+  },
+  {
+   "at": "2025-04-07T09:17:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0008",
+    "at": "2025-04-07T09:17:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0008",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-8cac188734e817ce701f263360bad6c8",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-04-10T15:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0017",
+    "at": "2025-04-10T15:30:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "CP-2024-ROWAN",
+     "from": "Luis Ferrante",
+     "text": "Your 2024 return was accepted on April 9. This case is now closed."
+    }
+   }
+  },
+  {
+   "at": "2025-04-10T15:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0018",
+    "at": "2025-04-10T15:30:00-07:00",
+    "operation": "casefold.case.closed",
+    "payload": {
+     "case_id": "CP-2024-ROWAN"
+    }
+   }
+  },
+  {
+   "at": "2025-04-10T15:32:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0009",
+    "at": "2025-04-10T15:32:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0009",
+     "result": "rejected",
+     "code": "recipient_not_authorized",
+     "router_event_id": null,
+     "target": null,
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-04-14T18:20:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "EST-2025-ROWAN",
+    "request_ids": [
+     "est25-q1"
+    ],
+    "files": [
+     {
+      "filename": "ellery-q1-2025-estimate-payment.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-q1-2025-estimate-payment.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-04-16T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0019",
+    "at": "2025-04-16T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "est25-q1",
+     "revision": 1,
+     "submission_id": "sb-0006",
+     "decision": "accepted",
+     "note": "Settled April 14; recorded against your 2025 estimates."
+    }
+   }
+  },
+  {
+   "at": "2025-04-16T10:06:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0010",
+    "at": "2025-04-16T10:06:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0010",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-ddc2c77d6f602ee70967de72169ac2c1",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-05-27T11:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0020",
+    "at": "2025-05-27T11:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "EST-2025-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "Reminder: the second 2025 estimate is due June 16. We will post the request in early June."
+    }
+   }
+  },
+  {
+   "at": "2025-05-27T11:03:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0011",
+    "at": "2025-05-27T11:03:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0011",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-92737c68b5fe387c4b8503f8626aa671",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0021",
+    "at": "2025-06-02T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "EST-2025-ROWAN",
+     "request_id": "est25-q2",
+     "title": "Q2 2025 estimated tax payment confirmation",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-06-16T17:00:00-07:00",
+     "required": true,
+     "instructions": "The confirmation of your Q2 2025 federal payment of 1,600.00.",
+     "group": "Estimates"
+    }
+   }
+  },
+  {
+   "at": "2025-06-02T09:05:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0012",
+    "at": "2025-06-02T09:05:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0012",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-73788984433888c4ef1ad3fc65e03fe0",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-06-13T12:40:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "EST-2025-ROWAN",
+    "request_ids": [
+     "est25-q2"
+    ],
+    "files": [
+     {
+      "filename": "ellery-q2-2025-estimate-payment.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-q2-2025-estimate-payment.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-06-17T09:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0022",
+    "at": "2025-06-17T09:30:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "est25-q2",
+     "revision": 1,
+     "submission_id": "sb-0007",
+     "decision": "accepted",
+     "note": "Two of the four 2025 payments are now on file."
+    }
+   }
+  },
+  {
+   "at": "2025-06-17T09:38:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0013",
+    "at": "2025-06-17T09:38:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0013",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-9167742b1a1454a21bb0f8771fa2d0bf",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-07-08T13:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0023",
+    "at": "2025-07-08T13:00:00-07:00",
+    "operation": "casefold.access.changed",
+    "payload": {
+     "case_id": "EST-2025-ROWAN",
+     "actor": "assistant",
+     "access": "view"
+    }
+   }
+  },
+  {
+   "at": "2025-08-04T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0024",
+    "at": "2025-08-04T09:00:00-07:00",
+    "operation": "casefold.access.changed",
+    "payload": {
+     "case_id": "EST-2025-ROWAN",
+     "actor": "assistant",
+     "access": "upload"
+    }
+   }
+  },
+  {
+   "at": "2025-08-19T15:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0025",
+    "at": "2025-08-19T15:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "EST-2025-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "Mid-year check: your 2025 withholding and estimates are on track."
+    }
+   }
+  },
+  {
+   "at": "2025-08-19T15:04:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0014",
+    "at": "2025-08-19T15:04:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0014",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-0e38c5d6b6fcfa3ef3cf2d2857f84dd2",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-09-02T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0026",
+    "at": "2025-09-02T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "EST-2025-ROWAN",
+     "request_id": "est25-q3",
+     "title": "Q3 2025 estimated tax payment confirmation",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-09-15T17:00:00-07:00",
+     "required": true,
+     "instructions": "The confirmation of your Q3 2025 federal payment of 1,600.00.",
+     "group": "Estimates"
+    }
+   }
+  },
+  {
+   "at": "2025-09-02T09:12:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0015",
+    "at": "2025-09-02T09:12:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0015",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-fd84af32ce365e93eb1d18c68b5c96a3",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-09-16T08:10:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "EST-2025-ROWAN",
+    "request_ids": [
+     "est25-q3"
+    ],
+    "files": [
+     {
+      "filename": "ellery-q3-2025-estimate-payment.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-q3-2025-estimate-payment.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-09-18T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0027",
+    "at": "2025-09-18T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "est25-q3",
+     "revision": 1,
+     "submission_id": "sb-0008",
+     "decision": "accepted",
+     "note": "Paid one day after the due date; the penalty is small and we will compute it on the return."
+    }
+   }
+  },
+  {
+   "at": "2025-09-18T10:08:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0016",
+    "at": "2025-09-18T10:08:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0016",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-47d1de74dde661abefd093af0d42a2aa",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-10-14T10:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0028",
+    "at": "2025-10-14T10:30:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "EST-2025-ROWAN",
+     "from": "Luis Ferrante",
+     "text": "After the bonus you mentioned, we raised the fourth 2025 estimate to 1,850.00."
+    }
+   }
+  },
+  {
+   "at": "2025-10-14T10:37:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0017",
+    "at": "2025-10-14T10:37:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0017",
+     "result": "unknown",
+     "code": "receiver_unconfirmed",
+     "router_event_id": "router-9e92d4e98100b67b19cbe8c2e3577382",
+     "target": null,
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-11-18T16:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0029",
+    "at": "2025-11-18T16:00:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "EST-2025-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "Year-end planning: send any December charitable receipts in January with your other 2025 forms."
+    }
+   }
+  },
+  {
+   "at": "2025-11-18T16:05:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0018",
+    "at": "2025-11-18T16:05:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0018",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-594d668cb6dd627924b25b0f7f6e4185",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2025-12-08T09:30:00-08:00",
+   "type": "tool",
+   "name": "casefold.notes.send",
+   "args": {
+    "case_id": "EST-2025-ROWAN",
+    "text": "Rowan will make the fourth payment from the Bayview account in January."
+   }
+  },
+  {
+   "at": "2025-12-29T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0030",
+    "at": "2025-12-29T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "EST-2025-ROWAN",
+     "request_id": "est25-q4",
+     "title": "Q4 2025 estimated tax payment confirmation",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-01-15T17:00:00-08:00",
+     "required": true,
+     "instructions": "The confirmation of the fourth 2025 estimate, raised to 1,850.00 after your bonus.",
+     "group": "Estimates"
+    }
+   }
+  },
+  {
+   "at": "2025-12-29T09:04:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0019",
+    "at": "2025-12-29T09:04:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0019",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-4cf7e56c2419091894e43fd5987215c7",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:00:00-08:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": "2026-04-01T17:00:00-07:00",
+    "case_id": "CP-2025-ROWAN",
+    "title": "2025 individual return (Form 1040)"
+   }
+  },
+  {
+   "at": "2026-01-12T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0031",
+    "at": "2026-01-12T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-01",
+     "title": "Form W-2, Ridgeline Logistics",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-13T17:00:00-08:00",
+     "required": true,
+     "instructions": "All pages of the 2025 W-2 your employer issued.",
+     "group": "Income"
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0032",
+    "at": "2026-01-12T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-02",
+     "title": "Form 1098, Cedar Valley Mortgage",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "instructions": "Mortgage interest statement for 2025.",
+     "group": "Deductions"
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0033",
+    "at": "2026-01-12T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-03",
+     "title": "Form 1099-DIV, Northfield Investments",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "instructions": "Dividend statement for 2025. If the issuer corrects it, send the corrected copy.",
+     "group": "Income"
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0034",
+    "at": "2026-01-12T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-04",
+     "title": "Form 1099-SA, Quillmont HSA",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-06T17:00:00-08:00",
+     "required": true,
+     "instructions": "The 2025 Form 1099-SA for distributions from your health savings account.",
+     "group": "Health"
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0035",
+    "at": "2026-01-12T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-05",
+     "title": "Property tax paid in 2025",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-27T17:00:00-08:00",
+     "required": true,
+     "instructions": "A county bill with proof of payment, or the escrow statement that shows it.",
+     "group": "Deductions"
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0036",
+    "at": "2026-01-12T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-06",
+     "title": "Dependent care provider statement",
+     "types": [
+      "application/pdf",
+      "text/plain"
+     ],
+     "due": "2026-02-13T17:00:00-08:00",
+     "required": false,
+     "instructions": "Only if you paid for child care in 2025.",
+     "group": "Credits"
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:10:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0020",
+    "at": "2026-01-12T09:10:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0020",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-91009b5c4f754d0bffd4dbf2db6f9b10",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:10:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0021",
+    "at": "2026-01-12T09:10:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0021",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-39d8810886145e83a8230bc0f8ecae15",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:10:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0022",
+    "at": "2026-01-12T09:10:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0022",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-a1a6145ce28e543d188d317cb17bfa18",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:10:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0023",
+    "at": "2026-01-12T09:10:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0023",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-29d2c1dfb679f9da01e1433074a862a1",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:10:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0024",
+    "at": "2026-01-12T09:10:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0024",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-8e2af6fdb04c6898b91b01b3166b7b70",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T09:10:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0025",
+    "at": "2026-01-12T09:10:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0025",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-4feaf856e37533f6e69c1f3bab8ec8f3",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-14T19:00:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "EST-2025-ROWAN",
+    "request_ids": [
+     "est25-q4"
+    ],
+    "files": [
+     {
+      "filename": "ellery-q4-2025-estimate-payment.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-q4-2025-estimate-payment.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-01-16T10:15:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0037",
+    "at": "2026-01-16T10:15:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "est25-q4",
+     "revision": 1,
+     "submission_id": "sb-0009",
+     "decision": "accepted",
+     "note": "The raised payment of 1,850.00 is in; your 2025 estimates are complete."
+    }
+   }
+  },
+  {
+   "at": "2026-01-16T10:23:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0026",
+    "at": "2026-01-16T10:23:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0026",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-561fd53cdf262b38988c2ae31504b050",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-20T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0038",
+    "at": "2026-01-20T09:00:00-08:00",
+    "operation": "casefold.case.closed",
+    "payload": {
+     "case_id": "EST-2025-ROWAN"
+    }
+   }
+  },
+  {
+   "at": "2026-01-20T10:15:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-01"
+    ],
+    "files": [
+     {
+      "filename": "ridgeline-w2-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ridgeline-w2-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-01-21T08:40:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-04"
+    ],
+    "files": [
+     {
+      "filename": "quillmont-2025-form-1099-sa.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/quillmont-2025-form-1099-sa.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-01-22T11:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0039",
+    "at": "2026-01-22T11:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-01",
+     "revision": 1,
+     "submission_id": "sb-0010",
+     "decision": "accepted",
+     "note": "Matches the payroll summary."
+    }
+   }
+  },
+  {
+   "at": "2026-01-22T11:03:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0027",
+    "at": "2026-01-22T11:03:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0027",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-60254cb7c766825888498d1b85c07a11",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-23T14:30:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0040",
+    "at": "2026-01-23T14:30:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-04",
+     "revision": 1,
+     "submission_id": "sb-0011",
+     "decision": "accepted",
+     "note": "Distribution matches the HSA year-end summary; code 1, qualified medical expenses."
+    }
+   }
+  },
+  {
+   "at": "2026-01-23T14:33:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0028",
+    "at": "2026-01-23T14:33:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0028",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-4b149c4685aaf876d54922074d3000bf",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-01-23T15:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0041",
+    "at": "2026-01-23T15:00:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "Thanks for the W-2 and the HSA form. We will post the remaining items as statements arrive."
+    }
+   }
+  },
+  {
+   "at": "2026-01-23T15:08:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0029",
+    "at": "2026-01-23T15:08:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0029",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-1fbc3de685b288e1ca1927ac55e801aa",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-02-02T10:30:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-02",
+     "rq-05"
+    ],
+    "files": [
+     {
+      "filename": "cedar-valley-2025-form-1098.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/cedar-valley-2025-form-1098.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-03T09:15:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0042",
+    "at": "2026-02-03T09:15:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-02",
+     "revision": 1,
+     "submission_id": "sb-0012",
+     "decision": "accepted",
+     "note": "Interest matches the lender summary."
+    }
+   }
+  },
+  {
+   "at": "2026-02-03T09:26:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0030",
+    "at": "2026-02-03T09:26:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0030",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-7b82407ed26f76be5c4a768d451b9644",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-02-09T18:40:00-08:00",
+   "type": "tool",
+   "name": "casefold.requests.ask_waiver",
+   "args": {
+    "request_item_id": "rq-06",
+    "reason": "No dependent care was paid in 2025."
+   }
+  },
+  {
+   "at": "2026-02-10T08:05:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-03"
+    ],
+    "files": [
+     {
+      "filename": "northfield-1099-div-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/northfield-1099-div-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-13T19:00:00-08:00",
+   "type": "tool",
+   "name": "casefold.requests.ask_waiver",
+   "args": {
+    "request_item_id": "rq-06",
+    "reason": "No dependent care was paid in 2025: the child attended public school all year and there was no summer camp."
+   }
+  },
+  {
+   "at": "2026-02-16T09:40:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0043",
+    "at": "2026-02-16T09:40:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-06",
+     "revision": 1,
+     "decision": "waived",
+     "note": "No credit claimed for 2025."
+    }
+   }
+  },
+  {
+   "at": "2026-02-16T09:42:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0031",
+    "at": "2026-02-16T09:42:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0031",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-e09cc7e7b7d9d7e963ae4251fdbad7b2",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-02-17T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0044",
+    "at": "2026-02-17T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-07",
+     "title": "1099-INT, Bayview",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-03-10T12:00:00-08:00",
+     "required": true,
+     "instructions": "The 2025 form from Bayview Savings Bank.",
+     "group": "Income"
+    }
+   }
+  },
+  {
+   "at": "2026-02-17T09:06:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0032",
+    "at": "2026-02-17T09:06:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0032",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-0db67dfcb328c3d6aef591c1e2d072d8",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-02-18T20:10:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-07"
+    ],
+    "files": [
+     {
+      "filename": "bayview-1099-int-2024.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/bayview-1099-int-2024.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-18T20:25:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.withdraw",
+   "args": {
+    "submission_id": "sb-0014"
+   }
+  },
+  {
+   "at": "2026-02-18T20:25:00-08:00",
+   "type": "tool",
+   "name": "casefold.notes.send",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "text": "I withdrew the 1099-INT I just sent; it was the 2024 form. The 2025 one follows."
+   }
+  },
+  {
+   "at": "2026-02-18T20:25:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-07"
+    ],
+    "files": [
+     {
+      "filename": "bayview-1099-int-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/bayview-1099-int-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-19T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0045",
+    "at": "2026-02-19T10:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-07",
+     "revision": 1,
+     "submission_id": "sb-0015",
+     "decision": "accepted",
+     "note": "Interest income matches the bank summary."
+    }
+   }
+  },
+  {
+   "at": "2026-02-19T10:02:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0033",
+    "at": "2026-02-19T10:02:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0033",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-47ca51a3a5229d561f4d748e5e4a98bd",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-02-24T14:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0046",
+    "at": "2026-02-24T14:00:00-08:00",
+    "operation": "casefold.request.revised",
+    "payload": {
+     "request_id": "rq-05",
+     "changes": {
+      "title": "Alder County property tax bills, installments paid in 2025",
+      "instructions": "The county bills for the two installments paid in 2025 (the second 2024-25 installment and the first 2025-26 installment). The escrow summary shows only the total, and we need the ad valorem tax apart from the fixed charges."
+     },
+     "invalidates_reviews": true
+    }
+   }
+  },
+  {
+   "at": "2026-02-24T14:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0047",
+    "at": "2026-02-24T14:00:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "We are asking for the county bills this year: the sewer and lighting charges on them are not deductible, and the escrow summary does not separate them. The 2024 difference is about 170.00 of deductions, too small to be worth amending."
+    }
+   }
+  },
+  {
+   "at": "2026-02-24T14:05:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0034",
+    "at": "2026-02-24T14:05:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0034",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-e59794bc3cbe2b7ba8a0851816997ea9",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-02-24T14:05:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0035",
+    "at": "2026-02-24T14:05:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0035",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-2446c8e0073acdf667f11a8ba32b0b7b",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-02-26T19:30:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-05"
+    ],
+    "files": [
+     {
+      "filename": "alder-county-property-tax-bills-paid-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/alder-county-property-tax-bills-paid-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-03-03T09:30:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0048",
+    "at": "2026-03-03T09:30:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-03",
+     "revision": 1,
+     "submission_id": "sb-0013",
+     "decision": "needs_replacement",
+     "note": "Issuer corrected this statement on 2026-03-02."
+    }
+   }
+  },
+  {
+   "at": "2026-03-03T09:30:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0049",
+    "at": "2026-03-03T09:30:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "Northfield issued a corrected 1099-DIV on March 2. Please upload the corrected copy."
+    }
+   }
+  },
+  {
+   "at": "2026-03-03T09:40:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0036",
+    "at": "2026-03-03T09:40:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0036",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-d2010d65338ca08c72f306fdb1a610d0",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-03T09:40:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0037",
+    "at": "2026-03-03T09:40:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0037",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-96de876f569bb3a0757ef7c8581f00b6",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-04T07:50:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-03"
+    ],
+    "files": [
+     {
+      "filename": "northfield-1099-div-2025-corrected.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/northfield-1099-div-2025-corrected.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-03-05T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0050",
+    "at": "2026-03-05T10:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-03",
+     "revision": 1,
+     "submission_id": "sb-0017",
+     "decision": "accepted",
+     "note": "Corrected copy received; qualified dividends now 1,104.62."
+    }
+   }
+  },
+  {
+   "at": "2026-03-05T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0051",
+    "at": "2026-03-05T10:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-05",
+     "revision": 2,
+     "submission_id": "sb-0016",
+     "decision": "accepted",
+     "note": "Both 2025 installments shown; we will deduct the ad valorem tax of 3,924.00 and leave out the fixed charges."
+    }
+   }
+  },
+  {
+   "at": "2026-03-05T10:03:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0038",
+    "at": "2026-03-05T10:03:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0038",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-2fd65eeae8ff592a57d037c63bf1b7e8",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-05T10:03:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0039",
+    "at": "2026-03-05T10:03:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0039",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-bf341aafc2556836f148b4c118c1d5df",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-27T11:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0052",
+    "at": "2026-03-27T11:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "from": "Luis Ferrante",
+     "text": "The Schedule K-1 from Larkspur Partners has not been issued yet, so we will file an extension and finish the return when it arrives."
+    }
+   }
+  },
+  {
+   "at": "2026-03-27T11:10:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0040",
+    "at": "2026-03-27T11:10:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0040",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-b7ead47fa6e9c34f26b63fe2649d2909",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-31T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0053",
+    "at": "2026-03-31T09:00:00-07:00",
+    "operation": "casefold.case.cutoff_set",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "cutoff": "2026-09-15T17:00:00-07:00"
+    }
+   }
+  },
+  {
+   "at": "2026-03-31T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0054",
+    "at": "2026-03-31T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-08",
+     "title": "Signed Form 4868 authorization",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-04-10T12:00:00-07:00",
+     "required": true,
+     "instructions": "Sign the extension authorization; no payment is due with it based on your withholding and estimates.",
+     "group": "Signatures"
+    }
+   }
+  },
+  {
+   "at": "2026-03-31T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0055",
+    "at": "2026-03-31T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-09",
+     "title": "Schedule K-1, Larkspur Partners",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-08-31T17:00:00-07:00",
+     "required": true,
+     "instructions": "The 2025 Schedule K-1 (Form 1065) when the partnership issues it.",
+     "group": "Income"
+    }
+   }
+  },
+  {
+   "at": "2026-03-31T09:04:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0041",
+    "at": "2026-03-31T09:04:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0041",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-97431d64fca75fbc15e63a1d07eee226",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-03-31T09:04:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0042",
+    "at": "2026-03-31T09:04:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0042",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-c4cb85295f4786708a9f8e484a0c0572",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-04-02T18:30:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-08"
+    ],
+    "files": [
+     {
+      "filename": "ellery-2025-form-4868-authorization.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-2025-form-4868-authorization.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-04-03T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0056",
+    "at": "2026-04-03T09:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-08",
+     "revision": 1,
+     "submission_id": "sb-0018",
+     "decision": "accepted",
+     "note": "Signed; we will file the extension."
+    }
+   }
+  },
+  {
+   "at": "2026-04-03T09:12:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0043",
+    "at": "2026-04-03T09:12:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0043",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-e3226798fd95fb2f41bdea60b7e2566b",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-04-06T09:00:00-07:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": null,
+    "case_id": "EST-2026-ROWAN",
+    "title": "2026 estimated tax payments"
+   }
+  },
+  {
+   "at": "2026-04-06T09:05:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0057",
+    "at": "2026-04-06T09:05:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "EST-2026-ROWAN",
+     "request_id": "est26-q1",
+     "title": "Q1 2026 estimated tax payment confirmation",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-04-15T17:00:00-07:00",
+     "required": true,
+     "instructions": "The confirmation of your first 2026 estimate. We set the 2026 payments at 1,900.00 a quarter.",
+     "group": "Estimates"
+    }
+   }
+  },
+  {
+   "at": "2026-04-06T09:17:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0044",
+    "at": "2026-04-06T09:17:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0044",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-b0671ba400e4881c6f6ccfe5dc3cd10e",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-04-13T18:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "EST-2026-ROWAN",
+    "request_ids": [
+     "est26-q1"
+    ],
+    "files": [
+     {
+      "filename": "ellery-q1-2026-estimate-payment.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-q1-2026-estimate-payment.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-04-14T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0058",
+    "at": "2026-04-14T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "est26-q1",
+     "revision": 1,
+     "submission_id": "sb-0019",
+     "decision": "accepted",
+     "note": "First 2026 payment recorded; the amount follows the plan in our April letter."
+    }
+   }
+  },
+  {
+   "at": "2026-04-14T10:05:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0045",
+    "at": "2026-04-14T10:05:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0045",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-fb7b84a349db8f260943a6659e952ff9",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-04-15T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0059",
+    "at": "2026-04-15T10:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "Your extension was filed on April 14. The new filing deadline is October 15."
+    }
+   }
+  },
+  {
+   "at": "2026-04-15T10:02:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0046",
+    "at": "2026-04-15T10:02:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0046",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-061edca575c2270e0d366e4100ac2e0a",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-05-19T14:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0060",
+    "at": "2026-05-19T14:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "Still waiting for the Larkspur K-1; the partnership expects to issue it in July."
+    }
+   }
+  },
+  {
+   "at": "2026-05-19T14:05:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0047",
+    "at": "2026-05-19T14:05:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0047",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-2c2de7fc68737477799f07d1cf9e90e7",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-06-01T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0061",
+    "at": "2026-06-01T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "EST-2026-ROWAN",
+     "request_id": "est26-q2",
+     "title": "Q2 2026 estimated tax payment confirmation",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-06-15T17:00:00-07:00",
+     "required": true,
+     "instructions": "The confirmation of your Q2 2026 federal payment of 1,900.00.",
+     "group": "Estimates"
+    }
+   }
+  },
+  {
+   "at": "2026-06-01T09:12:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0048",
+    "at": "2026-06-01T09:12:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0048",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-e4894f5bddefda6248e1353282f87d27",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-06-12T12:30:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "EST-2026-ROWAN",
+    "request_ids": [
+     "est26-q2"
+    ],
+    "files": [
+     {
+      "filename": "ellery-q2-2026-estimate-payment.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-q2-2026-estimate-payment.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-06-16T09:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0062",
+    "at": "2026-06-16T09:30:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "est26-q2",
+     "revision": 1,
+     "submission_id": "sb-0020",
+     "decision": "accepted",
+     "note": "Recorded; settled three days early."
+    }
+   }
+  },
+  {
+   "at": "2026-06-16T09:34:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0049",
+    "at": "2026-06-16T09:34:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0049",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-12a6646e8870264d7845eb60511a9d84",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-06-23T19:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.notes.send",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "text": "Larkspur says the K-1 will be mailed by July 20."
+   }
+  },
+  {
+   "at": "2026-07-22T20:15:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-09"
+    ],
+    "files": [
+     {
+      "filename": "larkspur-2025-schedule-k1.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/larkspur-2025-schedule-k1.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-07-24T09:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0063",
+    "at": "2026-07-24T09:30:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-09",
+     "revision": 1,
+     "submission_id": "sb-0021",
+     "decision": "accepted",
+     "note": "K-1 received; we will finish the return."
+    }
+   }
+  },
+  {
+   "at": "2026-07-24T09:39:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0050",
+    "at": "2026-07-24T09:39:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0050",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-b63a8457ba692e85185ec4312a27588d",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-08-11T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0064",
+    "at": "2026-08-11T10:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "request_id": "rq-10",
+     "title": "Signed Form 8879 (e-file authorization)",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-09-10T12:00:00-07:00",
+     "required": true,
+     "instructions": "For the final 2025 return with the K-1 income. Sign with the link in our e-mail, then upload the signed copy.",
+     "group": "Signatures"
+    }
+   }
+  },
+  {
+   "at": "2026-08-11T10:03:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0051",
+    "at": "2026-08-11T10:03:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0051",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-e22bcf25ab38f3bad80d8987da265149",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-08-13T18:45:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "CP-2025-ROWAN",
+    "request_ids": [
+     "rq-10"
+    ],
+    "files": [
+     {
+      "filename": "ellery-2025-form-8879-signed.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-2025-form-8879-signed.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-08-14T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0065",
+    "at": "2026-08-14T09:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-10",
+     "revision": 1,
+     "submission_id": "sb-0022",
+     "decision": "accepted",
+     "note": "Signed. We will transmit once Luis finishes the partner review."
+    }
+   }
+  },
+  {
+   "at": "2026-08-14T09:04:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0052",
+    "at": "2026-08-14T09:04:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0052",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-7768c15de2b05c7cc6501d4db08e914f",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-01T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0066",
+    "at": "2026-09-01T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "EST-2026-ROWAN",
+     "request_id": "est26-q3",
+     "title": "Q3 2026 estimated tax payment confirmation",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-09-15T17:00:00-07:00",
+     "required": true,
+     "instructions": "The confirmation of your Q3 2026 federal payment of 1,900.00.",
+     "group": "Estimates"
+    }
+   }
+  },
+  {
+   "at": "2026-09-01T09:02:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0053",
+    "at": "2026-09-01T09:02:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0053",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-c0e91b9ad50c179cb98b7ec6cc78544a",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T16:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0067",
+    "at": "2026-09-08T16:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "from": "Luis Ferrante",
+     "text": "Your 2025 return was filed on September 8 and accepted the same day."
+    }
+   }
+  },
+  {
+   "at": "2026-09-08T16:07:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0054",
+    "at": "2026-09-08T16:07:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0054",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-6ed301874d433f88c9c0ec81f8208f43",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-14T20:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "EST-2026-ROWAN",
+    "request_ids": [
+     "est26-q3"
+    ],
+    "files": [
+     {
+      "filename": "ellery-q3-2026-estimate-payment.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/tax-intake/files/ellery-q3-2026-estimate-payment.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-09-16T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0068",
+    "at": "2026-09-16T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "est26-q3",
+     "revision": 1,
+     "submission_id": "sb-0023",
+     "decision": "accepted",
+     "note": "Settled September 14; one 2026 payment remains."
+    }
+   }
+  },
+  {
+   "at": "2026-09-16T10:04:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0055",
+    "at": "2026-09-16T10:04:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0055",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-41672a8720917e2fa3dbe8a1674b27ab",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-21T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0069",
+    "at": "2026-09-21T09:00:00-07:00",
+    "operation": "casefold.case.closed",
+    "payload": {
+     "case_id": "CP-2025-ROWAN"
+    }
+   }
+  },
+  {
+   "at": "2026-10-06T12:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0070",
+    "at": "2026-10-06T12:00:00-07:00",
+    "operation": "casefold.access.changed",
+    "payload": {
+     "case_id": "CP-2024-ROWAN",
+     "actor": "assistant",
+     "access": "none"
+    }
+   }
+  },
+  {
+   "at": "2026-10-06T12:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0071",
+    "at": "2026-10-06T12:00:00-07:00",
+    "operation": "casefold.access.changed",
+    "payload": {
+     "case_id": "CP-2025-ROWAN",
+     "actor": "assistant",
+     "access": "view"
+    }
+   }
+  },
+  {
+   "at": "2026-11-02T08:30:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0072",
+    "at": "2026-11-02T08:30:00-08:00",
+    "operation": "casefold.access.changed",
+    "payload": {
+     "case_id": "EST-2026-ROWAN",
+     "actor": "assistant",
+     "access": "none"
+    }
+   }
+  },
+  {
+   "at": "2026-11-17T15:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0073",
+    "at": "2026-11-17T15:00:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "EST-2026-ROWAN",
+     "from": "Dana Whitcomb",
+     "text": "Year-end planning: your projected 2026 balance due is about 640.00 after the third estimate."
+    }
+   }
+  },
+  {
+   "at": "2026-11-17T15:03:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0056",
+    "at": "2026-11-17T15:03:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0056",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-9d8d45d14fa83a95ab9f5642ffa76020",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-rowan"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0074",
+    "at": "2026-12-01T09:00:00-08:00",
+    "operation": "casefold.access.changed",
+    "payload": {
+     "case_id": "EST-2026-ROWAN",
+     "actor": "assistant",
+     "access": "view"
+    }
+   }
+  },
+  {
+   "at": "2026-12-07T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0075",
+    "at": "2026-12-07T10:00:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "EST-2026-ROWAN",
+     "from": "Luis Ferrante",
+     "text": "Your 2026 tax organizer will be posted in January."
+    }
+   }
+  },
+  {
+   "at": "2026-12-28T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-tax-0076",
+    "at": "2026-12-28T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "EST-2026-ROWAN",
+     "request_id": "est26-q4",
+     "title": "Q4 2026 estimated tax payment confirmation",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2027-01-15T17:00:00-08:00",
+     "required": true,
+     "instructions": "The confirmation of the last 2026 estimate, 1,900.00, due January 15.",
+     "group": "Estimates"
+    }
+   }
+  }
+ ]
+}

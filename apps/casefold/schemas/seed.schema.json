@@ -1,0 +1,1070 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "account_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+    },
+    "owner_person_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+    },
+    "bound_actor": {
+      "enum": [
+        "client",
+        "assistant"
+      ]
+    },
+    "firm": {
+      "type": "object",
+      "properties": {
+        "firm_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "enum": [
+            "accountant",
+            "attorney",
+            "lender",
+            "landlord",
+            "other"
+          ]
+        },
+        "time_zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "staff": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "name",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "accepted_types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "application/pdf",
+              "text/plain",
+              "image/png",
+              "image/jpeg"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "max_file_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "max_submission_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "late_submission_policy": {
+          "enum": [
+            "reject",
+            "archive_only",
+            "accept_for_review"
+          ]
+        }
+      },
+      "required": [
+        "firm_id",
+        "name",
+        "kind",
+        "time_zone",
+        "staff",
+        "accepted_types",
+        "max_file_bytes",
+        "max_submission_bytes",
+        "late_submission_policy"
+      ],
+      "additionalProperties": false
+    },
+    "client": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "email_notices": {
+          "type": "boolean"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "email_notices": {
+                "type": "boolean"
+              },
+              "changed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "email_notices",
+              "changed_at",
+              "seq"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "email_notices",
+        "history"
+      ],
+      "additionalProperties": false
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "status": {
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "open",
+                    "closed"
+                  ]
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "seq": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "status",
+                "at",
+                "seq"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "cutoff": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cutoff_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cutoff": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "set_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "seq": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "cutoff",
+                "set_at",
+                "seq"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "late_submission_policy": {
+            "anyOf": [
+              {
+                "enum": [
+                  "reject",
+                  "archive_only",
+                  "accept_for_review"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "access": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actor": {
+                  "enum": [
+                    "client",
+                    "assistant"
+                  ]
+                },
+                "level": {
+                  "enum": [
+                    "upload",
+                    "view",
+                    "none"
+                  ]
+                },
+                "changed_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "seq": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "actor",
+                "level",
+                "changed_at",
+                "seq"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "access_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actor": {
+                  "enum": [
+                    "client",
+                    "assistant"
+                  ]
+                },
+                "level": {
+                  "enum": [
+                    "upload",
+                    "view",
+                    "none"
+                  ]
+                },
+                "changed_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "seq": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "actor",
+                "level",
+                "changed_at",
+                "seq"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "case_id",
+          "title",
+          "status",
+          "opened_at",
+          "closed_at",
+          "status_history",
+          "cutoff",
+          "cutoff_history",
+          "late_submission_policy",
+          "access",
+          "access_history"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revisions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "instructions": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "types": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "application/pdf",
+                      "text/plain",
+                      "image/png",
+                      "image/jpeg"
+                    ]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "due": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "invalidates_reviews": {
+                  "type": "boolean"
+                },
+                "event_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                },
+                "seq": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "revision",
+                "created_at",
+                "title",
+                "instructions",
+                "types",
+                "due",
+                "required",
+                "invalidates_reviews",
+                "event_id",
+                "seq"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "current_submission_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "case_id",
+          "group",
+          "revisions",
+          "current_submission_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "submissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "submission_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "receipt_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "submitted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor": {
+            "enum": [
+              "client",
+              "assistant"
+            ]
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "request_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "request_id",
+                "revision"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                },
+                "filename": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "mime_type": {
+                  "enum": [
+                    "application/pdf",
+                    "text/plain",
+                    "image/png",
+                    "image/jpeg"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "asset_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                }
+              },
+              "required": [
+                "file_id",
+                "filename",
+                "mime_type",
+                "size",
+                "sha256",
+                "asset_id"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "standing": {
+            "enum": [
+              "on_time",
+              "late_for_review",
+              "late_archived"
+            ]
+          },
+          "eligible_for_review": {
+            "type": "boolean"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "submission_id",
+          "receipt_id",
+          "case_id",
+          "submitted_at",
+          "actor",
+          "answers",
+          "files",
+          "standing",
+          "eligible_for_review",
+          "seq"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "withdrawals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "withdrawal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "submission_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "withdrawn_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor": {
+            "enum": [
+              "client",
+              "assistant"
+            ]
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "withdrawal_id",
+          "submission_id",
+          "case_id",
+          "withdrawn_at",
+          "actor",
+          "seq"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "decision_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "submission_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decision": {
+            "enum": [
+              "accepted",
+              "needs_replacement",
+              "waived"
+            ]
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decided_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "event_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "waiver_request_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "decision_id",
+          "case_id",
+          "request_id",
+          "revision",
+          "submission_id",
+          "decision",
+          "note",
+          "decided_at",
+          "event_id",
+          "waiver_request_id",
+          "seq"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "waiver_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "waiver_request_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "requested_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor": {
+            "enum": [
+              "client",
+              "assistant"
+            ]
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "waiver_request_id",
+          "case_id",
+          "request_id",
+          "revision",
+          "reason",
+          "requested_at",
+          "actor",
+          "seq"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "side": {
+            "enum": [
+              "client",
+              "firm"
+            ]
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "posted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "note_id",
+          "case_id",
+          "side",
+          "author",
+          "text",
+          "posted_at",
+          "event_id",
+          "seq"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "outbox": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "notice_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "kind": {
+            "enum": [
+              "request_added",
+              "request_revised",
+              "review_decided",
+              "note_posted",
+              "activity"
+            ]
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "ref_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "recipient_person_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+          },
+          "status": {
+            "enum": [
+              "pending_delivery",
+              "delivered",
+              "delivery_failed",
+              "delivery_unknown"
+            ]
+          },
+          "delivery": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "enum": [
+                  "committed",
+                  "rejected",
+                  "unknown",
+                  "halted"
+                ]
+              },
+              "code": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "router_event_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "target": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "app_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      },
+                      "account_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      }
+                    },
+                    "required": [
+                      "app_id",
+                      "account_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "duplicate": {
+                "type": "boolean"
+              },
+              "recorded_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "event_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "seq": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "result",
+              "code",
+              "router_event_id",
+              "target",
+              "duplicate",
+              "recorded_at",
+              "event_id",
+              "seq"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "notice_id",
+          "kind",
+          "case_id",
+          "ref_id",
+          "revision",
+          "title",
+          "body",
+          "created_at",
+          "recipient_person_id",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "account_id",
+    "owner_person_id",
+    "bound_actor",
+    "firm",
+    "client",
+    "preferences",
+    "cases",
+    "requests",
+    "submissions",
+    "withdrawals",
+    "decisions",
+    "waiver_requests",
+    "notes",
+    "outbox"
+  ],
+  "additionalProperties": false
+}

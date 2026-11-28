@@ -1,0 +1,520 @@
+{
+ "scenario": "immigration-evidence",
+ "time_zone": "America/Denver",
+ "generator": "scripts/build-fixtures.cjs",
+ "synthetic": true,
+ "virtual_now": "2026-02-24T16:10:00-07:00",
+ "actions": [
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "open_case",
+   "case": {
+    "case_id": "NIW-LIN-01",
+    "title": "EB-2 national interest waiver petition (Form I-140)",
+    "cutoff": "2026-02-20T15:00:00-07:00",
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0001",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-a1",
+     "title": "Passport biographic page",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "A color scan of the page with your photo.",
+     "group": "A. Identity and status"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0002",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-a2",
+     "title": "Current status documents",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "Your current I-94 record and status approval notice.",
+     "group": "A. Identity and status"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0003",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-b1",
+     "title": "Doctoral diploma",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "The diploma, with a certified translation if it is not in English.",
+     "group": "B. Education"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0004",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-b2",
+     "title": "Doctoral transcript",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "The final transcript showing the degree conferral date.",
+     "group": "B. Education"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0005",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-c1",
+     "title": "Peer-reviewed articles",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "The first page of each article (P1 to P4), showing your name and the journal.",
+     "group": "C. Publications"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0006",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-c2",
+     "title": "Conference papers",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "The first page of each paper and the program page that lists it.",
+     "group": "C. Publications"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0007",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-d1",
+     "title": "Citation report",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "A citation report from a scholarly index, dated within the last 30 days.",
+     "group": "D. Citations and impact"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0008",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-d2",
+     "title": "Evidence of use by others",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": false,
+     "instructions": "Pages where other groups use or build on your methods.",
+     "group": "D. Citations and impact"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0009",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-e1",
+     "title": "Independent expert letters",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "Signed letters from experts you have not worked with.",
+     "group": "E. Letters"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0010",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-e2",
+     "title": "Letters from collaborators",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "Signed letters from co-authors or supervisors.",
+     "group": "E. Letters"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0011",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-f1",
+     "title": "Statement of proposed endeavor",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "Your own draft, two to four pages.",
+     "group": "F. Proposed endeavor"
+    }
+   }
+  },
+  {
+   "at": "2026-01-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0012",
+    "at": "2026-01-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "request_id": "ex-f2",
+     "title": "Employment or funding evidence",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "instructions": "An offer letter, grant notice or similar.",
+     "group": "F. Proposed endeavor"
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T20:15:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-a1"
+    ],
+    "files": [
+     {
+      "filename": "lin-passport-bio-page.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/immigration-evidence/files/lin-passport-bio-page.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-01-12T20:15:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-a2"
+    ],
+    "files": [
+     {
+      "filename": "lin-i94-record.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/immigration-evidence/files/lin-i94-record.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-01-19T21:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-b1"
+    ],
+    "files": [
+     {
+      "filename": "lin-doctoral-diploma.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/immigration-evidence/files/lin-doctoral-diploma.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-01-19T21:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-b2"
+    ],
+    "files": [
+     {
+      "filename": "lin-doctoral-transcript.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/immigration-evidence/files/lin-doctoral-transcript.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-01-26T19:45:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-c1"
+    ],
+    "files": [
+     {
+      "filename": "lin-articles-p1-p4.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/immigration-evidence/files/lin-articles-p1-p4.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-01-29T08:30:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-d1"
+    ],
+    "files": [
+     {
+      "filename": "lin-citation-report.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/immigration-evidence/files/lin-citation-report.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-02T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0013",
+    "at": "2026-02-02T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-a1",
+     "revision": 1,
+     "submission_id": "sb-0001",
+     "decision": "accepted",
+     "note": "Legible and current."
+    }
+   }
+  },
+  {
+   "at": "2026-02-02T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0014",
+    "at": "2026-02-02T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-b1",
+     "revision": 1,
+     "submission_id": "sb-0003",
+     "decision": "accepted",
+     "note": "Diploma is in English; no translation needed."
+    }
+   }
+  },
+  {
+   "at": "2026-02-02T10:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0015",
+    "at": "2026-02-02T10:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "ex-b2",
+     "revision": 1,
+     "submission_id": "sb-0004",
+     "decision": "accepted",
+     "note": "Conferral date matches the diploma."
+    }
+   }
+  },
+  {
+   "at": "2026-02-04T11:20:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-fx-niw-0016",
+    "at": "2026-02-04T11:20:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "NIW-LIN-01",
+     "from": "Ana Ruiz",
+     "text": "The P3 file does not show your name. Please send a first page with the author line."
+    }
+   }
+  },
+  {
+   "at": "2026-02-09T17:30:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-f1"
+    ],
+    "files": [
+     {
+      "filename": "lin-proposed-endeavor-draft.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/immigration-evidence/files/lin-proposed-endeavor-draft.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-10T09:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.notes.send",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "text": "The P3 publisher page with the author line is behind a login; I will send it once the library sends the PDF."
+   }
+  },
+  {
+   "at": "2026-02-24T16:10:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-LIN-01",
+    "request_ids": [
+     "ex-e1"
+    ],
+    "files": [
+     {
+      "filename": "expert-letter-okonkwo.pdf",
+      "mime_type": "application/pdf",
+      "path": "fixtures/scenarios/immigration-evidence/files/expert-letter-okonkwo.pdf"
+     }
+    ]
+   }
+  }
+ ]
+}

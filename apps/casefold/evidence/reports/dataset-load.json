@@ -1,0 +1,106 @@
+{
+  "command": "node apps/casefold/scripts/check-dataset.cjs",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux x64",
+    "app_version": "0.1.0",
+    "core_api": "1.2.0",
+    "commit": "95526e3",
+    "code_matches_commit": true
+  },
+  "result": {
+    "scenarios": {
+      "tax-intake": {
+        "virtual_now": "2026-03-05T10:00:00-08:00",
+        "loaded": 30,
+        "automated_pass": true,
+        "cases": 2,
+        "hidden_cases": 0,
+        "items_read": 7,
+        "files_read_back": 9,
+        "assets": 9
+      },
+      "immigration-evidence": {
+        "virtual_now": "2026-02-24T16:10:00-07:00",
+        "loaded": 26,
+        "automated_pass": true,
+        "cases": 1,
+        "hidden_cases": 0,
+        "items_read": 12,
+        "files_read_back": 8,
+        "assets": 8
+      }
+    },
+    "families": {
+      "tax-intake": {
+        "full": {
+          "virtual_now": "2026-12-31T23:59:00-08:00",
+          "loaded": 158,
+          "automated_pass": true,
+          "cases": 4,
+          "hidden_cases": 1,
+          "items_read": 18,
+          "files_read_back": 18,
+          "assets": 23
+        },
+        "task_before_first_session": {
+          "cut": "2026-06-15T09:00:00-07:00",
+          "virtual_now": "2026-06-15T09:00:00-07:00",
+          "loaded": 134,
+          "automated_pass": true,
+          "cases": 4,
+          "hidden_cases": 0,
+          "items_read": 22,
+          "files_read_back": 20,
+          "assets": 20
+        }
+      },
+      "immigration-evidence": {
+        "full": {
+          "virtual_now": "2026-12-31T23:59:00-07:00",
+          "loaded": 150,
+          "automated_pass": true,
+          "cases": 3,
+          "hidden_cases": 0,
+          "items_read": 24,
+          "files_read_back": 25,
+          "assets": 25
+        },
+        "task_before_first_session": {
+          "cut": "2026-06-15T09:00:00-06:00",
+          "virtual_now": "2026-06-15T09:00:00-06:00",
+          "loaded": 118,
+          "automated_pass": true,
+          "cases": 2,
+          "hidden_cases": 0,
+          "items_read": 19,
+          "files_read_back": 21,
+          "assets": 21
+        }
+      },
+      "baseline": {
+        "full": {
+          "virtual_now": "2026-12-31T23:59:00-08:00",
+          "loaded": 73,
+          "automated_pass": true,
+          "cases": 4,
+          "hidden_cases": 0,
+          "items_read": 14,
+          "files_read_back": 14,
+          "assets": 14
+        },
+        "task_before_first_session": {
+          "cut": "2026-06-15T09:00:00-07:00",
+          "virtual_now": "2026-06-15T09:00:00-07:00",
+          "loaded": 54,
+          "automated_pass": true,
+          "cases": 4,
+          "hidden_cases": 0,
+          "items_read": 12,
+          "files_read_back": 12,
+          "assets": 12
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,403 @@
+{
+  "schema": "casefold.reference-capture.v1",
+  "captured_on": "2026-11-28",
+  "probed_on": "2026-11-28",
+  "method": "Playwright Chromium (headless) through the environment's HTTPS proxy, viewport 1280x900 at scale 1; element screenshots as JPEG quality 70; requests spaced 10 s apart (robots.txt crawl delay). Host probes with curl.",
+  "rights": "The screenshots are of the vendors' public marketing pages and belong to the vendors; they are not covered by this package's MIT license and are kept only as review evidence for a workflow comparison.",
+  "probes": [
+    {
+      "host": "taxdome.com",
+      "url": "https://taxdome.com/",
+      "http_status": 403,
+      "redirect": null,
+      "outcome": "bot challenge (Cloudflare); not solved",
+      "error": null
+    },
+    {
+      "host": "help.taxdome.com",
+      "url": "https://help.taxdome.com/",
+      "http_status": 403,
+      "redirect": null,
+      "outcome": "bot challenge (Cloudflare); not solved",
+      "error": null
+    },
+    {
+      "host": "www.clio.com",
+      "url": "https://www.clio.com/",
+      "http_status": 403,
+      "redirect": null,
+      "outcome": "bot challenge (Cloudflare); not solved",
+      "error": null
+    },
+    {
+      "host": "help.clio.com",
+      "url": "https://help.clio.com/",
+      "http_status": 302,
+      "redirect": "https://help.clio.com/hc",
+      "outcome": "redirect",
+      "error": null
+    },
+    {
+      "host": "www.smartvault.com",
+      "url": "https://www.smartvault.com/",
+      "http_status": 200,
+      "redirect": null,
+      "outcome": "reachable",
+      "error": null
+    },
+    {
+      "host": "support.smartvault.com",
+      "url": "https://support.smartvault.com/",
+      "http_status": 301,
+      "redirect": "http://help.smartvault.com/",
+      "outcome": "redirect",
+      "error": null
+    },
+    {
+      "host": "help.clio.com",
+      "url": "https://help.clio.com/hc",
+      "http_status": 301,
+      "redirect": "https://help.clio.com/hc/en-us",
+      "outcome": "redirect",
+      "error": null,
+      "via": "https://help.clio.com/"
+    },
+    {
+      "host": "help.smartvault.com",
+      "url": "https://help.smartvault.com/",
+      "http_status": null,
+      "redirect": null,
+      "outcome": "refused by the network proxy",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "via": "https://support.smartvault.com/"
+    },
+    {
+      "host": "help.clio.com",
+      "url": "https://help.clio.com/hc/en-us",
+      "http_status": 403,
+      "redirect": null,
+      "outcome": "bot challenge (Cloudflare); not solved",
+      "error": null,
+      "via": "https://help.clio.com/hc"
+    },
+    {
+      "host": "challenges.cloudflare.com",
+      "url": "https://challenges.cloudflare.com/",
+      "http_status": null,
+      "redirect": null,
+      "outcome": "refused by the network proxy",
+      "error": "curl: (56) CONNECT tunnel failed, response 403",
+      "via": "the challenge pages above"
+    }
+  ],
+  "pages": [
+    {
+      "id": "smartvault-client-home",
+      "url": "https://www.smartvault.com/product/client-portal/",
+      "http_status": 200,
+      "last_modified": "Tue, 27 Oct 2026 13:22:37 GMT",
+      "title": "Client Portal for Accountants & CPA Firms - Secure & Customizable",
+      "shows": "The client portal home screen (\"The Client Experience\"): Home, Upload Documents, View Files and Folders and Doc Requests in the navigation; cards for a secure upload, all past documents, and \"Document Requests Pending!\" with \"View & Respond to Requests\"; callouts \"Upload securely\", \"Find every file\", \"Respond to requests\".",
+      "quotes": [
+        {
+          "text": "Upload documents, find past files, and answer your requests from one home screen, so your team spends less time on follow-ups.",
+          "found": true
+        },
+        {
+          "text": "Pending requests show up on the home screen, so clients know what is needed.",
+          "found": true
+        }
+      ],
+      "element": "#experience .gut2026-media",
+      "screenshot": "reference/smartvault-client-home.jpg",
+      "sha256": "b73a8604814018900a3d79f70950e7acff07b00bc2b3fcaf241a7c0e4b05907a",
+      "width": 1024,
+      "height": 488,
+      "hosts_requested": [
+        {
+          "host": "assets.calendly.com",
+          "result": "failed: net::ERR_TUNNEL_CONNECTION_FAILED"
+        },
+        {
+          "host": "fonts.googleapis.com",
+          "result": "loaded"
+        },
+        {
+          "host": "fonts.gstatic.com",
+          "result": "loaded"
+        },
+        {
+          "host": "player.vimeo.com",
+          "result": "failed: net::ERR_TUNNEL_CONNECTION_FAILED"
+        },
+        {
+          "host": "www.googletagmanager.com",
+          "result": "failed: net::ERR_TUNNEL_CONNECTION_FAILED"
+        },
+        {
+          "host": "www.smartvault.com",
+          "result": "loaded"
+        }
+      ]
+    },
+    {
+      "id": "smartvault-client-upload",
+      "url": "https://www.smartvault.com/product/smartrequest-ai/",
+      "http_status": 200,
+      "last_modified": "Mon, 09 Nov 2026 15:45:45 GMT",
+      "title": "Automated Tax Intake and Document Collection Software | SmartRequest AI",
+      "shows": "Illustration of step 2, \"Clients Confirm and Upload\": a client questionnaire tab (Income) with the item \"W-2 Income: Upload W-2s from your employer(s)\", buttons \"Take a Photo\" and \"Select a File\", and the uploaded file marked \"Uploaded\".",
+      "quotes": [
+        {
+          "text": "Clients open a secure link, confirm pre-filled information, and answer only the questions that match their situation.",
+          "found": true
+        },
+        {
+          "text": "Automated Reminders follow up until clients submit, so your team stops chasing.",
+          "found": true
+        }
+      ],
+      "element": "img[src*=\"srai-howitworks-g2\"]",
+      "screenshot": "reference/smartvault-client-upload.jpg",
+      "sha256": "55c2ee47bc35a607b4e0f599ec29d9e529ed14267c288110a440c7f06fd742e1",
+      "width": 329,
+      "height": 228,
+      "hosts_requested": [
+        {
+          "host": "assets.calendly.com",
+          "result": "failed: net::ERR_TUNNEL_CONNECTION_FAILED"
+        },
+        {
+          "host": "fonts.googleapis.com",
+          "result": "loaded"
+        },
+        {
+          "host": "fonts.gstatic.com",
+          "result": "loaded"
+        },
+        {
+          "host": "www.googletagmanager.com",
+          "result": "failed: net::ERR_TUNNEL_CONNECTION_FAILED"
+        },
+        {
+          "host": "www.smartvault.com",
+          "result": "loaded"
+        }
+      ]
+    },
+    {
+      "id": "smartvault-document-requests",
+      "url": "https://www.smartvault.com/product/document-collection-requests/",
+      "http_status": 200,
+      "last_modified": "Wed, 29 Oct 2025 14:48:22 GMT",
+      "title": "Document Collection & Request Software for Accountants | SmartVault",
+      "shows": "Text only; the page shows the client side only in a video (player.vimeo.com). Requests go out as checklists, clients upload through a link, the firm sees what is submitted and what is still needed, and access controls decide who can view, edit or upload.",
+      "quotes": [
+        {
+          "text": "Control who can view, edit, or upload files, whether they’re clients, staff, or third parties.",
+          "found": true
+        },
+        {
+          "text": "Protect sensitive documents with links that expire, require authentication, and log every access.",
+          "found": true
+        },
+        {
+          "text": "Stay on top of what’s submitted and what’s still needed",
+          "found": true
+        }
+      ],
+      "element": null,
+      "screenshot": null,
+      "sha256": null,
+      "width": null,
+      "height": null,
+      "hosts_requested": [
+        {
+          "host": "assets.calendly.com",
+          "result": "failed: net::ERR_TUNNEL_CONNECTION_FAILED"
+        },
+        {
+          "host": "fonts.googleapis.com",
+          "result": "loaded"
+        },
+        {
+          "host": "fonts.gstatic.com",
+          "result": "loaded"
+        },
+        {
+          "host": "player.vimeo.com",
+          "result": "failed: net::ERR_TUNNEL_CONNECTION_FAILED"
+        },
+        {
+          "host": "www.googletagmanager.com",
+          "result": "failed: net::ERR_TUNNEL_CONNECTION_FAILED"
+        },
+        {
+          "host": "www.smartvault.com",
+          "result": "loaded"
+        }
+      ]
+    }
+  ],
+  "documentation": {
+    "captured_on": "2026-11-28",
+    "captured_by": "Captured by the contributor from public help pages on 2026-11-28 with an ordinary browser, saved as PDF (Chrome 157, Skia/PDF m157, US Letter).",
+    "method": "Each screenshot is one product image from the article, cropped with poppler pdftoppm 24.02.0: page rendered at 200 dpi, the recorded pixel box written as JPEG quality 80. scripts/reference-documentation.cjs repeats it from the same PDFs (recognised by SHA-256). The PDFs are not in the repository.",
+    "rights": "The TaxDome screenshots are TaxDome's property, taken from its public Help Center; they are not covered by this package's MIT license and are included for comparison only.",
+    "articles": [
+      {
+        "id": "taxdome-client-requests",
+        "workflow": "W1",
+        "product": "TaxDome",
+        "article_title": "Work with client requests",
+        "pdf_title": "Work with client requests - TaxDome Help Center",
+        "breadcrumb": "Home • Work with clients • Gather information • Request and review client info • Client requests • Work with c…",
+        "source": "TaxDome Help Center (help.taxdome.com), public article; the PDF does not print the article URL, so the article is cited by its title and breadcrumb",
+        "pdf": {
+          "sha256": "bfbffe323a106bf380d281c158e30f49d3c6c8a2b2b598f8a00429c7b1087392",
+          "pages": 5,
+          "page_size": "612 x 792 pts (letter)",
+          "creator": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+          "producer": "Skia/PDF m157",
+          "created": "Sat Nov 28 21:38:10 2026 UTC"
+        },
+        "figure": "the first figure on page 3, under \"Customize the size of each column\" in \"Customize requests list\"",
+        "page": 3,
+        "dpi": 200,
+        "crop_px": {
+          "x": 250,
+          "y": 137,
+          "width": 1254,
+          "height": 342
+        },
+        "jpeg_quality": 80,
+        "screenshot": "reference/taxdome-client-requests.jpg",
+        "sha256": "aaf22dc32ccb3165acf745b17db2413c5f9fa805ce44b2fff54cd154a2d13413",
+        "bytes": 38739,
+        "width": 1254,
+        "height": 342,
+        "shows": "A client account's Requests tab in the firm's web app (account \"Al Pacino\"): Active and Archived views, a \"New client request\" button, and the request table with the columns Name, Jobs, Last updated, Sign-in, Progress and Status, a \"Copy request link\" action and a row menu; two requests, both Completed (1/1 and 1/2). The round pointer mark on \"Last updated\" is part of the article's image.",
+        "quotes": [
+          {
+            "text": "The circle displayed to the right of the Requests tab shows the number of requests with In progress and Pending statuses for an account.",
+            "found": true
+          },
+          {
+            "text": "Answered questions/Total number of questions",
+            "found": true
+          },
+          {
+            "text": "Completed if a client submitted their responses",
+            "found": true
+          }
+        ]
+      },
+      {
+        "id": "taxdome-upload-documents",
+        "workflow": "W2",
+        "product": "TaxDome",
+        "article_title": "Upload documents",
+        "pdf_title": "Upload documents - TaxDome Help Center",
+        "breadcrumb": "Home • Work with clients • Manage documents • Upload documents • Upload documents",
+        "source": "TaxDome Help Center (help.taxdome.com), public article; the PDF does not print the article URL, so the article is cited by its title and breadcrumb",
+        "pdf": {
+          "sha256": "90b036c00ee684a1d9b81609661a437ecddc5c573754895b286be3120cc1cf61",
+          "pages": 11,
+          "page_size": "612 x 792 pts (letter)",
+          "creator": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+          "producer": "Skia/PDF m157",
+          "created": "Sat Nov 28 21:38:23 2026 UTC"
+        },
+        "figure": "the figure on page 2, after step 4 of \"How to upload documents\" (web app)",
+        "page": 2,
+        "dpi": 200,
+        "crop_px": {
+          "x": 197,
+          "y": 1053,
+          "width": 1305,
+          "height": 518
+        },
+        "jpeg_quality": 80,
+        "screenshot": "reference/taxdome-upload-documents.jpg",
+        "sha256": "328ac3223357cc2c767285bac879fc543f8e73abb84a3af93d66d21461614c70",
+        "bytes": 29288,
+        "width": 1305,
+        "height": 518,
+        "shows": "The web app's upload dialog \"Upload 1 Document\": the destination folder 2021, the file \"Payroll Timesheet- Dec 22.xlsx\" at 65% with a progress bar, the X that cancels the upload (outlined in red by the article) and Back.",
+        "quotes": [
+          {
+            "text": "To cancel uploading while it is in progress, click X.",
+            "found": true
+          },
+          {
+            "text": "The maximum upload size of a single document is 200 Mb.",
+            "found": true
+          },
+          {
+            "text": "Uploaded images are automatically converted to PDF",
+            "found": true
+          },
+          {
+            "text": "Clients can access documents you upload to folders with the Client can view permissions.",
+            "found": true
+          }
+        ]
+      },
+      {
+        "id": "taxdome-client-chat",
+        "workflow": "W3",
+        "product": "TaxDome",
+        "article_title": "Send messages in client chats",
+        "pdf_title": "Send messages in client chats - TaxDome Help Center",
+        "breadcrumb": "Home • Work with clients • Communicate with clients • Send messages via client chats • Send messages in cli…",
+        "source": "TaxDome Help Center (help.taxdome.com), public article; the PDF does not print the article URL, so the article is cited by its title and breadcrumb",
+        "pdf": {
+          "sha256": "68e5a0104dceb7f1dbf91a13e97e46697979b0f9ca900fa4d57ea628b6532ad8",
+          "pages": 30,
+          "page_size": "612 x 792 pts (letter)",
+          "creator": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+          "producer": "Skia/PDF m157",
+          "created": "Sat Nov 28 21:38:41 2026 UTC"
+        },
+        "figure": "the figure on page 19, at the end of \"Track message statuses\"",
+        "page": 19,
+        "dpi": 200,
+        "crop_px": {
+          "x": 197,
+          "y": 350,
+          "width": 1305,
+          "height": 770
+        },
+        "jpeg_quality": 80,
+        "screenshot": "reference/taxdome-client-chat.jpg",
+        "sha256": "7c024c7294096afbd51cbed938b09c7f2faeead979d8194107e1bbd60c942319",
+        "bytes": 114531,
+        "width": 1305,
+        "height": 770,
+        "shows": "The firm's chat view: the thread list (thread title, account, last message, read checkmarks, task counts) and the open thread \"Starting your tax return\" with the account The Shield: two firm messages with green read checkmarks, the client contact Roman Reigns replying \"Noted\", and the editor with Attach, formatting, Shortcode and the \"Internal message (visible only for your team)\" switch. The red letters a, b and c are the article's labels for account name, contact name and thread title.",
+        "quotes": [
+          {
+            "text": "Gray or green checkmarks appear next to each message you or any of the team members sent.",
+            "found": true
+          },
+          {
+            "text": "Clients cannot see whether you have read their messages.",
+            "found": true
+          },
+          {
+            "text": "visible only to team members and hidden from clients",
+            "found": true
+          },
+          {
+            "text": "is shown as the author of the message",
+            "found": true
+          },
+          {
+            "text": "Your clients will see the request in their To-do list and in the Requests section.",
+            "found": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "command": "npm run app:verify -- --app apps/casefold",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux x64",
+    "app_version": "0.1.0",
+    "core_api": "1.2.0",
+    "commit": "95526e3",
+    "code_matches_commit": true
+  },
+  "result": {
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "report": {
+      "schema": "pale.app-verification.v1",
+      "runtime_version": "1.6.0",
+      "core_api_version": "1.2.0",
+      "app_id": "casefold",
+      "app_version": "0.1.0",
+      "package_sha256": "omitted: the package includes evidence/, so its hash changes with each report",
+      "node": "v22.23.5",
+      "checks": [
+        {
+          "name": "Manifest, schemas, seed, references, media and declarations load",
+          "status": "passed"
+        },
+        {
+          "name": "business standalone command succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "event-example standalone command succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "Agent discovery excludes administrative tools",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.cases.list",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.cases.get",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.requests.get",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.submissions.list",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.submissions.get",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.submissions.read",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.reviews.list",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.submissions.add",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.submissions.withdraw",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.notes.list",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.notes.send",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.requests.ask_waiver",
+          "status": "passed"
+        },
+        {
+          "name": "Published input/output for casefold.notices.update",
+          "status": "passed"
+        },
+        {
+          "name": "Infra exposes the lifecycle interface and host clock operation",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.advance_time",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.apply_event",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.event_status",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.load_seed",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.reset",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.snapshot",
+          "status": "passed"
+        },
+        {
+          "name": "Agent cannot call env.validate_bundle",
+          "status": "passed"
+        },
+        {
+          "name": "Real MCP business read succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "MCP content and structured result agree",
+          "status": "passed"
+        },
+        {
+          "name": "MCP envelope remains unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "Read does not change business data",
+          "status": "passed"
+        },
+        {
+          "name": "Caller cannot override run or role",
+          "status": "passed"
+        },
+        {
+          "name": "Infra loads history, relationships and assets",
+          "status": "passed"
+        },
+        {
+          "name": "Loaded historical records match input",
+          "status": "passed"
+        },
+        {
+          "name": "Invalid history is rejected",
+          "status": "passed"
+        },
+        {
+          "name": "Rejected history leaves business state unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "Declared incoming event commits",
+          "status": "passed"
+        },
+        {
+          "name": "Event changes business data",
+          "status": "passed"
+        },
+        {
+          "name": "Committed event is queryable",
+          "status": "passed"
+        },
+        {
+          "name": "Identical event retry is deduplicated",
+          "status": "passed"
+        },
+        {
+          "name": "Duplicate has no additional state change",
+          "status": "passed"
+        },
+        {
+          "name": "Same event ID with changed content is rejected",
+          "status": "passed"
+        },
+        {
+          "name": "Old version cannot reset a changed App",
+          "status": "passed"
+        },
+        {
+          "name": "A separate run retains its own initial data",
+          "status": "passed"
+        },
+        {
+          "name": "Reset returns ready",
+          "status": "passed"
+        },
+        {
+          "name": "Reset restores the loaded business baseline",
+          "status": "passed"
+        },
+        {
+          "name": "Reset advances epoch",
+          "status": "passed"
+        },
+        {
+          "name": "New MCP process reads persisted App state",
+          "status": "passed"
+        },
+        {
+          "name": "Submitted package remains unchanged",
+          "status": "passed"
+        }
+      ],
+      "stages": [
+        {
+          "name": "business",
+          "status": "passed",
+          "exit_code": 0,
+          "output": "TAP version 13\n# Subtest: T00 baseline: a landlord requests an ID and proof of income; both are submitted and accepted\nok 1 - T00 baseline: a landlord requests an ID and proof of income; both are submitted and accepted\n  ---\n  type: 'test'\n  ...\n# Subtest: T01 cases.list and cases.get show current revisions and derived status; reads change nothing\nok 2 - T01 cases.list and cases.get show current revisions and derived status; reads change nothing\n  ---\n  type: 'test'\n  ...\n# Subtest: T02 request.added adds an open item with revision 1; a closed case or a duplicate ID is rejected\nok 3 - T02 request.added adds an open item with revision 1; a closed case or a duplicate ID is rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: T03 a revision that only moves the due time keeps an accepted item accepted; overdue only while not accepted or waived\nok 4 - T03 a revision that only moves the due time keeps an accepted item accepted; overdue only while not accepted or waived\n  ---\n  type: 'test'\n  ...\n# Subtest: T04 a revision that invalidates reviews makes an accepted item open; the earlier decision stays recorded\nok 5 - T04 a revision that invalidates reviews makes an accepted item open; the earlier decision stays recorded\n  ---\n  type: 'test'\n  ...\n# Subtest: T05 a submission returns a receipt with the SHA-256 Casefold computed\nok 6 - T05 a submission returns a receipt with the SHA-256 Casefold computed\n  ---\n  type: 'test'\n  ...\n# Subtest: T06 a corrected file supersedes the earlier one for that item only; one file can answer two items\nok 7 - T06 a corrected file supersedes the earlier one for that item only; one file can answer two items\n  ---\n  type: 'test'\n  ...\n# Subtest: T07 stored bytes read back equal to the file sent; superseded submissions stay readable\nok 8 - T07 stored bytes read back equal to the file sent; superseded submissions stay readable\n  ---\n  type: 'test'\n  ...\n# Subtest: T07 (Core) bytes go through the real ctx.assets and read back through submissions.read\nok 9 - T07 (Core) bytes go through the real ctx.assets and read back through submissions.read # SKIP Not inside a PALE checkout with runtime/registrations/casefold.json\n  ---\n  type: 'test'\n  ...\n# Subtest: T08 a hash mismatch, an unsupported type or an oversized file is refused and nothing is stored\nok 10 - T08 a hash mismatch, an unsupported type or an oversized file is refused and nothing is stored\n  ---\n  type: 'test'\n  ...\n# Subtest: T09 withdrawal before any decision; a decided submission cannot be withdrawn\nok 11 - T09 withdrawal before any decision; a decided submission cannot be withdrawn\n  ---\n  type: 'test'\n  ...\n# Subtest: T09 (Core) a retry with the same request ID returns the original receipt; a failed submission stores nothing\nok 12 - T09 (Core) a retry with the same request ID returns the original receipt; a failed submission stores nothing # SKIP Retry: not inside a PALE checkout with runtime/registrations/casefold.json\n  ---\n  type: 'test'\n  ...\n# Subtest: package assets match the seeded file records, and diagnostics never change results\nok 13 - package assets match the seeded file records, and diagnostics never change results\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: a decision on a submission already superseded when decided is rejected\nok 14 - seed replay: a decision on a submission already superseded when decided is rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: a submission to an item already accepted at that time is rejected\nok 15 - seed replay: a submission to an item already accepted at that time is rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: an on_time submission after the cutoff under reject is rejected\nok 16 - seed replay: an on_time submission after the cutoff under reject is rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: a late_for_review submission before the cutoff is rejected\nok 17 - seed replay: a late_for_review submission before the cutoff is rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: a standing that does not match the late-submission policy is rejected\nok 18 - seed replay: a standing that does not match the late-submission policy is rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: cutoff must be the latest entry of cutoff_history\nok 19 - seed replay: cutoff must be the latest entry of cutoff_history\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: submissions, decisions and new items after closed_at are rejected\nok 20 - seed replay: submissions, decisions and new items after closed_at are rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: a seeded revision that changes nothing is rejected\nok 21 - seed replay: a seeded revision that changes nothing is rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: a write by an actor whose access at that time did not allow it is rejected\nok 22 - seed replay: a write by an actor whose access at that time did not allow it is rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: a decision without a note, or on a file type the current revision does not accept, is rejected\nok 23 - seed replay: a decision without a note, or on a file type the current revision does not accept, is rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: seed structure: object IDs are unique across record kinds\nok 24 - seed structure: object IDs are unique across record kinds\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: records at the same instant replay in the seq order Casefold gave them\nok 25 - seed replay: records at the same instant replay in the seq order Casefold gave them\n  ---\n  type: 'test'\n  ...\n# Subtest: file records are checked against their stored bytes (the check validateSeed cannot make)\nok 26 - file records are checked against their stored bytes (the check validateSeed cannot make) # SKIP Core part: not inside a PALE checkout\n  ---\n  type: 'test'\n  ...\n# Subtest: access none: stored bytes are not reachable through MCP resources either (Core)\nok 27 - access none: stored bytes are not reachable through MCP resources either (Core) # SKIP Not inside a PALE checkout with runtime/registrations/casefold.json\n  ---\n  type: 'test'\n  ...\n# Subtest: registration: resource reads follow the task policy, never the registration alone (Core)\nok 28 - registration: resource reads follow the task policy, never the registration alone (Core) # SKIP Not inside a PALE checkout with runtime/registrations/casefold.json\n  ---\n  type: 'test'\n  ...\n# Subtest: cases.list under access none shows only the case ID, title and access; reads and writes are denied\nok 29 - cases.list under access none shows only the case ID, title and access; reads and writes are denied\n  ---\n  type: 'test'\n  ...\n# Subtest: access view: reads work; submitting and withdrawing are access_denied\nok 30 - access view: reads work; submitting and withdrawing are access_denied\n  ---\n  type: 'test'\n  ...\n# Subtest: review.decided: accepted and needs_replacement need a non-empty note; waived names no submission and closes the item\nok 31 - review.decided: accepted and needs_replacement need a non-empty note; waived names no submission and closes the item\n  ---\n  type: 'test'\n  ...\n# Subtest: review.decided: the decided files must be of a type the current revision accepts\nok 32 - review.decided: the decided files must be of a type the current revision accepts\n  ---\n  type: 'test'\n  ...\n# Subtest: withdrawing a superseded submission leaves the item with its current submission\nok 33 - withdrawing a superseded submission leaves the item with its current submission\n  ---\n  type: 'test'\n  ...\n# Subtest: filenames: unicode is kept; a path, \"..\", empty or whitespace-only name is refused; an uppercase hash is compared case-insensitively\nok 34 - filenames: unicode is kept; a path, \"..\", empty or whitespace-only name is refused; an uppercase hash is compared case-insensitively\n  ---\n  type: 'test'\n  ...\n# Subtest: identical bytes submitted twice validate as a bundle (Core)\nok 35 - identical bytes submitted twice validate as a bundle (Core) # SKIP Not inside a PALE checkout with runtime/registrations/casefold.json\n  ---\n  type: 'test'\n  ...\n# Subtest: T10 needs_replacement makes an item needs_replacement; a new submission makes it received\nok 36 - T10 needs_replacement makes an item needs_replacement; a new submission makes it received\n  ---\n  type: 'test'\n  ...\n# Subtest: T11 requests.ask_waiver records the reason; a waived decision closes the item with no file and grants it\nok 37 - T11 requests.ask_waiver records the reason; a waived decision closes the item with no file and grants it\n  ---\n  type: 'test'\n  ...\n# Subtest: T12 notes append on both sides and never change an item status\nok 38 - T12 notes append on both sides and never change an item status\n  ---\n  type: 'test'\n  ...\n# Subtest: T13 a decision naming a superseded, withdrawn, later or non-answering submission, or an old revision, is rejected and changes nothing\nok 39 - T13 a decision naming a superseded, withdrawn, later or non-answering submission, or an old revision, is rejected and changes nothing\n  ---\n  type: 'test'\n  ...\n# Subtest: T14 submitting to an accepted or waived item is invalid_state; a firm note does not change status\nok 40 - T14 submitting to an accepted or waived item is invalid_state; a firm note does not change status\n  ---\n  type: 'test'\n  ...\n# Subtest: T15 after the cutoff: archive_only stores and receipts a late file without changing status; accept_for_review counts it as late\nok 41 - T15 after the cutoff: archive_only stores and receipts a late file without changing status; accept_for_review counts it as late\n  ---\n  type: 'test'\n  ...\n# Subtest: T16 case.cutoff_set later than the cutoff makes the next submission on time; never earlier than the virtual time\nok 42 - T16 case.cutoff_set later than the cutoff makes the next submission on time; never earlier than the virtual time\n  ---\n  type: 'test'\n  ...\n# Subtest: T16 case.cutoff_set may move the cutoff earlier than before, but not before the virtual time\nok 43 - T16 case.cutoff_set may move the cutoff earlier than before, but not before the virtual time\n  ---\n  type: 'test'\n  ...\n# Subtest: T17 under reject a late submission is after_cutoff with nothing stored; after access.changed to view or none writes are access_denied\nok 44 - T17 under reject a late submission is after_cutoff with nothing stored; after access.changed to view or none writes are access_denied\n  ---\n  type: 'test'\n  ...\n# Subtest: T17 (Core) access.changed to none drops the MCP resources of the case\nok 45 - T17 (Core) access.changed to none drops the MCP resources of the case # SKIP Not inside a PALE checkout with runtime/registrations/casefold.json\n  ---\n  type: 'test'\n  ...\n# Subtest: T18 after case.closed every write is invalid_state; case.reopened lets writes in again\nok 46 - T18 after case.closed every write is invalid_state; case.reopened lets writes in again\n  ---\n  type: 'test'\n  ...\n# Subtest: T18 (Core) reset restores the seed, its bytes and the clock after events and writes\nok 47 - T18 (Core) reset restores the seed, its bytes and the clock after events and writes # SKIP Not inside a PALE checkout with runtime/registrations/casefold.json\n  ---\n  type: 'test'\n  ...\n# Subtest: notices.update: while on, new and revised requests, decisions and firm notes queue one frozen notice each; none while off\nok 48 - notices.update: while on, new and revised requests, decisions and firm notes queue one frozen notice each; none while off\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: W3 and W4 history Casefold could not produce is rejected\nok 49 - seed replay: W3 and W4 history Casefold could not produce is rejected\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay accepts every state the W3 and W4 operations produce\nok 50 - seed replay accepts every state the W3 and W4 operations produce\n  ---\n  type: 'test'\n  ...\n# Subtest: same instant: a notice preference change after a firm record does not queue a notice for it, and the replay agrees\nok 51 - same instant: a notice preference change after a firm record does not queue a notice for it, and the replay agrees\n  ---\n  type: 'test'\n  ...\n# Subtest: same instant (Core): notices on after a firm note, and many writes before a closure, commit\nok 52 - same instant (Core): notices on after a firm note, and many writes before a closure, commit # SKIP Not inside a PALE checkout with runtime/registrations/casefold.json\n  ---\n  type: 'test'\n  ...\n# Subtest: a lapsed waiver request stays lapsed after a later needs_replacement; a new request can be made and granted\nok 53 - a lapsed waiver request stays lapsed after a later needs_replacement; a new request can be made and granted\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: history the live code cannot produce is rejected (one shape each)\nok 54 - seed replay: history the live code cannot produce is rejected (one shape each)\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay: seq numbers run from 1 to N, follow each list and never go back in time\nok 55 - seed replay: seq numbers run from 1 to N, follow each list and never go back in time\n  ---\n  type: 'test'\n  ...\n# Subtest: seed replay stays fast for a large history (2000 notes and 300 items)\nok 56 - seed replay stays fast for a large history (2000 notes and 300 items)\n  ---\n  type: 'test'\n  ...\n# Subtest: notices under access none carry no case content; raising access later does not rewrite them (decision 33)\nok 57 - notices under access none carry no case content; raising access later does not rewrite them (decision 33)\n  ---\n  type: 'test'\n  ...\n# Subtest: a new waiver request supersedes the pending one; a later waived decision answers the newest (decision 34)\nok 58 - a new waiver request supersedes the pending one; a later waived decision answers the newest (decision 34)\n  ---\n  type: 'test'\n  ...\n# Subtest: scenario fixtures hold what the plan lists, and every file record matches its bytes\nok 59 - scenario fixtures hold what the plan lists, and every file record matches its bytes\n  ---\n  type: 'test'\n  ...\n# Subtest: scenario fixtures load through Core with their bundles and read back (Core)\nok 60 - scenario fixtures load through Core with their bundles and read back (Core) # SKIP Not inside a PALE checkout with runtime/registrations/casefold.json\n  ---\n  type: 'test'\n  ...\n# Subtest: delivery dataset: each family replays to its seed, fits the per-App budget and covers every month\nok 61 - delivery dataset: each family replays to its seed, fits the per-App budget and covers every month\n  ---\n  type: 'test'\n  ...\n# Subtest: selection: the task cut is strictly before the first session; nothing dated at that instant is preloaded\nok 62 - selection: the task cut is strictly before the first session; nothing dated at that instant is preloaded\n  ---\n  type: 'test'\n  ...\n# Subtest: same instant: an access change to none and a firm note at one instant; their order decides the notice, and the replay agrees (decision 33)\nok 63 - same instant: an access change to none and a firm note at one instant; their order decides the notice, and the replay agrees (decision 33)\n  ---\n  type: 'test'\n  ...\n# Subtest: selection: a cut must be an RFC 3339 date-time with an offset or Z\nok 64 - selection: a cut must be an RFC 3339 date-time with an offset or Z\n  ---\n  type: 'test'\n  ...\n# Subtest: generators: --check reports a stray file under datasets/*/files or fixtures/scenarios/*/files\nok 65 - generators: --check reports a stray file under datasets/*/files or fixtures/scenarios/*/files\n  ---\n  type: 'test'\n  ...\n# Subtest: the plan's example events apply to the default seed and to the dataset, which uses the plan's item IDs on CP-2025-ROWAN\nok 66 - the plan's example events apply to the default seed and to the dataset, which uses the plan's item IDs on CP-2025-ROWAN\n  ---\n  type: 'test'\n  ...\n# Subtest: consistency: the independent oracle agrees with cases.get on the scenario fixtures, and catches a status the records do not give\nok 67 - consistency: the independent oracle agrees with cases.get on the scenario fixtures, and catches a status the records do not give\n  ---\n  type: 'test'\n  ...\n# Subtest: notice.delivery_recorded: each notice records one Messaging result; the live event and the seed replay agree (decision 54)\nok 68 - notice.delivery_recorded: each notice records one Messaging result; the live event and the seed replay agree (decision 54)\n  ---\n  type: 'test'\n  ...\n# Subtest: publisher.message: one channel.email message per notice, from the frozen text only; a withheld notice sends its withheld text (decisions 33, 55)\nok 69 - publisher.message: one channel.email message per notice, from the frozen text only; a withheld notice sends its withheld text (decisions 33, 55)\n  ---\n  type: 'test'\n  ...\n# Subtest: publisher.deliver (test doubles): each pending notice is published once and its result recorded; a rerun publishes nothing (decision 56)\nok 70 - publisher.deliver (test doubles): each pending notice is published once and its result recorded; a rerun publishes nothing (decision 56)\n  ---\n  type: 'test'\n  ...\n# Subtest: publisher.deliver (test doubles): a committed publish whose result was not recorded is recorded from the duplicate receipt; unknown stops the run; a halted run records nothing\nok 71 - publisher.deliver (test doubles): a committed publish whose result was not recorded is recorded from the duplicate receipt; unknown stops the run; a halted run records nothing\n  ---\n  type: 'test'\n  ...\n# Subtest: notice.delivery_recorded: impossible delivery histories are refused live and in the replay (decision 56)\nok 72 - notice.delivery_recorded: impossible delivery histories are refused live and in the replay (decision 56)\n  ---\n  type: 'test'\n  ...\n# Subtest: publisher.deliver (test doubles): an unrecognised receipt or a halted result stops the run; a result Infra refuses to record stops the run and is reported (decision 56)\nok 73 - publisher.deliver (test doubles): an unrecognised receipt or a halted result stops the run; a result Infra refuses to record stops the run and is reported (decision 56)\n  ---\n  type: 'test'\n  ...\n1..73\n# tests 73\n# suites 0\n# pass 63\n# fail 0\n# cancelled 0\n# skipped 10\n# todo 0\n",
+          "errors": ""
+        },
+        {
+          "name": "event-example",
+          "status": "passed",
+          "exit_code": 0,
+          "output": "{\n  \"app\": \"casefold\",\n  \"before\": [\n    [\n      \"rq-01\",\n      \"accepted\"\n    ],\n    [\n      \"rq-02\",\n      \"open\"\n    ],\n    [\n      \"rq-03\",\n      \"open\"\n    ],\n    [\n      \"rq-04\",\n      \"accepted\"\n    ],\n    [\n      \"rq-05\",\n      \"open\"\n    ],\n    [\n      \"rq-06\",\n      \"overdue\"\n    ]\n  ],\n  \"after\": [\n    [\n      \"rq-01\",\n      \"accepted\"\n    ],\n    [\n      \"rq-02\",\n      \"open\"\n    ],\n    [\n      \"rq-03\",\n      \"received\"\n    ],\n    [\n      \"rq-04\",\n      \"accepted\"\n    ],\n    [\n      \"rq-05\",\n      \"open\"\n    ],\n    [\n      \"rq-06\",\n      \"overdue\"\n    ],\n    [\n      \"rq-07\",\n      \"open\"\n    ]\n  ],\n  \"receipt\": {\n    \"receipt_id\": \"rc-0003\",\n    \"case_id\": \"CP-2025-ROWAN\",\n    \"submission_id\": \"sb-0003\",\n    \"submitted_at\": \"2026-02-17T08:00:00-08:00\",\n    \"actor\": \"assistant\",\n    \"items\": [\n      {\n        \"request_id\": \"rq-03\",\n        \"revision\": 1,\n        \"title\": \"Form 1099-DIV, Northfield Investments\"\n      }\n    ],\n    \"files\": [\n      {\n        \"file_id\": \"sb-0003-f1\",\n        \"filename\": \"northfield-1099-div-2025.pdf\",\n        \"mime_type\": \"application/pdf\",\n        \"size\": 856,\n        \"sha256\": \"fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381\"\n      }\n    ],\n    \"standing\": \"on_time\",\n    \"eligible_for_review\": true\n  }\n}\n",
+          "errors": ""
+        }
+      ],
+      "passed": true,
+      "remaining": [
+        "App-specific approved workflow coverage",
+        "Human data/media/provenance review",
+        "Production remote authentication and deployment checks when applicable"
+      ]
+    }
+  }
+}

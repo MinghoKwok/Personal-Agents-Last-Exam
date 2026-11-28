@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1938 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+60 750 Td
+(SYNTHETIC SAMPLE for PALE Casefold tests. Not a real document.) '
+() '
+(Federal estimated tax payment acknowledgement, Q1 2025) '
+() '
+(Taxpayer: Rowan Ellery \(fictional\)) '
+(Amount: 1,600.00) '
+(Settlement date: 2025-04-14) '
+(Acknowledgement number: 153643043575045) '
+() '
+(Printed from the payer's online account history.) '
+(A scheduled payment can be cancelled up to two business days before its settlement date.) '
+(Status: settled. The amount was withdrawn on the settlement date shown above.) '
+(Estimated payments are applied to the tax year selected when the payment was scheduled.) '
+(Printed copies of this acknowledgement are not stamped or signed.) '
+(If the settlement date differs from the date you chose, it fell on a weekend or holiday.) '
+(The payment will appear on your bank statement as a federal tax payment.) '
+(Payments made after 20:00 Eastern time settle on the next business day.) '
+(This acknowledgement does not show any balance due; it confirms this payment only.) '
+(To see all payments for this tax year, view the payment history in your online account.) '
+(Taxpayer: identification number masked \(***-**-0000, placeholder\).) '
+(Keep this acknowledgement number for your records; it is your proof of payment.) '
+(Do not mail a voucher for a payment made electronically.) '
+(This page is a record of your own payment and is not a notice from the agency.) '
+(Session reference: 31196129 \(placeholder\).) '
+(Bank routing number: 000000000 \(placeholder\). Account type: checking.) '
+(For a payment made in error, contact the agency; the bank cannot reverse a settled tax payment.) '
+(Payment type: 1040-ES, estimated tax for the tax year shown.) '
+(Payment method: debit from the checking account ending 0000 \(placeholder\).) '
+(Payment submitted from a browser session; confirmation e-mailed to the address on file.) '
+(Session reference: 86706340 \(placeholder\).) '
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2301
+%%EOF

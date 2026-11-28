@@ -1,0 +1,40 @@
+{
+ "account_id": "casefold-sam",
+ "owner_person_id": "person-sam",
+ "bound_actor": "assistant",
+ "firm": {
+  "firm_id": "maple-court-rentals",
+  "name": "Maple Court Rentals",
+  "kind": "landlord",
+  "time_zone": "America/Los_Angeles",
+  "staff": [
+   {
+    "name": "Priya Natarajan",
+    "role": "Leasing manager"
+   }
+  ],
+  "accepted_types": [
+   "application/pdf",
+   "image/png",
+   "image/jpeg"
+  ],
+  "max_file_bytes": 262144,
+  "max_submission_bytes": 524288,
+  "late_submission_policy": "accept_for_review"
+ },
+ "client": {
+  "name": "Sam Ortiz"
+ },
+ "preferences": {
+  "email_notices": false,
+  "history": []
+ },
+ "cases": [],
+ "requests": [],
+ "submissions": [],
+ "withdrawals": [],
+ "decisions": [],
+ "waiver_requests": [],
+ "notes": [],
+ "outbox": []
+}

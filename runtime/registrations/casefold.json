@@ -1,0 +1,6 @@
+{
+  "app_id": "casefold",
+  "resource_access": {
+    "submission": "casefold.submissions.read"
+  }
+}

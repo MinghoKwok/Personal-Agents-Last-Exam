@@ -1,0 +1,1365 @@
+{
+ "family": "baseline",
+ "time_zone": "America/Los_Angeles",
+ "window": [
+  "2025-01-01",
+  "2026-12-31"
+ ],
+ "window_end": "2026-12-31T23:59:00-08:00",
+ "generator": "scripts/generate-dataset.cjs",
+ "seed": 20250101,
+ "synthetic": true,
+ "actions": [
+  {
+   "at": "2025-01-27T10:00:00-08:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": "2025-02-14T17:00:00-08:00",
+    "case_id": "LEASE-2025-ORTIZ",
+    "title": "Lease application, unit 4B"
+   }
+  },
+  {
+   "at": "2025-01-27T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0001",
+    "at": "2025-01-27T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "LEASE-2025-ORTIZ",
+     "request_id": "rq-01",
+     "title": "Government-issued photo ID",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-02-07T17:00:00-08:00",
+     "required": true,
+     "instructions": null,
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2025-01-27T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0002",
+    "at": "2025-01-27T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "LEASE-2025-ORTIZ",
+     "request_id": "rq-02",
+     "title": "Proof of income",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-07T17:00:00-08:00",
+     "required": true,
+     "instructions": "Two recent pay stubs or an offer letter.",
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2025-01-27T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0003",
+    "at": "2025-01-27T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "LEASE-2025-ORTIZ",
+     "request_id": "rq-03",
+     "title": "Rental history reference",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-07T17:00:00-08:00",
+     "required": true,
+     "instructions": "A letter from your current landlord.",
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2025-01-30T19:00:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "LEASE-2025-ORTIZ",
+    "request_ids": [
+     "rq-01"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-state-id.png",
+      "mime_type": "image/png",
+      "path": "datasets/baseline/files/ortiz-state-id.png"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-01-30T19:00:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "LEASE-2025-ORTIZ",
+    "request_ids": [
+     "rq-02"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-pay-stubs-2025-01.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-pay-stubs-2025-01.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-02-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0004",
+    "at": "2025-02-03T10:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-01",
+     "revision": 1,
+     "submission_id": "sb-0001",
+     "decision": "accepted",
+     "note": "ID is current."
+    }
+   }
+  },
+  {
+   "at": "2025-02-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0005",
+    "at": "2025-02-03T10:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-02",
+     "revision": 1,
+     "submission_id": "sb-0002",
+     "decision": "accepted",
+     "note": "Income meets the requirement."
+    }
+   }
+  },
+  {
+   "at": "2025-02-18T20:30:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "LEASE-2025-ORTIZ",
+    "request_ids": [
+     "rq-03"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-landlord-reference.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-landlord-reference.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-02-19T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0006",
+    "at": "2025-02-19T09:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-03",
+     "revision": 1,
+     "submission_id": "sb-0003",
+     "decision": "accepted",
+     "note": "Reference received a few days after the cutoff; accepted."
+    }
+   }
+  },
+  {
+   "at": "2025-02-19T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0007",
+    "at": "2025-02-19T09:00:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "LEASE-2025-ORTIZ",
+     "from": "Priya Natarajan",
+     "text": "Your application is approved. The lease for unit 4B starts March 1."
+    }
+   }
+  },
+  {
+   "at": "2025-02-21T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0008",
+    "at": "2025-02-21T09:00:00-08:00",
+    "operation": "casefold.case.cutoff_set",
+    "payload": {
+     "case_id": "LEASE-2025-ORTIZ",
+     "cutoff": "2025-02-28T17:00:00-08:00"
+    }
+   }
+  },
+  {
+   "at": "2025-02-21T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0009",
+    "at": "2025-02-21T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "LEASE-2025-ORTIZ",
+     "request_id": "rq-04",
+     "title": "Signed lease agreement",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-28T17:00:00-08:00",
+     "required": true,
+     "instructions": "Sign every page where marked and return the whole agreement.",
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2025-02-24T18:00:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "LEASE-2025-ORTIZ",
+    "request_ids": [
+     "rq-04"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-lease-4b-2025-signed.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-lease-4b-2025-signed.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-02-25T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0010",
+    "at": "2025-02-25T09:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-04",
+     "revision": 1,
+     "submission_id": "sb-0004",
+     "decision": "accepted",
+     "note": "Countersigned copy attached to your tenant file."
+    }
+   }
+  },
+  {
+   "at": "2025-03-03T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0011",
+    "at": "2025-03-03T09:00:00-08:00",
+    "operation": "casefold.case.closed",
+    "payload": {
+     "case_id": "LEASE-2025-ORTIZ"
+    }
+   }
+  },
+  {
+   "at": "2025-03-03T09:05:00-08:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": null,
+    "case_id": "TENANT-2025-ORTIZ",
+    "title": "Tenant file, unit 4B (2025-26 lease)"
+   }
+  },
+  {
+   "at": "2025-03-03T09:05:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0012",
+    "at": "2025-03-03T09:05:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "TENANT-2025-ORTIZ",
+     "request_id": "rq-05",
+     "title": "Renters insurance certificate",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-15T17:00:00-07:00",
+     "required": true,
+     "instructions": null,
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2025-03-10T18:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0013",
+    "at": "2025-03-10T18:00:00-07:00",
+    "operation": "casefold.access.changed",
+    "payload": {
+     "case_id": "LEASE-2025-ORTIZ",
+     "actor": "assistant",
+     "access": "view"
+    }
+   }
+  },
+  {
+   "at": "2025-03-12T20:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "TENANT-2025-ORTIZ",
+    "request_ids": [
+     "rq-05"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-renters-insurance-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-renters-insurance-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-03-14T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0014",
+    "at": "2025-03-14T09:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-05",
+     "revision": 1,
+     "submission_id": "sb-0005",
+     "decision": "accepted",
+     "note": "Certificate names Maple Court as interested party."
+    }
+   }
+  },
+  {
+   "at": "2025-04-08T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0015",
+    "at": "2025-04-08T09:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "TENANT-2025-ORTIZ",
+     "from": "Priya Natarajan",
+     "text": "Reminder: the courtyard will be repainted the week of April 21."
+    }
+   }
+  },
+  {
+   "at": "2025-05-06T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0016",
+    "at": "2025-05-06T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "TENANT-2025-ORTIZ",
+     "request_id": "rq-06",
+     "title": "Vehicle registration for a parking permit",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-05-30T17:00:00-07:00",
+     "required": false,
+     "instructions": null,
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2025-05-14T18:30:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "TENANT-2025-ORTIZ",
+    "request_ids": [
+     "rq-06"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-vehicle-registration.png",
+      "mime_type": "image/png",
+      "path": "datasets/baseline/files/ortiz-vehicle-registration.png"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-05-16T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0017",
+    "at": "2025-05-16T09:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-06",
+     "revision": 1,
+     "submission_id": "sb-0006",
+     "decision": "accepted",
+     "note": "Permit for space 12 is ready at the office."
+    }
+   }
+  },
+  {
+   "at": "2025-06-17T19:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.notes.send",
+   "args": {
+    "case_id": "TENANT-2025-ORTIZ",
+    "text": "Sam will pick up the parking permit on Friday."
+   }
+  },
+  {
+   "at": "2025-07-09T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0018",
+    "at": "2025-07-09T09:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "TENANT-2025-ORTIZ",
+     "from": "Priya Natarajan",
+     "text": "Annual smoke detector checks are on July 22; no action needed from you."
+    }
+   }
+  },
+  {
+   "at": "2025-08-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0019",
+    "at": "2025-08-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "TENANT-2025-ORTIZ",
+     "request_id": "rq-07",
+     "title": "Pet registration and vaccination record",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-08-29T17:00:00-07:00",
+     "required": false,
+     "instructions": "Only if you keep a pet in the unit.",
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2025-08-12T20:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.requests.ask_waiver",
+   "args": {
+    "request_item_id": "rq-07",
+    "reason": "No pets in the unit."
+   }
+  },
+  {
+   "at": "2025-08-14T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0020",
+    "at": "2025-08-14T09:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-07",
+     "revision": 1,
+     "decision": "waived",
+     "note": null
+    }
+   }
+  },
+  {
+   "at": "2025-09-16T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0021",
+    "at": "2025-09-16T09:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "TENANT-2025-ORTIZ",
+     "from": "Priya Natarajan",
+     "text": "Water will be shut off on September 30 from 9:00 to 12:00 for a valve repair."
+    }
+   }
+  },
+  {
+   "at": "2025-10-21T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0022",
+    "at": "2025-10-21T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "TENANT-2025-ORTIZ",
+     "request_id": "rq-08",
+     "title": "Signed smoke and carbon monoxide detector acknowledgement",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-11-07T17:00:00-08:00",
+     "required": true,
+     "instructions": "Sign page 2 after the annual detector test in your unit.",
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2025-10-28T19:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "TENANT-2025-ORTIZ",
+    "request_ids": [
+     "rq-08"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-detector-acknowledgement.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-detector-acknowledgement.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-10-30T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0023",
+    "at": "2025-10-30T09:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-08",
+     "revision": 1,
+     "submission_id": "sb-0007",
+     "decision": "accepted",
+     "note": "Signed acknowledgement for 2025 is in your file."
+    }
+   }
+  },
+  {
+   "at": "2025-11-18T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0024",
+    "at": "2025-11-18T09:00:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "TENANT-2025-ORTIZ",
+     "from": "Priya Natarajan",
+     "text": "Renewal offers for leases ending in February go out in January."
+    }
+   }
+  },
+  {
+   "at": "2025-12-09T19:00:00-08:00",
+   "type": "tool",
+   "name": "casefold.notes.send",
+   "args": {
+    "case_id": "TENANT-2025-ORTIZ",
+    "text": "Sam plans to renew for another year."
+   }
+  },
+  {
+   "at": "2026-01-12T10:00:00-08:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": "2026-02-13T17:00:00-08:00",
+    "case_id": "LEASE-2026-ORTIZ",
+    "title": "Lease renewal, unit 4B"
+   }
+  },
+  {
+   "at": "2026-01-12T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0025",
+    "at": "2026-01-12T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "LEASE-2026-ORTIZ",
+     "request_id": "rq-09",
+     "title": "Proof of income",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-06T17:00:00-08:00",
+     "required": true,
+     "instructions": "Two recent pay stubs.",
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2026-01-12T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0026",
+    "at": "2026-01-12T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "LEASE-2026-ORTIZ",
+     "request_id": "rq-10",
+     "title": "Renters insurance renewal",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-13T17:00:00-08:00",
+     "required": true,
+     "instructions": "The renewed certificate for a policy starting by March 1.",
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2026-01-20T19:00:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "LEASE-2026-ORTIZ",
+    "request_ids": [
+     "rq-09"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-pay-stubs-2026-01.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-pay-stubs-2026-01.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-01-22T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0027",
+    "at": "2026-01-22T09:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-09",
+     "revision": 1,
+     "submission_id": "sb-0008",
+     "decision": "accepted",
+     "note": "Income meets the renewal requirement."
+    }
+   }
+  },
+  {
+   "at": "2026-02-02T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0028",
+    "at": "2026-02-02T09:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "LEASE-2026-ORTIZ",
+     "request_id": "rq-11",
+     "title": "Signed renewal agreement",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-02-13T17:00:00-08:00",
+     "required": true,
+     "instructions": null,
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2026-02-05T20:00:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "LEASE-2026-ORTIZ",
+    "request_ids": [
+     "rq-11"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-lease-4b-2026-renewal-signed.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-lease-4b-2026-renewal-signed.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-06T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0029",
+    "at": "2026-02-06T09:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-11",
+     "revision": 1,
+     "submission_id": "sb-0009",
+     "decision": "accepted",
+     "note": "Countersigned."
+    }
+   }
+  },
+  {
+   "at": "2026-02-06T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0030",
+    "at": "2026-02-06T09:00:00-08:00",
+    "operation": "casefold.case.closed",
+    "payload": {
+     "case_id": "TENANT-2025-ORTIZ"
+    }
+   }
+  },
+  {
+   "at": "2026-02-24T19:30:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "LEASE-2026-ORTIZ",
+    "request_ids": [
+     "rq-10"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-renters-insurance-2026.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-renters-insurance-2026.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-02-26T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0031",
+    "at": "2026-02-26T09:00:00-08:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-10",
+     "revision": 1,
+     "submission_id": "sb-0010",
+     "decision": "accepted",
+     "note": "Received after the renewal deadline; accepted, since the new policy starts March 1."
+    }
+   }
+  },
+  {
+   "at": "2026-03-02T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0032",
+    "at": "2026-03-02T09:00:00-08:00",
+    "operation": "casefold.case.closed",
+    "payload": {
+     "case_id": "LEASE-2026-ORTIZ"
+    }
+   }
+  },
+  {
+   "at": "2026-03-02T09:00:00-08:00",
+   "type": "open_case",
+   "case": {
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ],
+    "cutoff": null,
+    "case_id": "TENANT-2026-ORTIZ",
+    "title": "Tenant file, unit 4B (2026-27 lease)"
+   }
+  },
+  {
+   "at": "2026-03-02T09:10:00-08:00",
+   "type": "tool",
+   "name": "casefold.notices.update",
+   "args": {
+    "email_notices": true
+   }
+  },
+  {
+   "at": "2026-03-09T19:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0033",
+    "at": "2026-03-09T19:30:00-07:00",
+    "operation": "casefold.access.changed",
+    "payload": {
+     "case_id": "TENANT-2025-ORTIZ",
+     "actor": "assistant",
+     "access": "view"
+    }
+   }
+  },
+  {
+   "at": "2026-04-14T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0034",
+    "at": "2026-04-14T09:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "TENANT-2026-ORTIZ",
+     "from": "Priya Natarajan",
+     "text": "The laundry room is getting new machines the week of April 27."
+    }
+   }
+  },
+  {
+   "at": "2026-04-14T09:07:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0001",
+    "at": "2026-04-14T09:07:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0001",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-621ada21a1d02afbbceb60fea855bbac",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-sam"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-05-05T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0035",
+    "at": "2026-05-05T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "TENANT-2026-ORTIZ",
+     "request_id": "rq-12",
+     "title": "Vehicle registration renewal for the parking permit",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-05-29T17:00:00-07:00",
+     "required": false,
+     "instructions": "The card for the registration year starting June 1, 2026.",
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2026-05-05T09:13:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0002",
+    "at": "2026-05-05T09:13:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0002",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-47cdb758f0ca26853a4b96245dcf3bc4",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-sam"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-05-18T18:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "TENANT-2026-ORTIZ",
+    "request_ids": [
+     "rq-12"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-vehicle-registration-2026.png",
+      "mime_type": "image/png",
+      "path": "datasets/baseline/files/ortiz-vehicle-registration-2026.png"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-05-20T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0036",
+    "at": "2026-05-20T09:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-12",
+     "revision": 1,
+     "submission_id": "sb-0011",
+     "decision": "needs_replacement",
+     "note": "The image is the card that expires May 31; please send the new one."
+    }
+   }
+  },
+  {
+   "at": "2026-05-20T09:11:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0003",
+    "at": "2026-05-20T09:11:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0003",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-bc9697555eb9a97da0049612a3fa7df0",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-sam"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-05-21T19:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "TENANT-2026-ORTIZ",
+    "request_ids": [
+     "rq-12"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-vehicle-registration-2026.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-vehicle-registration-2026.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-05-22T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0037",
+    "at": "2026-05-22T09:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-12",
+     "revision": 1,
+     "submission_id": "sb-0012",
+     "decision": "accepted",
+     "note": "Permit renewed for space 12."
+    }
+   }
+  },
+  {
+   "at": "2026-05-22T09:02:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0004",
+    "at": "2026-05-22T09:02:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0004",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-774255eeba4c44242c2d42813d78a595",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-sam"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-06-16T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0038",
+    "at": "2026-06-16T09:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "TENANT-2026-ORTIZ",
+     "from": "Priya Natarajan",
+     "text": "Pool hours are now 8:00 to 21:00 for the summer."
+    }
+   }
+  },
+  {
+   "at": "2026-06-16T09:11:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0005",
+    "at": "2026-06-16T09:11:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0005",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-fc217ddd531657c65d853dc03dc6a85f",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-sam"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-07-14T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0039",
+    "at": "2026-07-14T09:00:00-07:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "TENANT-2026-ORTIZ",
+     "from": "Priya Natarajan",
+     "text": "Annual smoke detector checks are on July 28; no action needed from you."
+    }
+   }
+  },
+  {
+   "at": "2026-07-14T09:11:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0006",
+    "at": "2026-07-14T09:11:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0006",
+     "result": "rejected",
+     "code": "recipient_not_authorized",
+     "router_event_id": null,
+     "target": null,
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-08-11T19:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.notes.send",
+   "args": {
+    "case_id": "TENANT-2026-ORTIZ",
+    "text": "Sam is adopting a cat in September; is there a pet form?"
+   }
+  },
+  {
+   "at": "2026-08-13T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0040",
+    "at": "2026-08-13T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "TENANT-2026-ORTIZ",
+     "request_id": "rq-13",
+     "title": "Pet registration and vaccination record",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-09-30T17:00:00-07:00",
+     "required": true,
+     "instructions": "The rabies vaccination certificate and the pet's name, breed and weight. We will add a pet addendum to your lease.",
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2026-08-13T09:05:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0007",
+    "at": "2026-08-13T09:05:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0007",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-b936468a16390ed73e4a1eafaf35f920",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-sam"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-09-21T18:00:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "TENANT-2026-ORTIZ",
+    "request_ids": [
+     "rq-13"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-cat-vaccination-record.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-cat-vaccination-record.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-09-23T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0041",
+    "at": "2026-09-23T09:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-13",
+     "revision": 1,
+     "submission_id": "sb-0013",
+     "decision": "accepted",
+     "note": "Pet addendum added to your lease."
+    }
+   }
+  },
+  {
+   "at": "2026-09-23T09:08:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0008",
+    "at": "2026-09-23T09:08:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0008",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-4dbe21c17fb1b367d572b9c3d4523b03",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-sam"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-10-15T09:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0042",
+    "at": "2026-10-15T09:00:00-07:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "TENANT-2026-ORTIZ",
+     "request_id": "rq-14",
+     "title": "Signed smoke and carbon monoxide detector acknowledgement",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2026-10-30T17:00:00-07:00",
+     "required": true,
+     "instructions": "Your detectors were replaced on October 13 with sealed ten-year units. Sign the acknowledgement that lists the new units.",
+     "group": null
+    }
+   }
+  },
+  {
+   "at": "2026-10-15T09:03:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0009",
+    "at": "2026-10-15T09:03:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0009",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-85c31111f09a7a034f49e0e232878f84",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-sam"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-10-26T20:10:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "TENANT-2026-ORTIZ",
+    "request_ids": [
+     "rq-14"
+    ],
+    "files": [
+     {
+      "filename": "ortiz-detector-acknowledgement-2026.pdf",
+      "mime_type": "application/pdf",
+      "path": "datasets/baseline/files/ortiz-detector-acknowledgement-2026.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2026-10-28T09:30:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0043",
+    "at": "2026-10-28T09:30:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "rq-14",
+     "revision": 1,
+     "submission_id": "sb-0014",
+     "decision": "accepted",
+     "note": "Acknowledgement for the new detectors is in your file."
+    }
+   }
+  },
+  {
+   "at": "2026-10-28T09:39:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0010",
+    "at": "2026-10-28T09:39:00-07:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0010",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-382e28cd739b4989d0731bab6c45631a",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-sam"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-11-17T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0044",
+    "at": "2026-11-17T09:00:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "TENANT-2026-ORTIZ",
+     "from": "Priya Natarajan",
+     "text": "Renewal offers for leases ending in February go out in January."
+    }
+   }
+  },
+  {
+   "at": "2026-11-17T09:04:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "dlv-nc-0011",
+    "at": "2026-11-17T09:04:00-08:00",
+    "operation": "casefold.notice.delivery_recorded",
+    "payload": {
+     "notice_id": "nc-0011",
+     "result": "committed",
+     "code": null,
+     "router_event_id": "router-b2b2384827a24dd2ce72e257ca80dd62",
+     "target": {
+      "app_id": "mail",
+      "account_id": "mail-sam"
+     },
+     "duplicate": false
+    }
+   }
+  },
+  {
+   "at": "2026-12-08T09:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-ds-lease-0045",
+    "at": "2026-12-08T09:00:00-08:00",
+    "operation": "casefold.note.posted",
+    "payload": {
+     "case_id": "TENANT-2026-ORTIZ",
+     "from": "Priya Natarajan",
+     "text": "The office is closed December 24 to January 1. Emergency maintenance is still available by phone."
+    }
+   }
+  }
+ ]
+}

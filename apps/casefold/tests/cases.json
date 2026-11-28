@@ -1,0 +1,14 @@
+{
+  "read": {
+    "name": "casefold.cases.get",
+    "args": {
+      "case_id": "CP-2025-ROWAN"
+    }
+  },
+  "write": {
+    "name": "casefold.submissions.withdraw",
+    "args": {
+      "submission_id": "sb-0099"
+    }
+  }
+}

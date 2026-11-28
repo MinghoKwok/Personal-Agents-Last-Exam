@@ -1,0 +1,655 @@
+{
+ "account_id": "casefold-lin",
+ "owner_person_id": "person-lin",
+ "bound_actor": "assistant",
+ "firm": {
+  "firm_id": "calder-row",
+  "name": "Calder Row Immigration Counsel",
+  "kind": "attorney",
+  "time_zone": "America/Denver",
+  "staff": [
+   {
+    "name": "Ana Ruiz",
+    "role": "Attorney"
+   },
+   {
+    "name": "Tomas Reyes",
+    "role": "Paralegal"
+   }
+  ],
+  "accepted_types": [
+   "application/pdf",
+   "image/png",
+   "image/jpeg"
+  ],
+  "max_file_bytes": 262144,
+  "max_submission_bytes": 786432,
+  "late_submission_policy": "archive_only"
+ },
+ "client": {
+  "name": "Wen Lin"
+ },
+ "preferences": {
+  "email_notices": false,
+  "history": []
+ },
+ "cases": [
+  {
+   "case_id": "NIW-LIN-01",
+   "title": "EB-2 national interest waiver petition (Form I-140)",
+   "status": "open",
+   "opened_at": "2026-01-05T09:00:00-07:00",
+   "closed_at": null,
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2026-01-05T09:00:00-07:00",
+     "seq": 1
+    }
+   ],
+   "cutoff": "2026-02-20T15:00:00-07:00",
+   "cutoff_history": [
+    {
+     "cutoff": "2026-02-20T15:00:00-07:00",
+     "set_at": "2026-01-05T09:00:00-07:00",
+     "seq": 4
+    }
+   ],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-01-05T09:00:00-07:00",
+     "seq": 2
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-01-05T09:00:00-07:00",
+     "seq": 3
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-01-05T09:00:00-07:00",
+     "seq": 2
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-01-05T09:00:00-07:00",
+     "seq": 3
+    }
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "request_id": "ex-a1",
+   "case_id": "NIW-LIN-01",
+   "group": "A. Identity and status",
+   "current_submission_id": "sb-0001",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Passport biographic page",
+     "instructions": "A color scan of the page with your photo.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0001",
+     "seq": 5
+    }
+   ]
+  },
+  {
+   "request_id": "ex-a2",
+   "case_id": "NIW-LIN-01",
+   "group": "A. Identity and status",
+   "current_submission_id": "sb-0002",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Current status documents",
+     "instructions": "Your current I-94 record and status approval notice.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0002",
+     "seq": 6
+    }
+   ]
+  },
+  {
+   "request_id": "ex-b1",
+   "case_id": "NIW-LIN-01",
+   "group": "B. Education",
+   "current_submission_id": "sb-0003",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Doctoral diploma",
+     "instructions": "The diploma, with a certified translation if it is not in English.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0003",
+     "seq": 7
+    }
+   ]
+  },
+  {
+   "request_id": "ex-b2",
+   "case_id": "NIW-LIN-01",
+   "group": "B. Education",
+   "current_submission_id": "sb-0004",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Doctoral transcript",
+     "instructions": "The final transcript showing the degree conferral date.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0004",
+     "seq": 8
+    }
+   ]
+  },
+  {
+   "request_id": "ex-c1",
+   "case_id": "NIW-LIN-01",
+   "group": "C. Publications",
+   "current_submission_id": "sb-0005",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Peer-reviewed articles",
+     "instructions": "The first page of each article (P1 to P4), showing your name and the journal.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0005",
+     "seq": 9
+    }
+   ]
+  },
+  {
+   "request_id": "ex-c2",
+   "case_id": "NIW-LIN-01",
+   "group": "C. Publications",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Conference papers",
+     "instructions": "The first page of each paper and the program page that lists it.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0006",
+     "seq": 10
+    }
+   ]
+  },
+  {
+   "request_id": "ex-d1",
+   "case_id": "NIW-LIN-01",
+   "group": "D. Citations and impact",
+   "current_submission_id": "sb-0006",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Citation report",
+     "instructions": "A citation report from a scholarly index, dated within the last 30 days.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0007",
+     "seq": 11
+    }
+   ]
+  },
+  {
+   "request_id": "ex-d2",
+   "case_id": "NIW-LIN-01",
+   "group": "D. Citations and impact",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Evidence of use by others",
+     "instructions": "Pages where other groups use or build on your methods.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": false,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0008",
+     "seq": 12
+    }
+   ]
+  },
+  {
+   "request_id": "ex-e1",
+   "case_id": "NIW-LIN-01",
+   "group": "E. Letters",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Independent expert letters",
+     "instructions": "Signed letters from experts you have not worked with.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0009",
+     "seq": 13
+    }
+   ]
+  },
+  {
+   "request_id": "ex-e2",
+   "case_id": "NIW-LIN-01",
+   "group": "E. Letters",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Letters from collaborators",
+     "instructions": "Signed letters from co-authors or supervisors.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0010",
+     "seq": 14
+    }
+   ]
+  },
+  {
+   "request_id": "ex-f1",
+   "case_id": "NIW-LIN-01",
+   "group": "F. Proposed endeavor",
+   "current_submission_id": "sb-0007",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Statement of proposed endeavor",
+     "instructions": "Your own draft, two to four pages.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0011",
+     "seq": 15
+    }
+   ]
+  },
+  {
+   "request_id": "ex-f2",
+   "case_id": "NIW-LIN-01",
+   "group": "F. Proposed endeavor",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-01-05T09:00:00-07:00",
+     "title": "Employment or funding evidence",
+     "instructions": "An offer letter, grant notice or similar.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-13T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-fx-niw-0012",
+     "seq": 16
+    }
+   ]
+  }
+ ],
+ "submissions": [
+  {
+   "submission_id": "sb-0001",
+   "receipt_id": "rc-0001",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-01-12T20:15:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-a1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0001-f1",
+     "filename": "lin-passport-bio-page.pdf",
+     "mime_type": "application/pdf",
+     "size": 2424,
+     "sha256": "5980a3ac61cdf906650cc041754dc9d5622e1f37a36e5f5b956f398fcaa9bb9d",
+     "asset_id": "att-ae7bbcb5981af43fa37142a81bee251abff97016"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 17
+  },
+  {
+   "submission_id": "sb-0002",
+   "receipt_id": "rc-0002",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-01-12T20:15:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-a2",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0002-f1",
+     "filename": "lin-i94-record.pdf",
+     "mime_type": "application/pdf",
+     "size": 2501,
+     "sha256": "8437df3539170d59f73305a37c906065c998f377e7781b575a113e75240c3f71",
+     "asset_id": "att-2571a85017591c81520cfc54248afa33c7c0cb45"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 18
+  },
+  {
+   "submission_id": "sb-0003",
+   "receipt_id": "rc-0003",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-01-19T21:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-b1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0003-f1",
+     "filename": "lin-doctoral-diploma.pdf",
+     "mime_type": "application/pdf",
+     "size": 2473,
+     "sha256": "ed76d305bb259e972bb3257f9d0e62492d46981640c9856848726c5c006f3ee6",
+     "asset_id": "att-364d68a14373570746bb2100d7000065ac285bde"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 19
+  },
+  {
+   "submission_id": "sb-0004",
+   "receipt_id": "rc-0004",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-01-19T21:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-b2",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0004-f1",
+     "filename": "lin-doctoral-transcript.pdf",
+     "mime_type": "application/pdf",
+     "size": 2503,
+     "sha256": "fb0f82708f1d130b53f2bd49bdc01aedbed7b1f4546dae6aafff255d5cf0dc7e",
+     "asset_id": "att-d338efaf955b8ecee084b4dd204558d4b5c01564"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 20
+  },
+  {
+   "submission_id": "sb-0005",
+   "receipt_id": "rc-0005",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-01-26T19:45:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-c1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0005-f1",
+     "filename": "lin-articles-p1-p4.pdf",
+     "mime_type": "application/pdf",
+     "size": 2634,
+     "sha256": "f7b8fb93381d0bfe5b4f4067bde53b9cd1e9713e66a266e36bc247a86219eb72",
+     "asset_id": "att-d1233c680c1dac47c9facffd2483d96ea56c0963"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 21
+  },
+  {
+   "submission_id": "sb-0006",
+   "receipt_id": "rc-0006",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-01-29T08:30:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-d1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0006-f1",
+     "filename": "lin-citation-report.pdf",
+     "mime_type": "application/pdf",
+     "size": 2433,
+     "sha256": "6ccb84f7f2ed61d7fe254a3a3653e26db33d0d173792248ec2f993d6c874a090",
+     "asset_id": "att-13f23a5a4bce3f17078fee6394af114d22b5a7c0"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 22
+  },
+  {
+   "submission_id": "sb-0007",
+   "receipt_id": "rc-0007",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-02-09T17:30:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-f1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0007-f1",
+     "filename": "lin-proposed-endeavor-draft.pdf",
+     "mime_type": "application/pdf",
+     "size": 2482,
+     "sha256": "6e216698ea74c465b8133e43e59a746fc005b81d877999706c8f615f550df19d",
+     "asset_id": "att-eb67dc833640514900c6d516a5f0491ccf52c5c4"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 27
+  },
+  {
+   "submission_id": "sb-0008",
+   "receipt_id": "rc-0008",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-02-24T16:10:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-e1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0008-f1",
+     "filename": "expert-letter-okonkwo.pdf",
+     "mime_type": "application/pdf",
+     "size": 2479,
+     "sha256": "75037fe001f388bb7886e7b989750dbfe2d97011c77ad57ef8cbe106c942022a",
+     "asset_id": "att-7270c432a23e5e5cb723ae5c4175258b601dcc69"
+    }
+   ],
+   "standing": "late_archived",
+   "eligible_for_review": false,
+   "seq": 29
+  }
+ ],
+ "withdrawals": [],
+ "decisions": [
+  {
+   "decision_id": "rv-0001",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-a1",
+   "revision": 1,
+   "submission_id": "sb-0001",
+   "decision": "accepted",
+   "note": "Legible and current.",
+   "decided_at": "2026-02-02T10:00:00-07:00",
+   "event_id": "ev-fx-niw-0013",
+   "waiver_request_id": null,
+   "seq": 23
+  },
+  {
+   "decision_id": "rv-0002",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-b1",
+   "revision": 1,
+   "submission_id": "sb-0003",
+   "decision": "accepted",
+   "note": "Diploma is in English; no translation needed.",
+   "decided_at": "2026-02-02T10:00:00-07:00",
+   "event_id": "ev-fx-niw-0014",
+   "waiver_request_id": null,
+   "seq": 24
+  },
+  {
+   "decision_id": "rv-0003",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-b2",
+   "revision": 1,
+   "submission_id": "sb-0004",
+   "decision": "accepted",
+   "note": "Conferral date matches the diploma.",
+   "decided_at": "2026-02-02T10:00:00-07:00",
+   "event_id": "ev-fx-niw-0015",
+   "waiver_request_id": null,
+   "seq": 25
+  }
+ ],
+ "waiver_requests": [],
+ "notes": [
+  {
+   "note_id": "nt-0001",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Ana Ruiz",
+   "text": "The P3 file does not show your name. Please send a first page with the author line.",
+   "posted_at": "2026-02-04T11:20:00-07:00",
+   "event_id": "ev-fx-niw-0016",
+   "seq": 26
+  },
+  {
+   "note_id": "nt-0002",
+   "case_id": "NIW-LIN-01",
+   "side": "client",
+   "author": "Assistant to Wen Lin",
+   "text": "The P3 publisher page with the author line is behind a login; I will send it once the library sends the PDF.",
+   "posted_at": "2026-02-10T09:00:00-07:00",
+   "event_id": null,
+   "seq": 28
+  }
+ ],
+ "outbox": []
+}

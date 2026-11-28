@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1960 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+60 750 Td
+(SYNTHETIC SAMPLE for PALE Casefold tests. Not a real document.) '
+() '
+(Statement of proposed endeavor \(final, signed\)) '
+() '
+(Beneficiary: Wen Lin \(fictional\)) '
+(Endeavor: Early-warning models for drought-stressed municipal aquifers) '
+(Signed: 2025-10-15) '
+() '
+(Early-warning lead time improved from about three weeks to about seven weeks in the test basins.) '
+(Keywords: groundwater, drought, early warning, municipal water supply, stochastic models.) '
+(Citation counts are taken from one scholarly index on the date shown and exclude self-citations.) '
+(Received 2022-04-16; revised and accepted after peer review; published online.) '
+(The abstract and first section are shown; the full text continues on the following pages.) '
+(Funding: regional water agencies and a university seed grant, acknowledged in the paper.) '
+(Reviewer and editor names are not shown on the published version.) '
+(The approach needs only the well-level data that most utilities already collect.) '
+(Section 1 sets out the problem; section 2 describes the model; section 3 reports field results.) '
+(Data availability: model code and monitoring data are deposited in a public repository.) '
+(Digital object identifier: 10.0000/placeholder.6679.) '
+(Copyright the authors. Published under the journal's standard license.) '
+(Conflicts of interest: none declared by the authors.) '
+(The method was tested on monitoring wells in three basins over five drought seasons.) '
+(This page is printed from the publisher's site; page numbers follow the journal issue.) '
+(Figures and tables referred to on this page appear in the full paper.) '
+(Corresponding author: as listed on the first page. Author affiliations are given in the footnote.) '
+(A summary for water managers is given in the appendix.) '
+(Received 2023-06-15; revised and accepted after peer review; published online.) '
+(Digital object identifier: 10.0000/placeholder.8518.) '
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2323
+%%EOF

@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2186 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+60 750 Td
+(SYNTHETIC SAMPLE for PALE Casefold tests. Not a real document.) '
+() '
+(Form 1098 Mortgage Interest Statement, 2025, with escrow summary) '
+() '
+(Lender: Cedar Valley Mortgage \(fictional\)) '
+(Borrower: Rowan Ellery \(fictional\)) '
+(Box 1 mortgage interest: 9,318.77) '
+(Box 10 property tax paid from escrow: 4,102.00) '
+() '
+(Escrow disbursements in 2025:) '
+(  2025-04-08  Alder County tax, fiscal year 2024-25, second installment   2,012.50) '
+(  2025-12-05  Alder County tax, fiscal year 2025-26, first installment    2,089.50) '
+() '
+(A corrected statement replaces this one in full; the payer marks it CORRECTED at the top.) '
+(Payer's federal identification number: 00-0002004 \(placeholder\).) '
+(Form furnished electronically at the recipient's request; a paper copy is available on request.) '
+(If you received more than one form from this payer, add the amounts from each form.) '
+(Box numbers match the official form; boxes with no amount are left blank.) '
+(Instructions for recipient: see the back of Copy B for an explanation of each box.) '
+(For your protection, this form may show only the last four digits of your identification number.) '
+(Keep this statement with your tax records. Do not attach it to your return unless instructed.) '
+(If the amounts on this statement are incorrect, contact the payer at the address shown above.) '
+(Payer's name, street address, city, state and ZIP code are shown on the original form.) '
+(Amounts are for the calendar year shown and may differ from monthly statements because of timing.) '
+(Recipient's taxpayer identification number: ***-**-0000 \(masked placeholder\).) '
+(Questions about this form: call the number on the payer's statement, weekdays 8:00 to 18:00.) '
+(State information, if any, is shown in the boxes at the bottom of the form.) '
+(Statement period: January 1 to December 31 of the tax year shown above.) '
+(Amounts withheld are credited to the recipient for the tax year shown on this form.) '
+(FATCA filing requirement: not checked. Second TIN notice: not checked.) '
+(If you are required to file a return, a negligence penalty may apply if this income is not reported.) '
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2549
+%%EOF

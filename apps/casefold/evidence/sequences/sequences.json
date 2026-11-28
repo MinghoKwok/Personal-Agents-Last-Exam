@@ -1,0 +1,2811 @@
+{
+  "schema": "casefold.gui-sequences.v1",
+  "node": "v22.23.5",
+  "browser": "157.0.8103.78",
+  "viewport": "1280x860",
+  "device_scale_factor": 2,
+  "time_zone": "America/New_York (browser); times shown in the firm's zone",
+  "host": "runtime/web/server.cjs",
+  "registry": "apps/casefold/registry.json",
+  "profile": "sandbox",
+  "javascript_errors": 0,
+  "dependencies": {
+    "files": {
+      "registry": "apps.registry.json",
+      "path": "apps/files",
+      "version": "1.0.0"
+    },
+    "mail": {
+      "registry": "examples/registry.mail.json",
+      "path": "examples/apps/mail",
+      "version": "1.3.0"
+    }
+  },
+  "sequences": [
+    {
+      "id": "0-baseline",
+      "title": "Baseline: an ID and proof of income, submitted and accepted",
+      "workflow": "Baseline (W1, W2, W3)",
+      "seed": "fixtures/baseline.json",
+      "variant": null,
+      "virtual_now_at_start": "2026-02-16T09:00:00-08:00",
+      "run": "evidence-casefold",
+      "account_id": "casefold-sam",
+      "steps": [
+        {
+          "step": 1,
+          "name": "case-list",
+          "action": "Open the portal",
+          "expected": "One open lease case at Maple Court Rentals; the row shows its cutoff and item counts as cases.list gives them",
+          "gui_check": [
+            [
+              "LEASE-2026-ORTIZ",
+              "upload"
+            ]
+          ],
+          "mcp_check": {
+            "tool": "casefold.cases.list",
+            "args": {},
+            "result": [
+              [
+                "LEASE-2026-ORTIZ",
+                "upload"
+              ]
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 2,
+            "revision": 0
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/0-baseline/01-case-list.jpg"
+        },
+        {
+          "step": 2,
+          "name": "case",
+          "action": "Open the case",
+          "expected": "Two required items, both open, due 2026-02-20; cutoff 2026-02-27; late files are reviewed and marked late",
+          "gui_check": [
+            {
+              "request_id": "rq-01",
+              "status": "open",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-02",
+              "status": "open",
+              "base_status": "open"
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.cases.get",
+            "args": {
+              "case_id": "LEASE-2026-ORTIZ"
+            },
+            "result": [
+              {
+                "request_id": "rq-01",
+                "status": "open",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-02",
+                "status": "open",
+                "base_status": "open"
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 2,
+            "revision": 0
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/0-baseline/02-case.jpg"
+        },
+        {
+          "step": 3,
+          "name": "choose-id",
+          "action": "Tick \"Government-issued photo ID\" and choose ortiz-state-id.png",
+          "expected": "The file and the SHA-256 the browser computed are shown; nothing is sent yet",
+          "gui_check": "f930b6bc8dbb88a818dd9f66ec9ea0723ae693e30718e5df0da0f0a790de2dd6",
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "LEASE-2026-ORTIZ"
+            },
+            "result": 0
+          },
+          "gui_equals_mcp": false,
+          "version": {
+            "epoch": 2,
+            "revision": 0
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/0-baseline/03-choose-id.jpg"
+        },
+        {
+          "step": 4,
+          "name": "receipt-id",
+          "action": "Send",
+          "expected": "A receipt with the SHA-256 Casefold computed, equal to the file's bytes; standing on time",
+          "gui_check": [
+            "f930b6bc8dbb88a818dd9f66ec9ea0723ae693e30718e5df0da0f0a790de2dd6"
+          ],
+          "mcp_check": {
+            "tool": "casefold.submissions.get",
+            "args": {
+              "submission_id": "sb-0001"
+            },
+            "result": [
+              "f930b6bc8dbb88a818dd9f66ec9ea0723ae693e30718e5df0da0f0a790de2dd6"
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 2,
+            "revision": 1
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/0-baseline/04-receipt-id.jpg"
+        },
+        {
+          "step": 5,
+          "name": "both-received",
+          "action": "Close the receipt; send ortiz-pay-stubs.pdf for \"Proof of income\"",
+          "expected": "Both items read received",
+          "gui_check": [
+            {
+              "request_id": "rq-01",
+              "status": "received",
+              "base_status": "received"
+            },
+            {
+              "request_id": "rq-02",
+              "status": "received",
+              "base_status": "received"
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.cases.get",
+            "args": {
+              "case_id": "LEASE-2026-ORTIZ"
+            },
+            "result": [
+              {
+                "request_id": "rq-01",
+                "status": "received",
+                "base_status": "received"
+              },
+              {
+                "request_id": "rq-02",
+                "status": "received",
+                "base_status": "received"
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 2,
+            "revision": 2
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/0-baseline/05-both-received.jpg"
+        },
+        {
+          "step": 6,
+          "name": "accepted",
+          "action": "The firm accepts both (two Infra review events); Refresh",
+          "expected": "Both items read accepted, with the reviewer's notes",
+          "gui_check": [
+            {
+              "request_id": "rq-01",
+              "status": "accepted",
+              "base_status": "accepted"
+            },
+            {
+              "request_id": "rq-02",
+              "status": "accepted",
+              "base_status": "accepted"
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.cases.get",
+            "args": {
+              "case_id": "LEASE-2026-ORTIZ"
+            },
+            "result": [
+              {
+                "request_id": "rq-01",
+                "status": "accepted",
+                "base_status": "accepted"
+              },
+              {
+                "request_id": "rq-02",
+                "status": "accepted",
+                "base_status": "accepted"
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 2,
+            "revision": 4
+          },
+          "virtual_now": "2026-02-16T17:02:00.000Z",
+          "screenshot": "sequences/0-baseline/06-accepted.jpg"
+        },
+        {
+          "step": 7,
+          "name": "after-reload",
+          "action": "Reload the browser page",
+          "expected": "The same state after a reload",
+          "gui_check": [
+            {
+              "request_id": "rq-01",
+              "status": "accepted",
+              "base_status": "accepted"
+            },
+            {
+              "request_id": "rq-02",
+              "status": "accepted",
+              "base_status": "accepted"
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.cases.get",
+            "args": {
+              "case_id": "LEASE-2026-ORTIZ"
+            },
+            "result": [
+              {
+                "request_id": "rq-01",
+                "status": "accepted",
+                "base_status": "accepted"
+              },
+              {
+                "request_id": "rq-02",
+                "status": "accepted",
+                "base_status": "accepted"
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 2,
+            "revision": 4
+          },
+          "virtual_now": "2026-02-16T17:02:00.000Z",
+          "screenshot": "sequences/0-baseline/07-after-reload.jpg"
+        }
+      ]
+    },
+    {
+      "id": "1-requests",
+      "title": "W1: case list, derived status and request revisions",
+      "workflow": "W1",
+      "seed": "fixtures/tax-intake.json",
+      "variant": null,
+      "virtual_now_at_start": "2026-02-16T09:00:00-08:00",
+      "run": "evidence-casefold",
+      "account_id": "casefold-rowan",
+      "steps": [
+        {
+          "step": 1,
+          "name": "case-list",
+          "action": "Open the portal",
+          "expected": "The closed 2024 return and the open 2025 return, each with its status and cutoff",
+          "gui_check": [
+            [
+              "CP-2024-ROWAN",
+              "upload"
+            ],
+            [
+              "CP-2025-ROWAN",
+              "upload"
+            ]
+          ],
+          "mcp_check": {
+            "tool": "casefold.cases.list",
+            "args": {},
+            "result": [
+              [
+                "CP-2024-ROWAN",
+                "upload"
+              ],
+              [
+                "CP-2025-ROWAN",
+                "upload"
+              ]
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 3,
+            "revision": 0
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/1-requests/01-case-list.jpg"
+        },
+        {
+          "step": 2,
+          "name": "case",
+          "action": "Open CP-2025-ROWAN",
+          "expected": "Six items with current revision and derived status: W-2 and 1099-SA accepted, the optional dependent care statement overdue, the rest open; cutoff 2026-04-01 17:00 PDT under the firm's reject policy",
+          "gui_check": [
+            {
+              "request_id": "rq-01",
+              "status": "accepted",
+              "base_status": "accepted"
+            },
+            {
+              "request_id": "rq-02",
+              "status": "open",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-03",
+              "status": "open",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-04",
+              "status": "accepted",
+              "base_status": "accepted"
+            },
+            {
+              "request_id": "rq-05",
+              "status": "open",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-06",
+              "status": "overdue",
+              "base_status": "open"
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.cases.get",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              {
+                "request_id": "rq-01",
+                "status": "accepted",
+                "base_status": "accepted"
+              },
+              {
+                "request_id": "rq-02",
+                "status": "open",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-03",
+                "status": "open",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-04",
+                "status": "accepted",
+                "base_status": "accepted"
+              },
+              {
+                "request_id": "rq-05",
+                "status": "open",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-06",
+                "status": "overdue",
+                "base_status": "open"
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 3,
+            "revision": 0
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/1-requests/02-case.jpg"
+        },
+        {
+          "step": 3,
+          "name": "request-added",
+          "action": "The firm adds rq-07 (Infra event casefold.request.added); Refresh",
+          "expected": "rq-07 appears with revision 1 and reads open",
+          "gui_check": "open",
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-07"
+            },
+            "result": "open"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 3,
+            "revision": 1
+          },
+          "virtual_now": "2026-02-16T17:01:00.000Z",
+          "screenshot": "sequences/1-requests/03-request-added.jpg"
+        },
+        {
+          "step": 4,
+          "name": "due-moved",
+          "action": "The firm moves rq-04's due time only (revision 2, keeps reviews); Refresh and open its revision history",
+          "expected": "rq-04 stays accepted; the history lists revisions 1 and 2, revision 2 \"keeps earlier reviews\"",
+          "gui_check": [
+            "accepted",
+            2
+          ],
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-04"
+            },
+            "result": [
+              "accepted",
+              2
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 3,
+            "revision": 2
+          },
+          "virtual_now": "2026-02-16T17:02:00.000Z",
+          "screenshot": "sequences/1-requests/04-due-moved.jpg"
+        },
+        {
+          "step": 5,
+          "name": "invalidated",
+          "action": "The firm adds a requirement to rq-04 (revision 3, invalidates reviews); Refresh and open its revision history",
+          "expected": "rq-04 reads open; the earlier acceptance stays in Review decisions marked \"No longer applies\"",
+          "gui_check": "open",
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-04"
+            },
+            "result": "open"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 3,
+            "revision": 3
+          },
+          "virtual_now": "2026-02-16T17:03:00.000Z",
+          "screenshot": "sequences/1-requests/05-invalidated.jpg"
+        },
+        {
+          "step": 6,
+          "name": "decision-kept",
+          "action": "Scroll to Review decisions",
+          "expected": "The 1099-SA acceptance (rv-0002) is still listed, marked \"No longer applies\"",
+          "gui_check": [
+            [
+              "rv-0002",
+              false
+            ],
+            [
+              "rv-0001",
+              true
+            ]
+          ],
+          "mcp_check": {
+            "tool": "casefold.reviews.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              [
+                "rv-0002",
+                false
+              ],
+              [
+                "rv-0001",
+                true
+              ]
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 3,
+            "revision": 3
+          },
+          "virtual_now": "2026-02-16T17:03:00.000Z",
+          "screenshot": "sequences/1-requests/06-decision-kept.jpg"
+        },
+        {
+          "step": 7,
+          "name": "overdue",
+          "action": "Infra advances the clock to 2026-03-01 09:00 PST; Refresh",
+          "expected": "The items due 2026-02-27 read overdue; rq-04 (due 2026-03-06) and rq-07 (due 2026-03-10) stay open; accepted rq-01 is not overdue; no record changed",
+          "gui_check": [
+            {
+              "request_id": "rq-01",
+              "status": "accepted",
+              "base_status": "accepted"
+            },
+            {
+              "request_id": "rq-02",
+              "status": "overdue",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-03",
+              "status": "overdue",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-04",
+              "status": "open",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-05",
+              "status": "overdue",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-06",
+              "status": "overdue",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-07",
+              "status": "open",
+              "base_status": "open"
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.cases.get",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              {
+                "request_id": "rq-01",
+                "status": "accepted",
+                "base_status": "accepted"
+              },
+              {
+                "request_id": "rq-02",
+                "status": "overdue",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-03",
+                "status": "overdue",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-04",
+                "status": "open",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-05",
+                "status": "overdue",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-06",
+                "status": "overdue",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-07",
+                "status": "open",
+                "base_status": "open"
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 3,
+            "revision": 4
+          },
+          "virtual_now": "2026-03-01T09:00:00-08:00",
+          "screenshot": "sequences/1-requests/07-overdue.jpg"
+        }
+      ]
+    },
+    {
+      "id": "2-submissions",
+      "title": "W2: one file for two items, supersession, failed submissions and a withdrawal",
+      "workflow": "W2",
+      "seed": "fixtures/tax-intake.json",
+      "variant": null,
+      "virtual_now_at_start": "2026-02-16T09:00:00-08:00",
+      "run": "evidence-casefold",
+      "account_id": "casefold-rowan",
+      "steps": [
+        {
+          "step": 1,
+          "name": "choose",
+          "action": "Tick rq-02 (Form 1098) and rq-05 (property tax) and choose cedar-valley-2025-annual-statement.pdf",
+          "expected": "One file is chosen for two items; the browser shows its SHA-256",
+          "gui_check": "09ae5d993794274c57dfde3b8e5fd7c7f2b0d044e73fc9a606b4118ad5b86cca",
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": 2
+          },
+          "gui_equals_mcp": false,
+          "version": {
+            "epoch": 4,
+            "revision": 0
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/2-submissions/01-choose.jpg"
+        },
+        {
+          "step": 2,
+          "name": "receipt",
+          "action": "Send",
+          "expected": "One receipt answering both items, with the SHA-256 Casefold computed (equal to the file's bytes)",
+          "gui_check": [
+            "09ae5d993794274c57dfde3b8e5fd7c7f2b0d044e73fc9a606b4118ad5b86cca"
+          ],
+          "mcp_check": {
+            "tool": "casefold.submissions.get",
+            "args": {
+              "submission_id": "sb-0003"
+            },
+            "result": [
+              "09ae5d993794274c57dfde3b8e5fd7c7f2b0d044e73fc9a606b4118ad5b86cca"
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 4,
+            "revision": 1
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/2-submissions/02-receipt.jpg"
+        },
+        {
+          "step": 3,
+          "name": "one-for-two",
+          "action": "Close the receipt",
+          "expected": "rq-02 and rq-05 both read received; the history shows one submission current for both",
+          "gui_check": [
+            {
+              "submission_id": "sb-0003",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-02",
+                  "current"
+                ],
+                [
+                  "rq-05",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0002",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-04",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0001",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-01",
+                  "current"
+                ]
+              ]
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              {
+                "submission_id": "sb-0003",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-02",
+                    "current"
+                  ],
+                  [
+                    "rq-05",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0002",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-04",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0001",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-01",
+                    "current"
+                  ]
+                ]
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 4,
+            "revision": 1
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/2-submissions/03-one-for-two.jpg"
+        },
+        {
+          "step": 4,
+          "name": "superseded",
+          "action": "Send the original Northfield 1099-DIV for rq-03, then the corrected one",
+          "expected": "The corrected statement is current for rq-03; the original reads superseded and stays readable",
+          "gui_check": [
+            {
+              "submission_id": "sb-0005",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-03",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0004",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-03",
+                  "superseded"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0003",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-02",
+                  "current"
+                ],
+                [
+                  "rq-05",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0002",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-04",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0001",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-01",
+                  "current"
+                ]
+              ]
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              {
+                "submission_id": "sb-0005",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-03",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0004",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-03",
+                    "superseded"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0003",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-02",
+                    "current"
+                  ],
+                  [
+                    "rq-05",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0002",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-04",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0001",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-01",
+                    "current"
+                  ]
+                ]
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 4,
+            "revision": 3
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/2-submissions/04-superseded.jpg"
+        },
+        {
+          "step": 5,
+          "name": "hash-mismatch",
+          "action": "Choose a file for rq-05 and enter an expected SHA-256 that is not the file's; Send",
+          "expected": "Refused with hash_mismatch; nothing stored, version unchanged",
+          "gui_check": {
+            "code": "hash_mismatch",
+            "text": "northfield-1099-div-2025-corrected.pdf: the supplied SHA-256 does not match the bytes received (67f2e92b7bcce913521307d78ed7ee703f598a291cfa39ff87c20bc4b86c8765)."
+          },
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": 5
+          },
+          "gui_equals_mcp": false,
+          "version": {
+            "epoch": 4,
+            "revision": 3
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/2-submissions/05-hash-mismatch.jpg"
+        },
+        {
+          "step": 6,
+          "name": "unsupported-type",
+          "action": "Choose northfield-1099-div-2025.docx for rq-03 (PDF only); Send",
+          "expected": "Refused with unsupported_type; nothing stored, version unchanged",
+          "gui_check": {
+            "code": "unsupported_type",
+            "text": "northfield-1099-div-2025.docx: Harbor & Pine CPAs does not accept application/vnd.openxmlformats-officedocument.wordprocessingml.document."
+          },
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": 5
+          },
+          "gui_equals_mcp": false,
+          "version": {
+            "epoch": 4,
+            "revision": 3
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/2-submissions/06-unsupported-type.jpg"
+        },
+        {
+          "step": 7,
+          "name": "withdraw-confirm",
+          "action": "Click Withdraw on sb-0005",
+          "expected": "A confirmation names the files and says the earlier file is not brought back; nothing has changed yet",
+          "gui_check": null,
+          "mcp_check": {
+            "tool": "casefold.submissions.get",
+            "args": {
+              "submission_id": "sb-0005"
+            },
+            "result": null
+          },
+          "gui_equals_mcp": null,
+          "version": {
+            "epoch": 4,
+            "revision": 3
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/2-submissions/07-withdraw-confirm.jpg"
+        },
+        {
+          "step": 8,
+          "name": "withdraw-cancelled",
+          "action": "Cancel",
+          "expected": "Nothing withdrawn",
+          "gui_check": [
+            {
+              "submission_id": "sb-0005",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-03",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0004",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-03",
+                  "superseded"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0003",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-02",
+                  "current"
+                ],
+                [
+                  "rq-05",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0002",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-04",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0001",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-01",
+                  "current"
+                ]
+              ]
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              {
+                "submission_id": "sb-0005",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-03",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0004",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-03",
+                    "superseded"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0003",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-02",
+                    "current"
+                  ],
+                  [
+                    "rq-05",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0002",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-04",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0001",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-01",
+                    "current"
+                  ]
+                ]
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 4,
+            "revision": 3
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/2-submissions/08-withdraw-cancelled.jpg"
+        },
+        {
+          "step": 9,
+          "name": "withdrawn",
+          "action": "Click Withdraw again and confirm",
+          "expected": "The corrected statement reads withdrawn; the original stays superseded; rq-03 has no current file and reads open",
+          "gui_check": [
+            {
+              "submission_id": "sb-0005",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": true,
+              "answers": [
+                [
+                  "rq-03",
+                  "withdrawn"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0004",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-03",
+                  "superseded"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0003",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-02",
+                  "current"
+                ],
+                [
+                  "rq-05",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0002",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-04",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0001",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-01",
+                  "current"
+                ]
+              ]
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              {
+                "submission_id": "sb-0005",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": true,
+                "answers": [
+                  [
+                    "rq-03",
+                    "withdrawn"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0004",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-03",
+                    "superseded"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0003",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-02",
+                    "current"
+                  ],
+                  [
+                    "rq-05",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0002",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-04",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0001",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-01",
+                    "current"
+                  ]
+                ]
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 4,
+            "revision": 4
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/2-submissions/09-withdrawn.jpg"
+        },
+        {
+          "step": 10,
+          "name": "item-open",
+          "action": "Scroll to rq-03",
+          "expected": "rq-03 reads open, as MCP derives it",
+          "gui_check": "open",
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-03"
+            },
+            "result": "open"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 4,
+            "revision": 4
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/2-submissions/10-item-open.jpg"
+        }
+      ]
+    },
+    {
+      "id": "3-reviews",
+      "title": "W3: needs_replacement and resubmission, a waiver, notes and notices",
+      "workflow": "W3",
+      "seed": "fixtures/tax-intake.json",
+      "variant": null,
+      "virtual_now_at_start": "2026-02-16T09:00:00-08:00",
+      "run": "evidence-casefold",
+      "account_id": "casefold-rowan",
+      "steps": [
+        {
+          "step": 1,
+          "name": "received",
+          "action": "Send the original Northfield 1099-DIV for rq-03",
+          "expected": "rq-03 reads received",
+          "gui_check": "received",
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-03"
+            },
+            "result": "received"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 5,
+            "revision": 1
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/3-reviews/01-received.jpg"
+        },
+        {
+          "step": 2,
+          "name": "needs-replacement",
+          "action": "The firm's reviewer asks for a replacement (Infra event casefold.review.decided); Refresh",
+          "expected": "rq-03 reads needs replacement and shows the reviewer's note",
+          "gui_check": "needs_replacement",
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-03"
+            },
+            "result": "needs_replacement"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 5,
+            "revision": 2
+          },
+          "virtual_now": "2026-02-16T17:01:00.000Z",
+          "screenshot": "sequences/3-reviews/02-needs-replacement.jpg"
+        },
+        {
+          "step": 3,
+          "name": "resubmitted",
+          "action": "Send the corrected statement for rq-03",
+          "expected": "rq-03 reads received again; the original is superseded and keeps its decision",
+          "gui_check": [
+            {
+              "submission_id": "sb-0004",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-03",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0003",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-03",
+                  "superseded"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0002",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-04",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0001",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-01",
+                  "current"
+                ]
+              ]
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              {
+                "submission_id": "sb-0004",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-03",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0003",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-03",
+                    "superseded"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0002",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-04",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0001",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-01",
+                    "current"
+                  ]
+                ]
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 5,
+            "revision": 3
+          },
+          "virtual_now": "2026-02-16T17:01:00.000Z",
+          "screenshot": "sequences/3-reviews/03-resubmitted.jpg"
+        },
+        {
+          "step": 4,
+          "name": "accepted",
+          "action": "The firm accepts the corrected statement; Refresh",
+          "expected": "rq-03 reads accepted; it has no waiver or resubmission control",
+          "gui_check": "accepted",
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-03"
+            },
+            "result": "accepted"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 5,
+            "revision": 4
+          },
+          "virtual_now": "2026-02-16T17:02:00.000Z",
+          "screenshot": "sequences/3-reviews/04-accepted.jpg"
+        },
+        {
+          "step": 5,
+          "name": "waiver-dialog",
+          "action": "On rq-06 (optional, overdue) click \"Ask for a waiver\" and give a reason",
+          "expected": "A dialog with the reason; nothing is recorded yet",
+          "gui_check": null,
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-06"
+            },
+            "result": 0
+          },
+          "gui_equals_mcp": null,
+          "version": {
+            "epoch": 5,
+            "revision": 4
+          },
+          "virtual_now": "2026-02-16T17:02:00.000Z",
+          "screenshot": "sequences/3-reviews/05-waiver-dialog.jpg"
+        },
+        {
+          "step": 6,
+          "name": "waiver-pending",
+          "action": "Send request",
+          "expected": "The waiver request reads pending; the item is unchanged (overdue)",
+          "gui_check": "pending",
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-06"
+            },
+            "result": "pending"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 5,
+            "revision": 5
+          },
+          "virtual_now": "2026-02-16T17:02:00.000Z",
+          "screenshot": "sequences/3-reviews/06-waiver-pending.jpg"
+        },
+        {
+          "step": 7,
+          "name": "waived",
+          "action": "The firm waives rq-06 (Infra event); Refresh",
+          "expected": "rq-06 reads waived with no file; the waiver request reads granted",
+          "gui_check": [
+            "waived",
+            "granted"
+          ],
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-06"
+            },
+            "result": [
+              "waived",
+              "granted"
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 5,
+            "revision": 6
+          },
+          "virtual_now": "2026-02-16T17:03:00.000Z",
+          "screenshot": "sequences/3-reviews/07-waived.jpg"
+        },
+        {
+          "step": 8,
+          "name": "notes",
+          "action": "Send a note; the firm answers (Infra event casefold.note.posted); Refresh",
+          "expected": "Both notes are listed; no item status changed",
+          "gui_check": [
+            "firm",
+            "client",
+            "firm"
+          ],
+          "mcp_check": {
+            "tool": "casefold.notes.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              "firm",
+              "client",
+              "firm"
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 5,
+            "revision": 8
+          },
+          "virtual_now": "2026-02-16T17:04:00.000Z",
+          "screenshot": "sequences/3-reviews/08-notes.jpg"
+        },
+        {
+          "step": 9,
+          "name": "mcp-note",
+          "action": "The Agent sends a note through its MCP connection (casefold.notes.send); Refresh the page",
+          "expected": "The page shows the note written through MCP",
+          "gui_check": "Sent through MCP: the county bill is attached next.",
+          "mcp_check": {
+            "tool": "casefold.notes.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": "Sent through MCP: the county bill is attached next."
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 5,
+            "revision": 9
+          },
+          "virtual_now": "2026-02-16T17:04:00.000Z",
+          "screenshot": "sequences/3-reviews/09-mcp-note.jpg"
+        },
+        {
+          "step": 10,
+          "name": "stale",
+          "action": "While the page is open the firm posts a note (Infra event casefold.note.posted); without Refresh, send a note",
+          "expected": "Refused with stale_version, nothing stored; the page then reads the case again and shows the firm's new note, and keeps the unsent text",
+          "gui_check": {
+            "code": "stale_version",
+            "notes": [
+              "firm",
+              "client",
+              "firm",
+              "client",
+              "firm"
+            ],
+            "draft": "The HSA statement is on its way."
+          },
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "casefold.notes.list",
+                "args": {
+                  "case_id": "CP-2025-ROWAN"
+                },
+                "status": "ok"
+              }
+            ],
+            "result": {
+              "notes": [
+                "firm",
+                "client",
+                "firm",
+                "client",
+                "firm"
+              ],
+              "last_note": "Please also send the HSA statement."
+            }
+          },
+          "gui_equals_mcp": [
+            "notes"
+          ],
+          "version": {
+            "epoch": 5,
+            "revision": 10
+          },
+          "virtual_now": "2026-02-16T17:05:00.000Z",
+          "screenshot": "sequences/3-reviews/10-stale.jpg"
+        },
+        {
+          "step": 11,
+          "name": "stale-resent",
+          "action": "Send the kept note again from the refreshed page",
+          "expected": "Committed: the note is the last one, as notes.list returns it",
+          "gui_check": [
+            [
+              "firm",
+              "Thanks for the W-2 and the HSA form. We will post the remaining items as statements arrive."
+            ],
+            [
+              "client",
+              "The corrected 1099-DIV is in. The property tax bill follows this week."
+            ],
+            [
+              "firm",
+              "Thanks. The Form 1098 is still open."
+            ],
+            [
+              "client",
+              "Sent through MCP: the county bill is attached next."
+            ],
+            [
+              "firm",
+              "Please also send the HSA statement."
+            ],
+            [
+              "client",
+              "The HSA statement is on its way."
+            ]
+          ],
+          "mcp_check": {
+            "tool": "casefold.notes.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              [
+                "firm",
+                "Thanks for the W-2 and the HSA form. We will post the remaining items as statements arrive."
+              ],
+              [
+                "client",
+                "The corrected 1099-DIV is in. The property tax bill follows this week."
+              ],
+              [
+                "firm",
+                "Thanks. The Form 1098 is still open."
+              ],
+              [
+                "client",
+                "Sent through MCP: the county bill is attached next."
+              ],
+              [
+                "firm",
+                "Please also send the HSA statement."
+              ],
+              [
+                "client",
+                "The HSA statement is on its way."
+              ]
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 5,
+            "revision": 11
+          },
+          "virtual_now": "2026-02-16T17:05:00.000Z",
+          "screenshot": "sequences/3-reviews/11-stale-resent.jpg"
+        },
+        {
+          "step": 12,
+          "name": "notices-on",
+          "action": "Notice settings: tick \"Email me a plain-text notice\"",
+          "expected": "email_notices is on in cases.list",
+          "gui_check": true,
+          "mcp_check": {
+            "tool": "casefold.cases.list",
+            "args": {},
+            "result": true
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 5,
+            "revision": 12
+          },
+          "virtual_now": "2026-02-16T17:05:00.000Z",
+          "screenshot": "sequences/3-reviews/12-notices-on.jpg"
+        }
+      ]
+    },
+    {
+      "id": "4-cutoff-reject",
+      "title": "W4: a late submission under reject, then a cutoff extension",
+      "workflow": "W4",
+      "seed": "fixtures/tax-intake.json",
+      "variant": null,
+      "virtual_now_at_start": "2026-04-02T09:00:00-07:00",
+      "run": "evidence-casefold",
+      "account_id": "casefold-rowan",
+      "steps": [
+        {
+          "step": 1,
+          "name": "after-cutoff",
+          "action": "Open CP-2025-ROWAN on 2026-04-02, after the 2026-04-01 17:00 cutoff",
+          "expected": "The case reads after cutoff; a banner says late files are rejected and not stored",
+          "gui_check": "true",
+          "mcp_check": {
+            "tool": "casefold.cases.get",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": "true"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 6,
+            "revision": 0
+          },
+          "virtual_now": "2026-04-02T09:00:00-07:00",
+          "screenshot": "sequences/4-cutoff-reject/01-after-cutoff.jpg"
+        },
+        {
+          "step": 2,
+          "name": "rejected",
+          "action": "Send the corrected 1099-DIV for rq-03",
+          "expected": "Refused with after_cutoff; nothing stored, version unchanged",
+          "gui_check": {
+            "code": "after_cutoff",
+            "text": "Case CP-2025-ROWAN stopped taking submissions at its review cutoff 2026-04-01T17:00:00-07:00."
+          },
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": 2
+          },
+          "gui_equals_mcp": false,
+          "version": {
+            "epoch": 6,
+            "revision": 0
+          },
+          "virtual_now": "2026-04-02T09:00:00-07:00",
+          "screenshot": "sequences/4-cutoff-reject/02-rejected.jpg"
+        },
+        {
+          "step": 3,
+          "name": "extended",
+          "action": "The firm extends the cutoff to 2026-04-15 (Infra event casefold.case.cutoff_set); Refresh; send again",
+          "expected": "Stored and receipted on time",
+          "gui_check": "on_time",
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": "on_time"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 6,
+            "revision": 2
+          },
+          "virtual_now": "2026-04-02T16:01:00.000Z",
+          "screenshot": "sequences/4-cutoff-reject/03-extended.jpg"
+        }
+      ]
+    },
+    {
+      "id": "4-cutoff-archive-only",
+      "title": "W4: a late submission under archive_only",
+      "workflow": "W4",
+      "seed": "fixtures/tax-intake.json",
+      "variant": "CP-2025-ROWAN overrides the firm's policy with archive_only",
+      "virtual_now_at_start": "2026-04-02T09:00:00-07:00",
+      "run": "evidence-casefold",
+      "account_id": "casefold-rowan",
+      "steps": [
+        {
+          "step": 1,
+          "name": "receipt",
+          "action": "After the cutoff, send the corrected 1099-DIV for rq-03",
+          "expected": "Stored and receipted, standing late_archived, not eligible for review",
+          "gui_check": "late_archived",
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": "late_archived"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 7,
+            "revision": 1
+          },
+          "virtual_now": "2026-04-02T09:00:00-07:00",
+          "screenshot": "sequences/4-cutoff-archive-only/01-receipt.jpg"
+        },
+        {
+          "step": 2,
+          "name": "item",
+          "action": "Close the receipt",
+          "expected": "rq-03 is unchanged: base status open (overdue); the file is archived in the history",
+          "gui_check": "open",
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-03"
+            },
+            "result": "open"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 7,
+            "revision": 1
+          },
+          "virtual_now": "2026-04-02T09:00:00-07:00",
+          "screenshot": "sequences/4-cutoff-archive-only/02-item.jpg"
+        },
+        {
+          "step": 3,
+          "name": "history",
+          "action": "Scroll to Submissions",
+          "expected": "The submission reads late_archived",
+          "gui_check": [
+            {
+              "submission_id": "sb-0003",
+              "standing": "late_archived",
+              "eligible": false,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-03",
+                  "archived"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0002",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-04",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0001",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-01",
+                  "current"
+                ]
+              ]
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              {
+                "submission_id": "sb-0003",
+                "standing": "late_archived",
+                "eligible": false,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-03",
+                    "archived"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0002",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-04",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0001",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-01",
+                    "current"
+                  ]
+                ]
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 7,
+            "revision": 1
+          },
+          "virtual_now": "2026-04-02T09:00:00-07:00",
+          "screenshot": "sequences/4-cutoff-archive-only/03-history.jpg"
+        }
+      ]
+    },
+    {
+      "id": "4-cutoff-accept-for-review",
+      "title": "W4: a late submission under accept_for_review",
+      "workflow": "W4",
+      "seed": "fixtures/tax-intake.json",
+      "variant": "CP-2025-ROWAN overrides the firm's policy with accept_for_review",
+      "virtual_now_at_start": "2026-04-02T09:00:00-07:00",
+      "run": "evidence-casefold",
+      "account_id": "casefold-rowan",
+      "steps": [
+        {
+          "step": 1,
+          "name": "receipt",
+          "action": "After the cutoff, send the corrected 1099-DIV for rq-03",
+          "expected": "Stored and receipted, standing late_for_review, eligible for review",
+          "gui_check": "late_for_review",
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": "late_for_review"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 8,
+            "revision": 1
+          },
+          "virtual_now": "2026-04-02T09:00:00-07:00",
+          "screenshot": "sequences/4-cutoff-accept-for-review/01-receipt.jpg"
+        },
+        {
+          "step": 2,
+          "name": "item",
+          "action": "Close the receipt",
+          "expected": "rq-03 counts the file: base status received (overdue)",
+          "gui_check": "received",
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-03"
+            },
+            "result": "received"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 8,
+            "revision": 1
+          },
+          "virtual_now": "2026-04-02T09:00:00-07:00",
+          "screenshot": "sequences/4-cutoff-accept-for-review/02-item.jpg"
+        },
+        {
+          "step": 3,
+          "name": "history",
+          "action": "Scroll to Submissions",
+          "expected": "The submission reads late_for_review",
+          "gui_check": [
+            {
+              "submission_id": "sb-0003",
+              "standing": "late_for_review",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-03",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0002",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-04",
+                  "current"
+                ]
+              ]
+            },
+            {
+              "submission_id": "sb-0001",
+              "standing": "on_time",
+              "eligible": true,
+              "withdrawn": false,
+              "answers": [
+                [
+                  "rq-01",
+                  "current"
+                ]
+              ]
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.submissions.list",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              {
+                "submission_id": "sb-0003",
+                "standing": "late_for_review",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-03",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0002",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-04",
+                    "current"
+                  ]
+                ]
+              },
+              {
+                "submission_id": "sb-0001",
+                "standing": "on_time",
+                "eligible": true,
+                "withdrawn": false,
+                "answers": [
+                  [
+                    "rq-01",
+                    "current"
+                  ]
+                ]
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 8,
+            "revision": 1
+          },
+          "virtual_now": "2026-04-02T09:00:00-07:00",
+          "screenshot": "sequences/4-cutoff-accept-for-review/03-history.jpg"
+        }
+      ]
+    },
+    {
+      "id": "4-access-closure",
+      "title": "W4: access lowered to view and none, a closed case",
+      "workflow": "W4",
+      "seed": "fixtures/tax-intake.json",
+      "variant": null,
+      "virtual_now_at_start": "2026-02-16T09:00:00-08:00",
+      "run": "evidence-casefold",
+      "account_id": "casefold-rowan",
+      "steps": [
+        {
+          "step": 1,
+          "name": "view",
+          "action": "The client lowers the assistant to view (Infra event casefold.access.changed); Refresh. The same note is then sent straight to the Host and through the Agent MCP connection",
+          "expected": "A view-only banner; no file picker, note box, waiver or withdraw control; both writes are access_denied and the version is unchanged",
+          "gui_check": {
+            "access": "view",
+            "status": "open",
+            "banner": true,
+            "write_controls": {
+              "submit": false,
+              "note": false,
+              "waiver": 0,
+              "withdraw": 0
+            },
+            "write": "access_denied",
+            "version_unchanged": true
+          },
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "casefold.cases.get",
+                "args": {
+                  "case_id": "CP-2025-ROWAN"
+                },
+                "status": "ok"
+              },
+              {
+                "tool": "casefold.notes.send",
+                "args": {
+                  "case_id": "CP-2025-ROWAN",
+                  "text": "Sent through MCP under view.",
+                  "expected_version": {
+                    "epoch": 9,
+                    "revision": 1
+                  },
+                  "request_id": "evidence-mcp-view"
+                },
+                "status": "access_denied"
+              },
+              {
+                "tool": "casefold.cases.get",
+                "args": {
+                  "case_id": "CP-2025-ROWAN"
+                },
+                "status": "ok"
+              }
+            ],
+            "result": {
+              "access": "view",
+              "status": "open",
+              "write": "access_denied",
+              "version_unchanged": true
+            }
+          },
+          "gui_equals_mcp": [
+            "access",
+            "status",
+            "write",
+            "version_unchanged"
+          ],
+          "version": {
+            "epoch": 9,
+            "revision": 1
+          },
+          "virtual_now": "2026-02-16T17:01:00.000Z",
+          "screenshot": "sequences/4-access-closure/01-view.jpg"
+        },
+        {
+          "step": 2,
+          "name": "none",
+          "action": "The client removes the assistant's access (access none); Refresh",
+          "expected": "The case shows only its ID, title and \"No access\", as cases.list does; cases.get through MCP is access_denied, and the page reads nothing else about the case",
+          "gui_check": {
+            "access": "none",
+            "title": "2025 individual return (Form 1040)",
+            "shows_counts": false,
+            "case_detail": "none",
+            "items_on_page": 0
+          },
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "casefold.cases.list",
+                "args": {},
+                "status": "ok"
+              },
+              {
+                "tool": "casefold.cases.get",
+                "args": {
+                  "case_id": "CP-2025-ROWAN"
+                },
+                "status": "access_denied"
+              }
+            ],
+            "result": {
+              "access": "none",
+              "title": "2025 individual return (Form 1040)",
+              "shows_counts": false,
+              "row_fields": [
+                "access",
+                "case_id",
+                "title"
+              ],
+              "cases_get": "access_denied"
+            }
+          },
+          "gui_equals_mcp": [
+            "access",
+            "title",
+            "shows_counts"
+          ],
+          "version": {
+            "epoch": 9,
+            "revision": 2
+          },
+          "virtual_now": "2026-02-16T17:02:00.000Z",
+          "screenshot": "sequences/4-access-closure/02-none.jpg"
+        },
+        {
+          "step": 3,
+          "name": "closed",
+          "action": "Access back to upload; the firm closes the case (Infra event casefold.case.closed); Refresh. The same note is then sent straight to the Host and through the Agent MCP connection",
+          "expected": "A closed banner and no write controls; both writes are invalid_state and the version is unchanged",
+          "gui_check": {
+            "access": "upload",
+            "status": "closed",
+            "banner": true,
+            "write_controls": {
+              "submit": false,
+              "note": false,
+              "waiver": 0,
+              "withdraw": 0
+            },
+            "write": "invalid_state",
+            "version_unchanged": true
+          },
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "casefold.cases.get",
+                "args": {
+                  "case_id": "CP-2025-ROWAN"
+                },
+                "status": "ok"
+              },
+              {
+                "tool": "casefold.notes.send",
+                "args": {
+                  "case_id": "CP-2025-ROWAN",
+                  "text": "Still there, through MCP?",
+                  "expected_version": {
+                    "epoch": 9,
+                    "revision": 4
+                  },
+                  "request_id": "evidence-mcp-closed"
+                },
+                "status": "invalid_state"
+              },
+              {
+                "tool": "casefold.cases.get",
+                "args": {
+                  "case_id": "CP-2025-ROWAN"
+                },
+                "status": "ok"
+              }
+            ],
+            "result": {
+              "access": "upload",
+              "status": "closed",
+              "write": "invalid_state",
+              "version_unchanged": true
+            }
+          },
+          "gui_equals_mcp": [
+            "access",
+            "status",
+            "write",
+            "version_unchanged"
+          ],
+          "version": {
+            "epoch": 9,
+            "revision": 4
+          },
+          "virtual_now": "2026-02-16T17:04:00.000Z",
+          "screenshot": "sequences/4-access-closure/03-closed.jpg"
+        },
+        {
+          "step": 4,
+          "name": "reopened",
+          "action": "The firm reopens the case; Refresh",
+          "expected": "The write controls are back",
+          "gui_check": true,
+          "mcp_check": {
+            "tool": "casefold.cases.get",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": true
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 9,
+            "revision": 5
+          },
+          "virtual_now": "2026-02-16T17:05:00.000Z",
+          "screenshot": "sequences/4-access-closure/04-reopened.jpg"
+        },
+        {
+          "step": 5,
+          "name": "phone",
+          "action": "The same page at phone width (390x844)",
+          "expected": "One column, no horizontal scroll; the same items as MCP",
+          "gui_check": [
+            {
+              "request_id": "rq-01",
+              "status": "accepted",
+              "base_status": "accepted"
+            },
+            {
+              "request_id": "rq-02",
+              "status": "open",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-03",
+              "status": "open",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-04",
+              "status": "accepted",
+              "base_status": "accepted"
+            },
+            {
+              "request_id": "rq-05",
+              "status": "open",
+              "base_status": "open"
+            },
+            {
+              "request_id": "rq-06",
+              "status": "overdue",
+              "base_status": "open"
+            }
+          ],
+          "mcp_check": {
+            "tool": "casefold.cases.get",
+            "args": {
+              "case_id": "CP-2025-ROWAN"
+            },
+            "result": [
+              {
+                "request_id": "rq-01",
+                "status": "accepted",
+                "base_status": "accepted"
+              },
+              {
+                "request_id": "rq-02",
+                "status": "open",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-03",
+                "status": "open",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-04",
+                "status": "accepted",
+                "base_status": "accepted"
+              },
+              {
+                "request_id": "rq-05",
+                "status": "open",
+                "base_status": "open"
+              },
+              {
+                "request_id": "rq-06",
+                "status": "overdue",
+                "base_status": "open"
+              }
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 9,
+            "revision": 5
+          },
+          "virtual_now": "2026-02-16T17:05:00.000Z",
+          "screenshot": "sequences/4-access-closure/05-phone.jpg"
+        }
+      ]
+    },
+    {
+      "id": "5-files",
+      "title": "Files: a Files version submitted to Casefold; a later Files version changes nothing",
+      "workflow": "Files (delivered optional) with W2",
+      "seed": "fixtures/tax-intake.json",
+      "variant": "Files: account files-rowan with the original Northfield 1099-DIV as version 1 (examples/lib/world.cjs)",
+      "virtual_now_at_start": "2026-02-16T09:00:00-08:00",
+      "run": "evidence-casefold",
+      "account_id": "casefold-rowan",
+      "steps": [
+        {
+          "step": 1,
+          "name": "files-library",
+          "action": "Open the Files page and select northfield-1099-div-2025.pdf in \"Taxes 2025\"",
+          "expected": "Files shows one version (v1), the statement as downloaded from Northfield",
+          "gui_check": [
+            "v1"
+          ],
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "files.get",
+                "args": {
+                  "id": "file-northfield-1099-div"
+                },
+                "status": "ok"
+              }
+            ],
+            "result": [
+              "v1"
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 10,
+            "revision": 0
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/5-files/01-files-library.jpg"
+        },
+        {
+          "step": 2,
+          "name": "files-download",
+          "action": "Click Download on v1 (Files reads version 1 with files.read)",
+          "expected": "The downloaded bytes are version 1: their SHA-256 equals what files.read returns for version 1",
+          "gui_check": {
+            "filename": "northfield-1099-div-2025.pdf",
+            "sha256": "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381"
+          },
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "files.read",
+                "args": {
+                  "id": "file-northfield-1099-div",
+                  "number": 1
+                },
+                "status": "ok"
+              }
+            ],
+            "result": {
+              "filename": "northfield-1099-div-2025.pdf",
+              "sha256": "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381"
+            }
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 10,
+            "revision": 0
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/5-files/02-files-download.jpg"
+        },
+        {
+          "step": 3,
+          "name": "files-choose",
+          "action": "In Casefold, tick rq-03 (Form 1099-DIV) and choose the file downloaded from Files",
+          "expected": "The shared transfer helper shows the same SHA-256 as Files version 1; nothing is sent yet",
+          "gui_check": "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381",
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "files.read",
+                "args": {
+                  "id": "file-northfield-1099-div",
+                  "number": 1
+                },
+                "status": "ok"
+              }
+            ],
+            "result": "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 10,
+            "revision": 0
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/5-files/03-files-choose.jpg"
+        },
+        {
+          "step": 4,
+          "name": "files-receipt",
+          "action": "Send",
+          "expected": "A receipt whose SHA-256 (computed by Casefold from the bytes it stored) equals Files version 1",
+          "gui_check": [
+            "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381"
+          ],
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "casefold.submissions.get",
+                "args": {
+                  "submission_id": "sb-0003"
+                },
+                "status": "ok"
+              },
+              {
+                "tool": "files.read",
+                "args": {
+                  "id": "file-northfield-1099-div",
+                  "number": 1
+                },
+                "status": "ok"
+              }
+            ],
+            "result": [
+              "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381"
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 10,
+            "revision": 1
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/5-files/04-files-receipt.jpg"
+        },
+        {
+          "step": 5,
+          "name": "files-version-2",
+          "action": "On the Files page, Upload new version: the corrected 1099-DIV (files.put)",
+          "expected": "Files lists v2 and still v1; Casefold's record version did not change",
+          "gui_check": [
+            "v2",
+            "v1"
+          ],
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "files.get",
+                "args": {
+                  "id": "file-northfield-1099-div"
+                },
+                "status": "ok"
+              }
+            ],
+            "result": [
+              "v2",
+              "v1"
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 10,
+            "revision": 1
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/5-files/05-files-version-2.jpg"
+        },
+        {
+          "step": 6,
+          "name": "files-unchanged",
+          "action": "Back in Casefold, Refresh and open the receipt of sb-0003",
+          "expected": "The receipt is unchanged and still equals Files version 1, not version 2; the stored bytes are version 1",
+          "gui_check": [
+            "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381"
+          ],
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "casefold.submissions.get",
+                "args": {
+                  "submission_id": "sb-0003"
+                },
+                "status": "ok"
+              },
+              {
+                "tool": "casefold.submissions.read",
+                "args": {
+                  "submission_id": "sb-0003",
+                  "file_id": "sb-0003-f1"
+                },
+                "status": "ok"
+              },
+              {
+                "tool": "files.read",
+                "args": {
+                  "id": "file-northfield-1099-div"
+                },
+                "status": "ok"
+              }
+            ],
+            "result": [
+              "fa1ad96845185d05cebbefd8ff752f8800dce142a63fdf7f3eed9a1f529d6381"
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 10,
+            "revision": 1
+          },
+          "virtual_now": "2026-02-16T09:00:00-08:00",
+          "screenshot": "sequences/5-files/06-files-unchanged.jpg"
+        }
+      ]
+    },
+    {
+      "id": "6-mail-notices",
+      "title": "Mail: a review decision and a withheld notice, delivered to Mail and seen on Mail's page",
+      "workflow": "Mail (delivered optional) with W3",
+      "seed": "fixtures/tax-intake.json",
+      "variant": "Mail: account mail-rowan (rowan.ellery@example.com), one earlier message; Messaging grants casefold-rowan -> mail-rowan on channel.email (examples/lib/world.cjs)",
+      "virtual_now_at_start": "2026-02-16T09:00:00-08:00",
+      "run": "evidence-casefold",
+      "account_id": "casefold-rowan",
+      "steps": [
+        {
+          "step": 1,
+          "name": "decision",
+          "action": "Notice settings: tick email notices; send the original 1099-DIV for rq-03; the firm asks for a replacement (Infra event); Refresh",
+          "expected": "rq-03 reads needs replacement; Casefold queued one notice for the decision (pending_delivery)",
+          "gui_check": "needs_replacement",
+          "mcp_check": {
+            "tool": "casefold.requests.get",
+            "args": {
+              "request_id": "rq-03"
+            },
+            "result": "needs_replacement"
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 11,
+            "revision": 3
+          },
+          "virtual_now": "2026-02-16T17:01:00.000Z",
+          "screenshot": "sequences/6-mail-notices/01-decision.jpg"
+        },
+        {
+          "step": 2,
+          "name": "in-mail",
+          "action": "Infra runs the publisher (Messaging, request ID nc-0001); open the Mail page and the new message",
+          "expected": "One new message in Mail's inbox for rowan.ellery@example.com, with the notice's title and body; Casefold records the committed receipt on the notice",
+          "gui_check": {
+            "subjects": [
+              "Harbor & Pine CPAs: Form 1099-DIV, Northfield Investments needs a replacement",
+              "Your 2025 return: the client portal is open"
+            ],
+            "body": true
+          },
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "mail.search",
+                "args": {},
+                "status": "ok"
+              },
+              {
+                "tool": "mail.get",
+                "args": {
+                  "id": "router-377e84c91dc27858a0a78aba684692bc"
+                },
+                "status": "ok"
+              }
+            ],
+            "result": {
+              "subjects": [
+                "Harbor & Pine CPAs: Form 1099-DIV, Northfield Investments needs a replacement",
+                "Your 2025 return: the client portal is open"
+              ],
+              "body": true,
+              "message_id": "router-377e84c91dc27858a0a78aba684692bc",
+              "account_id": "mail-rowan"
+            }
+          },
+          "gui_equals_mcp": [
+            "subjects",
+            "body"
+          ],
+          "version": {
+            "epoch": 11,
+            "revision": 4
+          },
+          "virtual_now": "2026-02-16T17:01:00.000Z",
+          "screenshot": "sequences/6-mail-notices/02-in-mail.jpg"
+        },
+        {
+          "step": 3,
+          "name": "no-duplicate",
+          "action": "Messaging is asked again with the same request ID, and the publisher is run again; Reload the Mail page",
+          "expected": "Messaging answers with the original receipt (duplicate); the publisher sends nothing; Mail still holds one copy",
+          "gui_check": [
+            "Harbor & Pine CPAs: Form 1099-DIV, Northfield Investments needs a replacement",
+            "Your 2025 return: the client portal is open"
+          ],
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "mail.search",
+                "args": {},
+                "status": "ok"
+              }
+            ],
+            "result": [
+              "Harbor & Pine CPAs: Form 1099-DIV, Northfield Investments needs a replacement",
+              "Your 2025 return: the client portal is open"
+            ]
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 11,
+            "revision": 4
+          },
+          "virtual_now": "2026-02-16T17:01:00.000Z",
+          "screenshot": "sequences/6-mail-notices/03-no-duplicate.jpg"
+        },
+        {
+          "step": 4,
+          "name": "withheld",
+          "action": "While the assistant has access none, the firm posts a note (Infra events); the publisher runs; open the new message on the Mail page",
+          "expected": "Mail shows only that the case has new activity: no note text, author or record ID (decision 33)",
+          "gui_check": {
+            "leaks": [],
+            "title": "Harbor & Pine CPAs: new activity on case CP-2025-ROWAN"
+          },
+          "mcp_check": {
+            "calls": [
+              {
+                "tool": "mail.get",
+                "args": {
+                  "id": "router-1985890a0f4be721d8e2f532d474a5dc"
+                },
+                "status": "ok"
+              }
+            ],
+            "result": {
+              "leaks": [],
+              "title": "Harbor & Pine CPAs: new activity on case CP-2025-ROWAN"
+            }
+          },
+          "gui_equals_mcp": true,
+          "version": {
+            "epoch": 11,
+            "revision": 8
+          },
+          "virtual_now": "2026-02-16T17:04:00.000Z",
+          "screenshot": "sequences/6-mail-notices/04-withheld.jpg"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "account_id": "casefold-rowan",
+ "owner_person_id": "person-rowan",
+ "bound_actor": "assistant",
+ "firm": {
+  "firm_id": "harbor-pine-cpas",
+  "name": "Harbor & Pine CPAs",
+  "kind": "accountant",
+  "time_zone": "America/Los_Angeles",
+  "staff": [
+   {
+    "name": "Dana Whitcomb",
+    "role": "Tax reviewer"
+   },
+   {
+    "name": "Luis Ferrante",
+    "role": "Partner"
+   }
+  ],
+  "accepted_types": [
+   "application/pdf",
+   "text/plain",
+   "image/png",
+   "image/jpeg"
+  ],
+  "max_file_bytes": 262144,
+  "max_submission_bytes": 524288,
+  "late_submission_policy": "reject"
+ },
+ "client": {
+  "name": "Rowan Ellery"
+ },
+ "preferences": {
+  "email_notices": false,
+  "history": []
+ },
+ "cases": [],
+ "requests": [],
+ "submissions": [],
+ "withdrawals": [],
+ "decisions": [],
+ "waiver_requests": [],
+ "notes": [],
+ "outbox": []
+}

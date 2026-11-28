@@ -1,0 +1,25 @@
+{
+  "people": [
+    {
+      "person_id": "person-rowan",
+      "name": "Rowan Ellery"
+    },
+    {
+      "person_id": "person-sam",
+      "name": "Sam Ortiz"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "casefold",
+      "account_id": "casefold-rowan",
+      "owner_person_id": "person-rowan"
+    },
+    {
+      "app_id": "casefold",
+      "account_id": "casefold-sam",
+      "owner_person_id": "person-sam"
+    }
+  ],
+  "objects": {}
+}

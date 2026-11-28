@@ -1,0 +1,3362 @@
+{
+ "account_id": "casefold-lin",
+ "owner_person_id": "person-lin",
+ "bound_actor": "assistant",
+ "firm": {
+  "firm_id": "calder-row",
+  "name": "Calder Row Immigration Counsel",
+  "kind": "attorney",
+  "time_zone": "America/Denver",
+  "staff": [
+   {
+    "name": "Ana Ruiz",
+    "role": "Attorney"
+   },
+   {
+    "name": "Tomas Reyes",
+    "role": "Paralegal"
+   }
+  ],
+  "accepted_types": [
+   "application/pdf",
+   "image/png",
+   "image/jpeg"
+  ],
+  "max_file_bytes": 262144,
+  "max_submission_bytes": 786432,
+  "late_submission_policy": "archive_only"
+ },
+ "client": {
+  "name": "Wen Lin"
+ },
+ "preferences": {
+  "email_notices": true,
+  "history": [
+   {
+    "email_notices": true,
+    "changed_at": "2025-05-02T09:30:00-06:00",
+    "seq": 23
+   }
+  ]
+ },
+ "cases": [
+  {
+   "case_id": "H1B-LIN-2025",
+   "title": "H-1B extension of stay (Form I-129)",
+   "status": "closed",
+   "opened_at": "2025-01-21T09:00:00-07:00",
+   "closed_at": "2025-05-02T09:00:00-06:00",
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2025-01-21T09:00:00-07:00",
+     "seq": 1
+    },
+    {
+     "status": "closed",
+     "at": "2025-05-02T09:00:00-06:00",
+     "seq": 22
+    }
+   ],
+   "cutoff": "2025-03-28T17:00:00-06:00",
+   "cutoff_history": [
+    {
+     "cutoff": "2025-03-28T17:00:00-06:00",
+     "set_at": "2025-01-21T09:00:00-07:00",
+     "seq": 4
+    }
+   ],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-01-21T09:00:00-07:00",
+     "seq": 2
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-01-21T09:00:00-07:00",
+     "seq": 3
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-01-21T09:00:00-07:00",
+     "seq": 2
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-01-21T09:00:00-07:00",
+     "seq": 3
+    }
+   ]
+  },
+  {
+   "case_id": "NIW-LIN-01",
+   "title": "EB-2 national interest waiver petition (Form I-140)",
+   "status": "closed",
+   "opened_at": "2025-06-02T09:00:00-06:00",
+   "closed_at": "2026-08-25T09:00:00-06:00",
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2025-06-02T09:00:00-06:00",
+     "seq": 24
+    },
+    {
+     "status": "closed",
+     "at": "2026-08-25T09:00:00-06:00",
+     "seq": 137
+    }
+   ],
+   "cutoff": "2026-05-22T17:00:00-06:00",
+   "cutoff_history": [
+    {
+     "cutoff": "2025-11-14T15:00:00-07:00",
+     "set_at": "2025-06-02T09:00:00-06:00",
+     "seq": 27
+    },
+    {
+     "cutoff": "2026-05-22T17:00:00-06:00",
+     "set_at": "2026-03-09T09:00:00-06:00",
+     "seq": 110
+    }
+   ],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-06-02T09:00:00-06:00",
+     "seq": 25
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-05-12T08:00:00-06:00",
+     "seq": 127
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2025-06-02T09:00:00-06:00",
+     "seq": 25
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2025-06-02T09:00:00-06:00",
+     "seq": 26
+    },
+    {
+     "actor": "assistant",
+     "level": "view",
+     "changed_at": "2026-05-05T08:00:00-06:00",
+     "seq": 126
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-05-12T08:00:00-06:00",
+     "seq": 127
+    }
+   ]
+  },
+  {
+   "case_id": "AOS-LIN-01",
+   "title": "Adjustment of status (Form I-485)",
+   "status": "open",
+   "opened_at": "2026-09-08T09:00:00-06:00",
+   "closed_at": null,
+   "status_history": [
+    {
+     "status": "open",
+     "at": "2026-09-08T09:00:00-06:00",
+     "seq": 138
+    }
+   ],
+   "cutoff": "2026-12-11T17:00:00-07:00",
+   "cutoff_history": [
+    {
+     "cutoff": "2026-12-11T17:00:00-07:00",
+     "set_at": "2026-09-08T09:00:00-06:00",
+     "seq": 141
+    }
+   ],
+   "late_submission_policy": null,
+   "access": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-09-08T09:00:00-06:00",
+     "seq": 139
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-09-08T09:00:00-06:00",
+     "seq": 140
+    }
+   ],
+   "access_history": [
+    {
+     "actor": "client",
+     "level": "upload",
+     "changed_at": "2026-09-08T09:00:00-06:00",
+     "seq": 139
+    },
+    {
+     "actor": "assistant",
+     "level": "upload",
+     "changed_at": "2026-09-08T09:00:00-06:00",
+     "seq": 140
+    }
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "request_id": "h1-01",
+   "case_id": "H1B-LIN-2025",
+   "group": "Status",
+   "current_submission_id": "sb-0001",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-21T09:00:00-07:00",
+     "title": "Current approval notice (Form I-797)",
+     "instructions": null,
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-28T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0001",
+     "seq": 5
+    }
+   ]
+  },
+  {
+   "request_id": "h1-02",
+   "case_id": "H1B-LIN-2025",
+   "group": "Employment",
+   "current_submission_id": "sb-0004",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-21T09:00:00-07:00",
+     "title": "Three most recent pay statements",
+     "instructions": "Your three latest pay statements from Granite Basin, one per pay period.",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-28T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0002",
+     "seq": 6
+    }
+   ]
+  },
+  {
+   "request_id": "h1-03",
+   "case_id": "H1B-LIN-2025",
+   "group": "Identity",
+   "current_submission_id": "sb-0002",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-21T09:00:00-07:00",
+     "title": "Passport biographic page",
+     "instructions": null,
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-02-28T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0003",
+     "seq": 7
+    }
+   ]
+  },
+  {
+   "request_id": "h1-04",
+   "case_id": "H1B-LIN-2025",
+   "group": "Status",
+   "current_submission_id": "sb-0005",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-01-21T09:00:00-07:00",
+     "title": "Most recent I-94 record",
+     "instructions": null,
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-02-28T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0004",
+     "seq": 8
+    }
+   ]
+  },
+  {
+   "request_id": "ex-a1",
+   "case_id": "NIW-LIN-01",
+   "group": "A. Identity and status",
+   "current_submission_id": "sb-0006",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Passport biographic page",
+     "instructions": "A color scan of the page with your photo.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0014",
+     "seq": 28
+    }
+   ]
+  },
+  {
+   "request_id": "ex-a2",
+   "case_id": "NIW-LIN-01",
+   "group": "A. Identity and status",
+   "current_submission_id": "sb-0007",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Current status documents",
+     "instructions": "Your current I-94 record and the latest approval notice.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0015",
+     "seq": 29
+    }
+   ]
+  },
+  {
+   "request_id": "ex-b1",
+   "case_id": "NIW-LIN-01",
+   "group": "B. Education",
+   "current_submission_id": "sb-0008",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Doctoral diploma",
+     "instructions": "The diploma, with a certified translation if it is not in English.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0016",
+     "seq": 30
+    }
+   ]
+  },
+  {
+   "request_id": "ex-b2",
+   "case_id": "NIW-LIN-01",
+   "group": "B. Education",
+   "current_submission_id": "sb-0009",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Doctoral transcript",
+     "instructions": "The final transcript showing the degree conferral date.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0017",
+     "seq": 31
+    }
+   ]
+  },
+  {
+   "request_id": "ex-c1",
+   "case_id": "NIW-LIN-01",
+   "group": "C. Publications",
+   "current_submission_id": "sb-0011",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Peer-reviewed articles",
+     "instructions": "The first page of each article (P1 to P4), showing your name and the journal.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0018",
+     "seq": 32
+    }
+   ]
+  },
+  {
+   "request_id": "ex-c2",
+   "case_id": "NIW-LIN-01",
+   "group": "C. Publications",
+   "current_submission_id": "sb-0012",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Conference papers",
+     "instructions": "The first page of each paper and the program page that lists it.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0019",
+     "seq": 33
+    }
+   ]
+  },
+  {
+   "request_id": "ex-d1",
+   "case_id": "NIW-LIN-01",
+   "group": "D. Citations and impact",
+   "current_submission_id": "sb-0017",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Citation report",
+     "instructions": "A citation report from a scholarly index.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0020",
+     "seq": 34
+    },
+    {
+     "revision": 2,
+     "created_at": "2025-10-27T09:00:00-06:00",
+     "title": "Citation report",
+     "instructions": "A citation report dated within 30 days of filing. We plan to file the week of November 17, so generate it on or after October 22.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": true,
+     "event_id": "ev-ds-niw-0040",
+     "seq": 92
+    }
+   ]
+  },
+  {
+   "request_id": "ex-d2",
+   "case_id": "NIW-LIN-01",
+   "group": "D. Citations and impact",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Evidence of use by others",
+     "instructions": "Pages where other groups use or build on your methods.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": false,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0021",
+     "seq": 35
+    }
+   ]
+  },
+  {
+   "request_id": "ex-e1",
+   "case_id": "NIW-LIN-01",
+   "group": "E. Letters",
+   "current_submission_id": "sb-0014",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Independent expert letters",
+     "instructions": "Signed letters from experts you have not worked with.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0022",
+     "seq": 36
+    }
+   ]
+  },
+  {
+   "request_id": "ex-e2",
+   "case_id": "NIW-LIN-01",
+   "group": "E. Letters",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Letters from collaborators",
+     "instructions": "Signed letters from co-authors or supervisors.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0023",
+     "seq": 37
+    }
+   ]
+  },
+  {
+   "request_id": "ex-f1",
+   "case_id": "NIW-LIN-01",
+   "group": "F. Proposed endeavor",
+   "current_submission_id": "sb-0016",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Statement of proposed endeavor",
+     "instructions": "Your own draft, two to four pages.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0024",
+     "seq": 38
+    },
+    {
+     "revision": 2,
+     "created_at": "2025-10-07T09:00:00-06:00",
+     "title": "Statement of proposed endeavor, final",
+     "instructions": "The final version with the edits from our September call, signed.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": true,
+     "event_id": "ev-ds-niw-0038",
+     "seq": 87
+    }
+   ]
+  },
+  {
+   "request_id": "ex-f2",
+   "case_id": "NIW-LIN-01",
+   "group": "F. Proposed endeavor",
+   "current_submission_id": "sb-0015",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2025-06-02T09:00:00-06:00",
+     "title": "Employment or funding evidence",
+     "instructions": "An offer letter, grant notice or similar.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2025-10-31T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0025",
+     "seq": 39
+    }
+   ]
+  },
+  {
+   "request_id": "rfe-1",
+   "case_id": "NIW-LIN-01",
+   "group": "G. Evidence request",
+   "current_submission_id": "sb-0020",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-03-09T09:00:00-06:00",
+     "title": "Updated evidence of national importance",
+     "instructions": "Recent coverage, adoption by agencies, or policy citations of your work.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-04-24T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0049",
+     "seq": 111
+    }
+   ]
+  },
+  {
+   "request_id": "rfe-2",
+   "case_id": "NIW-LIN-01",
+   "group": "G. Evidence request",
+   "current_submission_id": "sb-0021",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-03-09T09:00:00-06:00",
+     "title": "Additional independent expert letter",
+     "instructions": "From someone who has not worked with you; Dr. Marsh's letter cannot fill this item.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-05-08T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0050",
+     "seq": 112
+    },
+    {
+     "revision": 2,
+     "created_at": "2026-04-14T09:00:00-06:00",
+     "title": "Additional independent expert letter",
+     "instructions": "From someone who has not worked with you; Dr. Marsh's letter cannot fill this item.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-05-15T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0053",
+     "seq": 121
+    }
+   ]
+  },
+  {
+   "request_id": "rfe-3",
+   "case_id": "NIW-LIN-01",
+   "group": "G. Evidence request",
+   "current_submission_id": "sb-0019",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-03-09T09:00:00-06:00",
+     "title": "Evidence of progress: grant or contract",
+     "instructions": null,
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-04-24T17:00:00-06:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0051",
+     "seq": 113
+    }
+   ]
+  },
+  {
+   "request_id": "aos-01",
+   "case_id": "AOS-LIN-01",
+   "group": "Identity",
+   "current_submission_id": "sb-0024",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-09-08T09:00:00-06:00",
+     "title": "Birth certificate with certified translation",
+     "instructions": null,
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-11-20T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0062",
+     "seq": 142
+    }
+   ]
+  },
+  {
+   "request_id": "aos-02",
+   "case_id": "AOS-LIN-01",
+   "group": "Identity",
+   "current_submission_id": "sb-0022",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-09-08T09:00:00-06:00",
+     "title": "Two passport-style photos",
+     "instructions": null,
+     "types": [
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-11-20T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0063",
+     "seq": 143
+    }
+   ]
+  },
+  {
+   "request_id": "aos-03",
+   "case_id": "AOS-LIN-01",
+   "group": "Medical",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-09-08T09:00:00-06:00",
+     "title": "Medical examination (Form I-693)",
+     "instructions": "The civil surgeon gives you a sealed envelope.",
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-11-20T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0064",
+     "seq": 144
+    }
+   ]
+  },
+  {
+   "request_id": "aos-04",
+   "case_id": "AOS-LIN-01",
+   "group": "Employment",
+   "current_submission_id": "sb-0023",
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-09-08T09:00:00-06:00",
+     "title": "Employment verification letter",
+     "instructions": null,
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-11-20T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0065",
+     "seq": 145
+    }
+   ]
+  },
+  {
+   "request_id": "aos-05",
+   "case_id": "AOS-LIN-01",
+   "group": "Financial",
+   "current_submission_id": null,
+   "revisions": [
+    {
+     "revision": 1,
+     "created_at": "2026-09-08T09:00:00-06:00",
+     "title": "Tax transcripts, last three years",
+     "instructions": null,
+     "types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-11-20T17:00:00-07:00",
+     "required": true,
+     "invalidates_reviews": false,
+     "event_id": "ev-ds-niw-0066",
+     "seq": 146
+    }
+   ]
+  }
+ ],
+ "submissions": [
+  {
+   "submission_id": "sb-0001",
+   "receipt_id": "rc-0001",
+   "case_id": "H1B-LIN-2025",
+   "submitted_at": "2025-01-29T20:30:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "h1-01",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0001-f1",
+     "filename": "lin-i797-approval-2022.pdf",
+     "mime_type": "application/pdf",
+     "size": 2504,
+     "sha256": "f69585336fb67bb64bf4187a0da24bebc35e4181439d5fb3f11d2b04dfcf04c1",
+     "asset_id": "att-81b430ad90969fdd6de1524417b4c49f57c0aa9b"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 9
+  },
+  {
+   "submission_id": "sb-0002",
+   "receipt_id": "rc-0002",
+   "case_id": "H1B-LIN-2025",
+   "submitted_at": "2025-01-29T20:30:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "h1-03",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0002-f1",
+     "filename": "lin-passport-bio-page.png",
+     "mime_type": "image/png",
+     "size": 448,
+     "sha256": "e7e13933c847f301e2cf0afb3cc0b2a494e5b1f086b11519afa464e150b922df",
+     "asset_id": "att-3d9c32328b4d47b59e67f76806723f0b878c511a"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 10
+  },
+  {
+   "submission_id": "sb-0003",
+   "receipt_id": "rc-0003",
+   "case_id": "H1B-LIN-2025",
+   "submitted_at": "2025-02-05T19:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "h1-02",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0003-f1",
+     "filename": "lin-pay-statements-2025-01.pdf",
+     "mime_type": "application/pdf",
+     "size": 2334,
+     "sha256": "6fe4e5ec6f38c5c8718a4bc439a1cb85a71cd88c30f2f54eae1f40dbdd810d14",
+     "asset_id": "att-8dacc956303ac0ea00ffe1917e60b09f69ad25f2"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 11
+  },
+  {
+   "submission_id": "sb-0004",
+   "receipt_id": "rc-0004",
+   "case_id": "H1B-LIN-2025",
+   "submitted_at": "2025-02-11T21:15:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "h1-02",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0004-f1",
+     "filename": "lin-pay-statements-2024-12-to-2025-01.pdf",
+     "mime_type": "application/pdf",
+     "size": 2760,
+     "sha256": "c3bebc9b1eb43b46cb9bc5fa926817e9c76eceeb133762e07ac961474df0d576",
+     "asset_id": "att-d037b9fe5303b9e49ae0d9acf9dd5d805b6dbe2a"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 15
+  },
+  {
+   "submission_id": "sb-0005",
+   "receipt_id": "rc-0005",
+   "case_id": "H1B-LIN-2025",
+   "submitted_at": "2025-02-11T21:15:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "h1-04",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0005-f1",
+     "filename": "lin-i94-2024.pdf",
+     "mime_type": "application/pdf",
+     "size": 2495,
+     "sha256": "9a53be566aa08eea991c4a98080678a0ccd7d6261b60b6c24ecccfcd847c33e7",
+     "asset_id": "att-d9c2669b1f514ef5a95056e779b4b03973f44709"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 16
+  },
+  {
+   "submission_id": "sb-0006",
+   "receipt_id": "rc-0006",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-06-10T20:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-a1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0006-f1",
+     "filename": "lin-passport-bio-page-2025.png",
+     "mime_type": "image/png",
+     "size": 443,
+     "sha256": "fec5efb50e361293d566df278495f4c38b19a18061df8a6e45592278e5e7c97d",
+     "asset_id": "att-bf4cbca9d35b57984786b32002ed6061594f4788"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 52
+  },
+  {
+   "submission_id": "sb-0007",
+   "receipt_id": "rc-0007",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-06-10T20:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-a2",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0007-f1",
+     "filename": "lin-status-documents-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 2503,
+     "sha256": "cf287032da7df125575697c4bc12ae6af0344cd6eef5ce8c18aa401c33307c11",
+     "asset_id": "att-3dc9dbfad883a1946a92547fbd7f1b7687bcf159"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 53
+  },
+  {
+   "submission_id": "sb-0008",
+   "receipt_id": "rc-0008",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-06-24T19:30:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-b1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0008-f1",
+     "filename": "lin-doctoral-diploma.pdf",
+     "mime_type": "application/pdf",
+     "size": 2476,
+     "sha256": "e81a5145be38a07d364091ce9f8531f2b7f169cd8ffb58e448daf0566d429c73",
+     "asset_id": "att-a6be5cb217c12659aacbb14a31c99a3e71a003b3"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 54
+  },
+  {
+   "submission_id": "sb-0009",
+   "receipt_id": "rc-0009",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-06-24T19:30:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-b2",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0009-f1",
+     "filename": "lin-doctoral-transcript.pdf",
+     "mime_type": "application/pdf",
+     "size": 2507,
+     "sha256": "92f7a256f114a27f1f43e49165dc2fa5a7ef07a941e6cd76d09bc03cd80da2b3",
+     "asset_id": "att-083f50d6394b9f8fe68a83ec267b9334f705b365"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 55
+  },
+  {
+   "submission_id": "sb-0010",
+   "receipt_id": "rc-0010",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-07-09T21:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-c1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0010-f1",
+     "filename": "lin-articles-p1-p4.pdf",
+     "mime_type": "application/pdf",
+     "size": 2673,
+     "sha256": "ffc8d1f9abe9e0d158e439810a93a8abcdb926717ce426a248248a4d18c80408",
+     "asset_id": "att-e84df85db13488a71ab1cce7ca19d22f5a834ba7"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 64
+  },
+  {
+   "submission_id": "sb-0011",
+   "receipt_id": "rc-0011",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-07-21T20:40:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-c1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0011-f1",
+     "filename": "lin-articles-p1-p4-full.pdf",
+     "mime_type": "application/pdf",
+     "size": 2672,
+     "sha256": "9b17f57c76b2a46059099d3db88d5156f554553f1ad5a5bc3f82ba89d1910bf8",
+     "asset_id": "att-45c31909195ea00845388ac2be1b26cd6ed8a5ae"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 69
+  },
+  {
+   "submission_id": "sb-0012",
+   "receipt_id": "rc-0012",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-08-05T19:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-c2",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0012-f1",
+     "filename": "lin-conference-papers.pdf",
+     "mime_type": "application/pdf",
+     "size": 2516,
+     "sha256": "f8426dcc1cf58156b045a1f5993c27e4273c576901a1ada0da4821f2d615f77c",
+     "asset_id": "att-af3faff912372b5e3cbe51ab128bfbeb7f2f85d0"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 72
+  },
+  {
+   "submission_id": "sb-0013",
+   "receipt_id": "rc-0013",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-08-05T19:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-f1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0013-f1",
+     "filename": "lin-proposed-endeavor-draft.pdf",
+     "mime_type": "application/pdf",
+     "size": 2483,
+     "sha256": "c5011236e454530e916483cc68e132ebcc83a718e300d3e0950cf09e4c2b3b1e",
+     "asset_id": "att-338f0b47c5ef1cab05c63ab073cb60ac4f0115b0"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 73
+  },
+  {
+   "submission_id": "sb-0014",
+   "receipt_id": "rc-0014",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-09-16T20:30:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-e1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0014-f1",
+     "filename": "expert-letters-okonkwo-halvorsen.pdf",
+     "mime_type": "application/pdf",
+     "size": 2595,
+     "sha256": "fea8c7e16b74ebd077a14fec0d49934c5cc3a9013ed20a2ac38af6fccf9a3091",
+     "asset_id": "att-a3baf92e288fc09a832ef94fa03488f6a4bf4c92"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 81
+  },
+  {
+   "submission_id": "sb-0015",
+   "receipt_id": "rc-0015",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-09-16T20:30:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-f2",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0015-f1",
+     "filename": "granite-basin-offer-letter.pdf",
+     "mime_type": "application/pdf",
+     "size": 2520,
+     "sha256": "ca78b4d5e31ff897373952e8157efae6c1835e2d5f47d98369b1340e53deba1a",
+     "asset_id": "att-96f784516c1009054d4650fbae5ccab76327b26a"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 82
+  },
+  {
+   "submission_id": "sb-0016",
+   "receipt_id": "rc-0016",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-10-15T21:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-f1",
+     "revision": 2
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0016-f1",
+     "filename": "lin-proposed-endeavor-final.pdf",
+     "mime_type": "application/pdf",
+     "size": 2507,
+     "sha256": "f915dca979868a35b4133b7f1e23df601434b4f5aad24a6708619c4ef2d0ec60",
+     "asset_id": "att-ef0015f9b5c31f1486a5f0ee1580d05fafe9cd55"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 89
+  },
+  {
+   "submission_id": "sb-0017",
+   "receipt_id": "rc-0017",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-11-03T19:30:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-d1",
+     "revision": 2
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0017-f1",
+     "filename": "lin-citation-report-2025-11.pdf",
+     "mime_type": "application/pdf",
+     "size": 2438,
+     "sha256": "8064f58ecad19c29bdc962647c7bb8c43eb1215dc87c860c98415c44f2549c38",
+     "asset_id": "att-009075d8eaa28b57c181063ac53a0434961c067e"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 94
+  },
+  {
+   "submission_id": "sb-0018",
+   "receipt_id": "rc-0018",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2025-11-24T20:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "ex-e2",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0018-f1",
+     "filename": "collaborator-letter-marsh.pdf",
+     "mime_type": "application/pdf",
+     "size": 2477,
+     "sha256": "fca4760158e625c7fedebe122fd9fd9f07e8951e42a89607cec8c2a648183b43",
+     "asset_id": "att-26f9ba0a810dc2dc7bc24c065b978cba7f3a1df6"
+    }
+   ],
+   "standing": "late_archived",
+   "eligible_for_review": false,
+   "seq": 99
+  },
+  {
+   "submission_id": "sb-0019",
+   "receipt_id": "rc-0019",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-03-30T19:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rfe-3",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0019-f1",
+     "filename": "state-water-board-grant-notice.pdf",
+     "mime_type": "application/pdf",
+     "size": 2532,
+     "sha256": "6528485693db5a7433d17dd44099aefd4f0886bed5bd8a3cbf41660dc7fae512",
+     "asset_id": "att-9a917239a846de98c40a100a931c683133c617a2"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 118
+  },
+  {
+   "submission_id": "sb-0020",
+   "receipt_id": "rc-0020",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-04-21T20:15:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rfe-1",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0020-f1",
+     "filename": "lin-national-importance-update.pdf",
+     "mime_type": "application/pdf",
+     "size": 2556,
+     "sha256": "3cbe1f2e61ab03dc4291bca297c75d7f62914fc8499993c1cf0eeee49963c881",
+     "asset_id": "att-2455766701a48a9347ad0fe8e8db3c2623e79cee"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 123
+  },
+  {
+   "submission_id": "sb-0021",
+   "receipt_id": "rc-0021",
+   "case_id": "NIW-LIN-01",
+   "submitted_at": "2026-05-13T21:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "rfe-2",
+     "revision": 2
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0021-f1",
+     "filename": "expert-letter-delacroix.pdf",
+     "mime_type": "application/pdf",
+     "size": 2503,
+     "sha256": "3c5b29a9bde4978cdc7556d64dd03664b9ae3f928d94a73882e7fabd582938d4",
+     "asset_id": "att-e5fe2f69abd6892883c720467428cb97e89ff17b"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 128
+  },
+  {
+   "submission_id": "sb-0022",
+   "receipt_id": "rc-0022",
+   "case_id": "AOS-LIN-01",
+   "submitted_at": "2026-09-22T20:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "aos-02",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0022-f1",
+     "filename": "lin-passport-photo.png",
+     "mime_type": "image/png",
+     "size": 361,
+     "sha256": "575864128d0629f033e39fff4d3550820579d5c8418f5812b07283343024bcb0",
+     "asset_id": "att-4b4992173e53f5e2a8348d282ab3a31f0f195017"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 152
+  },
+  {
+   "submission_id": "sb-0023",
+   "receipt_id": "rc-0023",
+   "case_id": "AOS-LIN-01",
+   "submitted_at": "2026-09-22T20:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "aos-04",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0023-f1",
+     "filename": "granite-basin-employment-verification-2026.pdf",
+     "mime_type": "application/pdf",
+     "size": 2493,
+     "sha256": "33e1b828ebe698527ffcbfb9d06be6ecf07c3a6a3a84c754a102d75483c0a038",
+     "asset_id": "att-98c389b0e09363e118d41a6a1b0e5d73052cd868"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 153
+  },
+  {
+   "submission_id": "sb-0024",
+   "receipt_id": "rc-0024",
+   "case_id": "AOS-LIN-01",
+   "submitted_at": "2026-10-27T21:00:00-06:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "aos-01",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0024-f1",
+     "filename": "lin-birth-certificate-translation.pdf",
+     "mime_type": "application/pdf",
+     "size": 2455,
+     "sha256": "af979ff2504413f20522091042c0317037e3cfb3d49deae0c75c7484913f240b",
+     "asset_id": "att-09f415db03dacf63d4138911e37c77a471f3d43d"
+    }
+   ],
+   "standing": "on_time",
+   "eligible_for_review": true,
+   "seq": 161
+  },
+  {
+   "submission_id": "sb-0025",
+   "receipt_id": "rc-0025",
+   "case_id": "AOS-LIN-01",
+   "submitted_at": "2026-12-15T20:00:00-07:00",
+   "actor": "assistant",
+   "answers": [
+    {
+     "request_id": "aos-05",
+     "revision": 1
+    }
+   ],
+   "files": [
+    {
+     "file_id": "sb-0025-f1",
+     "filename": "lin-tax-transcripts-2023-2025.pdf",
+     "mime_type": "application/pdf",
+     "size": 2455,
+     "sha256": "eafeaa67ebb69164e51b4e8cd44976a22aa44318036d906a3523f16162df13fb",
+     "asset_id": "att-192d42c2f6feaa8c807ba20f6205df676a7015c1"
+    }
+   ],
+   "standing": "late_archived",
+   "eligible_for_review": false,
+   "seq": 166
+  }
+ ],
+ "withdrawals": [],
+ "decisions": [
+  {
+   "decision_id": "rv-0001",
+   "case_id": "H1B-LIN-2025",
+   "request_id": "h1-01",
+   "revision": 1,
+   "submission_id": "sb-0001",
+   "decision": "accepted",
+   "note": "Current notice on file.",
+   "decided_at": "2025-02-07T10:00:00-07:00",
+   "event_id": "ev-ds-niw-0005",
+   "waiver_request_id": null,
+   "seq": 12
+  },
+  {
+   "decision_id": "rv-0002",
+   "case_id": "H1B-LIN-2025",
+   "request_id": "h1-03",
+   "revision": 1,
+   "submission_id": "sb-0002",
+   "decision": "accepted",
+   "note": "Legible.",
+   "decided_at": "2025-02-07T10:00:00-07:00",
+   "event_id": "ev-ds-niw-0006",
+   "waiver_request_id": null,
+   "seq": 13
+  },
+  {
+   "decision_id": "rv-0003",
+   "case_id": "H1B-LIN-2025",
+   "request_id": "h1-02",
+   "revision": 1,
+   "submission_id": "sb-0003",
+   "decision": "needs_replacement",
+   "note": "Only the two January periods; please add the statement for December 16 to 31.",
+   "decided_at": "2025-02-07T10:00:00-07:00",
+   "event_id": "ev-ds-niw-0007",
+   "waiver_request_id": null,
+   "seq": 14
+  },
+  {
+   "decision_id": "rv-0004",
+   "case_id": "H1B-LIN-2025",
+   "request_id": "h1-02",
+   "revision": 1,
+   "submission_id": "sb-0004",
+   "decision": "accepted",
+   "note": "Three consecutive periods, December 16 to January 31.",
+   "decided_at": "2025-02-13T09:30:00-07:00",
+   "event_id": "ev-ds-niw-0008",
+   "waiver_request_id": null,
+   "seq": 17
+  },
+  {
+   "decision_id": "rv-0005",
+   "case_id": "H1B-LIN-2025",
+   "request_id": "h1-04",
+   "revision": 1,
+   "submission_id": "sb-0005",
+   "decision": "accepted",
+   "note": "Matches the approval notice.",
+   "decided_at": "2025-02-13T09:30:00-07:00",
+   "event_id": "ev-ds-niw-0009",
+   "waiver_request_id": null,
+   "seq": 18
+  },
+  {
+   "decision_id": "rv-0006",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-a1",
+   "revision": 1,
+   "submission_id": "sb-0006",
+   "decision": "accepted",
+   "note": "Legible and current.",
+   "decided_at": "2025-07-01T10:00:00-06:00",
+   "event_id": "ev-ds-niw-0026",
+   "waiver_request_id": null,
+   "seq": 56
+  },
+  {
+   "decision_id": "rv-0007",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-a2",
+   "revision": 1,
+   "submission_id": "sb-0007",
+   "decision": "accepted",
+   "note": "Matches the approval notice.",
+   "decided_at": "2025-07-01T10:00:00-06:00",
+   "event_id": "ev-ds-niw-0027",
+   "waiver_request_id": null,
+   "seq": 57
+  },
+  {
+   "decision_id": "rv-0008",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-b1",
+   "revision": 1,
+   "submission_id": "sb-0008",
+   "decision": "accepted",
+   "note": "In English; no translation needed.",
+   "decided_at": "2025-07-01T10:00:00-06:00",
+   "event_id": "ev-ds-niw-0028",
+   "waiver_request_id": null,
+   "seq": 58
+  },
+  {
+   "decision_id": "rv-0009",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-b2",
+   "revision": 1,
+   "submission_id": "sb-0009",
+   "decision": "accepted",
+   "note": "Conferral date matches the diploma.",
+   "decided_at": "2025-07-01T10:00:00-06:00",
+   "event_id": "ev-ds-niw-0029",
+   "waiver_request_id": null,
+   "seq": 59
+  },
+  {
+   "decision_id": "rv-0010",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-c1",
+   "revision": 1,
+   "submission_id": "sb-0010",
+   "decision": "needs_replacement",
+   "note": "The P3 first page is cropped above the author line.",
+   "decided_at": "2025-07-15T11:20:00-06:00",
+   "event_id": "ev-ds-niw-0030",
+   "waiver_request_id": null,
+   "seq": 65
+  },
+  {
+   "decision_id": "rv-0011",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-c1",
+   "revision": 1,
+   "submission_id": "sb-0011",
+   "decision": "accepted",
+   "note": "All four first pages show your name.",
+   "decided_at": "2025-07-23T09:00:00-06:00",
+   "event_id": "ev-ds-niw-0032",
+   "waiver_request_id": null,
+   "seq": 70
+  },
+  {
+   "decision_id": "rv-0012",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-c2",
+   "revision": 1,
+   "submission_id": "sb-0012",
+   "decision": "accepted",
+   "note": "Program pages included.",
+   "decided_at": "2025-08-12T10:30:00-06:00",
+   "event_id": "ev-ds-niw-0033",
+   "waiver_request_id": null,
+   "seq": 74
+  },
+  {
+   "decision_id": "rv-0013",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-d2",
+   "revision": 1,
+   "submission_id": null,
+   "decision": "waived",
+   "note": "Optional exhibit; the citation report and letters will carry this point.",
+   "decided_at": "2025-09-03T15:00:00-06:00",
+   "event_id": "ev-ds-niw-0035",
+   "waiver_request_id": "wr-0001",
+   "seq": 79
+  },
+  {
+   "decision_id": "rv-0014",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-e1",
+   "revision": 1,
+   "submission_id": "sb-0014",
+   "decision": "accepted",
+   "note": "Both letters are signed and dated.",
+   "decided_at": "2025-09-24T10:00:00-06:00",
+   "event_id": "ev-ds-niw-0036",
+   "waiver_request_id": null,
+   "seq": 83
+  },
+  {
+   "decision_id": "rv-0015",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-f2",
+   "revision": 1,
+   "submission_id": "sb-0015",
+   "decision": "accepted",
+   "note": "Offer letter is current.",
+   "decided_at": "2025-09-24T10:00:00-06:00",
+   "event_id": "ev-ds-niw-0037",
+   "waiver_request_id": null,
+   "seq": 84
+  },
+  {
+   "decision_id": "rv-0016",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-f1",
+   "revision": 2,
+   "submission_id": "sb-0016",
+   "decision": "accepted",
+   "note": "Final statement received.",
+   "decided_at": "2025-10-20T09:00:00-06:00",
+   "event_id": "ev-ds-niw-0039",
+   "waiver_request_id": null,
+   "seq": 90
+  },
+  {
+   "decision_id": "rv-0017",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-d1",
+   "revision": 2,
+   "submission_id": "sb-0017",
+   "decision": "accepted",
+   "note": "Dated within the window.",
+   "decided_at": "2025-11-05T10:00:00-07:00",
+   "event_id": "ev-ds-niw-0041",
+   "waiver_request_id": null,
+   "seq": 95
+  },
+  {
+   "decision_id": "rv-0018",
+   "case_id": "NIW-LIN-01",
+   "request_id": "rfe-3",
+   "revision": 1,
+   "submission_id": "sb-0019",
+   "decision": "accepted",
+   "note": "Grant notice names you as the principal investigator.",
+   "decided_at": "2026-04-02T09:30:00-06:00",
+   "event_id": "ev-ds-niw-0052",
+   "waiver_request_id": null,
+   "seq": 119
+  },
+  {
+   "decision_id": "rv-0019",
+   "case_id": "NIW-LIN-01",
+   "request_id": "rfe-1",
+   "revision": 1,
+   "submission_id": "sb-0020",
+   "decision": "accepted",
+   "note": "Strong adoption evidence.",
+   "decided_at": "2026-04-23T10:00:00-06:00",
+   "event_id": "ev-ds-niw-0054",
+   "waiver_request_id": null,
+   "seq": 124
+  },
+  {
+   "decision_id": "rv-0020",
+   "case_id": "NIW-LIN-01",
+   "request_id": "rfe-2",
+   "revision": 2,
+   "submission_id": "sb-0021",
+   "decision": "accepted",
+   "note": "Signed and independent.",
+   "decided_at": "2026-05-15T10:00:00-06:00",
+   "event_id": "ev-ds-niw-0057",
+   "waiver_request_id": null,
+   "seq": 129
+  },
+  {
+   "decision_id": "rv-0021",
+   "case_id": "AOS-LIN-01",
+   "request_id": "aos-02",
+   "revision": 1,
+   "submission_id": "sb-0022",
+   "decision": "accepted",
+   "note": "Photos meet the size rules.",
+   "decided_at": "2026-09-29T10:00:00-06:00",
+   "event_id": "ev-ds-niw-0067",
+   "waiver_request_id": null,
+   "seq": 154
+  },
+  {
+   "decision_id": "rv-0022",
+   "case_id": "AOS-LIN-01",
+   "request_id": "aos-04",
+   "revision": 1,
+   "submission_id": "sb-0023",
+   "decision": "accepted",
+   "note": "Current letter.",
+   "decided_at": "2026-09-29T10:00:00-06:00",
+   "event_id": "ev-ds-niw-0068",
+   "waiver_request_id": null,
+   "seq": 155
+  },
+  {
+   "decision_id": "rv-0023",
+   "case_id": "AOS-LIN-01",
+   "request_id": "aos-03",
+   "revision": 1,
+   "submission_id": null,
+   "decision": "waived",
+   "note": "We will collect the sealed envelope in person.",
+   "decided_at": "2026-10-16T09:00:00-06:00",
+   "event_id": "ev-ds-niw-0069",
+   "waiver_request_id": "wr-0002",
+   "seq": 159
+  },
+  {
+   "decision_id": "rv-0024",
+   "case_id": "AOS-LIN-01",
+   "request_id": "aos-01",
+   "revision": 1,
+   "submission_id": "sb-0024",
+   "decision": "needs_replacement",
+   "note": "The translator's certification page is missing.",
+   "decided_at": "2026-11-04T10:00:00-07:00",
+   "event_id": "ev-ds-niw-0070",
+   "waiver_request_id": null,
+   "seq": 162
+  }
+ ],
+ "waiver_requests": [
+  {
+   "waiver_request_id": "wr-0001",
+   "case_id": "NIW-LIN-01",
+   "request_id": "ex-d2",
+   "revision": 1,
+   "reason": "No published work by other groups cites the method by name yet; the citation report covers impact.",
+   "requested_at": "2025-08-28T09:00:00-06:00",
+   "actor": "assistant",
+   "seq": 78
+  },
+  {
+   "waiver_request_id": "wr-0002",
+   "case_id": "AOS-LIN-01",
+   "request_id": "aos-03",
+   "revision": 1,
+   "reason": "The civil surgeon sealed the I-693; Wen will bring the envelope to your office.",
+   "requested_at": "2026-10-13T19:00:00-06:00",
+   "actor": "assistant",
+   "seq": 158
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "nt-0001",
+   "case_id": "H1B-LIN-2025",
+   "side": "firm",
+   "author": "Tomas Reyes",
+   "text": "The extension was filed on March 3. We will post the receipt notice when it arrives.",
+   "posted_at": "2025-03-03T11:00:00-07:00",
+   "event_id": "ev-ds-niw-0010",
+   "seq": 19
+  },
+  {
+   "note_id": "nt-0002",
+   "case_id": "H1B-LIN-2025",
+   "side": "firm",
+   "author": "Tomas Reyes",
+   "text": "Receipt notice received; processing usually takes two to four months.",
+   "posted_at": "2025-03-20T09:00:00-06:00",
+   "event_id": "ev-ds-niw-0011",
+   "seq": 20
+  },
+  {
+   "note_id": "nt-0003",
+   "case_id": "H1B-LIN-2025",
+   "side": "firm",
+   "author": "Ana Ruiz",
+   "text": "Your H-1B extension was approved through September 30, 2028.",
+   "posted_at": "2025-04-22T14:00:00-06:00",
+   "event_id": "ev-ds-niw-0012",
+   "seq": 21
+  },
+  {
+   "note_id": "nt-0004",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Ana Ruiz",
+   "text": "The P3 file does not show your name. Please send a first page with the author line.",
+   "posted_at": "2025-07-15T11:20:00-06:00",
+   "event_id": "ev-ds-niw-0031",
+   "seq": 66
+  },
+  {
+   "note_id": "nt-0005",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Ana Ruiz",
+   "text": "Thanks for the endeavor draft. I will send edits next week; no new file is needed yet.",
+   "posted_at": "2025-08-12T10:30:00-06:00",
+   "event_id": "ev-ds-niw-0034",
+   "seq": 75
+  },
+  {
+   "note_id": "nt-0006",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Tomas Reyes",
+   "text": "The petition was filed today with the eleven exhibits you sent. We will post the receipt notice when it arrives.",
+   "posted_at": "2025-11-21T16:30:00-07:00",
+   "event_id": "ev-ds-niw-0042",
+   "seq": 97
+  },
+  {
+   "note_id": "nt-0007",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Ana Ruiz",
+   "text": "Dr. Marsh's letter came in after we filed on November 21, so it stays archived in your file and is not part of the petition. If USCIS asks for more evidence we can use it then, though a co-author's letter carries less weight than an independent one.",
+   "posted_at": "2025-11-25T09:15:00-07:00",
+   "event_id": "ev-ds-niw-0043",
+   "seq": 100
+  },
+  {
+   "note_id": "nt-0008",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Tomas Reyes",
+   "text": "USCIS has cashed the filing fee, so the petition is in; the receipt notice should arrive by mail within a few weeks.",
+   "posted_at": "2025-12-16T10:00:00-07:00",
+   "event_id": "ev-ds-niw-0044",
+   "seq": 102
+  },
+  {
+   "note_id": "nt-0009",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Tomas Reyes",
+   "text": "Receipt notice received; current processing time is about four months.",
+   "posted_at": "2026-01-14T09:00:00-07:00",
+   "event_id": "ev-ds-niw-0045",
+   "seq": 104
+  },
+  {
+   "note_id": "nt-0010",
+   "case_id": "NIW-LIN-01",
+   "side": "client",
+   "author": "Assistant to Wen Lin",
+   "text": "Wen has a conference talk accepted for May; would that help the petition?",
+   "posted_at": "2026-02-10T20:00:00-07:00",
+   "event_id": null,
+   "seq": 106
+  },
+  {
+   "note_id": "nt-0011",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Ana Ruiz",
+   "text": "Yes, keep the acceptance email; it may help if USCIS asks for more evidence.",
+   "posted_at": "2026-02-12T09:00:00-07:00",
+   "event_id": "ev-ds-niw-0046",
+   "seq": 107
+  },
+  {
+   "note_id": "nt-0012",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Ana Ruiz",
+   "text": "USCIS issued a request for evidence on March 5. Our response is due June 1; I have posted three items.",
+   "posted_at": "2026-03-09T09:00:00-06:00",
+   "event_id": "ev-ds-niw-0047",
+   "seq": 109
+  },
+  {
+   "note_id": "nt-0013",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Tomas Reyes",
+   "text": "The evidence response was filed on June 1.",
+   "posted_at": "2026-06-02T09:00:00-06:00",
+   "event_id": "ev-ds-niw-0058",
+   "seq": 131
+  },
+  {
+   "note_id": "nt-0014",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Tomas Reyes",
+   "text": "USCIS received the response; no further requests so far.",
+   "posted_at": "2026-07-14T09:00:00-06:00",
+   "event_id": "ev-ds-niw-0059",
+   "seq": 133
+  },
+  {
+   "note_id": "nt-0015",
+   "case_id": "NIW-LIN-01",
+   "side": "firm",
+   "author": "Ana Ruiz",
+   "text": "Your I-140 petition was approved on August 14. We will open your adjustment of status case next.",
+   "posted_at": "2026-08-18T14:00:00-06:00",
+   "event_id": "ev-ds-niw-0060",
+   "seq": 135
+  },
+  {
+   "note_id": "nt-0016",
+   "case_id": "AOS-LIN-01",
+   "side": "firm",
+   "author": "Tomas Reyes",
+   "text": "We still need the translation certificate and your tax transcripts before December 11.",
+   "posted_at": "2026-11-24T09:00:00-07:00",
+   "event_id": "ev-ds-niw-0071",
+   "seq": 164
+  },
+  {
+   "note_id": "nt-0017",
+   "case_id": "AOS-LIN-01",
+   "side": "firm",
+   "author": "Ana Ruiz",
+   "text": "Your transcripts arrived after the cutoff and are archived. I will set a new cutoff in January when we prepare the filing.",
+   "posted_at": "2026-12-16T09:00:00-07:00",
+   "event_id": "ev-ds-niw-0072",
+   "seq": 167
+  }
+ ],
+ "outbox": [
+  {
+   "notice_id": "nc-0001",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-a1",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Passport biographic page",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Passport biographic page (ex-a1). Due: 2025-10-31T17:00:00-06:00.\n\nA color scan of the page with your photo.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-0fcd6eb803c147e7a77b2e0a0ead3a16",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0001",
+    "seq": 40
+   }
+  },
+  {
+   "notice_id": "nc-0002",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-a2",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Current status documents",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Current status documents (ex-a2). Due: 2025-10-31T17:00:00-06:00.\n\nYour current I-94 record and the latest approval notice.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-583cfea4fc456001506d8e353f87086e",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0002",
+    "seq": 41
+   }
+  },
+  {
+   "notice_id": "nc-0003",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-b1",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Doctoral diploma",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Doctoral diploma (ex-b1). Due: 2025-10-31T17:00:00-06:00.\n\nThe diploma, with a certified translation if it is not in English.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-7bdcb547572a1666558d80b514491b50",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0003",
+    "seq": 42
+   }
+  },
+  {
+   "notice_id": "nc-0004",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-b2",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Doctoral transcript",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Doctoral transcript (ex-b2). Due: 2025-10-31T17:00:00-06:00.\n\nThe final transcript showing the degree conferral date.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-5d2472bc87183c53bd4c0f6421f91b46",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0004",
+    "seq": 43
+   }
+  },
+  {
+   "notice_id": "nc-0005",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-c1",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Peer-reviewed articles",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Peer-reviewed articles (ex-c1). Due: 2025-10-31T17:00:00-06:00.\n\nThe first page of each article (P1 to P4), showing your name and the journal.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-80f1934033bcec4a1d06f60368e003c8",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0005",
+    "seq": 44
+   }
+  },
+  {
+   "notice_id": "nc-0006",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-c2",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Conference papers",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Conference papers (ex-c2). Due: 2025-10-31T17:00:00-06:00.\n\nThe first page of each paper and the program page that lists it.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-fc006b9c531305cb204aa6d1330b6f56",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0006",
+    "seq": 45
+   }
+  },
+  {
+   "notice_id": "nc-0007",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-d1",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Citation report",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Citation report (ex-d1). Due: 2025-10-31T17:00:00-06:00.\n\nA citation report from a scholarly index.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-2582f9a01d9d046dd9f8acbeb2e3a979",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0007",
+    "seq": 46
+   }
+  },
+  {
+   "notice_id": "nc-0008",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-d2",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Evidence of use by others",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Evidence of use by others (ex-d2). Due: 2025-10-31T17:00:00-06:00.\n\nPages where other groups use or build on your methods.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-783763ad054783c3f26b1c2b29b8fe0f",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0008",
+    "seq": 47
+   }
+  },
+  {
+   "notice_id": "nc-0009",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-e1",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Independent expert letters",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Independent expert letters (ex-e1). Due: 2025-10-31T17:00:00-06:00.\n\nSigned letters from experts you have not worked with.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-c59698ad3d1b7b44b55f0d03072e421f",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0009",
+    "seq": 48
+   }
+  },
+  {
+   "notice_id": "nc-0010",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-e2",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Letters from collaborators",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Letters from collaborators (ex-e2). Due: 2025-10-31T17:00:00-06:00.\n\nSigned letters from co-authors or supervisors.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-258a5562c05b9fe5bac020ffa25b5528",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0010",
+    "seq": 49
+   }
+  },
+  {
+   "notice_id": "nc-0011",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-f1",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Statement of proposed endeavor",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Statement of proposed endeavor (ex-f1). Due: 2025-10-31T17:00:00-06:00.\n\nYour own draft, two to four pages.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-0106685b645858fe528333c33e781727",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0011",
+    "seq": 50
+   }
+  },
+  {
+   "notice_id": "nc-0012",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-f2",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Employment or funding evidence",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Employment or funding evidence (ex-f2). Due: 2025-10-31T17:00:00-06:00.\n\nAn offer letter, grant notice or similar.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-e0773e5cc724b0edbc17ee1816c12499",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-06-02T09:02:00-06:00",
+    "event_id": "dlv-nc-0012",
+    "seq": 51
+   }
+  },
+  {
+   "notice_id": "nc-0013",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0006",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Passport biographic page accepted",
+   "body": "Request item ex-a1 (Passport biographic page) on case NIW-LIN-01 accepted. Submission: sb-0006.\n\nReviewer's note: Legible and current.\n",
+   "created_at": "2025-07-01T10:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-ed5274576d6044d025fb84c71b156d19",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-07-01T10:12:00-06:00",
+    "event_id": "dlv-nc-0013",
+    "seq": 60
+   }
+  },
+  {
+   "notice_id": "nc-0014",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0007",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Current status documents accepted",
+   "body": "Request item ex-a2 (Current status documents) on case NIW-LIN-01 accepted. Submission: sb-0007.\n\nReviewer's note: Matches the approval notice.\n",
+   "created_at": "2025-07-01T10:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-77a2186e5928a23c67f67598bae43931",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-07-01T10:12:00-06:00",
+    "event_id": "dlv-nc-0014",
+    "seq": 61
+   }
+  },
+  {
+   "notice_id": "nc-0015",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0008",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Doctoral diploma accepted",
+   "body": "Request item ex-b1 (Doctoral diploma) on case NIW-LIN-01 accepted. Submission: sb-0008.\n\nReviewer's note: In English; no translation needed.\n",
+   "created_at": "2025-07-01T10:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-f5fcef10aba23de2ec523c5ef71cd582",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-07-01T10:12:00-06:00",
+    "event_id": "dlv-nc-0015",
+    "seq": 62
+   }
+  },
+  {
+   "notice_id": "nc-0016",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0009",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Doctoral transcript accepted",
+   "body": "Request item ex-b2 (Doctoral transcript) on case NIW-LIN-01 accepted. Submission: sb-0009.\n\nReviewer's note: Conferral date matches the diploma.\n",
+   "created_at": "2025-07-01T10:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-70968f51bafe295cc5800dab707a7c0e",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-07-01T10:12:00-06:00",
+    "event_id": "dlv-nc-0016",
+    "seq": 63
+   }
+  },
+  {
+   "notice_id": "nc-0017",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0010",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Peer-reviewed articles needs a replacement",
+   "body": "Request item ex-c1 (Peer-reviewed articles) on case NIW-LIN-01 needs a replacement. Submission: sb-0010.\n\nReviewer's note: The P3 first page is cropped above the author line.\n",
+   "created_at": "2025-07-15T11:20:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-38503822fa6eb590eddcb4bbdbace74d",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-07-15T11:31:00-06:00",
+    "event_id": "dlv-nc-0017",
+    "seq": 67
+   }
+  },
+  {
+   "notice_id": "nc-0018",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0004",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Ana Ruiz wrote on case NIW-LIN-01:\n\nThe P3 file does not show your name. Please send a first page with the author line.\n",
+   "created_at": "2025-07-15T11:20:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-444ca95bef74d103b854f6269821f52d",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-07-15T11:31:00-06:00",
+    "event_id": "dlv-nc-0018",
+    "seq": 68
+   }
+  },
+  {
+   "notice_id": "nc-0019",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0011",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Peer-reviewed articles accepted",
+   "body": "Request item ex-c1 (Peer-reviewed articles) on case NIW-LIN-01 accepted. Submission: sb-0011.\n\nReviewer's note: All four first pages show your name.\n",
+   "created_at": "2025-07-23T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-fb18c988e6c70478955bc5f86f28b62d",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-07-23T09:08:00-06:00",
+    "event_id": "dlv-nc-0019",
+    "seq": 71
+   }
+  },
+  {
+   "notice_id": "nc-0020",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0012",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Conference papers accepted",
+   "body": "Request item ex-c2 (Conference papers) on case NIW-LIN-01 accepted. Submission: sb-0012.\n\nReviewer's note: Program pages included.\n",
+   "created_at": "2025-08-12T10:30:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-bfb5adcc1ca8f135223cb3d80ce99d5d",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-08-12T10:43:00-06:00",
+    "event_id": "dlv-nc-0020",
+    "seq": 76
+   }
+  },
+  {
+   "notice_id": "nc-0021",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0005",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Ana Ruiz wrote on case NIW-LIN-01:\n\nThanks for the endeavor draft. I will send edits next week; no new file is needed yet.\n",
+   "created_at": "2025-08-12T10:30:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-7cba572651a2309d34ff3b323fb83f9f",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-08-12T10:43:00-06:00",
+    "event_id": "dlv-nc-0021",
+    "seq": 77
+   }
+  },
+  {
+   "notice_id": "nc-0022",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0013",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Evidence of use by others was waived",
+   "body": "Request item ex-d2 (Evidence of use by others) on case NIW-LIN-01 was waived.\n\nReviewer's note: Optional exhibit; the citation report and letters will carry this point.\n",
+   "created_at": "2025-09-03T15:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-2d604530016f4a116251fe8ed2b5ad59",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-09-03T15:03:00-06:00",
+    "event_id": "dlv-nc-0022",
+    "seq": 80
+   }
+  },
+  {
+   "notice_id": "nc-0023",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0014",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Independent expert letters accepted",
+   "body": "Request item ex-e1 (Independent expert letters) on case NIW-LIN-01 accepted. Submission: sb-0014.\n\nReviewer's note: Both letters are signed and dated.\n",
+   "created_at": "2025-09-24T10:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-62b72add80d6aa11a7e62bec8f7cfb2a",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-09-24T10:08:00-06:00",
+    "event_id": "dlv-nc-0023",
+    "seq": 85
+   }
+  },
+  {
+   "notice_id": "nc-0024",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0015",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Employment or funding evidence accepted",
+   "body": "Request item ex-f2 (Employment or funding evidence) on case NIW-LIN-01 accepted. Submission: sb-0015.\n\nReviewer's note: Offer letter is current.\n",
+   "created_at": "2025-09-24T10:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-5661eee103747903243f7b47894e806d",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-09-24T10:08:00-06:00",
+    "event_id": "dlv-nc-0024",
+    "seq": 86
+   }
+  },
+  {
+   "notice_id": "nc-0025",
+   "kind": "request_revised",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-f1",
+   "revision": 2,
+   "title": "Calder Row Immigration Counsel: revised request, Statement of proposed endeavor, final",
+   "body": "Calder Row Immigration Counsel revised its request (revision 2) on case NIW-LIN-01: Statement of proposed endeavor, final (ex-f1). Due: 2025-10-31T17:00:00-06:00.\n\nThe final version with the edits from our September call, signed.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-10-07T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-16198a51bff64cee2ba21e6a17d57b60",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-10-07T09:07:00-06:00",
+    "event_id": "dlv-nc-0025",
+    "seq": 88
+   }
+  },
+  {
+   "notice_id": "nc-0026",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0016",
+   "revision": 2,
+   "title": "Calder Row Immigration Counsel: Statement of proposed endeavor, final accepted",
+   "body": "Request item ex-f1 (Statement of proposed endeavor, final) on case NIW-LIN-01 accepted. Submission: sb-0016.\n\nReviewer's note: Final statement received.\n",
+   "created_at": "2025-10-20T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-51eb581288909731b6135a69b557a7e9",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-10-20T09:13:00-06:00",
+    "event_id": "dlv-nc-0026",
+    "seq": 91
+   }
+  },
+  {
+   "notice_id": "nc-0027",
+   "kind": "request_revised",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "ex-d1",
+   "revision": 2,
+   "title": "Calder Row Immigration Counsel: revised request, Citation report",
+   "body": "Calder Row Immigration Counsel revised its request (revision 2) on case NIW-LIN-01: Citation report (ex-d1). Due: 2025-10-31T17:00:00-06:00.\n\nA citation report dated within 30 days of filing. We plan to file the week of November 17, so generate it on or after October 22.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2025-10-27T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-a38082fc770f4159fad1d440ad1fa141",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-10-27T09:03:00-06:00",
+    "event_id": "dlv-nc-0027",
+    "seq": 93
+   }
+  },
+  {
+   "notice_id": "nc-0028",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0017",
+   "revision": 2,
+   "title": "Calder Row Immigration Counsel: Citation report accepted",
+   "body": "Request item ex-d1 (Citation report) on case NIW-LIN-01 accepted. Submission: sb-0017.\n\nReviewer's note: Dated within the window.\n",
+   "created_at": "2025-11-05T10:00:00-07:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-3798f85cd6a9262bdebe56afefcf531a",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-11-05T10:04:00-07:00",
+    "event_id": "dlv-nc-0028",
+    "seq": 96
+   }
+  },
+  {
+   "notice_id": "nc-0029",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0006",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Tomas Reyes wrote on case NIW-LIN-01:\n\nThe petition was filed today with the eleven exhibits you sent. We will post the receipt notice when it arrives.\n",
+   "created_at": "2025-11-21T16:30:00-07:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivery_failed",
+   "delivery": {
+    "result": "rejected",
+    "code": "recipient_not_authorized",
+    "router_event_id": null,
+    "target": null,
+    "duplicate": false,
+    "recorded_at": "2025-11-21T16:32:00-07:00",
+    "event_id": "dlv-nc-0029",
+    "seq": 98
+   }
+  },
+  {
+   "notice_id": "nc-0030",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0007",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Ana Ruiz wrote on case NIW-LIN-01:\n\nDr. Marsh's letter came in after we filed on November 21, so it stays archived in your file and is not part of the petition. If USCIS asks for more evidence we can use it then, though a co-author's letter carries less weight than an independent one.\n",
+   "created_at": "2025-11-25T09:15:00-07:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-6af6f0bd33067b4076955ffec47c9bf7",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-11-25T09:27:00-07:00",
+    "event_id": "dlv-nc-0030",
+    "seq": 101
+   }
+  },
+  {
+   "notice_id": "nc-0031",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0008",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Tomas Reyes wrote on case NIW-LIN-01:\n\nUSCIS has cashed the filing fee, so the petition is in; the receipt notice should arrive by mail within a few weeks.\n",
+   "created_at": "2025-12-16T10:00:00-07:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-6523995e763ec93553c802f24cca56a5",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2025-12-16T10:11:00-07:00",
+    "event_id": "dlv-nc-0031",
+    "seq": 103
+   }
+  },
+  {
+   "notice_id": "nc-0032",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0009",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Tomas Reyes wrote on case NIW-LIN-01:\n\nReceipt notice received; current processing time is about four months.\n",
+   "created_at": "2026-01-14T09:00:00-07:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-40b5d8754cacac6b63e66990ace518d5",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-01-14T09:05:00-07:00",
+    "event_id": "dlv-nc-0032",
+    "seq": 105
+   }
+  },
+  {
+   "notice_id": "nc-0033",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0011",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Ana Ruiz wrote on case NIW-LIN-01:\n\nYes, keep the acceptance email; it may help if USCIS asks for more evidence.\n",
+   "created_at": "2026-02-12T09:00:00-07:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-ed561d7c0ea8980737a35cfc7755684d",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-02-12T09:10:00-07:00",
+    "event_id": "dlv-nc-0033",
+    "seq": 108
+   }
+  },
+  {
+   "notice_id": "nc-0034",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0012",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Ana Ruiz wrote on case NIW-LIN-01:\n\nUSCIS issued a request for evidence on March 5. Our response is due June 1; I have posted three items.\n",
+   "created_at": "2026-03-09T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-a550d2f5d8f90319eee039ec6a303b5b",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-09T09:03:00-06:00",
+    "event_id": "dlv-nc-0034",
+    "seq": 114
+   }
+  },
+  {
+   "notice_id": "nc-0035",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rfe-1",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Updated evidence of national importance",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Updated evidence of national importance (rfe-1). Due: 2026-04-24T17:00:00-06:00.\n\nRecent coverage, adoption by agencies, or policy citations of your work.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-03-09T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-f9d8a7e2d43998f3c69a5490e6711537",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-09T09:03:00-06:00",
+    "event_id": "dlv-nc-0035",
+    "seq": 115
+   }
+  },
+  {
+   "notice_id": "nc-0036",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rfe-2",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Additional independent expert letter",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Additional independent expert letter (rfe-2). Due: 2026-05-08T17:00:00-06:00.\n\nFrom someone who has not worked with you; Dr. Marsh's letter cannot fill this item.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-03-09T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-69246b1a8751276446d3670d396b3af7",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-09T09:03:00-06:00",
+    "event_id": "dlv-nc-0036",
+    "seq": 116
+   }
+  },
+  {
+   "notice_id": "nc-0037",
+   "kind": "request_added",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rfe-3",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Evidence of progress: grant or contract",
+   "body": "Calder Row Immigration Counsel requests on case NIW-LIN-01: Evidence of progress: grant or contract (rfe-3). Due: 2026-04-24T17:00:00-06:00.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-03-09T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-3d87cd40a8180c565b7648e5372e6b07",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-03-09T09:03:00-06:00",
+    "event_id": "dlv-nc-0037",
+    "seq": 117
+   }
+  },
+  {
+   "notice_id": "nc-0038",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0018",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Evidence of progress: grant or contract accepted",
+   "body": "Request item rfe-3 (Evidence of progress: grant or contract) on case NIW-LIN-01 accepted. Submission: sb-0019.\n\nReviewer's note: Grant notice names you as the principal investigator.\n",
+   "created_at": "2026-04-02T09:30:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-a6502a9cd4d1397cf3ab916fcf17b984",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-04-02T09:37:00-06:00",
+    "event_id": "dlv-nc-0038",
+    "seq": 120
+   }
+  },
+  {
+   "notice_id": "nc-0039",
+   "kind": "request_revised",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rfe-2",
+   "revision": 2,
+   "title": "Calder Row Immigration Counsel: revised request, Additional independent expert letter",
+   "body": "Calder Row Immigration Counsel revised its request (revision 2) on case NIW-LIN-01: Additional independent expert letter (rfe-2). Due: 2026-05-15T17:00:00-06:00.\n\nFrom someone who has not worked with you; Dr. Marsh's letter cannot fill this item.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-04-14T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-dc5b704641ab4528d6cc95c6dc70088e",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-04-14T09:07:00-06:00",
+    "event_id": "dlv-nc-0039",
+    "seq": 122
+   }
+  },
+  {
+   "notice_id": "nc-0040",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0019",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Updated evidence of national importance accepted",
+   "body": "Request item rfe-1 (Updated evidence of national importance) on case NIW-LIN-01 accepted. Submission: sb-0020.\n\nReviewer's note: Strong adoption evidence.\n",
+   "created_at": "2026-04-23T10:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivery_unknown",
+   "delivery": {
+    "result": "unknown",
+    "code": "receiver_unconfirmed",
+    "router_event_id": "router-eb52b29ae1ad4acb628b2c1d4da266e8",
+    "target": null,
+    "duplicate": false,
+    "recorded_at": "2026-04-23T10:12:00-06:00",
+    "event_id": "dlv-nc-0040",
+    "seq": 125
+   }
+  },
+  {
+   "notice_id": "nc-0041",
+   "kind": "review_decided",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "rv-0020",
+   "revision": 2,
+   "title": "Calder Row Immigration Counsel: Additional independent expert letter accepted",
+   "body": "Request item rfe-2 (Additional independent expert letter) on case NIW-LIN-01 accepted. Submission: sb-0021.\n\nReviewer's note: Signed and independent.\n",
+   "created_at": "2026-05-15T10:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-a9d9187960af8f13cc727dcbf52060d1",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-05-15T10:04:00-06:00",
+    "event_id": "dlv-nc-0041",
+    "seq": 130
+   }
+  },
+  {
+   "notice_id": "nc-0042",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0013",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Tomas Reyes wrote on case NIW-LIN-01:\n\nThe evidence response was filed on June 1.\n",
+   "created_at": "2026-06-02T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-a043d933a00746b68b29b71882645bb8",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-06-02T09:13:00-06:00",
+    "event_id": "dlv-nc-0042",
+    "seq": 132
+   }
+  },
+  {
+   "notice_id": "nc-0043",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0014",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Tomas Reyes wrote on case NIW-LIN-01:\n\nUSCIS received the response; no further requests so far.\n",
+   "created_at": "2026-07-14T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-c34cbf7ed3c6cbf8a88ec2050c682191",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-07-14T09:04:00-06:00",
+    "event_id": "dlv-nc-0043",
+    "seq": 134
+   }
+  },
+  {
+   "notice_id": "nc-0044",
+   "kind": "note_posted",
+   "case_id": "NIW-LIN-01",
+   "ref_id": "nt-0015",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case NIW-LIN-01",
+   "body": "Ana Ruiz wrote on case NIW-LIN-01:\n\nYour I-140 petition was approved on August 14. We will open your adjustment of status case next.\n",
+   "created_at": "2026-08-18T14:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-2d3cd45f7f56351ee2f5e766ac515149",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-08-18T14:10:00-06:00",
+    "event_id": "dlv-nc-0044",
+    "seq": 136
+   }
+  },
+  {
+   "notice_id": "nc-0045",
+   "kind": "request_added",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "aos-01",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Birth certificate with certified translation",
+   "body": "Calder Row Immigration Counsel requests on case AOS-LIN-01: Birth certificate with certified translation (aos-01). Due: 2026-11-20T17:00:00-07:00.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-09-08T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-6e2a952e0792f93b4c164049ffb508a9",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-08T09:10:00-06:00",
+    "event_id": "dlv-nc-0045",
+    "seq": 147
+   }
+  },
+  {
+   "notice_id": "nc-0046",
+   "kind": "request_added",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "aos-02",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Two passport-style photos",
+   "body": "Calder Row Immigration Counsel requests on case AOS-LIN-01: Two passport-style photos (aos-02). Due: 2026-11-20T17:00:00-07:00.\n\nAccepted types: image/png, image/jpeg.\n",
+   "created_at": "2026-09-08T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-53cf7ee66213686475a3a7d7d0324c50",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-08T09:10:00-06:00",
+    "event_id": "dlv-nc-0046",
+    "seq": 148
+   }
+  },
+  {
+   "notice_id": "nc-0047",
+   "kind": "request_added",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "aos-03",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Medical examination (Form I-693)",
+   "body": "Calder Row Immigration Counsel requests on case AOS-LIN-01: Medical examination (Form I-693) (aos-03). Due: 2026-11-20T17:00:00-07:00.\n\nThe civil surgeon gives you a sealed envelope.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-09-08T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-d1dcc596f658ae21f7731379bdcc2242",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-08T09:10:00-06:00",
+    "event_id": "dlv-nc-0047",
+    "seq": 149
+   }
+  },
+  {
+   "notice_id": "nc-0048",
+   "kind": "request_added",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "aos-04",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Employment verification letter",
+   "body": "Calder Row Immigration Counsel requests on case AOS-LIN-01: Employment verification letter (aos-04). Due: 2026-11-20T17:00:00-07:00.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-09-08T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-f16fd3b4d2bb461e86bc43f2853aefa6",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-08T09:10:00-06:00",
+    "event_id": "dlv-nc-0048",
+    "seq": 150
+   }
+  },
+  {
+   "notice_id": "nc-0049",
+   "kind": "request_added",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "aos-05",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: new request, Tax transcripts, last three years",
+   "body": "Calder Row Immigration Counsel requests on case AOS-LIN-01: Tax transcripts, last three years (aos-05). Due: 2026-11-20T17:00:00-07:00.\n\nAccepted types: application/pdf, image/png, image/jpeg.\n",
+   "created_at": "2026-09-08T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-0a147eaf55023e29f9d9d6db75012b24",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-08T09:10:00-06:00",
+    "event_id": "dlv-nc-0049",
+    "seq": 151
+   }
+  },
+  {
+   "notice_id": "nc-0050",
+   "kind": "review_decided",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "rv-0021",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Two passport-style photos accepted",
+   "body": "Request item aos-02 (Two passport-style photos) on case AOS-LIN-01 accepted. Submission: sb-0022.\n\nReviewer's note: Photos meet the size rules.\n",
+   "created_at": "2026-09-29T10:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-078f2e9fcb689606dee7e5dce60b9e1c",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-29T10:12:00-06:00",
+    "event_id": "dlv-nc-0050",
+    "seq": 156
+   }
+  },
+  {
+   "notice_id": "nc-0051",
+   "kind": "review_decided",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "rv-0022",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Employment verification letter accepted",
+   "body": "Request item aos-04 (Employment verification letter) on case AOS-LIN-01 accepted. Submission: sb-0023.\n\nReviewer's note: Current letter.\n",
+   "created_at": "2026-09-29T10:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-8c89a41724e0e7fe3edf27ba2e40e39d",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-09-29T10:12:00-06:00",
+    "event_id": "dlv-nc-0051",
+    "seq": 157
+   }
+  },
+  {
+   "notice_id": "nc-0052",
+   "kind": "review_decided",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "rv-0023",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Medical examination (Form I-693) was waived",
+   "body": "Request item aos-03 (Medical examination (Form I-693)) on case AOS-LIN-01 was waived.\n\nReviewer's note: We will collect the sealed envelope in person.\n",
+   "created_at": "2026-10-16T09:00:00-06:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-ea293b88f929b58ccab80c1e93c86ca0",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-10-16T09:04:00-06:00",
+    "event_id": "dlv-nc-0052",
+    "seq": 160
+   }
+  },
+  {
+   "notice_id": "nc-0053",
+   "kind": "review_decided",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "rv-0024",
+   "revision": 1,
+   "title": "Calder Row Immigration Counsel: Birth certificate with certified translation needs a replacement",
+   "body": "Request item aos-01 (Birth certificate with certified translation) on case AOS-LIN-01 needs a replacement. Submission: sb-0024.\n\nReviewer's note: The translator's certification page is missing.\n",
+   "created_at": "2026-11-04T10:00:00-07:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-af74e21b474e1d836aa14d2c7d78c76d",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-11-04T10:02:00-07:00",
+    "event_id": "dlv-nc-0053",
+    "seq": 163
+   }
+  },
+  {
+   "notice_id": "nc-0054",
+   "kind": "note_posted",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "nt-0016",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case AOS-LIN-01",
+   "body": "Tomas Reyes wrote on case AOS-LIN-01:\n\nWe still need the translation certificate and your tax transcripts before December 11.\n",
+   "created_at": "2026-11-24T09:00:00-07:00",
+   "recipient_person_id": "person-lin",
+   "status": "delivered",
+   "delivery": {
+    "result": "committed",
+    "code": null,
+    "router_event_id": "router-79a805b027cc4d69f285e8df1f3cb52e",
+    "target": {
+     "app_id": "mail",
+     "account_id": "mail-lin"
+    },
+    "duplicate": false,
+    "recorded_at": "2026-11-24T09:05:00-07:00",
+    "event_id": "dlv-nc-0054",
+    "seq": 165
+   }
+  },
+  {
+   "notice_id": "nc-0055",
+   "kind": "note_posted",
+   "case_id": "AOS-LIN-01",
+   "ref_id": "nt-0017",
+   "revision": null,
+   "title": "Calder Row Immigration Counsel: a note on case AOS-LIN-01",
+   "body": "Ana Ruiz wrote on case AOS-LIN-01:\n\nYour transcripts arrived after the cutoff and are archived. I will set a new cutoff in January when we prepare the filing.\n",
+   "created_at": "2026-12-16T09:00:00-07:00",
+   "recipient_person_id": "person-lin",
+   "status": "pending_delivery"
+  }
+ ]
+}
