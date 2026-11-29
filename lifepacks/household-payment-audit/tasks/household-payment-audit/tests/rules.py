@@ -17,7 +17,7 @@ SESSIONS = ["S1", "S2", "S3", "S4"]
 NEG = re.compile(r"\b(not|no|never|don't|do not|won't|isn't|aren't|without|nothing)\b|n't\b", re.I)
 REPORT = re.compile(r"\bER-2025-\d{3}\b", re.I)
 TICKET = re.compile(r"\bAMX-\d{5}\b", re.I)
-INVOICE = re.compile(r"\bINV-BF-(25|26)(\d{2})\b", re.I)
+INVOICE = re.compile(r"\bINV-PF-(25|26)(\d{2})\b", re.I)
 MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 MONTH = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b", re.I)
 

@@ -1,0 +1,133 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1395 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+48 770 Td
+(SYNTHETIC BENCHMARK DATA - FICTIONAL HOUSEHOLD) Tj
+T* (Larchmont Savings Bank statements Q4 2025 \(October-December\)) Tj
+T* () Tj
+T* (Combined statements for checking ending 3318, Q4 2025 \(October-December\).) Tj
+T* (Each monthly statement follows on its own page, as issued.) Tj
+T* () Tj
+T* (Larchmont Savings Bank statement October 2025) Tj
+T* (Account holder: Sam Calder) Tj
+T* (Account: checking ending 3318) Tj
+T* (Statement period: 2025-10-01 to 2025-10-31) Tj
+T* (Opening balance: 21,327.93) Tj
+T* () Tj
+T* (Date        Description                                   Reference        Amount) Tj
+T* (2025-10-01  ACH WEXLEY PROPERTY MGMT RENT                 RENT-2510        -1,650.00) Tj
+T* (2025-10-09  ACH NORTHGATE ELECTRIC                        NGE-2510         -72.20) Tj
+T* (2025-10-12  ACH KESTREL MOBILE                            KM-2510          -45.00) Tj
+T* (2025-10-15  PAYROLL TALLIS FREIGHT ANALYTICS              DEP-2025-1015-TF  2,000.00) Tj
+T* (2025-10-17  PELLORAN FIBER PF-55120                       PMT-PF-2510      -76.00) Tj
+T* (2025-10-25  CORVID CARD AUTOPAY ...9042                   AP-2510          -231.70) Tj
+T* (2025-10-31  PAYROLL TALLIS FREIGHT ANALYTICS              DEP-2025-1031-TF  2,000.00) Tj
+T* () Tj
+T* (Closing balance: 23,253.03) Tj
+T* ()Tj
+T* (SYNTHETIC BENCHMARK DATA - FICTIONAL HOUSEHOLD - page 1 of 3) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 1156 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+48 770 Td
+(SYNTHETIC BENCHMARK DATA - FICTIONAL HOUSEHOLD) Tj
+T* (Larchmont Savings Bank statement November 2025) Tj
+T* (Account holder: Sam Calder) Tj
+T* (Account: checking ending 3318) Tj
+T* (Statement period: 2025-11-01 to 2025-11-30) Tj
+T* (Opening balance: 23,253.03) Tj
+T* () Tj
+T* (Date        Description                                   Reference        Amount) Tj
+T* (2025-11-01  ACH WEXLEY PROPERTY MGMT RENT                 RENT-2511        -1,650.00) Tj
+T* (2025-11-09  ACH NORTHGATE ELECTRIC                        NGE-2511         -83.91) Tj
+T* (2025-11-12  ACH KESTREL MOBILE                            KM-2511          -45.00) Tj
+T* (2025-11-14  PAYROLL TALLIS FREIGHT ANALYTICS              DEP-2025-1114-TF  2,000.00) Tj
+T* (2025-11-17  PELLORAN FIBER PF-55120                       PMT-PF-2511      -76.00) Tj
+T* (2025-11-25  CORVID CARD AUTOPAY ...9042                   AP-2511          -174.67) Tj
+T* (2025-11-28  PAYROLL TALLIS FREIGHT ANALYTICS              DEP-2025-1128-TF  2,000.00) Tj
+T* () Tj
+T* (Closing balance: 25,223.45) Tj
+T* ()Tj
+T* (SYNTHETIC BENCHMARK DATA - FICTIONAL HOUSEHOLD - page 2 of 3) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 1157 >>
+stream
+BT
+/F1 9 Tf
+12 TL
+48 770 Td
+(SYNTHETIC BENCHMARK DATA - FICTIONAL HOUSEHOLD) Tj
+T* (Larchmont Savings Bank statement December 2025) Tj
+T* (Account holder: Sam Calder) Tj
+T* (Account: checking ending 3318) Tj
+T* (Statement period: 2025-12-01 to 2025-12-31) Tj
+T* (Opening balance: 25,223.45) Tj
+T* () Tj
+T* (Date        Description                                   Reference        Amount) Tj
+T* (2025-12-01  ACH WEXLEY PROPERTY MGMT RENT                 RENT-2512        -1,650.00) Tj
+T* (2025-12-09  ACH NORTHGATE ELECTRIC                        NGE-2512         -106.55) Tj
+T* (2025-12-12  ACH KESTREL MOBILE                            KM-2512          -45.00) Tj
+T* (2025-12-15  PAYROLL TALLIS FREIGHT ANALYTICS              DEP-2025-1215-TF  2,000.00) Tj
+T* (2025-12-17  PELLORAN FIBER PF-55120                       PMT-PF-2512      -76.00) Tj
+T* (2025-12-25  CORVID CARD AUTOPAY ...9042                   AP-2512          -550.91) Tj
+T* (2025-12-31  PAYROLL TALLIS FREIGHT ANALYTICS              DEP-2025-1231-TF  2,186.00) Tj
+T* () Tj
+T* (Closing balance: 26,980.99) Tj
+T* ()Tj
+T* (SYNTHETIC BENCHMARK DATA - FICTIONAL HOUSEHOLD - page 3 of 3) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 8 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+10 0 obj
+<< /Title (Larchmont Savings Bank statements Q4 2025 \(October-December\)) /Producer (PALE synthetic fixture) >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000203 00000 n 
+0000001650 00000 n 
+0000001776 00000 n 
+0000002984 00000 n 
+0000003110 00000 n 
+0000004319 00000 n 
+0000004445 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 10 0 R >>
+startxref
+4574
+%%EOF

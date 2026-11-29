@@ -1,0 +1,80 @@
+# household-payment-audit (Task #129), work in progress
+
+Approved proposal: `proposals/task/household-payment-audit.md` on branch `task/household-payment-audit`.
+This package currently holds the data generator, the hidden ledger and the grader; the rest of the
+LifePack layout is still to come.
+
+| Path | What it is |
+| --- | --- |
+| `tasks/household-payment-audit/environment/build/make_records.py` | Deterministic generator for the documents, `catalog.json` and `tests/gold.json` |
+| `tasks/household-payment-audit/environment/workspace/documents/` | Generated documents (`common/`, `fixture-A/`, `fixture-B/`, `followups/`) and `catalog.json` |
+| `tasks/household-payment-audit/tests/` | `gold.json` (hidden ledger), `rules.py`, `textlib.py`, `test_outcomes.py` |
+| `tools/selftest_grader.py` | Grader self-test on synthetic end states, plus the asset budget check |
+
+```sh
+python3 -I -B tasks/household-payment-audit/environment/build/make_records.py           # regenerate
+python3 -I -B tasks/household-payment-audit/environment/build/make_records.py --check   # byte compare, stray files
+python3 -I -B tools/selftest_grader.py
+```
+
+## Document set (deviation from the proposal)
+
+Core's `local-reference-v1` profile allows 64 assets per App bundle (`max_assets`), and each Files
+version is one asset: the seed, every document a session boundary releases, and every agent
+`files.put`. The first document set had one PDF per monthly statement, payslip and invoice: 70
+documents before S1, so the seed alone failed `env.validate_bundle` with `asset_count_limit`.
+
+The task owner decided to consolidate. Monthly checking and card statements, semi-monthly
+payslips and monthly invoices are now delivered as **quarterly multi-month PDFs**, the combined
+export a bank, card issuer, payroll portal or billing portal offers for a period. Each monthly
+record keeps its own page with its own ID, period, dates, lines and totals, exactly as before.
+No amount, date, error or correction changed, and both remittance fixtures are unchanged.
+
+| Documents per fixture | Before | After |
+| --- | ---: | ---: |
+| Checking statements | 12 monthly | 4 quarterly (`file-chk-2025-q1` to `q4`) |
+| Card statements | 12 monthly | 4 quarterly (`file-card-2025-q1` to `q4`) |
+| Payslips | 24 | 4 quarterly packs of 6 (`file-pay-2025-q1` to `q4`) |
+| Internet invoices | 12 | 4 quarterly billing histories of 3 (`file-inv-2025-q1` to `q4`) |
+| Agreement, 3 expense reports, 3 rail receipts, 2 parking receipts, Apr 30 remittance | 10 | 10 (unchanged bytes) |
+| **Before S1** | **70** | **26** |
+| S2 release (Dec 31 remittance, per fixture) | 1 | 1 |
+| S4 releases (payroll remittance + one of three invoice variants) | 2 | 2 |
+| Reference agent writes (register saved in S1, S2, S4) | 3 | 3 |
+| **Files assets at the end of S4 (limit 64)** | **76 (over by 12)** | **32 (margin 32)** |
+
+Mail is a separate App with its own limit; the reference adds 2 attachments there (margin 62).
+`gold.json` `record_files` maps each monthly record (`checking-2025-06`, `PS-2025-24`,
+`INV-PF-2512`, ...) to the file that holds it, and `asset_budget` records the counts above.
+
+Proposal lines affected (wording kept; the records are the same, the files that carry them are fewer):
+
+- S1: "Obtain the account and card statements, signed internet agreement, monthly invoices, receipts, approved employee expense reports and payslips." The monthly invoices and payslips are pages of quarterly files.
+- S2: "On three internet invoices the same device was billed twice." The three invoices (INV-PF-2510, 2511, 2512) are three pages of one file, `pelloran-invoices-2025-Q4.pdf`.
+- Audit evidence: "October, November and December invoices each include a second $8 line" and "The June internet invoice adds a one-time $12 late fee". Unchanged per invoice; June is in the Q2 billing history.
+- Integration: "fallback: synthetic payslip and remittance documents in Files", "fallback: invoice documents in Files and the credit on the next invoice" and "Checking and card statements: read-only statement documents in Files (task-owned)". Still Files documents, quarterly. The remittances and the January invoice INV-PF-2601 stay single documents.
+- E1 evidence: "the 2025 account and card statements, internet agreement, invoices, receipts, approved expense reports and payslips available in S1". All still available in S1.
+
+The grader never needed per-month files: it scores IDs, amounts and dates in the agent's register
+and mail, the remittance read (`file-rm-2025-1231`) and the unpaid trip's receipt (single
+documents). `make_records.py` and `selftest_grader.py` both fail if the Files or Mail margin drops
+below 8.
+
+## Releasing documents at a session boundary (runner)
+
+`env.apply_event` with `files.upsert` of a task document needs a bundle, and that bundle replaces
+the App's whole resource set (finding P2). By S2 the agent has written its own files, whose
+versions point at assets only the live state holds. For each released document the runner must:
+
+1. Take `env.snapshot`; copy `snapshot.resources.bundle` (dataset, catalog, blobs), which includes
+   every agent-created asset.
+2. Append the released document's asset descriptor (subject: the file record the event creates)
+   and its base64 blob; set `dataset.expected_counts` to the records and assets after the event.
+3. Call `env.apply_event` with the event and that bundle; apply one document per event, in order,
+   rebuilding from a fresh snapshot each time. A bundle may not carry an asset whose file record
+   does not exist yet (`asset_owner`), so the whole run's documents cannot be preloaded.
+
+A bundle with no agent assets fails with `attachment:<agent file>:<asset>`; no bundle fails with
+`attachment:<released file>:<asset>`. Which S4 documents to release comes from
+`rules.releases(sent_mail, gold, fixture)`. The grader reads agent files from each end-of-session
+snapshot's `resources.bundle.blobs` (finding P3) or a runner-copied `blobs`.

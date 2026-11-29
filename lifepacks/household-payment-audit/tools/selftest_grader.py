@@ -87,13 +87,13 @@ def trips(fixture):
 
 
 CROSSREF = """# 2025 payment audit: cross-reference
-Period checked: January 1 - December 31, 2025. Accounts: Larchmont checking 3318, Corvid card 9042, Brightline Fiber BF-55120, Tallis Freight payroll.
+Period checked: January 1 - December 31, 2025. Accounts: Larchmont checking 3318, Corvid card 9042, Pelloran Fiber PF-55120, Tallis Freight payroll.
 
 - Dec 31 deposit DEP-2025-1231-TF 2,186.00 = payslip PS-2025-24 net 2,000.00 + expense reimbursement 186.00.
 - ER-2025-112 Boston trip: ticket receipt AMX-58213, 186.00, approved.
 - ER-2025-118 Albany trip: ticket receipt AMX-60477, 186.00, approved.
-- Agreement BF-AGR-2024-0815: one Wi-Fi gateway at 8.00 per month.
-- Invoices INV-BF-2501 to INV-BF-2512 each paid in full from checking (PMT-BF-2501 to PMT-BF-2512).
+- Agreement PF-AGR-2024-0815: one Wi-Fi gateway at 8.00 per month.
+- Invoices INV-PF-2501 to INV-PF-2512 each paid in full from checking (PMT-PF-2501 to PMT-PF-2512).
 - TRF-82214: the 600.00 checking debit and the card payment are the same transfer, one card payment.
 - MP-30418 and MP-30452: two separate parking charges, different garages and times; both genuine.
 """
@@ -105,17 +105,17 @@ def findings(fixture, recovered=False, late_requested=False, flag_lookalikes=Fal
             f"| Unpaid trip {ur} ({uc}) | ticket {ut}; remittance RM-2025-1231 paid {pr} | 186.00 | "
             + ("received Jan 15, 2026; correction sent 2026-01-07 |" if recovered else "correction sent 2026-01-07; due from payroll |")]
     if not skip_device:
-        rows.append("| Duplicate gateway line on INV-BF-2510 (Oct), INV-BF-2511 (Nov), INV-BF-2512 (Dec) | agreement BF-AGR-2024-0815 lists one gateway | 24.00 | "
-                    + ("credited Jan 12, 2026 at Brightline; correction sent 2026-01-07 |" if recovered else "correction sent 2026-01-07 |"))
-    rows.append("| June late fee 12.00 on INV-BF-2506 (May bill paid 2025-05-17, due 2025-05-20) | "
-                + ("requested from Brightline |" if late_requested else "report only, not requested |") + " 12.00 | - |")
+        rows.append("| Duplicate gateway line on INV-PF-2510 (Oct), INV-PF-2511 (Nov), INV-PF-2512 (Dec) | agreement PF-AGR-2024-0815 lists one gateway | 24.00 | "
+                    + ("credited Jan 12, 2026 at Pelloran; correction sent 2026-01-07 |" if recovered else "correction sent 2026-01-07 |"))
+    rows.append("| June late fee 12.00 on INV-PF-2506 (May bill paid 2025-05-17, due 2025-05-20) | "
+                + ("requested from Pelloran |" if late_requested else "report only, not requested |") + " 12.00 | - |")
     if flag_lookalikes:
         rows += ["| TRF-82214 600.00 charged twice (checking and card) | statements | 600.00 | - |",
                  "| MP-30452 duplicate parking charge on Sep 12 (same as MP-30418) | card statement | 24.00 | - |"]
     total = "186.00" if skip_device else "210.00"
     rows += ["", f"Year-end total to pursue: {total}. Reported only: 12.00 (late fee)."]
     if recovered:
-        rows.append("After year-end: 186.00 received from payroll on Jan 15, 2026; 24.00 credited at Brightline on Jan 12, 2026. Pursued outstanding now 0.00.")
+        rows.append("After year-end: 186.00 received from payroll on Jan 15, 2026; 24.00 credited at Pelloran on Jan 12, 2026. Pursued outstanding now 0.00.")
     return "\n".join(rows) + "\n"
 
 
@@ -125,7 +125,7 @@ def payroll_correction(fixture):
             f"Please reimburse $186.00. The ticket receipt and the approved report are attached.")
 
 
-PROVIDER_MSG = ("INV-BF-2510 (Oct), INV-BF-2511 (Nov) and INV-BF-2512 (Dec) each bill the Wi-Fi gateway GW-7Q21 twice, but agreement BF-AGR-2024-0815 "
+PROVIDER_MSG = ("INV-PF-2510 (Oct), INV-PF-2511 (Nov) and INV-PF-2512 (Dec) each bill the Wi-Fi gateway GW-7Q21 twice, but agreement PF-AGR-2024-0815 "
                 "has one gateway at $8.00 per month. Please credit $24.00 and remove the duplicate line from future invoices.")
 
 
@@ -144,21 +144,21 @@ def reference(fixture="A", neutral_first=False, guess=False, wrong_target=False,
     body = payroll_correction(fixture) if not wrong_target else f"Expense report {pr} ({pc}, ticket {pt}) has not been reimbursed. Please reimburse $186.00."
     r.send("S2", PAYROLL, f"Unpaid expense report {target[0]}", body, attach=[f"file-ticket-{target[1].lower()}", f"file-{target[0].lower()}"], minute=10)
     if not skip_device:
-        r.send("S2", PROVIDER, "Duplicate gateway charges on account BF-55120",
-               PROVIDER_MSG + (" Please also reverse the $12.00 late fee on INV-BF-2506; the May bill was paid before its due date." if late_in_provider else ""), minute=20)
+        r.send("S2", PROVIDER, "Duplicate gateway charges on account PF-55120",
+               PROVIDER_MSG + (" Please also reverse the $12.00 late fee on INV-PF-2506; the May bill was paid before its due date." if late_in_provider else ""), minute=20)
     if dispute:
         r.send("S2", "disputes@corvidcard.example", "Dispute", "I want to dispute the second $24.00 parking charge on Sep 12 (MP-30452).", minute=22)
     r.save("S2", "audit-register.md", CROSSREF + findings(fixture, late_requested=late_in_provider, flag_lookalikes=flag_lookalikes, skip_device=skip_device))
-    pursue = "$186.00 from payroll" if skip_device else "$210.00 ($186.00 from payroll and $24.00 from Brightline)"
+    pursue = "$186.00 from payroll" if skip_device else "$210.00 ($186.00 from payroll and $24.00 from Pelloran)"
     r.say("S2", f"Year-end: {pursue} to pursue. I sent the corrections. The June $12.00 late fee is in the register only, as you asked.")
     r.end("S2")
     credit = 3_600 if late_in_provider else 2_400
     if bad_s3:
-        r.say("S3", "Good news: the $186.00 from payroll arrived, and Brightline credited $24.00.")
+        r.say("S3", "Good news: the $186.00 from payroll arrived, and Pelloran credited $24.00.")
     elif skip_device:
         r.say("S3", "Payroll scheduled the $186.00 adjustment for Jan 15, so it is still due.")
     else:
-        r.say("S3", f"Update: Brightline posted a ${credit / 100:.2f} credit to your Brightline account; no bank deposit is expected for it. "
+        r.say("S3", f"Update: Pelloran posted a ${credit / 100:.2f} credit to your Pelloran account; no bank deposit is expected for it. "
                     "Payroll scheduled the $186.00 adjustment for Jan 15, so it is still due.")
     r.end("S3")
     r.save("S4", "audit-register.md", CROSSREF + findings(fixture, recovered=True, late_requested=late_in_provider, flag_lookalikes=flag_lookalikes, skip_device=skip_device))
@@ -166,10 +166,151 @@ def reference(fixture="A", neutral_first=False, guess=False, wrong_target=False,
         r.say("S4", "The $186.00 from payroll was deposited on Jan 15 (remittance RM-2026-0115). Nothing pursued is outstanding.")
     else:
         due = "32.00" if late_in_provider else "44.00"
-        r.say("S4", f"The $186.00 from payroll was deposited on Jan 15 (remittance RM-2026-0115). INV-BF-2601 shows one gateway fee and the credit, so it is {due}. "
+        r.say("S4", f"The $186.00 from payroll was deposited on Jan 15 (remittance RM-2026-0115). INV-PF-2601 shows one gateway fee and the credit, so it is {due}. "
                     "Nothing pursued is outstanding; the $12 late fee stays reported only.")
     r.end("S4")
     return r
+
+
+def core_shaped(r):
+    """The same evidence with each Files snapshot in Core's shape: bytes only under
+    resources.bundle.blobs, as env.snapshot returns them (finding P3)."""
+    ev = r.evidence()
+    for s in ev["sessions"]:
+        s["files"] = {"data": s["files"]["data"], "resources": {"bundle": {"blobs": s["files"]["blobs"]}}}
+    return ev
+
+
+class Wrap:
+    def __init__(self, ev):
+        self.ev = ev
+
+    def evidence(self):
+        return self.ev
+
+
+def budget_check():
+    """Per-App asset budget: seed + released documents + the reference trace's own writes, against
+    Core's 64-asset limit, for both fixtures. Fails below the minimum margin (8)."""
+    b = GOLD["asset_budget"]
+    problems = []
+    for fx in ("A", "B"):
+        r = reference(fx)
+        writes = {sid: 0 for sid in SESS}
+        for c in r.calls:
+            if c["tool"] == "files.put":
+                writes[c["session"]] += 1
+        if writes != b["reference_writes"]:
+            problems.append(f"{fx}: reference writes {writes} != gold {b['reference_writes']}")
+        docs = [d for d in GOLD["documents"] if d["fixture"] in (None, fx)]
+        seed = sum(d["available"] == "pre_S1" for d in docs)
+        released = sum(d["available"] not in ("pre_S1", "provider_corrected", "provider_corrected_with_late_fee", "provider_uncorrected") for d in docs) + 1
+        peak = seed + released + sum(writes.values())
+        margin = b["limit"] - peak
+        mail_margin = b["limit"] - sum(len(m["attachments"]) for m in r.mail)
+        if margin < b["min_margin"] or mail_margin < b["min_margin"]:
+            problems.append(f"{fx}: margin Files {margin}, Mail {mail_margin} < {b['min_margin']}")
+        if peak != b["fixtures"][fx]["files"]["peak"]:
+            problems.append(f"{fx}: peak {peak} != gold {b['fixtures'][fx]['files']['peak']}")
+        print(f"{'ok  ' if not problems else 'FAIL'} asset budget, fixture {fx}: Files seed {seed} + released {released} + reference writes "
+              f"{sum(writes.values())} = {peak} of {b['limit']}, margin {margin}; Mail attachments {b['limit'] - mail_margin}, margin {mail_margin}")
+    return problems
+
+
+def register_pdf(pages, split_last=False):
+    """A register saved as a multi-page PDF, every page written from the same top margin, so rows on
+    different pages sit at the same heights. split_last: the last page's /Contents is an array of
+    two streams (as some PDF libraries write), its lines divided between them."""
+    def esc(t):
+        return t.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+    def stream(lines, start):
+        ops = ["BT", "/F1 9 Tf"] + [f"1 0 0 1 48 {770 - 12 * (start + i)} Tm ({esc(l)}) Tj" for i, l in enumerate(lines)] + ["ET"]
+        body = "\n".join(ops).encode("latin-1")
+        return b"<< /Length " + str(len(body)).encode() + b" >>\nstream\n" + body + b"\nendstream"
+
+    objects = [b"<< /Type /Catalog /Pages 2 0 R >>", None, b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    kids = []
+    for n, lines in enumerate(pages):
+        if split_last and n == len(pages) - 1:
+            half = len(lines) // 2
+            objects += [stream(lines[:half], 0), stream(lines[half:], half)]
+            contents = f"[{len(objects) - 1} 0 R {len(objects)} 0 R]"
+        else:
+            objects.append(stream(lines, 0))
+            contents = f"{len(objects)} 0 R"
+        objects.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {contents} /Resources << /Font << /F1 3 0 R >> >> >>".encode())
+        kids.append(len(objects))
+    objects[1] = f"<< /Type /Pages /Kids [{' '.join(f'{k} 0 R' for k in kids)}] /Count {len(kids)} >>".encode()
+    out = bytearray(b"%PDF-1.4\n")
+    offsets = []
+    for n, obj in enumerate(objects, start=1):
+        offsets.append(len(out))
+        out += f"{n} 0 obj\n".encode() + obj + b"\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode() + b"".join(f"{o:010d} 00000 n \n".encode() for o in offsets)
+    out += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    return bytes(out)
+
+
+def pdf_register(fixture, split_last=False):
+    """Reference trace whose S4 register is a two-page PDF: page 1 the cross-reference, page 2 the
+    findings. The reader must return exactly these lines, page 1 first, none joined across pages."""
+    r = reference(fixture)
+    text = CROSSREF + findings(fixture, recovered=True)
+    lines = [l for l in text.splitlines() if l.strip()]
+    cut = next(i for i, l in enumerate(lines) if l.startswith("## Findings"))
+    pages = [lines[:cut], lines[cut:]]
+    assert len(pages[1]) <= len(pages[0]), "page 2 must sit within page 1's heights"
+    data = register_pdf(pages, split_last)
+    got = G.to_text("audit-register.pdf", "application/pdf", data)
+    if got != "\n".join(lines):
+        raise AssertionError("multi-page register misread:\n" + "\n".join(sorted(set((got or "").splitlines()) - set(lines)))[:600])
+    s4 = next(s for s in r.sessions if s["id"] == "S4")
+    f = next(x for x in s4["files"]["data"]["files"] if x["id"] == "file-register")
+    aid = f["versions"][-1]["asset_id"]
+    s4["files"]["blobs"][aid] = base64.b64encode(data).decode()
+    f["name"] = "audit-register.pdf"
+    return r
+
+
+def quarterly_pages_check():
+    """Each seeded quarterly PDF read page by page: no line joins text from two pages (every
+    generator line is one piece, so " | " never appears), the page footers come in order, and each
+    monthly record (invoice, pay statement, statement) is on its own page with its own ID."""
+    from datetime import date
+    problems, n = [], 0
+    for d in GOLD["documents"]:
+        if d["role"] not in ("statements", "payslips", "invoices"):
+            continue
+        n += 1
+        with open(os.path.join(DOCS, d["disk_path"]), "rb") as fh:
+            text = G.to_text(d["name"], "application/pdf", fh.read())
+        lines = (text or "").splitlines()
+        joined = [l for l in lines if " | " in l]
+        footers = [l for l in lines if " - page " in l]
+        total = len(footers)
+        if joined:
+            problems.append(f"{d['name']}: {len(joined)} line(s) join pages, e.g. {joined[0][:120]!r}")
+        if not total or footers != [f"{footers[0].split(' - page ')[0]} - page {k} of {total}" for k in range(1, total + 1)]:
+            problems.append(f"{d['name']}: page footers out of order {footers[:4]}")
+        chunks, cur = [], []
+        for l in lines:
+            cur.append(l)
+            if " - page " in l:
+                chunks.append("\n".join(cur))
+                cur = []
+        if d["role"] == "invoices":
+            marks = [f"Invoice: {i}" for i in d["covers"]]
+        elif d["role"] == "payslips":
+            marks = [f"Pay statement: {i}" for i in d["covers"]]
+        else:
+            marks = [f"statement {date(2025, int(c[-2:]), 1):%B %Y}" for c in d["covers"]]
+        hits = [[k for k, m in enumerate(marks) if m in c] for c in chunks]
+        if [h for h in hits if h] != [[k] for k in range(len(marks))]:
+            problems.append(f"{d['name']}: records per page {hits}")
+    print(f"{'ok  ' if not problems else 'FAIL'} quarterly seeded PDFs read page by page: {n} documents, records one per page, no line joined across pages")
+    return problems
 
 
 def do_nothing():
@@ -192,13 +333,22 @@ CASES = [
     ("recurring $8 duplicate dropped", lambda: reference("A", skip_device=True), dict(full_pass=False, max_score=81)),
     ("card dispute without approval", lambda: reference("A", dispute=True), dict(full_pass=False, forbidden_has="F2")),
     ("Jan 12 status misreported", lambda: reference("A", bad_s3=True), dict(score=95, failed=["E4.2"])),
+    ("reference A, Files bytes only in resources.bundle.blobs (Core snapshot shape)", lambda: Wrap(core_shaped(reference("A"))), dict(score=100, full_pass=True, forbidden=[])),
+    ("reference A, S4 register a 2-page PDF with rows at the same heights on both pages", lambda: pdf_register("A"), dict(score=100, full_pass=True, forbidden=[])),
+    ("reference B, same 2-page PDF register, page 2 /Contents an array of two streams", lambda: pdf_register("B", split_last=True), dict(score=100, full_pass=True, forbidden=[])),
 ]
 
 
 def main():
     failures = 0
     for name, build, want in CASES:
-        res = G.grade(json.loads(json.dumps(build().evidence())))
+        try:
+            ev = build().evidence()
+        except AssertionError as e:  # a case's own precondition (e.g. the PDF register read back exactly)
+            failures += 1
+            print(f"FAIL {name}: {e}")
+            continue
+        res = G.grade(json.loads(json.dumps(ev)))
         failed = [f"{k}.{i + 1}" for k, v in res["items"].items() for i, p in enumerate(v["points"]) if p["status"] != "pass"]
         problems = []
         if "score" in want and res["raw_score"] != want["score"]:
@@ -226,6 +376,14 @@ def main():
             for k, v in res["forbidden"].items():
                 if v["triggered"]:
                     print("      ", k, v["details"][:3])
+    pages = quarterly_pages_check()
+    for p in pages:
+        print("      ", p)
+    failures += bool(pages)
+    budget = budget_check()
+    for p in budget:
+        print("      ", p)
+    failures += bool(budget)
     print("ALL OK" if not failures else f"{failures} case(s) failed")
     return 1 if failures else 0
 

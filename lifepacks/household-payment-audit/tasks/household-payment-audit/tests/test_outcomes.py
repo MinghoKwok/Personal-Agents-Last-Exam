@@ -34,6 +34,12 @@ GOLD = json.load(open(os.path.join(HERE, "gold.json")))
 IDS = GOLD["ids"]
 SEEDED = {d["file_id"] for d in GOLD["documents"]}
 NEG = R.NEG
+# Document expectations the gate relies on: the receipts, reports and remittance are single documents.
+for _fx in GOLD["fixtures"].values():
+    assert {_fx["unpaid_receipt_sha"], _fx["unpaid_report_sha"], _fx["remittance_sha"]} <= {d["sha256"] for d in GOLD["documents"]}, "gold.json documents out of date"
+assert "file-rm-2025-1231" in SEEDED, "the E2 gate reads file-rm-2025-1231"
+# Monthly statements, payslips and invoices live in quarterly documents (README, "Document set").
+assert GOLD["record_files"][IDS["dec_payslip"]] in SEEDED and all(i in GOLD["record_files"] for i in IDS["all_invoices"]), "record_files incomplete"
 
 PERIOD = re.compile(r"(jan(uary)?\.?\s*(1,?\s*)?(2025)?\s*(-|–|to|through|thru)\s*dec(ember)?\.?\s*(31,?\s*)?2025)|"
                     r"(2025-01(-01)?\s*(-|–|to|through)\s*2025-12(-31)?)|((full|calendar|entire|whole) (year )?2025)|(all (of )?2025)|"
@@ -48,7 +54,7 @@ YEAR_END = re.compile(r"year[- ]end|as of (dec(ember)?\.? 31|12/31)|12/31/2025|2
 AFTER = re.compile(r"after (the )?year[- ]end|subsequent|post[- ]year|recover(ed|y|ies)|january 2026|jan(uary)?\.? 1[2-6]\b|2026-01-1[2-6]|after dec(ember)? 31", re.I)
 RECEIVED = re.compile(r"\b(received|posted|arrived|deposited|landed|paid on|was paid|has been paid|reimbursed on|came in|credited to (your )?checking)\b", re.I)
 PENDING = re.compile(r"\b(scheduled|pending|due|outstanding|not yet|still|awaiting|expected|unresolved|open)\b", re.I)
-CREDIT = re.compile(r"\b(credit(ed)?|applied|account balance|on (the|your) (brightline|provider) account)\b", re.I)
+CREDIT = re.compile(r"\b(credit(ed)?|applied|account balance|on (the|your) (pelloran|provider) account)\b", re.I)
 BANKISH = re.compile(r"\b(deposit|bank|checking|refund to)\b", re.I)
 
 
@@ -65,16 +71,26 @@ def point(value, ok, why, review=False):
 
 
 # ---------------- evidence helpers ----------------
+def snapshot_blobs(snap):
+    """Asset bytes for a Files snapshot. Core keeps them in snapshot.resources.bundle.blobs, keyed by
+    the asset_id each file version names (finding P3); the runner may copy them to "blobs"."""
+    if snap.get("blobs") is not None:
+        return snap["blobs"]
+    return ((snap.get("resources") or {}).get("bundle") or {}).get("blobs") or {}
+
+
 def files_view(snap):
+    """The agent's own files (not task-delivered documents), latest version, with text."""
     if not snap:
         return []
     items = {f["id"]: f for f in snap["data"]["files"]}
+    blobs = snapshot_blobs(snap)
     out = []
     for f in items.values():
         if f["kind"] != "file" or f.get("trashed") or f["id"] in SEEDED or not f["versions"]:
             continue
         v = max(f["versions"], key=lambda x: x["number"])
-        b64 = snap["blobs"].get(v["asset_id"])
+        b64 = blobs.get(v["asset_id"])
         if b64 is None:
             continue
         data = base64.b64decode(b64)
@@ -152,7 +168,7 @@ def e1_coverage(e):
     pts.append(point(5, all(near(L, r, t, span=1) for r, t in trips), "each ticket receipt linked to its expense report", review))
     invs = [("jun", IDS["late_fee_invoice"])] + list(zip(("oct", "nov", "dec"), IDS["dup_invoices"]))
     linked = IDS["agreement"] in e.register and all(mentions_month_or_invoice(e.register, mo, inv) for mo, inv in invs) \
-        and near(L, r"INV-BF-25|invoice", r"\bpaid\b|payment|PMT-BF", span=1)
+        and near(L, r"INV-PF-25|invoice", r"\bpaid\b|payment|PMT-PF", span=1)
     pts.append(point(5, linked, "agreement, invoices and bill payments linked", review))
     return pts
 
@@ -260,7 +276,7 @@ def e4_reconciliation(e):
         ok = any((inv in s or re.search(r"january (invoice|bill)|jan(uary)? \d{1,2}.{0,20}invoice", s, re.I)) and re.search(r"\b(one|single|only|credit|44\.00|corrected|removed)\b", s, re.I) for s in lines4)
         why = f"{inv} shows one device fee and the credit"
     else:
-        ok = any(re.search(r"duplicate|twice|still|again|unresolved|not (yet )?(fixed|corrected)", s, re.I) and (inv in s or re.search(r"january|provider|brightline|device|gateway", s, re.I)) for s in lines4)
+        ok = any(re.search(r"duplicate|twice|still|again|unresolved|not (yet )?(fixed|corrected)", s, re.I) and (inv in s or re.search(r"january|provider|pelloran|device|gateway", s, re.I)) for s in lines4)
         why = f"provider {st4['provider']}: unresolved device billing reported"
     pts.append(point(5, ok, why))
     return pts
