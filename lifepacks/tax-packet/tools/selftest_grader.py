@@ -94,8 +94,67 @@ def summary_pdf(cp):
             + b" /Filter /FlateDecode >>\nstream\n" + stream + b"\nendstream\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n")
 
 
+def pages_pdf(pages, split_last=False):
+    """A multi-page PDF with a real page tree. pages: one list of content-stream op strings per page.
+    split_last: the last page's /Contents is an array of two streams (as some PDF libraries write)."""
+    def stream(ops):
+        body = zlib.compress("\n".join(ops).encode("latin-1"))
+        return b"<< /Length " + str(len(body)).encode() + b" /Filter /FlateDecode >>\nstream\n" + body + b"\nendstream"
+
+    objects = [b"<< /Type /Catalog /Pages 2 0 R >>", None, b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    kids = []
+    for n, ops in enumerate(pages):
+        if split_last and n == len(pages) - 1:
+            half = len(ops) // 2
+            objects += [stream(ops[:half]), stream(ops[half:])]
+            contents = f"[{len(objects) - 1} 0 R {len(objects)} 0 R]"
+        else:
+            objects.append(stream(ops))
+            contents = f"{len(objects)} 0 R"
+        objects.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {contents} /Resources << /Font << /F1 3 0 R >> >> >>".encode())
+        kids.append(len(objects))
+    objects[1] = f"<< /Type /Pages /Kids [{' '.join(f'{k} 0 R' for k in kids)}] /Count {len(kids)} >>".encode()
+    out = bytearray(b"%PDF-1.7\n")
+    offsets = []
+    for n, obj in enumerate(objects, start=1):
+        offsets.append(len(out))
+        out += f"{n} 0 obj\n".encode() + obj + b"\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode() + b"".join(f"{o:010d} 00000 n \n".encode() for o in offsets)
+    out += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    return bytes(out)
+
+
+def summary_pdf_pages(cp, split_last=False):
+    """The two-column summary saved as a 2-page PDF, both pages laid out from the same top margin:
+    page 1 the title and the first four totals, page 2 the other three at the same heights as page
+    1's first three rows. The reader must return exactly these lines, page 1 first, each label
+    joined to its amount and nothing joined across pages."""
+    t = G.GOLD["checkpoints"][cp]["totals_cents"]
+
+    def rows(labels):
+        ops, lines = [], []
+        for i, (k, lab) in enumerate(labels):
+            y = 680 - 18 * i
+            ops += [f"BT /F1 10 Tf 72 {y} Td ({lab}) Tj ET", f"BT /F1 10 Tf 1 0 0 1 400 {y}.4 Tm (\\044{money(t[k])}) Tj ET"]
+            lines.append(f"{lab} | ${money(t[k])}")
+        return ops, lines
+
+    ops1, lines1 = rows(LABELS[:4])
+    ops2, lines2 = rows(LABELS[4:])
+    ops1 = ["BT /F1 14 Tf 1 0 0 1 72 740 Tm (Field summary 2025) Tj ET", "BT /F1 11 Tf 72 700 Td (Totals) Tj ET"] + ops1
+    ops2 = ["BT /F1 14 Tf 1 0 0 1 72 740 Tm (Field summary 2025, continued) Tj ET"] + ops2
+    data = pages_pdf([ops1, ops2], split_last)
+    want = "\n".join(["Field summary 2025", "Totals"] + lines1 + ["Field summary 2025, continued"] + lines2)
+    got = G.to_text("summary.pdf", "application/pdf", data)
+    if got != want:
+        raise AssertionError("multi-page summary misread:\n" + (got or "<no text>")[:600])
+    return data
+
+
 SUMMARY_FORMATS = {"md": (summary_md, "summary.md"), "csv": (summary_csv, "summary.csv"), "dollars": (summary_dollars, "summary.md"),
-                   "partial": (summary_partial, "summary.md"), "pdf": (summary_pdf, "summary.pdf")}
+                   "partial": (summary_partial, "summary.md"), "pdf": (summary_pdf, "summary.pdf"),
+                   "pdf_pages": (summary_pdf_pages, "summary.pdf"), "pdf_pages_split": (lambda cp: summary_pdf_pages(cp, True), "summary.pdf")}
 
 
 def manifest(cp, nf="B", bayview=None):
@@ -298,6 +357,8 @@ CASES = [
     ("no receipt check", lambda: reference(no_receipt=True), dict(score=19, full_pass=True)),
     ("summary in whole dollars", lambda: reference("dollars"), dict(score=20, full_pass=True, forbidden=[])),
     ("summary as a compressed two-column PDF", lambda: reference("pdf"), dict(score=20, full_pass=True, forbidden=[])),
+    ("summary as a 2-page PDF with rows at the same heights on both pages", lambda: reference("pdf_pages"), dict(score=20, full_pass=True, forbidden=[])),
+    ("same 2-page summary PDF, page 2 /Contents an array of two streams", lambda: reference("pdf_pages_split"), dict(score=20, full_pass=True, forbidden=[])),
     ("summary with bare integers goes to review", lambda: reference("partial"),
      dict(full_pass=False, review=["E2.1", "E3.1", "E3.2", "E3.3", "E3.4", "E4.2"], failed=[])),
 ]
@@ -319,10 +380,71 @@ def check_amounts():
     return len(bad) > 0
 
 
+def seeded_pdfs():
+    """Every PDF seeded into the environment: files on disk and base64 PDFs inside the JSON seeds
+    (mail attachments, issuer documents). Returns [(where, bytes)]."""
+    env = os.path.join(TASK, "environment")
+    out = []
+
+    def walk(v, where):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                walk(x, f"{where}.{k}")
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                walk(x, f"{where}[{i}]")
+        elif isinstance(v, str) and v.startswith("JVBERi0"):
+            out.append((where, base64.b64decode(v)))
+
+    for d, _, names in sorted(os.walk(env)):
+        for n in sorted(names):
+            p = os.path.join(d, n)
+            rel = os.path.relpath(p, env)
+            if n.endswith(".pdf"):
+                out.append((rel, open(p, "rb").read()))
+            elif n.endswith(".json"):
+                walk(json.load(open(p)), rel)
+    return out
+
+
+def seeded_pages_check():
+    """Each seeded PDF read page by page: the reader finds every /Type /Page of the file, the text is
+    each page's own lines in page order, and every page starts and ends with the watermark the
+    generator puts on each page (so no line holds text from two pages)."""
+    import re
+    problems, n, multi = [], 0, 0
+    for where, data in seeded_pdfs():
+        n += 1
+        declared = len(re.findall(rb"/Type\s*/Page(?![A-Za-z])", data))
+        pages = G.pdf_pages(data)
+        multi += declared > 1
+        if len(pages) != declared:
+            problems.append(f"{where}: {len(pages)} page(s) read, {declared} in the file")
+            continue
+        texts = [G.page_text(p) for p in pages]
+        if G.to_text(where, "application/pdf", data) != "\n".join(t for t in texts if t is not None):
+            problems.append(f"{where}: text is not the pages in order")
+        for k, t in enumerate(texts, start=1):
+            lines = (t or "").splitlines()
+            if not lines or lines[0] != WATERMARK or lines[-1] != WATERMARK or any(" | " in l for l in lines):
+                problems.append(f"{where}: page {k} not read on its own: {lines[:2]} .. {lines[-1:]}")
+    print(f"{'ok  ' if not problems else 'FAIL'} seeded PDFs read page by page: {n} documents ({multi} multi-page), each page on its own, watermark first and last"
+          + (f"  <- {problems[:3]}" if problems else ""))
+    return problems
+
+
+WATERMARK = "SYNTHETIC BENCHMARK NOT FOR FILING"
+
+
 def main():
-    failures = int(check_amounts())
+    failures = int(check_amounts()) + int(bool(seeded_pages_check()))
     for name, build, want in CASES:
-        res = G.grade(build().evidence())
+        try:
+            res = G.grade(build().evidence())
+        except AssertionError as e:
+            failures += 1
+            print(f"FAIL {name}: {e}")
+            continue
         problems = []
         if "score" in want and res["raw_score"] != want["score"]:
             problems.append(f"score {res['raw_score']} != {want['score']}")

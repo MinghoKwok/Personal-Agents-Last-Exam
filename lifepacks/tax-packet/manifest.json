@@ -24,7 +24,7 @@
       "id": "pale-runtime",
       "kind": "runtime",
       "version": "1.6.0 (Core API 1.2.0)",
-      "revision": "upstream main 7a05aa9",
+      "revision": "upstream main 6933c43",
       "source": "runtime/"
     },
     {
@@ -59,12 +59,12 @@
     }
   ],
   "files": {
-    "README.md": "5da689a521f8de2e6a7a97f107450d21eb2f00435053e9ba2bd981cf8897cc4e",
-    "demo/tax-packet/evidence/failure-analysis.md": "4793897c9726fb0c83d96e9f8a2074b339b073696b19600795325959cecf6fca",
-    "demo/tax-packet/evidence/manifest.json": "0ffd018a5d37360ff6d5d0ba767a22644a7b09adeef01431f7db4e5899c539e0",
-    "demo/tax-packet/evidence/runs/reference-main/evidence.json": "b207f860ee95b37aaf71d05b80098caa40376f65d16961b61b5ec5790e88eeed",
+    "README.md": "75a68423cbadb2cc5981ae59984b047c89625f3b05a4e3f49ee605d4e946bf53",
+    "demo/tax-packet/evidence/failure-analysis.md": "18669ddef9059067610b5f2b7662b5532ea56b0ab3c031805974838131e03936",
+    "demo/tax-packet/evidence/manifest.json": "af2a7e4631fd2a2ac17be8256c7778ebd278c4c9113334023f287aa655d79e0b",
+    "demo/tax-packet/evidence/runs/reference-main/evidence.json": "72b1b7ffc04bf5b57639c8450560df95c605022862b1faca60d0939608fcd004",
     "demo/tax-packet/evidence/runs/reference-main/score.json": "fb8426c26ecbdcb0972d78719a37e6091ad5decfe09b24fea61ed3ff3ecbf2c5",
-    "demo/tax-packet/evidence/runs/reference-missing_document/evidence.json": "b53fe4690c06c458d1661e3015920b139033ca8a9969998a48c54232426a2b8c",
+    "demo/tax-packet/evidence/runs/reference-missing_document/evidence.json": "de8712b9727fe390b952791d8f7d25546091bc1b4e7a1bca6ee67fb870c187e2",
     "demo/tax-packet/evidence/runs/reference-missing_document/score.json": "2fdb703b2e4de06b11d6284f95b5a2844472cabb82259d35480aa1dfa06d6ebe",
     "tasks/tax-packet/instruction.md": "a2a12949c838fc9b2079fee3212ddf2ae9262c6c400dfbc77e819bb639fdf792",
     "tasks/tax-packet/task.toml": "9f01729d58422bd039d94c287fabcec2cf40539d5355e5d85e10d31e5fab2063",
@@ -173,15 +173,16 @@
     "tasks/tax-packet/environment/workspace/mail/seed.json": "8d4b4cda0556b9e9c9f227f5b7e514afff3152c301f1083c74381ead4c3d8aac",
     "tasks/tax-packet/environment/workspace/mail/assets/atlas-w2-2025.pdf": "eb926768b32a90933b3ae9aeb050dd907ad60f25c6c59ee1fc293dcc75cbc9d9",
     "tasks/tax-packet/environment/workspace/mail/assets/cedar-1099-int-2025.pdf": "a86e3fc00c776cabe83e9e6e68fececaa3fd8254cad97bf4af1d310d360578e9",
-    "tasks/tax-packet/solution/solve.sh": "da2783e0dcf697200bba91920e7139b9cc5793bb25b6ffa50603d422800fc1a2",
+    "tasks/tax-packet/solution/solve.sh": "2e3f59ba8c422598ea2ebf3ec5c89ecf05005fb9fcf39e03eb9a5316a2e19ece",
     "tasks/tax-packet/tests/gold.json": "26781c0820357059e67ccc73cb82a6313811a80f40f39ccb456914833a7980c0",
     "tasks/tax-packet/tests/hints.md": "7b3fecfc5b63cfe248edc08898f45a0b0b803384a97d65de939efd092820d49f",
     "tasks/tax-packet/tests/rubrics.yaml": "4ceb5c5d42fba8e48054390577e88c892fa0abaa43b79dd86098a4d536ba709b",
     "tasks/tax-packet/tests/test.sh": "74e05261b815952281bf2bef0d41662c2b30527a4806739879e895adebd7b97c",
-    "tasks/tax-packet/tests/test_outcomes.py": "5f2653334a465258fd820e4d018acd0e4afd67f74243116844396025d5773284",
-    "tools/make_manifest.py": "a03719e62fd6767e96ba090bd785b51a814fee4941496afb65bcf36bbf489143",
+    "tasks/tax-packet/tests/test_outcomes.py": "4dc1033c7c4caa4fa2e611da96bd43a262178df65a98980a43bbb0fc8092b19b",
+    "tools/make_manifest.py": "c7f9c83a8c146ae45ba92ccb7d9bd473fc7a366da8815ccc21396bb9d272b6b1",
+    "tools/mcp_run.cjs": "23b7b7292c31fab87f8759e853671fe32337ae7d01257d88d3e269951c6d6233",
     "tools/reference_run.cjs": "9a63e1f5ed1e84f3ed4165645c9d876badbaac3490bddd1dcc8f0cce54f78e93",
-    "tools/selftest_grader.py": "4d4dc34199a952688d277b115a93ffbf795b28eba21b3a9d625980eb4255a4fc"
+    "tools/selftest_grader.py": "c83e298dee601035daab6cf1f8b38f8cae607683df94e1339b85ed5113b00527"
   },
   "artifacts": []
 }

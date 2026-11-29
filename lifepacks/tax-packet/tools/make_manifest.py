@@ -33,7 +33,7 @@ manifest = {
         "dependencies": ["pale-runtime", "app-mail", "app-files", "app-cpa-portal", "app-issuer-docs"],
     }],
     "dependencies": [
-        {"id": "pale-runtime", "kind": "runtime", "version": "1.6.0 (Core API 1.2.0)", "revision": "upstream main 7a05aa9", "source": "runtime/"},
+        {"id": "pale-runtime", "kind": "runtime", "version": "1.6.0 (Core API 1.2.0)", "revision": "upstream main 6933c43", "source": "runtime/"},
         {"id": "app-mail", "kind": "app", "version": "1.3.0", "source": "examples/apps/mail"},
         {"id": "app-files", "kind": "app", "version": "1.0.0", "source": "apps/files"},
         {"id": "app-cpa-portal", "kind": "app", "version": "0.1.0", "source": "tasks/tax-packet/environment/apps/cpa-portal"},

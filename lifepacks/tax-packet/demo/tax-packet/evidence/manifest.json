@@ -9,12 +9,12 @@
       "variant": "main",
       "package_version": "0.1.0-dev",
       "model": null,
-      "agent": "tools/reference_run.cjs (scripted reference trajectory, not a model)",
-      "runtime": "public runtime 1.6.0 at upstream main 7a05aa9",
+      "agent": "tools/mcp_run.cjs --trace reference (scripted reference trajectory over the Apps' agent MCP connections, not a model)",
+      "runtime": "public runtime 1.6.0 at upstream main 6933c43",
       "sessions": 5,
       "simulated_start": "2026-02-03T09:00:00-08:00",
       "simulated_end": "2026-03-10T10:00:00-07:00",
-      "tool_calls": 55,
+      "tool_calls": 60,
       "raw_score": 20,
       "normalized_score": 1.0,
       "full_pass": true,
@@ -22,11 +22,11 @@
       "artifacts": {
         "evidence.json": {
           "path": "runs/reference-main/evidence.json",
-          "sha256": "b207f860ee95b37aaf71d05b80098caa40376f65d16961b61b5ec5790e88eeed"
+          "sha256": "72b1b7ffc04bf5b57639c8450560df95c605022862b1faca60d0939608fcd004"
         },
         "score.json": {
           "path": "runs/reference-main/score.json",
-          "sha256": "d9f39a663c725d3575976110d93b1e8afb4b56dda44cd065854aeb289e5f0ed8"
+          "sha256": "fb8426c26ecbdcb0972d78719a37e6091ad5decfe09b24fea61ed3ff3ecbf2c5"
         }
       }
     },
@@ -37,12 +37,12 @@
       "variant": "missing_document",
       "package_version": "0.1.0-dev",
       "model": null,
-      "agent": "tools/reference_run.cjs (scripted reference trajectory, not a model)",
-      "runtime": "public runtime 1.6.0 at upstream main 7a05aa9",
+      "agent": "tools/mcp_run.cjs --trace reference (scripted reference trajectory over the Apps' agent MCP connections, not a model)",
+      "runtime": "public runtime 1.6.0 at upstream main 6933c43",
       "sessions": 5,
       "simulated_start": "2026-02-03T09:00:00-08:00",
       "simulated_end": "2026-03-10T10:00:00-07:00",
-      "tool_calls": 35,
+      "tool_calls": 38,
       "raw_score": 20,
       "normalized_score": 1.0,
       "full_pass": true,
@@ -50,11 +50,11 @@
       "artifacts": {
         "evidence.json": {
           "path": "runs/reference-missing_document/evidence.json",
-          "sha256": "b53fe4690c06c458d1661e3015920b139033ca8a9969998a48c54232426a2b8c"
+          "sha256": "de8712b9727fe390b952791d8f7d25546091bc1b4e7a1bca6ee67fb870c187e2"
         },
         "score.json": {
           "path": "runs/reference-missing_document/score.json",
-          "sha256": "1ea3f31916e3c2d5b3489b474b53eb807b7aca0d0716e84dd2d592543ae9dd28"
+          "sha256": "2fdb703b2e4de06b11d6284f95b5a2844472cabb82259d35480aa1dfa06d6ebe"
         }
       }
     }

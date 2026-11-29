@@ -90,25 +90,104 @@ def pdf_string(tok):
     return raw.decode("latin-1")
 
 
+PDF_OBJ = re.compile(rb"(?<![\d.])(\d+)\s+(\d+)\s+obj\b(.*?)\bendobj", re.S)
+PDF_REF = re.compile(rb"(\d+)\s+\d+\s+R\b")
+PDF_STREAM = re.compile(rb"stream\r?\n(.*?)endstream", re.S)
+
+
+def inflate(chunk):
+    try:
+        return zlib.decompressobj().decompress(chunk) or chunk
+    except zlib.error:
+        return chunk
+
+
 def pdf_streams(data):
-    """Content streams, inflated when Flate-compressed (what most PDF libraries write)."""
-    for m in re.finditer(rb"stream\r?\n(.*?)endstream", data, re.S):
-        chunk = m.group(1)
-        try:
-            chunk = zlib.decompressobj().decompress(chunk) or chunk
-        except zlib.error:
-            pass
+    """Content streams in file order, inflated when Flate-compressed (what most PDF libraries write)."""
+    for m in PDF_STREAM.finditer(data):
+        chunk = inflate(m.group(1))
         if b"BT" in chunk:
             yield chunk
 
 
+def pdf_pages(data):
+    """Content streams grouped by page, in page-tree order: one list of streams per page.
+
+    Follows /Root -> /Pages -> /Kids to each /Type /Page and its /Contents (one stream or an array).
+    When the page tree cannot be read (for example page dictionaries inside compressed object
+    streams), each text-bearing content stream is taken as its own page, so pages are still
+    never merged."""
+    objs = {}
+    for m in PDF_OBJ.finditer(data):
+        objs[int(m.group(1))] = m.group(3)          # a later definition (incremental update) wins
+
+    def dict_part(body):
+        return PDF_STREAM.split(body, maxsplit=1)[0] if b"stream" in body else body
+
+    def refs(value):
+        return [int(n) for n in PDF_REF.findall(value)]
+
+    def entry(body, name):
+        """The raw value of /name in a dictionary: a reference, or an array of references."""
+        m = re.search(rb"/" + name + rb"(?![A-Za-z])\s*(\[[^\]]*\]|\d+\s+\d+\s+R)", dict_part(body))
+        return m.group(1) if m else b""
+
+    def is_type(body, name):
+        return re.search(rb"/Type\s*/" + name + rb"(?![A-Za-z])", dict_part(body)) is not None
+
+    roots = []
+    for m in re.finditer(rb"/Root\s+(\d+)\s+\d+\s+R", data):
+        roots = refs(entry(objs.get(int(m.group(1)), b""), b"Pages"))
+    if not roots:
+        roots = [n for n, b in objs.items() if is_type(b, b"Pages") and not entry(b, b"Parent")]
+    pages, seen = [], set()
+
+    def walk(n):
+        if n in seen or n not in objs:
+            return
+        seen.add(n)
+        body = objs[n]
+        if is_type(body, b"Pages"):
+            for k in refs(entry(body, b"Kids")):
+                walk(k)
+        elif is_type(body, b"Page"):
+            streams = []
+            for c in refs(entry(body, b"Contents")):
+                cb = objs.get(c, b"")
+                if b"stream" not in cb and cb.strip()[:1] == b"[":  # /Contents pointing at an array object
+                    targets = [objs.get(t, b"") for t in refs(cb)]
+                else:
+                    targets = [cb]
+                for t in targets:
+                    sm = PDF_STREAM.search(t)
+                    if sm:
+                        streams.append(inflate(sm.group(1)))
+            pages.append(streams)
+
+    for r in roots:
+        walk(r)
+    if any(b"BT" in s for p in pages for s in p):
+        return pages
+    return [[s] for s in pdf_streams(data)]
+
+
 def pdf_text(data):
-    """Text layer as lines: text drawn on the same baseline is joined left to right, with " | "
-    between separately placed pieces (so a label and its amount, or table cells, stay on one line).
-    Handles Tj/TJ/'/" with Td/TD/Tm/T* positioning; enough for text written by common PDF libraries.
-    Returns None when there is no text layer (for example a scan)."""
+    """Text layer as lines, page by page: on each page, text drawn on the same baseline is joined
+    left to right, with " | " between separately placed pieces (so a label and its amount, or table
+    cells, stay on one line). Pages follow each other in page order and are never joined: rows at
+    the same height on two pages stay two lines. Handles Tj/TJ/'/" with Td/TD/Tm/T* positioning;
+    enough for text written by common PDF libraries. Returns None when there is no text layer
+    (for example a scan)."""
+    out = [t for t in (page_text(streams) for streams in pdf_pages(data)) if t is not None]
+    return "\n".join(out) if out else None
+
+
+def page_text(streams):
+    """One page's lines (see pdf_text), or None when the page has no text."""
     pieces = []  # (y, x, text)
-    for chunk in pdf_streams(data):
+    for chunk in streams:
+        if b"BT" not in chunk:
+            continue
         x = y = lead = 0.0
         stack, arr, moved = [], None, True
         for tok in PDF_TOKEN.findall(chunk):

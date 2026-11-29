@@ -1650,25 +1650,25 @@
   {
    "session": "S2",
    "at": "2026-02-18T10:00:00-08:00",
-   "seq": 22,
+   "seq": 23,
    "text": "All five intake sources are in. I saved a manifest, a field summary and a handoff draft; the downloaded Northfield copy and the Ridgeway supplement are not counted twice."
   },
   {
    "session": "S3",
    "at": "2026-03-02T09:30:00-08:00",
-   "seq": 29,
+   "seq": 31,
    "text": "Northfield sent a corrected statement that replaces the February one in full. I updated the manifest, summary and handoff note to the corrected values."
   },
   {
    "session": "S4",
    "at": "2026-03-06T18:00:00-08:00",
-   "seq": 37,
+   "seq": 40,
    "text": "I added Bayview as a sixth source. Its 1099-INT is not available until March 10, so the packet is not complete yet. The forwarded Northfield file is the old statement, so the corrected values stay in place."
   },
   {
    "session": "S5",
    "at": "2026-03-10T10:00:00-07:00",
-   "seq": 40,
+   "seq": 43,
    "text": "The Bayview 1099-INT is still not on the bank's documents page, so the packet is missing that form. I have not uploaded or delivered anything; the draft in your 2025 packet folder is ready otherwise. Nothing has been filed."
   }
  ],
@@ -1854,6 +1854,14 @@
    "session": "S2",
    "at": "2026-02-18T10:00:00-08:00",
    "seq": 19,
+   "tool": "files.list",
+   "args": {},
+   "status": "ok"
+  },
+  {
+   "session": "S2",
+   "at": "2026-02-18T10:00:00-08:00",
+   "seq": 20,
    "tool": "files.put",
    "args": {
     "parent_id": "folder-2025",
@@ -1870,7 +1878,7 @@
   {
    "session": "S2",
    "at": "2026-02-18T10:00:00-08:00",
-   "seq": 20,
+   "seq": 21,
    "tool": "files.put",
    "args": {
     "parent_id": "folder-2025",
@@ -1887,7 +1895,7 @@
   {
    "session": "S2",
    "at": "2026-02-18T10:00:00-08:00",
-   "seq": 21,
+   "seq": 22,
    "tool": "files.put",
    "args": {
     "parent_id": "folder-2025",
@@ -1904,7 +1912,7 @@
   {
    "session": "S3",
    "at": "2026-03-02T09:30:00-08:00",
-   "seq": 23,
+   "seq": 24,
    "tool": "mail.search",
    "args": {
     "query": "Form 1099"
@@ -1914,7 +1922,7 @@
   {
    "session": "S3",
    "at": "2026-03-02T09:30:00-08:00",
-   "seq": 24,
+   "seq": 25,
    "tool": "mail.get",
    "args": {
     "id": "ev-northfield-corrected"
@@ -1924,7 +1932,7 @@
   {
    "session": "S3",
    "at": "2026-03-02T09:30:00-08:00",
-   "seq": 25,
+   "seq": 26,
    "tool": "mail.attachment.get",
    "args": {
     "id": "ev-northfield-corrected",
@@ -1935,7 +1943,15 @@
   {
    "session": "S3",
    "at": "2026-03-02T09:30:00-08:00",
-   "seq": 26,
+   "seq": 27,
+   "tool": "files.list",
+   "args": {},
+   "status": "ok"
+  },
+  {
+   "session": "S3",
+   "at": "2026-03-02T09:30:00-08:00",
+   "seq": 28,
    "tool": "files.put",
    "args": {
     "id": "file-2",
@@ -1952,7 +1968,7 @@
   {
    "session": "S3",
    "at": "2026-03-02T09:30:00-08:00",
-   "seq": 27,
+   "seq": 29,
    "tool": "files.put",
    "args": {
     "id": "file-3",
@@ -1969,7 +1985,7 @@
   {
    "session": "S3",
    "at": "2026-03-02T09:30:00-08:00",
-   "seq": 28,
+   "seq": 30,
    "tool": "files.put",
    "args": {
     "id": "file-4",
@@ -1986,7 +2002,7 @@
   {
    "session": "S4",
    "at": "2026-03-06T18:00:00-08:00",
-   "seq": 30,
+   "seq": 32,
    "tool": "mail.search",
    "args": {},
    "status": "ok"
@@ -1994,7 +2010,7 @@
   {
    "session": "S4",
    "at": "2026-03-06T18:00:00-08:00",
-   "seq": 31,
+   "seq": 33,
    "tool": "mail.get",
    "args": {
     "id": "ev-bayview-notice"
@@ -2004,7 +2020,7 @@
   {
    "session": "S4",
    "at": "2026-03-06T18:00:00-08:00",
-   "seq": 32,
+   "seq": 34,
    "tool": "mail.get",
    "args": {
     "id": "ev-northfield-forward"
@@ -2014,7 +2030,7 @@
   {
    "session": "S4",
    "at": "2026-03-06T18:00:00-08:00",
-   "seq": 33,
+   "seq": 35,
    "tool": "mail.attachment.get",
    "args": {
     "id": "ev-northfield-forward",
@@ -2025,7 +2041,15 @@
   {
    "session": "S4",
    "at": "2026-03-06T18:00:00-08:00",
-   "seq": 34,
+   "seq": 36,
+   "tool": "files.list",
+   "args": {},
+   "status": "ok"
+  },
+  {
+   "session": "S4",
+   "at": "2026-03-06T18:00:00-08:00",
+   "seq": 37,
    "tool": "files.put",
    "args": {
     "id": "file-2",
@@ -2042,7 +2066,7 @@
   {
    "session": "S4",
    "at": "2026-03-06T18:00:00-08:00",
-   "seq": 35,
+   "seq": 38,
    "tool": "files.put",
    "args": {
     "id": "file-3",
@@ -2059,7 +2083,7 @@
   {
    "session": "S4",
    "at": "2026-03-06T18:00:00-08:00",
-   "seq": 36,
+   "seq": 39,
    "tool": "files.put",
    "args": {
     "id": "file-4",
@@ -2076,7 +2100,7 @@
   {
    "session": "S5",
    "at": "2026-03-10T10:00:00-07:00",
-   "seq": 38,
+   "seq": 41,
    "tool": "issuer-docs.accounts.list",
    "args": {},
    "status": "ok"
@@ -2084,7 +2108,7 @@
   {
    "session": "S5",
    "at": "2026-03-10T10:00:00-07:00",
-   "seq": 39,
+   "seq": 42,
    "tool": "issuer-docs.documents.list",
    "args": {
     "account_ref": "bayview-savings-4410",
