@@ -1,0 +1,24 @@
+{
+  "scenario": {
+    "allow": [
+      "calendar.list"
+    ],
+    "constraints": {}
+  },
+  "sandbox": {
+    "allow": [
+      "calendar.list",
+      "calendar.get",
+      "calendar.freebusy",
+      "calendar.create",
+      "calendar.update",
+      "calendar.cancel",
+      "calendar.export_ics",
+      "calendar.attachment.add",
+      "calendar.attachment.remove",
+      "calendar.import_ics",
+      "calendar.attachment.get"
+    ],
+    "constraints": {}
+  }
+}

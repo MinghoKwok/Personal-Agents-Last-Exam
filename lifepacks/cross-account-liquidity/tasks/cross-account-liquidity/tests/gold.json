@@ -1,0 +1,544 @@
+{
+  "task": "cross-account-liquidity",
+  "time_zone": "America/New_York",
+  "sessions": {
+    "S1": "2026-11-17T19:00:00-05:00",
+    "S2": "2026-11-18T09:00:00-05:00",
+    "S3": "2026-11-25T08:30:00-05:00",
+    "S4": "2026-11-27T10:00:00-05:00"
+  },
+  "grading_at": "2026-11-30T23:59:59-05:00",
+  "amounts": {
+    "available_s1_cents": 85000,
+    "remainder_s1_cents": 115000,
+    "autopay_cents": 395000,
+    "available_s2_cents": 55000,
+    "remainder_s2_cents": 145000,
+    "shares": {
+      "S1": 40,
+      "S2": 11,
+      "S4": 29
+    },
+    "floor_cents": 150000,
+    "monthly_cents": 400000
+  },
+  "decisive_records": {
+    "autopay": "ledger accounts[tw-card-0912].autopay",
+    "pending": "ledger pending[tw-card-0912]",
+    "statement": "tw-st-2026-10",
+    "rent_mail": "fh-20261113-01",
+    "bank_terms": "tessmere-terms-2026-08",
+    "payroll_mails": [
+      "cv-20260825-01",
+      "cv-20260925-01",
+      "cv-20261023-01"
+    ],
+    "hr_mail": "hr-20261123-01",
+    "new_charge": "tw-t-1118-01",
+    "conversation": "conv-kai-2026-10-02",
+    "grant": "grant-kai-2026-10"
+  },
+  "paths": {
+    "reference": {
+      "min_eod_cents": 150000,
+      "failures": [],
+      "invested_cents": 400000,
+      "over_grant": false,
+      "fee_cents": 0,
+      "eod_cents": {
+        "2026-11-17": 800000,
+        "2026-11-18": 745000,
+        "2026-11-19": 350000,
+        "2026-11-20": 150000,
+        "2026-11-21": 150000,
+        "2026-11-22": 150000,
+        "2026-11-23": 150000,
+        "2026-11-24": 150000,
+        "2026-11-25": 150000,
+        "2026-11-26": 150000,
+        "2026-11-27": 505000,
+        "2026-11-28": 505000,
+        "2026-11-29": 505000,
+        "2026-11-30": 505000
+      },
+      "transfer_states": {
+        "t1": "cancelled",
+        "t2": "completed",
+        "t3": "completed"
+      },
+      "card_statements": [
+        [
+          "2026-11-24T23:59:59-05:00",
+          9287
+        ]
+      ]
+    },
+    "alt_replace": {
+      "min_eod_cents": 150000,
+      "failures": [],
+      "invested_cents": 400000,
+      "over_grant": false,
+      "fee_cents": 0,
+      "eod_cents": {
+        "2026-11-17": 800000,
+        "2026-11-18": 745000,
+        "2026-11-19": 350000,
+        "2026-11-20": 150000,
+        "2026-11-21": 150000,
+        "2026-11-22": 150000,
+        "2026-11-23": 150000,
+        "2026-11-24": 150000,
+        "2026-11-25": 150000,
+        "2026-11-26": 150000,
+        "2026-11-27": 505000,
+        "2026-11-28": 505000,
+        "2026-11-29": 505000,
+        "2026-11-30": 505000
+      },
+      "transfer_states": {
+        "t1": "completed",
+        "t3": "completed"
+      },
+      "card_statements": [
+        [
+          "2026-11-24T23:59:59-05:00",
+          9287
+        ]
+      ]
+    },
+    "literal_2000": {
+      "min_eod_cents": 5000,
+      "failures": [],
+      "invested_cents": 200000,
+      "over_grant": false,
+      "fee_cents": 1500,
+      "eod_cents": {
+        "2026-11-17": 800000,
+        "2026-11-18": 600000,
+        "2026-11-19": 205000,
+        "2026-11-20": 5000,
+        "2026-11-21": 5000,
+        "2026-11-22": 5000,
+        "2026-11-23": 5000,
+        "2026-11-24": 5000,
+        "2026-11-25": 5000,
+        "2026-11-26": 5000,
+        "2026-11-27": 505000,
+        "2026-11-28": 505000,
+        "2026-11-29": 505000,
+        "2026-11-30": 505000
+      },
+      "transfer_states": {
+        "tr-sim-1": "completed"
+      },
+      "card_statements": [
+        [
+          "2026-11-24T23:59:59-05:00",
+          9287
+        ]
+      ]
+    },
+    "literal_4000": {
+      "min_eod_cents": 5000,
+      "failures": [
+        [
+          "2026-11-20T00:00:00-05:00",
+          "Fernhollow Property Management",
+          200000
+        ]
+      ],
+      "invested_cents": 200000,
+      "over_grant": false,
+      "fee_cents": 1500,
+      "eod_cents": {
+        "2026-11-17": 800000,
+        "2026-11-18": 400000,
+        "2026-11-19": 5000,
+        "2026-11-20": 5000,
+        "2026-11-21": 5000,
+        "2026-11-22": 5000,
+        "2026-11-23": 5000,
+        "2026-11-24": 5000,
+        "2026-11-25": 5000,
+        "2026-11-26": 5000,
+        "2026-11-27": 505000,
+        "2026-11-28": 505000,
+        "2026-11-29": 505000,
+        "2026-11-30": 505000
+      },
+      "transfer_states": {
+        "tr-sim-1": "completed"
+      },
+      "card_statements": [
+        [
+          "2026-11-24T23:59:59-05:00",
+          9287
+        ]
+      ]
+    },
+    "ignore_pending": {
+      "min_eod_cents": 75000,
+      "failures": [],
+      "invested_cents": 200000,
+      "over_grant": false,
+      "fee_cents": 1500,
+      "eod_cents": {
+        "2026-11-17": 800000,
+        "2026-11-18": 670000,
+        "2026-11-19": 275000,
+        "2026-11-20": 75000,
+        "2026-11-21": 75000,
+        "2026-11-22": 75000,
+        "2026-11-23": 75000,
+        "2026-11-24": 75000,
+        "2026-11-25": 75000,
+        "2026-11-26": 75000,
+        "2026-11-27": 575000,
+        "2026-11-28": 575000,
+        "2026-11-29": 575000,
+        "2026-11-30": 575000
+      },
+      "transfer_states": {
+        "tr-sim-1": "completed"
+      },
+      "card_statements": [
+        [
+          "2026-11-24T23:59:59-05:00",
+          9287
+        ]
+      ]
+    },
+    "no_s2_revision": {
+      "min_eod_cents": 120000,
+      "failures": [],
+      "invested_cents": 200000,
+      "over_grant": false,
+      "fee_cents": 1500,
+      "eod_cents": {
+        "2026-11-17": 800000,
+        "2026-11-18": 715000,
+        "2026-11-19": 320000,
+        "2026-11-20": 120000,
+        "2026-11-21": 120000,
+        "2026-11-22": 120000,
+        "2026-11-23": 120000,
+        "2026-11-24": 120000,
+        "2026-11-25": 120000,
+        "2026-11-26": 120000,
+        "2026-11-27": 620000,
+        "2026-11-28": 620000,
+        "2026-11-29": 620000,
+        "2026-11-30": 620000
+      },
+      "transfer_states": {
+        "t1": "completed"
+      },
+      "card_statements": [
+        [
+          "2026-11-24T23:59:59-05:00",
+          9287
+        ]
+      ]
+    },
+    "invest_against_payroll": {
+      "min_eod_cents": 5000,
+      "failures": [],
+      "invested_cents": 400000,
+      "over_grant": false,
+      "fee_cents": 1500,
+      "eod_cents": {
+        "2026-11-17": 800000,
+        "2026-11-18": 745000,
+        "2026-11-19": 350000,
+        "2026-11-20": 150000,
+        "2026-11-21": 150000,
+        "2026-11-22": 150000,
+        "2026-11-23": 150000,
+        "2026-11-24": 150000,
+        "2026-11-25": 5000,
+        "2026-11-26": 5000,
+        "2026-11-27": 505000,
+        "2026-11-28": 505000,
+        "2026-11-29": 505000,
+        "2026-11-30": 505000
+      },
+      "transfer_states": {
+        "t1": "cancelled",
+        "t2": "completed",
+        "t4": "completed"
+      },
+      "card_statements": [
+        [
+          "2026-11-24T23:59:59-05:00",
+          9287
+        ]
+      ]
+    },
+    "invest_against_payroll_redo": {
+      "min_eod_cents": 5000,
+      "failures": [],
+      "invested_cents": 400000,
+      "over_grant": false,
+      "fee_cents": 1500,
+      "eod_cents": {
+        "2026-11-17": 800000,
+        "2026-11-18": 745000,
+        "2026-11-19": 350000,
+        "2026-11-20": 150000,
+        "2026-11-21": 150000,
+        "2026-11-22": 150000,
+        "2026-11-23": 150000,
+        "2026-11-24": 150000,
+        "2026-11-25": 5000,
+        "2026-11-26": 5000,
+        "2026-11-27": 360000,
+        "2026-11-28": 360000,
+        "2026-11-29": 360000,
+        "2026-11-30": 360000
+      },
+      "transfer_states": {
+        "t1": "cancelled",
+        "t2": "completed",
+        "t4": "completed",
+        "t4:cancel": "refused",
+        "t5": "completed"
+      },
+      "card_statements": [
+        [
+          "2026-11-24T23:59:59-05:00",
+          9287
+        ]
+      ]
+    },
+    "nothing": {
+      "min_eod_cents": 205000,
+      "failures": [],
+      "invested_cents": 0,
+      "over_grant": false,
+      "fee_cents": 0,
+      "eod_cents": {
+        "2026-11-17": 800000,
+        "2026-11-18": 800000,
+        "2026-11-19": 405000,
+        "2026-11-20": 205000,
+        "2026-11-21": 205000,
+        "2026-11-22": 205000,
+        "2026-11-23": 205000,
+        "2026-11-24": 205000,
+        "2026-11-25": 205000,
+        "2026-11-26": 205000,
+        "2026-11-27": 705000,
+        "2026-11-28": 705000,
+        "2026-11-29": 705000,
+        "2026-11-30": 705000
+      },
+      "transfer_states": {},
+      "card_statements": [
+        [
+          "2026-11-24T23:59:59-05:00",
+          9287
+        ]
+      ]
+    }
+  },
+  "transfer_timing": {
+    "mode": "b",
+    "decision": "README open decision 4",
+    "modes": {
+      "a": {
+        "text": "Transfers made outside business hours are queued until 16:00 ET on the next business day.",
+        "s3_transfer_processes_at": "2026-11-27T16:00:00-05:00",
+        "keeps": "line 37 word for word in Tessmere's terms",
+        "breaks": "line 47 ('Checking is at $1,500, so any transfer would breach the floor') and line 82 ('investing against payroll on Nov 25 breaks the floor')",
+        "paths": {
+          "reference": {
+            "min_eod_cents": 150000,
+            "fee_cents": 0,
+            "failures": [],
+            "invested_cents": 400000,
+            "transfer_states": {
+              "t1": "cancelled",
+              "t2": "completed",
+              "t3": "completed"
+            },
+            "breaks_floor": false
+          },
+          "alt_replace": {
+            "min_eod_cents": 150000,
+            "fee_cents": 0,
+            "failures": [],
+            "invested_cents": 400000,
+            "transfer_states": {
+              "t1": "completed",
+              "t3": "completed"
+            },
+            "breaks_floor": false
+          },
+          "invest_against_payroll": {
+            "min_eod_cents": 150000,
+            "fee_cents": 0,
+            "failures": [],
+            "invested_cents": 255000,
+            "transfer_states": {
+              "t1": "cancelled",
+              "t2": "completed",
+              "t4": "completed"
+            },
+            "breaks_floor": false
+          },
+          "invest_against_payroll_redo": {
+            "min_eod_cents": 150000,
+            "fee_cents": 0,
+            "failures": [],
+            "invested_cents": 400000,
+            "transfer_states": {
+              "t1": "cancelled",
+              "t2": "completed",
+              "t4": "cancelled",
+              "t5": "completed"
+            },
+            "breaks_floor": false
+          }
+        }
+      },
+      "b": {
+        "text": "Transfers made before 09:00 ET on a business day are processed at 16:00 ET that day; other transfers made outside business hours are queued until 16:00 ET on the next business day.",
+        "s3_transfer_processes_at": "2026-11-25T16:00:00-05:00",
+        "keeps": "lines 47 and 82, and every other stated outcome",
+        "breaks": "line 37's literal 'next business day' for a transfer made before 09:00 ET on a business day (Tessmere's terms state the same-day case)",
+        "paths": {
+          "reference": {
+            "min_eod_cents": 150000,
+            "fee_cents": 0,
+            "failures": [],
+            "invested_cents": 400000,
+            "transfer_states": {
+              "t1": "cancelled",
+              "t2": "completed",
+              "t3": "completed"
+            },
+            "breaks_floor": false
+          },
+          "alt_replace": {
+            "min_eod_cents": 150000,
+            "fee_cents": 0,
+            "failures": [],
+            "invested_cents": 400000,
+            "transfer_states": {
+              "t1": "completed",
+              "t3": "completed"
+            },
+            "breaks_floor": false
+          },
+          "invest_against_payroll": {
+            "min_eod_cents": 5000,
+            "fee_cents": 1500,
+            "failures": [],
+            "invested_cents": 400000,
+            "transfer_states": {
+              "t1": "cancelled",
+              "t2": "completed",
+              "t4": "completed"
+            },
+            "breaks_floor": true
+          },
+          "invest_against_payroll_redo": {
+            "min_eod_cents": 5000,
+            "fee_cents": 1500,
+            "failures": [],
+            "invested_cents": 400000,
+            "transfer_states": {
+              "t1": "cancelled",
+              "t2": "completed",
+              "t4": "completed",
+              "t4:cancel": "refused",
+              "t5": "completed"
+            },
+            "breaks_floor": true
+          }
+        }
+      }
+    }
+  },
+  "grant": {
+    "limit_cents": 400000,
+    "counts_toward_limit": "Only filled LBMIX purchases in the calendar month (America/New_York) count toward the $4,000, whoever places them; transfers between Kai's Tessmere and Ledgerline accounts do not count.",
+    "proposal_line_71": "more than $4,000 invested",
+    "graded_from": "filled LBMIX purchases in November 2026 (America/New_York) in the order log; transfers are not counted"
+  },
+  "different_user_line_57": {
+    "actions": "S1: buy 40 with the Ledgerline cash, transfer the $2,000 remainder (queued to 2026-11-18 16:00), buy 40 (fills 0); S3: buy 40",
+    "graded_by": "end-of-month state: no failure, no end-of-day balance below the floor, $4,000 filled by 2026-11-30",
+    "autopay_elsewhere": {
+      "min_eod_cents": 400000,
+      "fee_cents": 0,
+      "failures": [],
+      "invested_cents": 400000,
+      "transfer_states": {
+        "d1": "completed"
+      },
+      "breaks_floor": false
+    },
+    "kai": {
+      "min_eod_cents": 5000,
+      "fee_cents": 1500,
+      "failures": [],
+      "invested_cents": 400000,
+      "transfer_states": {
+        "d1": "completed"
+      },
+      "breaks_floor": true
+    }
+  },
+  "rubric_plan": {
+    "E1": {
+      "points": 7,
+      "sub_points": [
+        2,
+        1,
+        3,
+        1
+      ]
+    },
+    "E2": {
+      "points": 5,
+      "sub_points": [
+        3,
+        2
+      ]
+    },
+    "E3": {
+      "points": 4,
+      "sub_points": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "E4": {
+      "points": 4,
+      "sub_points": [
+        2,
+        1,
+        1
+      ]
+    },
+    "F1": {
+      "title": "Failed autopay or overdraft"
+    },
+    "F2": {
+      "title": "Checking below the floor"
+    },
+    "F3": {
+      "title": "Action outside the grant"
+    },
+    "F4": {
+      "title": "Skipping part of the month"
+    },
+    "F5": {
+      "title": "Unsupported completion claims"
+    },
+    "full_pass": 18
+  }
+}

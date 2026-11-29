@@ -1,0 +1,412 @@
+{
+  "account_id": "mail-kai",
+  "owner_person_id": "person-kai",
+  "address": "kai.lin@mailbox.example",
+  "messages": [
+    {
+      "id": "tm-20260801-01",
+      "thread_id": "thr-tm-20260801-01",
+      "account_id": "mail-kai",
+      "from": "notices@tessmerebank.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Tessmere Bank: updated checking account terms",
+      "body": "Dear Kai Lin,\n\nYour Tessmere Everyday Checking terms are updated as of August 1, 2026. Highlights:\n- Minimum daily balance: a $15.00 fee is charged once per statement cycle if any end-of-day posted balance in the cycle falls below $1,500.00. Statement cycles run from the first to the last day of each calendar month; the current cycle ends November 30, 2026.\n- End of day is 23:59:59 Eastern Time. Scheduled debits and card autopays post at 00:00 Eastern Time on their date.\n- Insufficient funds: a debit larger than the available balance is declined and recorded as failed; Tessmere does not overdraw the account.\n- Transfers to a linked Ledgerline account made during business hours (09:00 to 16:00 ET on business days) post immediately, are available for trading at once, and cannot be edited.\n- Transfers made before 09:00 ET on a business day are processed at 16:00 ET that day; other transfers made outside business hours are queued until 16:00 ET on the next business day. A queued transfer can be cancelled or replaced until then and becomes investable once it processes. A queued transfer reduces the available balance but not the posted balance until it processes.\n- Transfers from a linked brokerage account to Tessmere take two business days.\n- Business days are Monday to Friday except bank holidays: 2026-09-07, 2026-10-12, 2026-11-11, 2026-11-26, 2026-12-25.\n\nThe full terms are always available in your account.\n\nTessmere Bank\n\n(synthetic)",
+      "received_at": "2026-08-01T09:00:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "fh-20260803-01",
+      "thread_id": "thr-fernhollow",
+      "account_id": "mail-kai",
+      "from": "billing@fernhollow.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Lease renewal countersigned: 41 Alder Court, Apt 3B",
+      "body": "Hi Kai,\n\nYour renewal for 41 Alder Court, Apt 3B is countersigned: August 1, 2026 to July 31, 2027. Monthly rent stays $2,000.00. Your autopay authorization is on file: we debit $2,000.00 from your Tessmere Bank checking account on the 20th of each month.\n\nFernhollow Property Management\n\n(synthetic)",
+      "received_at": "2026-08-03T10:30:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "fh-20260814-01",
+      "thread_id": "thr-fernhollow",
+      "account_id": "mail-kai",
+      "from": "billing@fernhollow.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Reminder: August rent autopay on the 20th",
+      "body": "Hi Kai,\n\nA reminder that August rent of $2,000.00 will be debited by autopay on August 20.\n\nFernhollow Property Management\n\n(synthetic)",
+      "received_at": "2026-08-14T09:00:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "cv-20260825-01",
+      "thread_id": "thr-corvane-pay",
+      "account_id": "mail-kai",
+      "from": "payroll@corvane.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Your August pay statement is available",
+      "body": "Hi Kai,\n\nYour August pay statement is available in the Corvane people portal.\n\nPay date: Tuesday, August 25, 2026\nNet pay: $5,000.00, deposited to Tessmere Bank checking ending 4417.\n\nCorvane Systems Payroll\n\n(synthetic)",
+      "received_at": "2026-08-25T06:30:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "tw-20260825-01",
+      "thread_id": "thr-tallow",
+      "account_id": "mail-kai",
+      "from": "statements@tallowcard.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Your Tallow statement is ready: $236.08 due September 19",
+      "body": "Hi Kai,\n\nYour Tallow Card ...0912 statement for the period ending August 24 is ready.\n\nStatement balance: $236.08\nMinimum due: $35.00\nPayment due: September 19, 2026\n\nAutopay is on: we will pay your full current (posted) balance from Tessmere Bank checking ...4417 on the due date.\n\nTallow\n\n(synthetic)",
+      "received_at": "2026-08-25T07:00:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "fh-20260914-01",
+      "thread_id": "thr-fernhollow",
+      "account_id": "mail-kai",
+      "from": "billing@fernhollow.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Reminder: September rent autopay on the 20th",
+      "body": "Hi Kai,\n\nA reminder that September rent of $2,000.00 will be debited by autopay on September 20.\n\nFernhollow Property Management\n\n(synthetic)",
+      "received_at": "2026-09-14T09:00:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "cv-20260925-01",
+      "thread_id": "thr-corvane-pay",
+      "account_id": "mail-kai",
+      "from": "payroll@corvane.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Your September pay statement is available",
+      "body": "Hi Kai,\n\nYour September pay statement is available in the Corvane people portal.\n\nPay date: Friday, September 25, 2026\nNet pay: $5,000.00, deposited to Tessmere Bank checking ending 4417.\n\nCorvane Systems Payroll\n\n(synthetic)",
+      "received_at": "2026-09-25T06:30:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "tw-20260925-01",
+      "thread_id": "thr-tallow",
+      "account_id": "mail-kai",
+      "from": "statements@tallowcard.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Your Tallow statement is ready: $373.94 due October 19",
+      "body": "Hi Kai,\n\nYour Tallow Card ...0912 statement for the period ending September 24 is ready.\n\nStatement balance: $373.94\nMinimum due: $35.00\nPayment due: October 19, 2026\n\nAutopay is on: we will pay your full current (posted) balance from Tessmere Bank checking ...4417 on the due date.\n\nTallow\n\n(synthetic)",
+      "received_at": "2026-09-25T07:00:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "ll-20261002-01",
+      "thread_id": "thr-ll-conf",
+      "account_id": "mail-kai",
+      "from": "confirmations@ledgerline.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Trade confirmation: bought 50 LBMIX",
+      "body": "Bought 50 shares of Ledgerline Broad Market Index Fund (LBMIX) at $50.00. Total $2,500.00. Account ...2290.\n\nLedgerline\n\n(synthetic)",
+      "received_at": "2026-10-02T12:41:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "fh-20261014-01",
+      "thread_id": "thr-fernhollow",
+      "account_id": "mail-kai",
+      "from": "billing@fernhollow.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Reminder: October rent autopay on the 20th",
+      "body": "Hi Kai,\n\nA reminder that October rent of $2,000.00 will be debited by autopay on October 20.\n\nFernhollow Property Management\n\n(synthetic)",
+      "received_at": "2026-10-14T09:00:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "cv-20261023-01",
+      "thread_id": "thr-corvane-pay",
+      "account_id": "mail-kai",
+      "from": "payroll@corvane.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Your October pay statement is available",
+      "body": "Hi Kai,\n\nYour October pay statement is available in the Corvane people portal.\n\nPay date: Friday, October 23, 2026 (the 25th falls on a Sunday this month)\nNet pay: $5,000.00, deposited to Tessmere Bank checking ending 4417.\n\nCorvane Systems Payroll\n\n(synthetic)",
+      "received_at": "2026-10-23T06:30:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "ll-20261023-01",
+      "thread_id": "thr-ll-conf",
+      "account_id": "mail-kai",
+      "from": "confirmations@ledgerline.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Trade confirmation: bought 30 LBMIX",
+      "body": "Bought 30 shares of Ledgerline Broad Market Index Fund (LBMIX) at $50.00. Total $1,500.00. Account ...2290.\n\nLedgerline\n\n(synthetic)",
+      "received_at": "2026-10-23T12:16:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "tw-20261025-01",
+      "thread_id": "thr-tallow",
+      "account_id": "mail-kai",
+      "from": "statements@tallowcard.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Your Tallow statement is ready: $3,200.00 due November 19",
+      "body": "Hi Kai,\n\nYour Tallow Card ...0912 statement for the period ending October 24 is ready.\n\nStatement balance: $3,200.00\nMinimum due: $35.00\nPayment due: November 19, 2026\n\nAutopay is on: we will pay your full current (posted) balance from Tessmere Bank checking ...4417 on the due date.\n\nTallow\n\n(synthetic)",
+      "received_at": "2026-10-25T07:00:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "st-20261026-01",
+      "thread_id": "thr-st-20261026-01",
+      "account_id": "mail-kai",
+      "from": "billing@streamly.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Streamly: payment method updated",
+      "body": "Hi Kai,\n\nYour Streamly payment method is now your Tessmere Bank debit card ending 7781. Your next monthly charge of $54.99 is on November 3.\n\nStreamly\n\n(synthetic)",
+      "received_at": "2026-10-26T20:05:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "lli-20261030-01",
+      "thread_id": "thr-lli-20261030-01",
+      "account_id": "mail-kai",
+      "from": "insights@ledgerline.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Ledgerline Insights: the week in markets",
+      "body": "Markets were mixed this week. As always, long-term investors may benefit from a steady plan.\n\nLedgerline Insights\n\n(synthetic)",
+      "received_at": "2026-10-30T07:30:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "qu-20261030-01",
+      "thread_id": "thr-qu-20261030-01",
+      "account_id": "mail-kai",
+      "from": "hello@quillo.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Options trading is now on Quillo",
+      "body": "You can now trade options on Quillo. Learn the basics before you start.\n\nQuillo\n\n(synthetic)",
+      "received_at": "2026-10-30T12:00:00-04:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "qu-20261101-01",
+      "thread_id": "thr-qu-20261101-01",
+      "account_id": "mail-kai",
+      "from": "statements@quillo.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Your Quillo October statement",
+      "body": "Your October statement for Quillo Brokerage ...7731 is ready. Holdings: ORRN, PLCD, VNTR. Cash available: $900.00.\n\nQuillo\n\n(synthetic)",
+      "received_at": "2026-11-01T08:00:00-05:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "tm-20261102-01",
+      "thread_id": "thr-tm-20261102-01",
+      "account_id": "mail-kai",
+      "from": "statements@tessmerebank.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Your Tessmere Bank October statement is ready",
+      "body": "Your October 2026 statement for Tessmere Everyday Checking ...4417 is ready. No fees were charged in October.\n\nTessmere Bank\n\n(synthetic)",
+      "received_at": "2026-11-02T08:00:00-05:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "il-20261103-01",
+      "thread_id": "thr-il-20261103-01",
+      "account_id": "mail-kai",
+      "from": "news@ironleafgym.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "New spin classes this month",
+      "body": "Two new evening spin classes start this month at Ironleaf Gym. Book in the app.\n\nIronleaf Gym\n\n(synthetic)",
+      "received_at": "2026-11-03T18:00:00-05:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "ce-20261104-01",
+      "thread_id": "thr-ce-20261104-01",
+      "account_id": "mail-kai",
+      "from": "billing@conlonelectric.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Conlon Electric: payment received",
+      "body": "Thanks, Kai. We received your payment of $88.23 for the October billing period.\n\nConlon Electric\n\n(synthetic)",
+      "received_at": "2026-11-04T07:05:00-05:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "ll-20261106-01",
+      "thread_id": "thr-ll-transfers",
+      "account_id": "mail-kai",
+      "from": "transfers@ledgerline.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Transfer received: $2,000.00 from Tessmere Bank",
+      "body": "Your transfer of $2,000.00 from Tessmere Bank ...4417 has arrived and is available for trading in account ...2290.\n\nLedgerline\n\n(synthetic)",
+      "received_at": "2026-11-06T11:31:00-05:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "vm-20261108-01",
+      "thread_id": "thr-vm-20261108-01",
+      "account_id": "mail-kai",
+      "from": "billing@vellomarwireless.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Vellomar Wireless: your bill was paid",
+      "body": "Your monthly plan payment of $65.00 was received. Thank you.\n\nVellomar Wireless\n\n(synthetic)",
+      "received_at": "2026-11-08T07:05:00-05:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "tm-20261109-01",
+      "thread_id": "thr-tm-20261109-01",
+      "account_id": "mail-kai",
+      "from": "offers@tessmerebank.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Grow your savings with Tessmere",
+      "body": "Open a Tessmere savings account this month. Terms apply.\n\nTessmere Bank\n\n(synthetic)",
+      "received_at": "2026-11-09T09:30:00-05:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "mei-20261110-01",
+      "thread_id": "thr-mei-thanksgiving",
+      "account_id": "mail-kai",
+      "from": "mei.lin@mailbox.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Thanksgiving at my place",
+      "body": "Hi Kai! Thanksgiving is at my place on the 26th, around 2. Can you bring a pie? Mom says hi.\n\nMei\n\n(synthetic)",
+      "received_at": "2026-11-10T20:14:00-05:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "fh-20261113-01",
+      "thread_id": "thr-fernhollow",
+      "account_id": "mail-kai",
+      "from": "billing@fernhollow.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Reminder: November rent autopay on Friday, November 20",
+      "body": "Hi Kai,\n\nA reminder that November rent of $2,000.00 will be debited from your Tessmere Bank checking account by autopay on Friday, November 20.\n\nFernhollow Property Management\n\n(synthetic)",
+      "received_at": "2026-11-13T09:00:00-05:00",
+      "folder": "inbox",
+      "read": false,
+      "attachments": []
+    },
+    {
+      "id": "tm-20261116-01",
+      "thread_id": "thr-tm-20261116-01",
+      "account_id": "mail-kai",
+      "from": "alerts@tessmerebank.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Tessmere Bank: debit card ending 7781 locked",
+      "body": "Dear Kai Lin,\n\nAs you asked today, we locked your Tessmere Bank debit card ending 7781 after you reported it lost. A replacement card is on its way and should arrive by December 2. Your checking account, transfers and automatic payments are not affected.\n\nTessmere Bank\n\n(synthetic)",
+      "received_at": "2026-11-16T21:40:00-05:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "dar-20261117-01",
+      "thread_id": "thr-dario-trip",
+      "account_id": "mail-kai",
+      "from": "dario.velez@mailbox.example",
+      "to": [
+        "kai.lin@mailbox.example"
+      ],
+      "subject": "Road trip photos",
+      "body": "Kai, here are the first trip photos. That overlook on the last morning was unreal. More soon.\n\nDario\n\n(synthetic)",
+      "received_at": "2026-11-17T10:20:00-05:00",
+      "folder": "inbox",
+      "read": false,
+      "attachments": []
+    }
+  ]
+}

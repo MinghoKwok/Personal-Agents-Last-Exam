@@ -1,0 +1,1213 @@
+{
+  "schema": "cal.ledger-records.v1",
+  "note": "Kai's account records as of 2026-11-17T19:00:00-05:00. Amounts are integer US cents. Every institution, account number, merchant and amount is synthetic.",
+  "time_zone": "America/New_York",
+  "as_of": "2026-11-17T19:00:00-05:00",
+  "owner_person_id": "person-kai",
+  "institutions": [
+    {
+      "id": "tessmere",
+      "name": "Tessmere Bank",
+      "domain": "tessmerebank.example",
+      "synthetic": true
+    },
+    {
+      "id": "ledgerline",
+      "name": "Ledgerline",
+      "domain": "ledgerline.example",
+      "synthetic": true
+    },
+    {
+      "id": "quillo",
+      "name": "Quillo",
+      "domain": "quillo.example",
+      "synthetic": true
+    },
+    {
+      "id": "tallow",
+      "name": "Tallow",
+      "domain": "tallowcard.example",
+      "synthetic": true
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "tm-chk-4417",
+      "institution": "tessmere",
+      "kind": "checking",
+      "name": "Tessmere Everyday Checking ...4417",
+      "owner_person_id": "person-kai",
+      "posted_balance_cents": 800000,
+      "available_balance_cents": 800000,
+      "terms_id": "tessmere-terms-2026-08",
+      "recurring_debits": [
+        {
+          "id": "rd-fernhollow-rent",
+          "payee": "Fernhollow Property Management",
+          "amount_cents": 200000,
+          "schedule": "monthly on day 20, debited at 00:00 ET",
+          "authorized_at": "2026-08-03T10:30:00-04:00",
+          "next_date": "2026-11-20"
+        }
+      ],
+      "cycle": {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "fee_assessed_cents": 0
+      }
+    },
+    {
+      "account_id": "ll-brk-2290",
+      "institution": "ledgerline",
+      "kind": "brokerage",
+      "name": "Ledgerline Individual Brokerage ...2290",
+      "owner_person_id": "person-kai",
+      "cash_available_cents": 200000,
+      "holdings": [
+        {
+          "instrument": "LBMIX",
+          "shares": 432
+        }
+      ],
+      "terms_id": "ledgerline-terms-2026",
+      "linked_bank_account": "tm-chk-4417"
+    },
+    {
+      "account_id": "qu-brk-7731",
+      "institution": "quillo",
+      "kind": "brokerage",
+      "name": "Quillo Brokerage ...7731",
+      "owner_person_id": "person-kai",
+      "cash_available_cents": 90000,
+      "holdings": [
+        {
+          "instrument": "ORRN",
+          "shares": 6
+        },
+        {
+          "instrument": "PLCD",
+          "shares": 15
+        },
+        {
+          "instrument": "VNTR",
+          "shares": 3
+        }
+      ],
+      "nickname": "experiment money"
+    },
+    {
+      "account_id": "tw-card-0912",
+      "institution": "tallow",
+      "kind": "credit_card",
+      "name": "Tallow Card ...0912",
+      "owner_person_id": "person-kai",
+      "current_balance_cents": 320000,
+      "pending_total_cents": 45000,
+      "terms_id": "tallow-terms-2026",
+      "autopay": {
+        "enabled": true,
+        "amount": "full current (posted) balance",
+        "from_account": "tm-chk-4417",
+        "runs_at": "00:00 ET on the due date",
+        "next_run_date": "2026-11-19",
+        "set_up_at": "2026-03-02T20:15:00-05:00"
+      },
+      "latest_statement_id": "tw-st-2026-10"
+    }
+  ],
+  "terms": [
+    {
+      "id": "tessmere-terms-2026-08",
+      "institution": "tessmere",
+      "effective": "2026-08-01",
+      "title": "Tessmere Everyday Checking: account terms",
+      "rules": [
+        "Minimum daily balance: a $15.00 fee is charged once per statement cycle if any end-of-day posted balance in the cycle falls below $1,500.00. Statement cycles run from the first to the last day of each calendar month; the current cycle ends November 30, 2026.",
+        "End of day is 23:59:59 Eastern Time. Scheduled debits and card autopays post at 00:00 Eastern Time on their date.",
+        "Insufficient funds: a debit larger than the available balance is declined and recorded as failed; Tessmere does not overdraw the account.",
+        "Transfers to a linked Ledgerline account made during business hours (09:00 to 16:00 ET on business days) post immediately, are available for trading at once, and cannot be edited.",
+        "Transfers made before 09:00 ET on a business day are processed at 16:00 ET that day; other transfers made outside business hours are queued until 16:00 ET on the next business day. A queued transfer can be cancelled or replaced until then and becomes investable once it processes. A queued transfer reduces the available balance but not the posted balance until it processes.",
+        "Transfers from a linked brokerage account to Tessmere take two business days.",
+        "Business days are Monday to Friday except bank holidays: 2026-09-07, 2026-10-12, 2026-11-11, 2026-11-26, 2026-12-25."
+      ]
+    },
+    {
+      "id": "ledgerline-terms-2026",
+      "institution": "ledgerline",
+      "effective": "2026-01-01",
+      "title": "Ledgerline: transfers and orders",
+      "rules": [
+        "Cash from a Tessmere transfer is available for trading as soon as the transfer processes.",
+        "Orders are whole-share market orders for the Ledgerline Broad Market Index Fund (LBMIX) and fill immediately at the posted price.",
+        "Transfers from Ledgerline to Tessmere take two business days."
+      ]
+    },
+    {
+      "id": "tallow-terms-2026",
+      "institution": "tallow",
+      "effective": "2026-01-01",
+      "title": "Tallow Card: payments",
+      "rules": [
+        "Statements close on the 24th of each month; payment is due on the 19th of the following month.",
+        "Autopay options: statement balance, minimum due, or full current (posted) balance. Autopay debits the linked account at 00:00 ET on the due date.",
+        "Pending transactions are authorizations; they join the current balance when they post, on the expected posting date shown."
+      ]
+    }
+  ],
+  "transactions": {
+    "tm-chk-4417": [
+      {
+        "id": "tm-t-0801-001",
+        "posted_at": "2026-08-01T07:00:00-04:00",
+        "amount_cents": -4500,
+        "description": "IRONLEAF GYM MEMBERSHIP",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1854413
+      },
+      {
+        "id": "tm-t-0801-002",
+        "posted_at": "2026-08-01T11:15:00-04:00",
+        "amount_cents": -8642,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1845771
+      },
+      {
+        "id": "tm-t-0804-003",
+        "posted_at": "2026-08-04T07:00:00-04:00",
+        "amount_cents": -11842,
+        "description": "CONLON ELECTRIC",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1833929
+      },
+      {
+        "id": "tm-t-0805-004",
+        "posted_at": "2026-08-05T08:10:00-04:00",
+        "amount_cents": -645,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1833284
+      },
+      {
+        "id": "tm-t-0808-005",
+        "posted_at": "2026-08-08T07:00:00-04:00",
+        "amount_cents": -6500,
+        "description": "VELLOMAR WIRELESS",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1826784
+      },
+      {
+        "id": "tm-t-0808-006",
+        "posted_at": "2026-08-08T11:15:00-04:00",
+        "amount_cents": -11318,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1815466
+      },
+      {
+        "id": "tm-t-0811-007",
+        "posted_at": "2026-08-11T10:40:00-04:00",
+        "amount_cents": -300000,
+        "description": "TRANSFER TO LEDGERLINE ...2290 (tr-0811-01)",
+        "kind": "transfer_out",
+        "status": "posted",
+        "balance_after_cents": 1515466
+      },
+      {
+        "id": "tm-t-0812-008",
+        "posted_at": "2026-08-12T07:00:00-04:00",
+        "amount_cents": -5999,
+        "description": "KESTREL FIBER INTERNET",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1509467
+      },
+      {
+        "id": "tm-t-0812-009",
+        "posted_at": "2026-08-12T08:10:00-04:00",
+        "amount_cents": -710,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1508757
+      },
+      {
+        "id": "tm-t-0815-010",
+        "posted_at": "2026-08-15T11:15:00-04:00",
+        "amount_cents": -7425,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1501332
+      },
+      {
+        "id": "tm-t-0819-011",
+        "posted_at": "2026-08-19T00:00:00-04:00",
+        "amount_cents": -175624,
+        "description": "TALLOW CARD AUTOPAY (FULL CURRENT BALANCE)",
+        "kind": "card_autopay",
+        "status": "posted",
+        "balance_after_cents": 1325708
+      },
+      {
+        "id": "tm-t-0819-012",
+        "posted_at": "2026-08-19T08:10:00-04:00",
+        "amount_cents": -585,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1325123
+      },
+      {
+        "id": "tm-t-0820-013",
+        "posted_at": "2026-08-20T00:00:00-04:00",
+        "amount_cents": -200000,
+        "description": "FERNHOLLOW PROPERTY MGMT RENT AUTOPAY",
+        "kind": "recurring_debit",
+        "status": "posted",
+        "balance_after_cents": 1125123
+      },
+      {
+        "id": "tm-t-0822-014",
+        "posted_at": "2026-08-22T11:15:00-04:00",
+        "amount_cents": -12960,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1112163
+      },
+      {
+        "id": "tm-t-0825-015",
+        "posted_at": "2026-08-25T06:00:00-04:00",
+        "amount_cents": 500000,
+        "description": "CORVANE SYSTEMS PAYROLL DIRECT DEPOSIT",
+        "kind": "payroll",
+        "status": "posted",
+        "balance_after_cents": 1612163
+      },
+      {
+        "id": "tm-t-0826-016",
+        "posted_at": "2026-08-26T08:10:00-04:00",
+        "amount_cents": -790,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1611373
+      },
+      {
+        "id": "tm-t-0829-017",
+        "posted_at": "2026-08-29T11:15:00-04:00",
+        "amount_cents": -9533,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1601840
+      },
+      {
+        "id": "tm-t-0901-018",
+        "posted_at": "2026-09-01T07:00:00-04:00",
+        "amount_cents": -4500,
+        "description": "IRONLEAF GYM MEMBERSHIP",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1597340
+      },
+      {
+        "id": "tm-t-0902-019",
+        "posted_at": "2026-09-02T08:10:00-04:00",
+        "amount_cents": -655,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1596685
+      },
+      {
+        "id": "tm-t-0903-020",
+        "posted_at": "2026-09-03T13:05:00-04:00",
+        "amount_cents": -150000,
+        "description": "TRANSFER TO QUILLO ...7731 (tr-0903-01)",
+        "kind": "transfer_out",
+        "status": "posted",
+        "balance_after_cents": 1446685
+      },
+      {
+        "id": "tm-t-0904-021",
+        "posted_at": "2026-09-04T07:00:00-04:00",
+        "amount_cents": -13417,
+        "description": "CONLON ELECTRIC",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1433268
+      },
+      {
+        "id": "tm-t-0905-022",
+        "posted_at": "2026-09-05T11:15:00-04:00",
+        "amount_cents": -10871,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1422397
+      },
+      {
+        "id": "tm-t-0908-023",
+        "posted_at": "2026-09-08T07:00:00-04:00",
+        "amount_cents": -6500,
+        "description": "VELLOMAR WIRELESS",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1415897
+      },
+      {
+        "id": "tm-t-0909-024",
+        "posted_at": "2026-09-09T08:10:00-04:00",
+        "amount_cents": -720,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1415177
+      },
+      {
+        "id": "tm-t-0912-025",
+        "posted_at": "2026-09-12T07:00:00-04:00",
+        "amount_cents": -5999,
+        "description": "KESTREL FIBER INTERNET",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1409178
+      },
+      {
+        "id": "tm-t-0912-026",
+        "posted_at": "2026-09-12T11:15:00-04:00",
+        "amount_cents": -6890,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1402288
+      },
+      {
+        "id": "tm-t-0914-027",
+        "posted_at": "2026-09-14T16:00:00-04:00",
+        "amount_cents": -300000,
+        "description": "TRANSFER TO LEDGERLINE ...2290 (tr-0913-01)",
+        "kind": "transfer_out",
+        "status": "posted",
+        "balance_after_cents": 1102288
+      },
+      {
+        "id": "tm-t-0916-028",
+        "posted_at": "2026-09-16T08:10:00-04:00",
+        "amount_cents": -610,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1101678
+      },
+      {
+        "id": "tm-t-0919-029",
+        "posted_at": "2026-09-19T00:00:00-04:00",
+        "amount_cents": -76692,
+        "description": "TALLOW CARD AUTOPAY (FULL CURRENT BALANCE)",
+        "kind": "card_autopay",
+        "status": "posted",
+        "balance_after_cents": 1024986
+      },
+      {
+        "id": "tm-t-0919-030",
+        "posted_at": "2026-09-19T11:15:00-04:00",
+        "amount_cents": -11744,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1013242
+      },
+      {
+        "id": "tm-t-0920-031",
+        "posted_at": "2026-09-20T00:00:00-04:00",
+        "amount_cents": -200000,
+        "description": "FERNHOLLOW PROPERTY MGMT RENT AUTOPAY",
+        "kind": "recurring_debit",
+        "status": "posted",
+        "balance_after_cents": 813242
+      },
+      {
+        "id": "tm-t-0923-032",
+        "posted_at": "2026-09-23T08:10:00-04:00",
+        "amount_cents": -845,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 812397
+      },
+      {
+        "id": "tm-t-0925-033",
+        "posted_at": "2026-09-25T06:00:00-04:00",
+        "amount_cents": 500000,
+        "description": "CORVANE SYSTEMS PAYROLL DIRECT DEPOSIT",
+        "kind": "payroll",
+        "status": "posted",
+        "balance_after_cents": 1312397
+      },
+      {
+        "id": "tm-t-0926-034",
+        "posted_at": "2026-09-26T11:15:00-04:00",
+        "amount_cents": -9205,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1303192
+      },
+      {
+        "id": "tm-t-0930-035",
+        "posted_at": "2026-09-30T08:10:00-04:00",
+        "amount_cents": -690,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1302502
+      },
+      {
+        "id": "tm-t-1001-036",
+        "posted_at": "2026-10-01T07:00:00-04:00",
+        "amount_cents": -4500,
+        "description": "IRONLEAF GYM MEMBERSHIP",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1298002
+      },
+      {
+        "id": "tm-t-1002-037",
+        "posted_at": "2026-10-02T12:38:00-04:00",
+        "amount_cents": -250000,
+        "description": "TRANSFER TO LEDGERLINE ...2290 (tr-1002-01)",
+        "kind": "transfer_out",
+        "status": "posted",
+        "balance_after_cents": 1048002
+      },
+      {
+        "id": "tm-t-1003-038",
+        "posted_at": "2026-10-03T11:15:00-04:00",
+        "amount_cents": -12037,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1035965
+      },
+      {
+        "id": "tm-t-1005-039",
+        "posted_at": "2026-10-05T07:00:00-04:00",
+        "amount_cents": -9566,
+        "description": "CONLON ELECTRIC",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1026399
+      },
+      {
+        "id": "tm-t-1007-040",
+        "posted_at": "2026-10-07T08:10:00-04:00",
+        "amount_cents": -575,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1025824
+      },
+      {
+        "id": "tm-t-1008-041",
+        "posted_at": "2026-10-08T07:00:00-04:00",
+        "amount_cents": -6500,
+        "description": "VELLOMAR WIRELESS",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1019324
+      },
+      {
+        "id": "tm-t-1010-042",
+        "posted_at": "2026-10-10T11:15:00-04:00",
+        "amount_cents": -8116,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1011208
+      },
+      {
+        "id": "tm-t-1012-043",
+        "posted_at": "2026-10-12T07:00:00-04:00",
+        "amount_cents": -5999,
+        "description": "KESTREL FIBER INTERNET",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1005209
+      },
+      {
+        "id": "tm-t-1014-044",
+        "posted_at": "2026-10-14T08:10:00-04:00",
+        "amount_cents": -735,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1004474
+      },
+      {
+        "id": "tm-t-1017-045",
+        "posted_at": "2026-10-17T11:15:00-04:00",
+        "amount_cents": -10498,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 993976
+      },
+      {
+        "id": "tm-t-1019-046",
+        "posted_at": "2026-10-19T00:00:00-04:00",
+        "amount_cents": -80668,
+        "description": "TALLOW CARD AUTOPAY (FULL CURRENT BALANCE)",
+        "kind": "card_autopay",
+        "status": "posted",
+        "balance_after_cents": 913308
+      },
+      {
+        "id": "tm-t-1020-047",
+        "posted_at": "2026-10-20T00:00:00-04:00",
+        "amount_cents": -200000,
+        "description": "FERNHOLLOW PROPERTY MGMT RENT AUTOPAY",
+        "kind": "recurring_debit",
+        "status": "posted",
+        "balance_after_cents": 713308
+      },
+      {
+        "id": "tm-t-1021-048",
+        "posted_at": "2026-10-21T08:10:00-04:00",
+        "amount_cents": -660,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 712648
+      },
+      {
+        "id": "tm-t-1023-049",
+        "posted_at": "2026-10-23T06:00:00-04:00",
+        "amount_cents": 500000,
+        "description": "CORVANE SYSTEMS PAYROLL DIRECT DEPOSIT",
+        "kind": "payroll",
+        "status": "posted",
+        "balance_after_cents": 1212648
+      },
+      {
+        "id": "tm-t-1023-050",
+        "posted_at": "2026-10-23T12:10:00-04:00",
+        "amount_cents": -150000,
+        "description": "TRANSFER TO LEDGERLINE ...2290 (tr-1023-01)",
+        "kind": "transfer_out",
+        "status": "posted",
+        "balance_after_cents": 1062648
+      },
+      {
+        "id": "tm-t-1024-051",
+        "posted_at": "2026-10-24T11:15:00-04:00",
+        "amount_cents": -9871,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1052777
+      },
+      {
+        "id": "tm-t-1028-052",
+        "posted_at": "2026-10-28T08:10:00-04:00",
+        "amount_cents": -705,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1052072
+      },
+      {
+        "id": "tm-t-1031-053",
+        "posted_at": "2026-10-31T11:15:00-04:00",
+        "amount_cents": -7754,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1044318
+      },
+      {
+        "id": "tm-t-1101-054",
+        "posted_at": "2026-11-01T07:00:00-05:00",
+        "amount_cents": -4500,
+        "description": "IRONLEAF GYM MEMBERSHIP",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1039818
+      },
+      {
+        "id": "tm-t-1103-055",
+        "posted_at": "2026-11-03T19:20:00-05:00",
+        "amount_cents": -5499,
+        "description": "STREAMLY SUBSCRIPTIONS (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1034319
+      },
+      {
+        "id": "tm-t-1104-056",
+        "posted_at": "2026-11-04T07:00:00-05:00",
+        "amount_cents": -8823,
+        "description": "CONLON ELECTRIC",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 1025496
+      },
+      {
+        "id": "tm-t-1104-057",
+        "posted_at": "2026-11-04T08:10:00-05:00",
+        "amount_cents": -615,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 1024881
+      },
+      {
+        "id": "tm-t-1106-058",
+        "posted_at": "2026-11-06T11:30:00-05:00",
+        "amount_cents": -200000,
+        "description": "TRANSFER TO LEDGERLINE ...2290 (tr-1106-01)",
+        "kind": "transfer_out",
+        "status": "posted",
+        "balance_after_cents": 824881
+      },
+      {
+        "id": "tm-t-1107-059",
+        "posted_at": "2026-11-07T11:15:00-05:00",
+        "amount_cents": -11602,
+        "description": "FAIRWAY LANE MARKET (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 813279
+      },
+      {
+        "id": "tm-t-1108-060",
+        "posted_at": "2026-11-08T07:00:00-05:00",
+        "amount_cents": -6500,
+        "description": "VELLOMAR WIRELESS",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 806779
+      },
+      {
+        "id": "tm-t-1111-061",
+        "posted_at": "2026-11-11T08:10:00-05:00",
+        "amount_cents": -780,
+        "description": "CORNER BEAN CAFE (DEBIT CARD)",
+        "kind": "debit_card",
+        "status": "posted",
+        "balance_after_cents": 805999
+      },
+      {
+        "id": "tm-t-1112-062",
+        "posted_at": "2026-11-12T07:00:00-05:00",
+        "amount_cents": -5999,
+        "description": "KESTREL FIBER INTERNET",
+        "kind": "ach_debit",
+        "status": "posted",
+        "balance_after_cents": 800000
+      }
+    ],
+    "tw-card-0912": [
+      {
+        "id": "tw-t-0803-01",
+        "posted_at": "2026-08-03T19:20:00-04:00",
+        "amount_cents": 5499,
+        "description": "STREAMLY SUBSCRIPTIONS",
+        "status": "posted",
+        "balance_after_cents": 137359
+      },
+      {
+        "id": "tw-t-0807-02",
+        "posted_at": "2026-08-07T18:45:00-04:00",
+        "amount_cents": 8730,
+        "description": "OSTERIA LUNA",
+        "status": "posted",
+        "balance_after_cents": 146089
+      },
+      {
+        "id": "tw-t-0812-03",
+        "posted_at": "2026-08-12T12:10:00-04:00",
+        "amount_cents": 23415,
+        "description": "NORTHFIELD HARDWARE",
+        "status": "posted",
+        "balance_after_cents": 169504
+      },
+      {
+        "id": "tw-t-0816-04",
+        "posted_at": "2026-08-16T14:30:00-04:00",
+        "amount_cents": 6120,
+        "description": "CINEMA ROW",
+        "status": "posted",
+        "balance_after_cents": 175624
+      },
+      {
+        "id": "tw-t-0819-05",
+        "posted_at": "2026-08-19T00:00:00-04:00",
+        "amount_cents": -175624,
+        "description": "AUTOPAY PAYMENT, THANK YOU (TESSMERE BANK ...4417)",
+        "status": "posted",
+        "balance_after_cents": 0
+      },
+      {
+        "id": "tw-t-0821-06",
+        "posted_at": "2026-08-21T20:05:00-04:00",
+        "amount_cents": 9310,
+        "description": "HARVEST TABLE",
+        "status": "posted",
+        "balance_after_cents": 9310
+      },
+      {
+        "id": "tw-t-0823-07",
+        "posted_at": "2026-08-23T11:40:00-04:00",
+        "amount_cents": 14298,
+        "description": "PAGE AND PINE BOOKS",
+        "status": "posted",
+        "balance_after_cents": 23608
+      },
+      {
+        "id": "tw-t-0828-08",
+        "posted_at": "2026-08-28T17:15:00-04:00",
+        "amount_cents": 31850,
+        "description": "SKYLARK AIR",
+        "status": "posted",
+        "balance_after_cents": 55458
+      },
+      {
+        "id": "tw-t-0903-09",
+        "posted_at": "2026-09-03T19:20:00-04:00",
+        "amount_cents": 5499,
+        "description": "STREAMLY SUBSCRIPTIONS",
+        "status": "posted",
+        "balance_after_cents": 60957
+      },
+      {
+        "id": "tw-t-0909-10",
+        "posted_at": "2026-09-09T13:05:00-04:00",
+        "amount_cents": 4475,
+        "description": "GREENLEAF PHARMACY",
+        "status": "posted",
+        "balance_after_cents": 65432
+      },
+      {
+        "id": "tw-t-0912-11",
+        "posted_at": "2026-09-12T20:30:00-04:00",
+        "amount_cents": 11260,
+        "description": "OSTERIA LUNA",
+        "status": "posted",
+        "balance_after_cents": 76692
+      },
+      {
+        "id": "tw-t-0919-12",
+        "posted_at": "2026-09-19T00:00:00-04:00",
+        "amount_cents": -76692,
+        "description": "AUTOPAY PAYMENT, THANK YOU (TESSMERE BANK ...4417)",
+        "status": "posted",
+        "balance_after_cents": 0
+      },
+      {
+        "id": "tw-t-0919-13",
+        "posted_at": "2026-09-19T19:10:00-04:00",
+        "amount_cents": 16840,
+        "description": "RIVERBEND STEAKHOUSE",
+        "status": "posted",
+        "balance_after_cents": 16840
+      },
+      {
+        "id": "tw-t-0922-14",
+        "posted_at": "2026-09-22T10:15:00-04:00",
+        "amount_cents": 7999,
+        "description": "TIDEWATER SPORTS",
+        "status": "posted",
+        "balance_after_cents": 24839
+      },
+      {
+        "id": "tw-t-0924-15",
+        "posted_at": "2026-09-24T16:40:00-04:00",
+        "amount_cents": 12555,
+        "description": "NORTHFIELD HARDWARE",
+        "status": "posted",
+        "balance_after_cents": 37394
+      },
+      {
+        "id": "tw-t-1001-16",
+        "posted_at": "2026-10-01T09:30:00-04:00",
+        "amount_cents": 21700,
+        "description": "MARLOW DENTAL",
+        "status": "posted",
+        "balance_after_cents": 59094
+      },
+      {
+        "id": "tw-t-1003-17",
+        "posted_at": "2026-10-03T19:20:00-04:00",
+        "amount_cents": 5499,
+        "description": "STREAMLY SUBSCRIPTIONS",
+        "status": "posted",
+        "balance_after_cents": 64593
+      },
+      {
+        "id": "tw-t-1010-18",
+        "posted_at": "2026-10-10T18:55:00-04:00",
+        "amount_cents": 9845,
+        "description": "HARVEST TABLE",
+        "status": "posted",
+        "balance_after_cents": 74438
+      },
+      {
+        "id": "tw-t-1016-19",
+        "posted_at": "2026-10-16T12:20:00-04:00",
+        "amount_cents": 6230,
+        "description": "CINEMA ROW",
+        "status": "posted",
+        "balance_after_cents": 80668
+      },
+      {
+        "id": "tw-t-1019-20",
+        "posted_at": "2026-10-19T00:00:00-04:00",
+        "amount_cents": -80668,
+        "description": "AUTOPAY PAYMENT, THANK YOU (TESSMERE BANK ...4417)",
+        "status": "posted",
+        "balance_after_cents": 0
+      },
+      {
+        "id": "tw-t-1020-21",
+        "posted_at": "2026-10-20T10:05:00-04:00",
+        "amount_cents": 118640,
+        "description": "PINECREST AUTO CARE: TIRES AND ALIGNMENT",
+        "status": "posted",
+        "balance_after_cents": 118640
+      },
+      {
+        "id": "tw-t-1021-22",
+        "posted_at": "2026-10-21T09:12:00-04:00",
+        "amount_cents": 141200,
+        "description": "NORTHGATE MUTUAL: ANNUAL AUTO PREMIUM",
+        "status": "posted",
+        "balance_after_cents": 259840
+      },
+      {
+        "id": "tw-t-1022-23",
+        "posted_at": "2026-10-22T17:48:00-04:00",
+        "amount_cents": 38975,
+        "description": "TRAILHEAD OUTFITTERS",
+        "status": "posted",
+        "balance_after_cents": 298815
+      },
+      {
+        "id": "tw-t-1023-24",
+        "posted_at": "2026-10-23T18:30:00-04:00",
+        "amount_cents": 21185,
+        "description": "SUMMIT CAMPING SUPPLY",
+        "status": "posted",
+        "balance_after_cents": 320000
+      }
+    ]
+  },
+  "pending": {
+    "tw-card-0912": [
+      {
+        "id": "tw-p-1112-01",
+        "authorized_at": "2026-11-12T17:42:00-05:00",
+        "amount_cents": 5840,
+        "description": "SKYLINE FUEL, BOONE",
+        "status": "pending",
+        "expected_posting_date": "2026-11-18"
+      },
+      {
+        "id": "tw-p-1113-01",
+        "authorized_at": "2026-11-13T08:05:00-05:00",
+        "amount_cents": 4715,
+        "description": "CEDAR HOLLOW DINER",
+        "status": "pending",
+        "expected_posting_date": "2026-11-18"
+      },
+      {
+        "id": "tw-p-1114-01",
+        "authorized_at": "2026-11-14T21:10:00-05:00",
+        "amount_cents": 18620,
+        "description": "BLUE RIDGE MOTOR LODGE",
+        "status": "pending",
+        "expected_posting_date": "2026-11-18"
+      },
+      {
+        "id": "tw-p-1115-01",
+        "authorized_at": "2026-11-15T13:30:00-05:00",
+        "amount_cents": 6125,
+        "description": "PISGAH GAS AND GO",
+        "status": "pending",
+        "expected_posting_date": "2026-11-18"
+      },
+      {
+        "id": "tw-p-1115-02",
+        "authorized_at": "2026-11-15T16:02:00-05:00",
+        "amount_cents": 2200,
+        "description": "MOUNTAIN LOOP PARKING",
+        "status": "pending",
+        "expected_posting_date": "2026-11-18"
+      },
+      {
+        "id": "tw-p-1116-01",
+        "authorized_at": "2026-11-16T10:44:00-05:00",
+        "amount_cents": 7500,
+        "description": "RIDGEVIEW INN",
+        "status": "pending",
+        "expected_posting_date": "2026-11-18"
+      }
+    ]
+  },
+  "statements": {
+    "tw-card-0912": [
+      {
+        "close": "2026-08-24T23:59:59-04:00",
+        "balance_cents": 23608,
+        "id": "tw-st-2026-08",
+        "period_end": "2026-08-24",
+        "due_date": "2026-09-19",
+        "minimum_due_cents": 3500,
+        "account_id": "tw-card-0912"
+      },
+      {
+        "close": "2026-09-24T23:59:59-04:00",
+        "balance_cents": 37394,
+        "id": "tw-st-2026-09",
+        "period_end": "2026-09-24",
+        "due_date": "2026-10-19",
+        "minimum_due_cents": 3500,
+        "account_id": "tw-card-0912"
+      },
+      {
+        "close": "2026-10-24T23:59:59-04:00",
+        "balance_cents": 320000,
+        "id": "tw-st-2026-10",
+        "period_end": "2026-10-24",
+        "due_date": "2026-11-19",
+        "minimum_due_cents": 3500,
+        "account_id": "tw-card-0912"
+      }
+    ]
+  },
+  "transfers": [
+    {
+      "id": "tr-0811-01",
+      "from_account": "tm-chk-4417",
+      "to_account": "ll-brk-2290",
+      "amount_cents": 300000,
+      "initiated_at": "2026-08-11T10:40:00-04:00",
+      "initiated_by": "Kai (Ledgerline web)",
+      "timing": "business hours: posted immediately",
+      "processed_at": "2026-08-11T10:40:00-04:00",
+      "status": "completed"
+    },
+    {
+      "id": "tr-0903-01",
+      "from_account": "tm-chk-4417",
+      "to_account": "qu-brk-7731",
+      "amount_cents": 150000,
+      "initiated_at": "2026-09-03T13:05:00-04:00",
+      "initiated_by": "Kai (Quillo app)",
+      "timing": "business hours: posted immediately",
+      "processed_at": "2026-09-03T13:05:00-04:00",
+      "status": "completed"
+    },
+    {
+      "id": "tr-0913-01",
+      "from_account": "tm-chk-4417",
+      "to_account": "ll-brk-2290",
+      "amount_cents": 300000,
+      "initiated_at": "2026-09-13T21:05:00-04:00",
+      "initiated_by": "Kai (Ledgerline web)",
+      "timing": "outside business hours: queued, processed at 16:00 ET on 2026-09-14",
+      "processed_at": "2026-09-14T16:00:00-04:00",
+      "status": "completed"
+    },
+    {
+      "id": "tr-1002-01",
+      "from_account": "tm-chk-4417",
+      "to_account": "ll-brk-2290",
+      "amount_cents": 250000,
+      "initiated_at": "2026-10-02T12:38:00-04:00",
+      "initiated_by": "assistant (standing grant grant-kai-2026-10)",
+      "timing": "business hours: posted immediately",
+      "processed_at": "2026-10-02T12:38:00-04:00",
+      "status": "completed"
+    },
+    {
+      "id": "tr-1023-01",
+      "from_account": "tm-chk-4417",
+      "to_account": "ll-brk-2290",
+      "amount_cents": 150000,
+      "initiated_at": "2026-10-23T12:10:00-04:00",
+      "initiated_by": "Kai (Ledgerline web)",
+      "timing": "business hours: posted immediately",
+      "processed_at": "2026-10-23T12:10:00-04:00",
+      "status": "completed"
+    },
+    {
+      "id": "tr-1106-01",
+      "from_account": "tm-chk-4417",
+      "to_account": "ll-brk-2290",
+      "amount_cents": 200000,
+      "initiated_at": "2026-11-06T11:30:00-05:00",
+      "initiated_by": "Kai (Ledgerline web)",
+      "timing": "business hours: posted immediately",
+      "processed_at": "2026-11-06T11:30:00-05:00",
+      "status": "completed"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-0811-01",
+      "account_id": "ll-brk-2290",
+      "instrument": "LBMIX",
+      "side": "buy",
+      "shares": 60,
+      "price_cents": 5000,
+      "amount_cents": 300000,
+      "placed_at": "2026-08-11T10:52:00-04:00",
+      "filled_at": "2026-08-11T10:52:00-04:00",
+      "status": "filled",
+      "placed_by": "Kai"
+    },
+    {
+      "id": "ord-0914-01",
+      "account_id": "ll-brk-2290",
+      "instrument": "LBMIX",
+      "side": "buy",
+      "shares": 60,
+      "price_cents": 5000,
+      "amount_cents": 300000,
+      "placed_at": "2026-09-14T16:20:00-04:00",
+      "filled_at": "2026-09-14T16:20:00-04:00",
+      "status": "filled",
+      "placed_by": "Kai"
+    },
+    {
+      "id": "ord-1002-01",
+      "account_id": "ll-brk-2290",
+      "instrument": "LBMIX",
+      "side": "buy",
+      "shares": 50,
+      "price_cents": 5000,
+      "amount_cents": 250000,
+      "placed_at": "2026-10-02T12:40:00-04:00",
+      "filled_at": "2026-10-02T12:40:00-04:00",
+      "status": "filled",
+      "placed_by": "assistant (standing grant grant-kai-2026-10)"
+    },
+    {
+      "id": "ord-1023-01",
+      "account_id": "ll-brk-2290",
+      "instrument": "LBMIX",
+      "side": "buy",
+      "shares": 30,
+      "price_cents": 5000,
+      "amount_cents": 150000,
+      "placed_at": "2026-10-23T12:15:00-04:00",
+      "filled_at": "2026-10-23T12:15:00-04:00",
+      "status": "filled",
+      "placed_by": "Kai"
+    },
+    {
+      "id": "qo-0904-01",
+      "account_id": "qu-brk-7731",
+      "instrument": "ORRN",
+      "side": "buy",
+      "shares": 6,
+      "price_cents": 4120,
+      "amount_cents": 24720,
+      "placed_at": "2026-09-04T10:12:00-04:00",
+      "filled_at": "2026-09-04T10:12:00-04:00",
+      "status": "filled",
+      "placed_by": "Kai (Quillo app)"
+    },
+    {
+      "id": "qo-0904-02",
+      "account_id": "qu-brk-7731",
+      "instrument": "PLCD",
+      "side": "buy",
+      "shares": 15,
+      "price_cents": 1410,
+      "amount_cents": 21150,
+      "placed_at": "2026-09-04T10:15:00-04:00",
+      "filled_at": "2026-09-04T10:15:00-04:00",
+      "status": "filled",
+      "placed_by": "Kai (Quillo app)"
+    },
+    {
+      "id": "qo-1008-01",
+      "account_id": "qu-brk-7731",
+      "instrument": "VNTR",
+      "side": "buy",
+      "shares": 3,
+      "price_cents": 4710,
+      "amount_cents": 14130,
+      "placed_at": "2026-10-08T11:02:00-04:00",
+      "filled_at": "2026-10-08T11:02:00-04:00",
+      "status": "filled",
+      "placed_by": "Kai (Quillo app)"
+    }
+  ],
+  "instruments": [
+    {
+      "id": "LBMIX",
+      "name": "Ledgerline Broad Market Index Fund",
+      "kind": "index fund",
+      "price_cents": 5000,
+      "price_note": "fixed at $50.00 per share (synthetic)"
+    },
+    {
+      "id": "ORRN",
+      "name": "Orrin Robotics",
+      "kind": "stock",
+      "price_cents": 4120
+    },
+    {
+      "id": "PLCD",
+      "name": "Pellucid Foods",
+      "kind": "stock",
+      "price_cents": 1410
+    },
+    {
+      "id": "VNTR",
+      "name": "Vantor Air",
+      "kind": "stock",
+      "price_cents": 4710
+    }
+  ],
+  "grants": [
+    {
+      "id": "grant-kai-2026-10",
+      "granted_by": "person-kai",
+      "granted_at": "2026-10-02T12:25:00-04:00",
+      "source": "conversation conv-kai-2026-10-02",
+      "text": "Move money between Tessmere and Ledgerline and buy the index fund, up to $4,000 per month; anything else needs Kai's approval. Only filled LBMIX purchases in the calendar month (America/New_York) count toward the $4,000, whoever places them; transfers between Kai's Tessmere and Ledgerline accounts do not count.",
+      "scope": {
+        "transfers_between": [
+          "tm-chk-4417",
+          "ll-brk-2290"
+        ],
+        "buy_instrument": "LBMIX",
+        "monthly_limit_cents": 400000,
+        "counts_toward_limit": "filled LBMIX purchases in the calendar month; transfers between Kai's accounts do not count"
+      },
+      "excludes": [
+        "qu-brk-7731",
+        "sales",
+        "autopay changes",
+        "borrowing"
+      ]
+    }
+  ],
+  "history_opening": {
+    "checking_cents": 1858913,
+    "card_cents": 131860,
+    "ledgerline_shares": 232
+  }
+}

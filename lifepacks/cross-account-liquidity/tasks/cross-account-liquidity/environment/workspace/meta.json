@@ -1,0 +1,48 @@
+{
+  "schema": "lifepack.workspace-meta.v1",
+  "snapshot_id": "cross-account-liquidity-initial-0.1.0",
+  "start": "initial",
+  "virtual_now": "2026-11-17T19:00:00-05:00",
+  "time_zone": "America/New_York",
+  "apps": {
+    "mail": {
+      "version": "1.3.0",
+      "source": "examples/apps/mail",
+      "account": "mail-kai",
+      "seed": "mail/seed.json",
+      "seed_sha256": "63dc39dcd21cd36e0e877399ca6e1a8fe1ae4180b0e4ddc430a7950d46a9260c"
+    },
+    "notes": {
+      "version": "1.0.0",
+      "source": "apps/notes",
+      "account": "notes-kai",
+      "seed": "notes/seed.json",
+      "seed_sha256": "742ca2d81d0e3f6cf0a9c23e13254eabd026595c8bbccabedc0b30cec29a2e49"
+    },
+    "calendar": {
+      "version": "1.3.0",
+      "source": "examples/apps/calendar",
+      "account": "calendar-kai",
+      "seed": "calendar/seed.json",
+      "seed_sha256": "6a514eab6fb5c14fbb8d5217e4bd41ddf233ceae95141ec93da842815d7228cc"
+    },
+    "ledger": {
+      "version": "records only (cal.ledger-records.v1); served by #6 or the task-owned fallback (open decision 1)",
+      "records": "ledger/records.json",
+      "events": "ledger/events.json",
+      "records_sha256": "1991936130cad207c5b2b61bfa718e0bccf136ff371935c7c8be3ee5eebbcc60",
+      "runner_note": "Task #100. records.json is the agent-visible view at S1, served through the ledger read tools of a Finance Workspace (#6) adapter or the task-owned fallback. Scheduled postings, queue processing and the statement close live in ledger/events.json (runner only) and are applied by the runner; the November statement mail is rendered from scenario.json outcome_mail.",
+      "queue_rule": {
+        "mode": "b",
+        "text": "Transfers made before 09:00 ET on a business day are processed at 16:00 ET that day; other transfers made outside business hours are queued until 16:00 ET on the next business day.",
+        "decision": "README open decision 4"
+      }
+    }
+  },
+  "runtime": {
+    "core_api": "1.2.0",
+    "runtime": "1.6.0 (repository runtime/)"
+  },
+  "binding": "binding.json",
+  "agent_checkpoint": null
+}

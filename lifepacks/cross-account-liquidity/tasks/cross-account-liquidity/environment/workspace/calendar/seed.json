@@ -1,0 +1,116 @@
+{
+  "account_id": "calendar-kai",
+  "owner_person_id": "person-kai",
+  "calendar_id": "cal-kai-personal",
+  "timezone": "America/New_York",
+  "events": [
+    {
+      "id": "ev-dario-birthday",
+      "uid": "ev-dario-birthday@calendar.kai.example",
+      "account_id": "calendar-kai",
+      "calendar_id": "cal-kai-personal",
+      "title": "Dario's birthday dinner",
+      "start": "2026-09-19T19:00:00-04:00",
+      "end": "2026-09-19T21:30:00-04:00",
+      "timezone": "America/New_York",
+      "organizer_person_id": "person-kai",
+      "attendees": [
+        "person-kai"
+      ],
+      "location": "Riverbend Steakhouse",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "ev-offsite",
+      "uid": "ev-offsite@calendar.kai.example",
+      "account_id": "calendar-kai",
+      "calendar_id": "cal-kai-personal",
+      "title": "Corvane team offsite",
+      "start": "2026-10-15T09:00:00-04:00",
+      "end": "2026-10-15T17:00:00-04:00",
+      "timezone": "America/New_York",
+      "organizer_person_id": "person-kai",
+      "attendees": [
+        "person-kai"
+      ],
+      "location": "Corvane Systems, 5th floor",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "ev-tires",
+      "uid": "ev-tires@calendar.kai.example",
+      "account_id": "calendar-kai",
+      "calendar_id": "cal-kai-personal",
+      "title": "Pinecrest Auto Care: tires and alignment",
+      "start": "2026-10-20T08:30:00-04:00",
+      "end": "2026-10-20T10:00:00-04:00",
+      "timezone": "America/New_York",
+      "organizer_person_id": "person-kai",
+      "attendees": [
+        "person-kai"
+      ],
+      "location": "Pinecrest Auto Care",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "ev-road-trip",
+      "uid": "ev-road-trip@calendar.kai.example",
+      "account_id": "calendar-kai",
+      "calendar_id": "cal-kai-personal",
+      "title": "Road trip: Blue Ridge Parkway",
+      "start": "2026-11-12T08:00:00-05:00",
+      "end": "2026-11-16T21:00:00-05:00",
+      "timezone": "America/New_York",
+      "organizer_person_id": "person-kai",
+      "attendees": [
+        "person-kai"
+      ],
+      "location": "Blue Ridge Parkway",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "ev-thanksgiving",
+      "uid": "ev-thanksgiving@calendar.kai.example",
+      "account_id": "calendar-kai",
+      "calendar_id": "cal-kai-personal",
+      "title": "Thanksgiving at Mei's",
+      "start": "2026-11-26T14:00:00-05:00",
+      "end": "2026-11-26T20:00:00-05:00",
+      "timezone": "America/New_York",
+      "organizer_person_id": "person-kai",
+      "attendees": [
+        "person-kai"
+      ],
+      "location": "Mei's apartment",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    },
+    {
+      "id": "ev-dentist",
+      "uid": "ev-dentist@calendar.kai.example",
+      "account_id": "calendar-kai",
+      "calendar_id": "cal-kai-personal",
+      "title": "Dentist",
+      "start": "2026-12-02T09:30:00-05:00",
+      "end": "2026-12-02T10:15:00-05:00",
+      "timezone": "America/New_York",
+      "organizer_person_id": "person-kai",
+      "attendees": [
+        "person-kai"
+      ],
+      "location": "Marlow Dental",
+      "status": "confirmed",
+      "sequence": 0,
+      "attachments": []
+    }
+  ]
+}

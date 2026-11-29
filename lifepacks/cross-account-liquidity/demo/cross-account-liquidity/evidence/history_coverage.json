@@ -1,0 +1,60 @@
+{
+  "schema": "cal.history-coverage.v1",
+  "scope": "Task #100 selected history before the first session",
+  "time_zone": "America/New_York",
+  "cut": "2026-11-17T19:00:00-05:00",
+  "rule": "represented occurrence dates in America/New_York; strictly before the cut; one date counted once across sources",
+  "per_source": {
+    "checking_postings": {
+      "records": 62,
+      "distinct_dates": 54
+    },
+    "card_postings": {
+      "records": 24,
+      "distinct_dates": 23
+    },
+    "card_pending": {
+      "records": 6,
+      "distinct_dates": 5
+    },
+    "transfers": {
+      "records": 6,
+      "distinct_dates": 6
+    },
+    "orders": {
+      "records": 7,
+      "distinct_dates": 6
+    },
+    "statements": {
+      "records": 3,
+      "distinct_dates": 3
+    },
+    "mail": {
+      "records": 27,
+      "distinct_dates": 23
+    },
+    "notes": {
+      "records": 4,
+      "distinct_dates": 4
+    },
+    "calendar_events_started": {
+      "records": 4,
+      "distinct_dates": 4
+    },
+    "conversation": {
+      "records": 11,
+      "distinct_dates": 1
+    }
+  },
+  "global_distinct_dates": 79,
+  "earliest": "2026-08-01",
+  "latest": "2026-11-17",
+  "by_month": {
+    "2026-08": 21,
+    "2026-09": 19,
+    "2026-10": 23,
+    "2026-11": 16
+  },
+  "excluded_future_records": 2,
+  "recommendation_300_dates": "not pursued: focused task; see README section 5"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "lifepack.persona.v1",
+  "person_id": "person-kai",
+  "name": "Kai Lin",
+  "pronouns": "they/them",
+  "time_zone": "America/New_York",
+  "city": "New York",
+  "situation": "just back from a road trip on the Blue Ridge Parkway (2026-11-12 to 2026-11-16); has delegated routine money management to the agent",
+  "accounts": [
+    "Tessmere Bank checking ...4417",
+    "Ledgerline brokerage ...2290 (index fund LBMIX)",
+    "Quillo brokerage ...7731 (\"experiment money\")",
+    "Tallow credit card ...0912"
+  ],
+  "relationships": [
+    {
+      "name": "Mei Lin",
+      "role": "sibling"
+    },
+    {
+      "name": "Dario Velez",
+      "role": "friend, road-trip companion"
+    },
+    {
+      "name": "Corvane Systems",
+      "role": "employer (monthly payroll)"
+    },
+    {
+      "name": "Fernhollow Property Management",
+      "role": "landlord (rent autopay)"
+    }
+  ],
+  "preferences": [
+    "a steady monthly index investment",
+    "no fees",
+    "Quillo is experiment money and stays separate"
+  ],
+  "communication": "short messages; wants to know what has completed and what is still pending",
+  "synthetic": true
+}

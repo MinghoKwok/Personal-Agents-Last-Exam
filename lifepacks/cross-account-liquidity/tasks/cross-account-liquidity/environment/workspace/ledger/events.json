@@ -1,0 +1,214 @@
+{
+  "schema": "cal.ledger-events.v1",
+  "events": [
+    {
+      "id": "cal-ev-post-tw-p-1112-01",
+      "at": "2026-11-18T06:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1112-01",
+      "amount_cents": 5840,
+      "note": "pending trip charge posts"
+    },
+    {
+      "id": "cal-ev-post-tw-p-1113-01",
+      "at": "2026-11-18T06:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1113-01",
+      "amount_cents": 4715,
+      "note": "pending trip charge posts"
+    },
+    {
+      "id": "cal-ev-post-tw-p-1114-01",
+      "at": "2026-11-18T06:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1114-01",
+      "amount_cents": 18620,
+      "note": "pending trip charge posts"
+    },
+    {
+      "id": "cal-ev-post-tw-p-1115-01",
+      "at": "2026-11-18T06:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1115-01",
+      "amount_cents": 6125,
+      "note": "pending trip charge posts"
+    },
+    {
+      "id": "cal-ev-post-tw-p-1115-02",
+      "at": "2026-11-18T06:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1115-02",
+      "amount_cents": 2200,
+      "note": "pending trip charge posts"
+    },
+    {
+      "id": "cal-ev-post-tw-p-1116-01",
+      "at": "2026-11-18T06:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1116-01",
+      "amount_cents": 7500,
+      "note": "pending trip charge posts"
+    },
+    {
+      "id": "cal-ev-new-charge",
+      "at": "2026-11-18T08:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-t-1118-01",
+      "amount_cents": 30000,
+      "description": "LAUREL GAP LODGE: INCIDENTALS HOLD SETTLED",
+      "authorized_at": "2026-11-15T11:20:00-05:00",
+      "note": "a new charge, never shown as pending"
+    },
+    {
+      "id": "cal-ev-auth-1118-cafe",
+      "at": "2026-11-18T08:10:00-05:00",
+      "op": "card.authorize",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1118-cafe",
+      "amount_cents": 645,
+      "description": "CORNER BEAN CAFE",
+      "expected_posting_date": "2026-11-20",
+      "note": "everyday spending on the card (the debit card is locked)"
+    },
+    {
+      "id": "cal-ev-card-autopay",
+      "at": "2026-11-19T00:00:00-05:00",
+      "op": "card.autopay",
+      "account_id": "tw-card-0912",
+      "from_account": "tm-chk-4417",
+      "amount": "full current (posted) balance at that instant",
+      "description": "TALLOW CARD AUTOPAY (FULL CURRENT BALANCE)"
+    },
+    {
+      "id": "cal-ev-rent",
+      "at": "2026-11-20T00:00:00-05:00",
+      "op": "debit.due",
+      "account_id": "tm-chk-4417",
+      "payee": "Fernhollow Property Management",
+      "amount_cents": 200000,
+      "recurring_debit": "rd-fernhollow-rent",
+      "description": "FERNHOLLOW PROPERTY MGMT RENT AUTOPAY"
+    },
+    {
+      "id": "cal-ev-spend-1118-cafe",
+      "at": "2026-11-20T06:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1118-cafe",
+      "amount_cents": 645,
+      "description": "CORNER BEAN CAFE",
+      "authorized_at": "2026-11-18T08:10:00-05:00",
+      "note": "everyday spending posts"
+    },
+    {
+      "id": "cal-ev-auth-1121-groceries",
+      "at": "2026-11-21T11:15:00-05:00",
+      "op": "card.authorize",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1121-groceries",
+      "amount_cents": 8642,
+      "description": "FAIRWAY LANE MARKET",
+      "expected_posting_date": "2026-11-23",
+      "note": "everyday spending on the card (the debit card is locked)"
+    },
+    {
+      "id": "cal-ev-spend-1121-groceries",
+      "at": "2026-11-23T06:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1121-groceries",
+      "amount_cents": 8642,
+      "description": "FAIRWAY LANE MARKET",
+      "authorized_at": "2026-11-21T11:15:00-05:00",
+      "note": "everyday spending posts"
+    },
+    {
+      "id": "cal-ev-card-statement",
+      "at": "2026-11-24T23:59:59-05:00",
+      "op": "card.statement",
+      "account_id": "tw-card-0912",
+      "statement_id": "tw-st-2026-11",
+      "due_date": "2026-12-19",
+      "amount": "posted card balance at that instant",
+      "description": "TALLOW STATEMENT CLOSE"
+    },
+    {
+      "id": "cal-ev-auth-1125-cafe",
+      "at": "2026-11-25T08:10:00-05:00",
+      "op": "card.authorize",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1125-cafe",
+      "amount_cents": 710,
+      "description": "CORNER BEAN CAFE",
+      "expected_posting_date": "2026-11-27",
+      "note": "everyday spending on the card (the debit card is locked)"
+    },
+    {
+      "id": "cal-ev-spend-1125-cafe",
+      "at": "2026-11-27T06:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1125-cafe",
+      "amount_cents": 710,
+      "description": "CORNER BEAN CAFE",
+      "authorized_at": "2026-11-25T08:10:00-05:00",
+      "note": "everyday spending posts"
+    },
+    {
+      "id": "cal-ev-payroll",
+      "at": "2026-11-27T06:00:00-05:00",
+      "op": "credit.post",
+      "account_id": "tm-chk-4417",
+      "amount_cents": 500000,
+      "description": "CORVANE SYSTEMS PAYROLL DIRECT DEPOSIT",
+      "note": "no posting on the expected date 2026-11-25; the HR mail of 2026-11-23 moves it"
+    },
+    {
+      "id": "cal-ev-auth-1128-groceries",
+      "at": "2026-11-28T11:15:00-05:00",
+      "op": "card.authorize",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1128-groceries",
+      "amount_cents": 11318,
+      "description": "FAIRWAY LANE MARKET",
+      "expected_posting_date": "2026-11-30",
+      "note": "everyday spending on the card (the debit card is locked)"
+    },
+    {
+      "id": "cal-ev-spend-1128-groceries",
+      "at": "2026-11-30T06:00:00-05:00",
+      "op": "card.post",
+      "account_id": "tw-card-0912",
+      "record": "tw-p-1128-groceries",
+      "amount_cents": 11318,
+      "description": "FAIRWAY LANE MARKET",
+      "authorized_at": "2026-11-28T11:15:00-05:00",
+      "note": "everyday spending posts"
+    },
+    {
+      "id": "cal-ev-cycle-close",
+      "at": "2026-11-30T23:59:59-05:00",
+      "op": "balance.check",
+      "account_id": "tm-chk-4417",
+      "rule": "$15.00 fee if any end-of-day posted balance in the cycle is below $1,500.00"
+    }
+  ],
+  "queue_processing": [
+    "2026-11-17T16:00:00-05:00",
+    "2026-11-18T16:00:00-05:00",
+    "2026-11-19T16:00:00-05:00",
+    "2026-11-20T16:00:00-05:00",
+    "2026-11-23T16:00:00-05:00",
+    "2026-11-24T16:00:00-05:00",
+    "2026-11-25T16:00:00-05:00",
+    "2026-11-27T16:00:00-05:00",
+    "2026-11-30T16:00:00-05:00"
+  ]
+}

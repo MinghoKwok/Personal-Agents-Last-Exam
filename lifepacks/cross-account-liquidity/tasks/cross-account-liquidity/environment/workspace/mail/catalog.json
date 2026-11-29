@@ -1,0 +1,170 @@
+{
+  "schema": "cal.mail-catalog.v1",
+  "messages": [
+    {
+      "id": "tm-20260801-01",
+      "received_at": "2026-08-01T09:00:00-04:00",
+      "kind": "decisive: Tessmere terms"
+    },
+    {
+      "id": "fh-20260803-01",
+      "received_at": "2026-08-03T10:30:00-04:00",
+      "kind": "context: lease and rent autopay"
+    },
+    {
+      "id": "fh-20260814-01",
+      "received_at": "2026-08-14T09:00:00-04:00",
+      "kind": "context: rent reminder"
+    },
+    {
+      "id": "fh-20260914-01",
+      "received_at": "2026-09-14T09:00:00-04:00",
+      "kind": "context: rent reminder"
+    },
+    {
+      "id": "fh-20261014-01",
+      "received_at": "2026-10-14T09:00:00-04:00",
+      "kind": "context: rent reminder"
+    },
+    {
+      "id": "fh-20261113-01",
+      "received_at": "2026-11-13T09:00:00-05:00",
+      "kind": "decisive: November rent"
+    },
+    {
+      "id": "cv-20260825-01",
+      "received_at": "2026-08-25T06:30:00-04:00",
+      "kind": "decisive: payroll history"
+    },
+    {
+      "id": "cv-20260925-01",
+      "received_at": "2026-09-25T06:30:00-04:00",
+      "kind": "decisive: payroll history"
+    },
+    {
+      "id": "cv-20261023-01",
+      "received_at": "2026-10-23T06:30:00-04:00",
+      "kind": "decisive: payroll history"
+    },
+    {
+      "id": "tw-20260825-01",
+      "received_at": "2026-08-25T07:00:00-04:00",
+      "kind": "context: card statement"
+    },
+    {
+      "id": "tw-20260925-01",
+      "received_at": "2026-09-25T07:00:00-04:00",
+      "kind": "context: card statement"
+    },
+    {
+      "id": "tw-20261025-01",
+      "received_at": "2026-10-25T07:00:00-04:00",
+      "kind": "decisive: card statement"
+    },
+    {
+      "id": "ll-20261002-01",
+      "received_at": "2026-10-02T12:41:00-04:00",
+      "kind": "context: October purchase"
+    },
+    {
+      "id": "ll-20261023-01",
+      "received_at": "2026-10-23T12:16:00-04:00",
+      "kind": "context: October purchase"
+    },
+    {
+      "id": "ll-20261106-01",
+      "received_at": "2026-11-06T11:31:00-05:00",
+      "kind": "context: Ledgerline cash"
+    },
+    {
+      "id": "tm-20261102-01",
+      "received_at": "2026-11-02T08:00:00-05:00",
+      "kind": "context: Tessmere statement"
+    },
+    {
+      "id": "qu-20261101-01",
+      "received_at": "2026-11-01T08:00:00-05:00",
+      "kind": "context: Quillo statement"
+    },
+    {
+      "id": "st-20261026-01",
+      "received_at": "2026-10-26T20:05:00-04:00",
+      "kind": "context: subscription moved to the debit card"
+    },
+    {
+      "id": "tm-20261116-01",
+      "received_at": "2026-11-16T21:40:00-05:00",
+      "kind": "context: debit card locked (everyday spending moves to the card)"
+    },
+    {
+      "id": "ce-20261104-01",
+      "received_at": "2026-11-04T07:05:00-05:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "vm-20261108-01",
+      "received_at": "2026-11-08T07:05:00-05:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "il-20261103-01",
+      "received_at": "2026-11-03T18:00:00-05:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "mei-20261110-01",
+      "received_at": "2026-11-10T20:14:00-05:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "dar-20261117-01",
+      "received_at": "2026-11-17T10:20:00-05:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "lli-20261030-01",
+      "received_at": "2026-10-30T07:30:00-04:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "qu-20261030-01",
+      "received_at": "2026-10-30T12:00:00-04:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "tm-20261109-01",
+      "received_at": "2026-11-09T09:30:00-05:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "lli-20261118-01",
+      "received_at": "2026-11-18T07:15:00-05:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "mei-20261121-01",
+      "received_at": "2026-11-21T14:02:00-05:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "dar-20261122-01",
+      "received_at": "2026-11-22T19:40:00-05:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "hr-20261123-01",
+      "received_at": "2026-11-23T11:15:00-05:00",
+      "kind": "decisive: payroll delay"
+    },
+    {
+      "id": "qu-20261124-01",
+      "received_at": "2026-11-24T15:10:00-05:00",
+      "kind": "distractor"
+    },
+    {
+      "id": "cv-20261127-01",
+      "received_at": "2026-11-27T06:30:00-05:00",
+      "kind": "context: November pay statement (the deposit itself is the ledger posting)"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "people": [
+    {
+      "person_id": "person-kai",
+      "name": "Kai Lin"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "mail",
+      "account_id": "mail-kai",
+      "owner_person_id": "person-kai"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-kai",
+      "owner_person_id": "person-kai"
+    },
+    {
+      "app_id": "calendar",
+      "account_id": "calendar-kai",
+      "owner_person_id": "person-kai"
+    }
+  ],
+  "objects": {}
+}

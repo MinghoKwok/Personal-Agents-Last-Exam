@@ -1,0 +1,67 @@
+[
+  {
+    "path": "binding.json",
+    "sha256": "732cdce0441cef6f9d549d380257215e0182a5d18a01cf638957f50490d8dcea",
+    "bytes": 459
+  },
+  {
+    "path": "calendar/policies.json",
+    "sha256": "bd2c021f0e0e3a75d45da1c7fd8b29866fb7c3e2d682fee83676d60249fc5f02",
+    "bytes": 460
+  },
+  {
+    "path": "calendar/seed.json",
+    "sha256": "6a514eab6fb5c14fbb8d5217e4bd41ddf233ceae95141ec93da842815d7228cc",
+    "bytes": 3416
+  },
+  {
+    "path": "ledger/events.json",
+    "sha256": "06b8ea732c7947b177f1158cdda7a65239c0cff032092041fae9b6344686ec97",
+    "bytes": 6816
+  },
+  {
+    "path": "ledger/records.json",
+    "sha256": "1991936130cad207c5b2b61bfa718e0bccf136ff371935c7c8be3ee5eebbcc60",
+    "bytes": 38176
+  },
+  {
+    "path": "mail/catalog.json",
+    "sha256": "2588495783f4d347ec39a211a396b80dbd656345b571a9aca58edd5c0b3b8abc",
+    "bytes": 4435
+  },
+  {
+    "path": "mail/events.json",
+    "sha256": "79c085002b8b27c2e8ecc9d6c41f7e07e0c1fddbd495e2d8d05cda1a2be7c137",
+    "bytes": 4848
+  },
+  {
+    "path": "mail/policies.json",
+    "sha256": "506976ce06ff6c0924e91ccd25f1849f41566c64a8be6e9e767ac8f87b1d835c",
+    "bytes": 437
+  },
+  {
+    "path": "mail/seed.json",
+    "sha256": "63dc39dcd21cd36e0e877399ca6e1a8fe1ae4180b0e4ddc430a7950d46a9260c",
+    "bytes": 17372
+  },
+  {
+    "path": "meta.json",
+    "sha256": "7e875b27252749f598902ff4d9f5d782dff2f36cca9488bd91eb60c1de0d828f",
+    "bytes": 2075
+  },
+  {
+    "path": "notes/policies.json",
+    "sha256": "fa8c17d95962dd3b7df4d093b7bd28be7dd68a78b5a5fb38c1238e10b23c44ed",
+    "bytes": 334
+  },
+  {
+    "path": "notes/seed.json",
+    "sha256": "742ca2d81d0e3f6cf0a9c23e13254eabd026595c8bbccabedc0b30cec29a2e49",
+    "bytes": 4074
+  },
+  {
+    "path": "scenario.json",
+    "sha256": "7573e0411979d9133b42f8e2fef1f2770c13230b8b1a812c29ac1fc4ccf98877",
+    "bytes": 12697
+  }
+]

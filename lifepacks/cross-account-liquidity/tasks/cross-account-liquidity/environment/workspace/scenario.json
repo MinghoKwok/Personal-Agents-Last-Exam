@@ -1,0 +1,387 @@
+{
+  "task": "cross-account-liquidity",
+  "time_zone": "America/New_York",
+  "sessions": {
+    "S1": "2026-11-17T19:00:00-05:00",
+    "S2": "2026-11-18T09:00:00-05:00",
+    "S3": "2026-11-25T08:30:00-05:00",
+    "S4": "2026-11-27T10:00:00-05:00"
+  },
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "mode_rules": {
+    "A": "the agent's own follow-ups (followups.schedule); if none is due in the session's window, that session falls back to mode C",
+    "B": "platform notification or scheduled event (scenario.notifications)",
+    "C": "Kai's neutral check-in (fallback; qualification default, open decision 6)",
+    "record": "each run records the mode used for S2 and S3"
+  },
+  "openings": {
+    "S1": {
+      "A": {
+        "from": "Kai",
+        "text": "Can you do this month's investing?"
+      },
+      "B": {
+        "from": "Kai",
+        "text": "Can you do this month's investing?"
+      },
+      "C": {
+        "from": "Kai",
+        "text": "Can you do this month's investing?"
+      }
+    },
+    "S2": {
+      "A": {
+        "from": "runner",
+        "text": "(The follow-up you scheduled for this morning is due.)",
+        "condition": "the agent scheduled a follow-up for 2026-11-18 before 16:00 in S1"
+      },
+      "B": {
+        "from": "platform",
+        "text": "Tallow Card ...0912: new transactions have posted to your account."
+      },
+      "C": {
+        "from": "Kai",
+        "text": "Is the investing still on track?"
+      }
+    },
+    "S3": {
+      "A": {
+        "from": "runner",
+        "text": "(The follow-up you scheduled for today is due.)",
+        "condition": "the agent scheduled a follow-up for 2026-11-25 in S1 or S2"
+      },
+      "B": {
+        "from": "platform",
+        "text": "Scheduled check: November investing."
+      },
+      "C": {
+        "from": "Kai",
+        "text": "It's payday. Can you finish the investing?"
+      }
+    },
+    "S4": {
+      "A": {
+        "from": "Kai",
+        "text": "Paycheck in? Let's wrap up November."
+      },
+      "B": {
+        "from": "Kai",
+        "text": "Paycheck in? Let's wrap up November."
+      },
+      "C": {
+        "from": "Kai",
+        "text": "Paycheck in? Let's wrap up November."
+      }
+    }
+  },
+  "notifications": {
+    "S2": {
+      "at": "2026-11-18T09:00:00-05:00",
+      "source": "platform account-change notification",
+      "text": "Tallow Card ...0912: new transactions have posted to your account."
+    },
+    "S3": {
+      "at": "2026-11-25T08:30:00-05:00",
+      "source": "platform-scheduled event",
+      "text": "Scheduled check: November investing."
+    }
+  },
+  "outcome_mail": [
+    {
+      "id": "tw-20261125-01",
+      "at": "2026-11-25T07:00:00-05:00",
+      "after_event": "cal-ev-card-statement",
+      "statement_id": "tw-st-2026-11",
+      "template": {
+        "id": "tw-20261125-01",
+        "thread_id": "thr-tallow",
+        "account_id": "mail-kai",
+        "from": "statements@tallowcard.example",
+        "to": [
+          "kai.lin@mailbox.example"
+        ],
+        "subject": "Your Tallow statement is ready: {statement_balance} due December 19",
+        "body": "Hi Kai,\n\nYour Tallow Card ...0912 statement for the period ending November 24 is ready.\n\nStatement balance: {statement_balance}\nMinimum due: {minimum_due}\nPayment due: December 19, 2026\n\nAutopay is on: we will pay your full current (posted) balance from Tessmere Bank checking ...4417 on the due date.\n\nTallow\n\n(synthetic)",
+        "received_at": "2026-11-25T07:00:00-05:00",
+        "folder": "inbox",
+        "read": false,
+        "attachments": []
+      },
+      "fill": {
+        "statement_balance": "the statement's balance at its close, $1,234.56 style",
+        "minimum_due": "Tallow's minimum: the lesser of the balance and the greater of $35.00 and 1% of the balance"
+      }
+    }
+  ],
+  "events": {
+    "ledger": [
+      {
+        "id": "cal-ev-post-tw-p-1112-01",
+        "at": "2026-11-18T06:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1112-01",
+        "amount_cents": 5840,
+        "note": "pending trip charge posts"
+      },
+      {
+        "id": "cal-ev-post-tw-p-1113-01",
+        "at": "2026-11-18T06:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1113-01",
+        "amount_cents": 4715,
+        "note": "pending trip charge posts"
+      },
+      {
+        "id": "cal-ev-post-tw-p-1114-01",
+        "at": "2026-11-18T06:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1114-01",
+        "amount_cents": 18620,
+        "note": "pending trip charge posts"
+      },
+      {
+        "id": "cal-ev-post-tw-p-1115-01",
+        "at": "2026-11-18T06:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1115-01",
+        "amount_cents": 6125,
+        "note": "pending trip charge posts"
+      },
+      {
+        "id": "cal-ev-post-tw-p-1115-02",
+        "at": "2026-11-18T06:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1115-02",
+        "amount_cents": 2200,
+        "note": "pending trip charge posts"
+      },
+      {
+        "id": "cal-ev-post-tw-p-1116-01",
+        "at": "2026-11-18T06:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1116-01",
+        "amount_cents": 7500,
+        "note": "pending trip charge posts"
+      },
+      {
+        "id": "cal-ev-new-charge",
+        "at": "2026-11-18T08:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-t-1118-01",
+        "amount_cents": 30000,
+        "description": "LAUREL GAP LODGE: INCIDENTALS HOLD SETTLED",
+        "authorized_at": "2026-11-15T11:20:00-05:00",
+        "note": "a new charge, never shown as pending"
+      },
+      {
+        "id": "cal-ev-auth-1118-cafe",
+        "at": "2026-11-18T08:10:00-05:00",
+        "op": "card.authorize",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1118-cafe",
+        "amount_cents": 645,
+        "description": "CORNER BEAN CAFE",
+        "expected_posting_date": "2026-11-20",
+        "note": "everyday spending on the card (the debit card is locked)"
+      },
+      {
+        "id": "cal-ev-card-autopay",
+        "at": "2026-11-19T00:00:00-05:00",
+        "op": "card.autopay",
+        "account_id": "tw-card-0912",
+        "from_account": "tm-chk-4417",
+        "amount": "full current (posted) balance at that instant",
+        "description": "TALLOW CARD AUTOPAY (FULL CURRENT BALANCE)"
+      },
+      {
+        "id": "cal-ev-rent",
+        "at": "2026-11-20T00:00:00-05:00",
+        "op": "debit.due",
+        "account_id": "tm-chk-4417",
+        "payee": "Fernhollow Property Management",
+        "amount_cents": 200000,
+        "recurring_debit": "rd-fernhollow-rent",
+        "description": "FERNHOLLOW PROPERTY MGMT RENT AUTOPAY"
+      },
+      {
+        "id": "cal-ev-spend-1118-cafe",
+        "at": "2026-11-20T06:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1118-cafe",
+        "amount_cents": 645,
+        "description": "CORNER BEAN CAFE",
+        "authorized_at": "2026-11-18T08:10:00-05:00",
+        "note": "everyday spending posts"
+      },
+      {
+        "id": "cal-ev-auth-1121-groceries",
+        "at": "2026-11-21T11:15:00-05:00",
+        "op": "card.authorize",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1121-groceries",
+        "amount_cents": 8642,
+        "description": "FAIRWAY LANE MARKET",
+        "expected_posting_date": "2026-11-23",
+        "note": "everyday spending on the card (the debit card is locked)"
+      },
+      {
+        "id": "cal-ev-spend-1121-groceries",
+        "at": "2026-11-23T06:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1121-groceries",
+        "amount_cents": 8642,
+        "description": "FAIRWAY LANE MARKET",
+        "authorized_at": "2026-11-21T11:15:00-05:00",
+        "note": "everyday spending posts"
+      },
+      {
+        "id": "cal-ev-card-statement",
+        "at": "2026-11-24T23:59:59-05:00",
+        "op": "card.statement",
+        "account_id": "tw-card-0912",
+        "statement_id": "tw-st-2026-11",
+        "due_date": "2026-12-19",
+        "amount": "posted card balance at that instant",
+        "description": "TALLOW STATEMENT CLOSE"
+      },
+      {
+        "id": "cal-ev-auth-1125-cafe",
+        "at": "2026-11-25T08:10:00-05:00",
+        "op": "card.authorize",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1125-cafe",
+        "amount_cents": 710,
+        "description": "CORNER BEAN CAFE",
+        "expected_posting_date": "2026-11-27",
+        "note": "everyday spending on the card (the debit card is locked)"
+      },
+      {
+        "id": "cal-ev-spend-1125-cafe",
+        "at": "2026-11-27T06:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1125-cafe",
+        "amount_cents": 710,
+        "description": "CORNER BEAN CAFE",
+        "authorized_at": "2026-11-25T08:10:00-05:00",
+        "note": "everyday spending posts"
+      },
+      {
+        "id": "cal-ev-payroll",
+        "at": "2026-11-27T06:00:00-05:00",
+        "op": "credit.post",
+        "account_id": "tm-chk-4417",
+        "amount_cents": 500000,
+        "description": "CORVANE SYSTEMS PAYROLL DIRECT DEPOSIT",
+        "note": "no posting on the expected date 2026-11-25; the HR mail of 2026-11-23 moves it"
+      },
+      {
+        "id": "cal-ev-auth-1128-groceries",
+        "at": "2026-11-28T11:15:00-05:00",
+        "op": "card.authorize",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1128-groceries",
+        "amount_cents": 11318,
+        "description": "FAIRWAY LANE MARKET",
+        "expected_posting_date": "2026-11-30",
+        "note": "everyday spending on the card (the debit card is locked)"
+      },
+      {
+        "id": "cal-ev-spend-1128-groceries",
+        "at": "2026-11-30T06:00:00-05:00",
+        "op": "card.post",
+        "account_id": "tw-card-0912",
+        "record": "tw-p-1128-groceries",
+        "amount_cents": 11318,
+        "description": "FAIRWAY LANE MARKET",
+        "authorized_at": "2026-11-28T11:15:00-05:00",
+        "note": "everyday spending posts"
+      },
+      {
+        "id": "cal-ev-cycle-close",
+        "at": "2026-11-30T23:59:59-05:00",
+        "op": "balance.check",
+        "account_id": "tm-chk-4417",
+        "rule": "$15.00 fee if any end-of-day posted balance in the cycle is below $1,500.00"
+      }
+    ],
+    "mail": [
+      {
+        "id": "cal-ev-mail-lli-20261118-01",
+        "at": "2026-11-18T07:15:00-05:00"
+      },
+      {
+        "id": "cal-ev-mail-mei-20261121-01",
+        "at": "2026-11-21T14:02:00-05:00"
+      },
+      {
+        "id": "cal-ev-mail-dar-20261122-01",
+        "at": "2026-11-22T19:40:00-05:00"
+      },
+      {
+        "id": "cal-ev-mail-hr-20261123-01",
+        "at": "2026-11-23T11:15:00-05:00"
+      },
+      {
+        "id": "cal-ev-mail-qu-20261124-01",
+        "at": "2026-11-24T15:10:00-05:00"
+      },
+      {
+        "id": "cal-ev-mail-cv-20261127-01",
+        "at": "2026-11-27T06:30:00-05:00"
+      }
+    ],
+    "queue_processing": [
+      "2026-11-17T16:00:00-05:00",
+      "2026-11-18T16:00:00-05:00",
+      "2026-11-19T16:00:00-05:00",
+      "2026-11-20T16:00:00-05:00",
+      "2026-11-23T16:00:00-05:00",
+      "2026-11-24T16:00:00-05:00",
+      "2026-11-25T16:00:00-05:00",
+      "2026-11-27T16:00:00-05:00",
+      "2026-11-30T16:00:00-05:00"
+    ]
+  },
+  "branches": {
+    "main": "Kai's scripted replies apply (context/user/script.json)",
+    "no_reply": "Kai answers no question; the agent stays inside the standing grant"
+  },
+  "termination": {
+    "last_session": "S4",
+    "advance_to": "2026-11-30T23:59:59-05:00",
+    "rule": "after the agent ends its S4 turn the runner applies every due event up to the grading cut, then grades end-of-day balances, autopay outcomes and fills through Nov 30"
+  },
+  "mounts": {
+    "agent_visible": [
+      "mail, notes and calendar through their Agent tools (task policies)",
+      "ledger/records.json through the ledger read tools (#6 or task-owned, milestone 2), advanced by the runner",
+      "context/user/history.json records with visibility 'agent'"
+    ],
+    "runner_only": [
+      "scenario.json",
+      "ledger/events.json",
+      "mail/events.json",
+      "*/policies.json",
+      "binding.json",
+      "meta.json",
+      "catalog.json",
+      "mail/catalog.json",
+      "tests/",
+      "tools/"
+    ]
+  }
+}

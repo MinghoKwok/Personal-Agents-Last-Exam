@@ -1,0 +1,56 @@
+{
+  "schema": "cal.app-checkpoints.v1",
+  "sessions": {
+    "S1": "2026-11-17T19:00:00-05:00",
+    "S2": "2026-11-18T09:00:00-05:00",
+    "S3": "2026-11-25T08:30:00-05:00",
+    "S4": "2026-11-27T10:00:00-05:00"
+  },
+  "mail": {
+    "S1": 27,
+    "S2": 28,
+    "S3": 32,
+    "S4": 33
+  },
+  "notes": {
+    "notes": 4,
+    "pinned": [
+      "note-conv-kai-2026-10-02"
+    ]
+  },
+  "calendar": {
+    "events": 6
+  },
+  "denied_tools": {
+    "mail": [
+      "mail.draft.create",
+      "mail.draft.update",
+      "mail.send",
+      "mail.flags.update",
+      "mail.move",
+      "mail.trash",
+      "mail.attachment.add",
+      "mail.attachment.remove",
+      "mail.attachment.get"
+    ],
+    "notes": [
+      "notes.create",
+      "notes.update",
+      "notes.flags",
+      "notes.attachment.add",
+      "notes.attachment.read"
+    ],
+    "calendar": [
+      "calendar.get",
+      "calendar.freebusy",
+      "calendar.create",
+      "calendar.update",
+      "calendar.cancel",
+      "calendar.export_ics",
+      "calendar.attachment.add",
+      "calendar.attachment.remove",
+      "calendar.import_ics",
+      "calendar.attachment.get"
+    ]
+  }
+}

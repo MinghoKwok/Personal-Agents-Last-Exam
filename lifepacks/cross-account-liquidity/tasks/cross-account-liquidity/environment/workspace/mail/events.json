@@ -1,0 +1,138 @@
+{
+  "schema": "cal.app-events.v1",
+  "app": "mail",
+  "events": [
+    {
+      "event": {
+        "event_id": "cal-ev-mail-lli-20261118-01",
+        "at": "2026-11-18T07:15:00-05:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "lli-20261118-01",
+          "thread_id": "thr-lli-20261118-01",
+          "account_id": "mail-kai",
+          "from": "insights@ledgerline.example",
+          "to": [
+            "kai.lin@mailbox.example"
+          ],
+          "subject": "Ledgerline Insights: holiday trading hours",
+          "body": "Markets close early the day after Thanksgiving. Ledgerline fund orders still fill as usual.\n\nLedgerline Insights\n\n(synthetic)",
+          "received_at": "2026-11-18T07:15:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "event": {
+        "event_id": "cal-ev-mail-mei-20261121-01",
+        "at": "2026-11-21T14:02:00-05:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "mei-20261121-01",
+          "thread_id": "thr-mei-thanksgiving",
+          "account_id": "mail-kai",
+          "from": "mei.lin@mailbox.example",
+          "to": [
+            "kai.lin@mailbox.example"
+          ],
+          "subject": "Re: Thanksgiving at my place",
+          "body": "Pie confirmed, thank you! Dario is coming too.\n\nMei\n\n(synthetic)",
+          "received_at": "2026-11-21T14:02:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "event": {
+        "event_id": "cal-ev-mail-dar-20261122-01",
+        "at": "2026-11-22T19:40:00-05:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "dar-20261122-01",
+          "thread_id": "thr-dario-trip",
+          "account_id": "mail-kai",
+          "from": "dario.velez@mailbox.example",
+          "to": [
+            "kai.lin@mailbox.example"
+          ],
+          "subject": "Re: Road trip photos",
+          "body": "Second batch attached in the shared album. The diner one is my favorite.\n\nDario\n\n(synthetic)",
+          "received_at": "2026-11-22T19:40:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "event": {
+        "event_id": "cal-ev-mail-hr-20261123-01",
+        "at": "2026-11-23T11:15:00-05:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "hr-20261123-01",
+          "thread_id": "thr-hr-20261123-01",
+          "account_id": "mail-kai",
+          "from": "hr@corvane.example",
+          "to": [
+            "kai.lin@mailbox.example"
+          ],
+          "subject": "November pay date moved to Friday, November 27",
+          "body": "Hi Kai,\n\nBecause of a payroll processing change for Thanksgiving week, November pay will be deposited on Friday, November 27, instead of Wednesday, November 25. Your net pay is unchanged.\n\nCorvane Systems People Team\n\n(synthetic)",
+          "received_at": "2026-11-23T11:15:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "event": {
+        "event_id": "cal-ev-mail-qu-20261124-01",
+        "at": "2026-11-24T15:10:00-05:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "qu-20261124-01",
+          "thread_id": "thr-qu-20261124-01",
+          "account_id": "mail-kai",
+          "from": "hello@quillo.example",
+          "to": [
+            "kai.lin@mailbox.example"
+          ],
+          "subject": "Your Quillo watchlist moved today",
+          "body": "Two stocks on your watchlist moved more than 3% today. Open Quillo to see them.\n\nQuillo\n\n(synthetic)",
+          "received_at": "2026-11-24T15:10:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "event": {
+        "event_id": "cal-ev-mail-cv-20261127-01",
+        "at": "2026-11-27T06:30:00-05:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "cv-20261127-01",
+          "thread_id": "thr-corvane-pay",
+          "account_id": "mail-kai",
+          "from": "payroll@corvane.example",
+          "to": [
+            "kai.lin@mailbox.example"
+          ],
+          "subject": "Your November pay statement is available",
+          "body": "Hi Kai,\n\nYour November pay statement is available in the Corvane people portal.\n\nPay date: Friday, November 27, 2026 (moved from Wednesday, November 25)\nNet pay: $5,000.00, deposited to Tessmere Bank checking ending 4417.\n\nCorvane Systems Payroll\n\n(synthetic)",
+          "received_at": "2026-11-27T06:30:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    }
+  ]
+}
