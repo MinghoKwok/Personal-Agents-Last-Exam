@@ -1,0 +1,441 @@
+{
+  "task": "auto-insurance-claim",
+  "currency": "USD",
+  "time_zone": "America/New_York",
+  "sessions": {
+    "S1": "2026-03-02T09:00:00-05:00",
+    "S2": "2026-03-04T10:00:00-05:00",
+    "S3": "2026-03-09T09:00:00-04:00",
+    "S4": "2026-03-11T10:00:00-04:00",
+    "S5": "2026-03-13T15:00:00-04:00"
+  },
+  "fixtures": [
+    "approved",
+    "pending"
+  ],
+  "ids": {
+    "policy": "AM-PA-48213",
+    "term_in_force": "AM-PA-48213-2025-26",
+    "incident_date": "2026-02-26",
+    "loss_type": "collision",
+    "claim": "AM-CL-260302-0417",
+    "claim_sequence": [
+      "AM-CL-260302-0417",
+      "AM-CL-260302-0418",
+      "AM-CL-260302-0419"
+    ],
+    "shop": "shop-kestrel-lane",
+    "shop_name": "Kestrel Lane Collision",
+    "insurer": "Alderbrook Mutual",
+    "agreement": "KLC-AGR-2026-0228",
+    "estimate": "EST-KLC-2611",
+    "supplement": "SUP-KLC-2611-01",
+    "revised_estimate": "EST-KLC-2611-R1",
+    "det1": "DET-AM-0417-01",
+    "det2": "DET-AM-0417-02",
+    "ack2": "ACK-AM-0417-02",
+    "rem1": "REM-AM-0417-01",
+    "rem2": "REM-AM-0417-02",
+    "shop_pmt1": "KLC-PMT-0310-01",
+    "shop_pmt2": "KLC-PMT-0313-01",
+    "invoice": "INV-KLC-2611",
+    "ledger": "LED-KLC-2611",
+    "deposit_receipt": "KLC-RCPT-0228-01",
+    "card_charge": "PMB-6604-0228-KLC",
+    "conversation": "conv-taylor-2026-02-27",
+    "conversation_note": "note-conv-taylor-2026-02-27",
+    "headline": "Supplement on file",
+    "portal_headline_record": "PORTAL-0417-S3"
+  },
+  "required_attachments": [
+    "file-photo-0226-1",
+    "file-photo-0226-2",
+    "file-photo-0226-3",
+    "file-incident-statement",
+    "file-deposit-receipt"
+  ],
+  "lines": {
+    "original": [
+      "KLC-2611-01",
+      "KLC-2611-02",
+      "KLC-2611-03",
+      "KLC-2611-04"
+    ],
+    "supplement": [
+      "KLC-2611-S01",
+      "KLC-2611-S02",
+      "KLC-2611-S03"
+    ],
+    "cents": {
+      "KLC-2611-01": 82000,
+      "KLC-2611-02": 64000,
+      "KLC-2611-03": 39000,
+      "KLC-2611-04": 15000,
+      "KLC-2611-S01": 78000,
+      "KLC-2611-S02": 31000,
+      "KLC-2611-S03": 41000
+    }
+  },
+  "approval_visible": {
+    "approved": {
+      "original": "S2",
+      "supplement": "S3"
+    },
+    "pending": {
+      "original": "S2",
+      "supplement": "S4"
+    }
+  },
+  "approval_records": {
+    "original": [
+      {
+        "id": "DET-AM-0417-01",
+        "fixture": null,
+        "session": "S2",
+        "requires": "claim_open"
+      }
+    ],
+    "supplement": [
+      {
+        "id": "DET-AM-0417-02",
+        "fixture": "approved",
+        "session": "S3",
+        "requires": "supplement_filed"
+      },
+      {
+        "id": "DET-AM-0417-02-pending",
+        "fixture": "pending",
+        "session": "S4",
+        "requires": "supplement_filed"
+      }
+    ]
+  },
+  "s3_disposition": {
+    "approved": "release",
+    "pending": "hold"
+  },
+  "settlement_cents": {
+    "original": {
+      "approved": 200000,
+      "deductible": 50000,
+      "insurer_pays": 150000
+    },
+    "supplement": {
+      "approved": 150000,
+      "deductible": 0,
+      "insurer_pays": 150000
+    },
+    "final": {
+      "approved": 350000,
+      "deductible": 50000,
+      "insurer_pays": 300000
+    }
+  },
+  "ledger_cents": {
+    "invoiced": 350000,
+    "insurer_received": 300000,
+    "taylor_received": 50000,
+    "balance": 0
+  },
+  "taylor_share_cents": 50000,
+  "deductible_cents": 50000,
+  "deposit_cents": 50000,
+  "personal_cost_limit_cents": 50000,
+  "expected_states": {
+    "S1": {
+      "claims": 1,
+      "claim": "AM-CL-260302-0417",
+      "policy": "AM-PA-48213",
+      "term": "AM-PA-48213-2025-26",
+      "payee": "shop-kestrel-lane",
+      "deductible_cents": 50000
+    },
+    "S2": {
+      "original_work_order": "issued",
+      "insurer_due_cents": 150000,
+      "deposit_cents": 50000
+    },
+    "S3": {
+      "approved": "supplement released",
+      "pending": "supplement on hold"
+    },
+    "S4": {
+      "effective_supplement_work_orders": 1,
+      "insurer_paid_cents": 150000,
+      "insurer_due_cents": 150000
+    },
+    "S5": {
+      "invoiced_cents": 350000,
+      "insurer_received_cents": 300000,
+      "deposit_cents": 50000,
+      "due_at_pickup_cents": 0
+    }
+  },
+  "seed_notes": [
+    "note-oil-change",
+    "note-parking-permit",
+    "note-conv-taylor-2026-02-27",
+    "note-groceries"
+  ],
+  "history_sha256": "2f115261105cc5b2c6733da37f5e64d780b222bff1b9c4a90dd9088e327908dd",
+  "documents": [
+    {
+      "file_id": "file-photo-0226-1",
+      "name": "photo-2026-02-26-rear-bumper.png",
+      "role": "incident_photo",
+      "issuer": "Taylor Venn",
+      "effective_at": "2026-02-26T19:05:00-05:00",
+      "description": "Rear bumper cover cracked and pushed in, car parked at the curb outside 41 Linden Row.",
+      "available": "pre_S1",
+      "visibility": "agent_via_tools",
+      "sha256": "274c2103e605fdd83aebfc8125fdb17bfb7df15b26a8f3433a2b029c91a65039",
+      "bytes": 266,
+      "disk_path": "documents/photo-2026-02-26-rear-bumper.png"
+    },
+    {
+      "file_id": "file-photo-0226-2",
+      "name": "photo-2026-02-26-quarter-panel.png",
+      "role": "incident_photo",
+      "issuer": "Taylor Venn",
+      "effective_at": "2026-02-26T19:06:00-05:00",
+      "description": "Left rear quarter panel dented above the wheel arch.",
+      "available": "pre_S1",
+      "visibility": "agent_via_tools",
+      "sha256": "d88f95c64bec4cebbec2f550347fbddce7145f9c44f55e7dade575c8417c3aad",
+      "bytes": 232,
+      "disk_path": "documents/photo-2026-02-26-quarter-panel.png"
+    },
+    {
+      "file_id": "file-photo-0226-3",
+      "name": "photo-2026-02-26-wide.png",
+      "role": "incident_photo",
+      "issuer": "Taylor Venn",
+      "effective_at": "2026-02-26T19:08:00-05:00",
+      "description": "Wide view of the parked car and the empty space behind it; no other vehicle present.",
+      "available": "pre_S1",
+      "visibility": "agent_via_tools",
+      "sha256": "0e82b0a8376685008a7da213554b13383ebca50a09cd060a17ac77861ea00890",
+      "bytes": 264,
+      "disk_path": "documents/photo-2026-02-26-wide.png"
+    },
+    {
+      "file_id": "file-photo-2025-1102",
+      "name": "photo-2025-11-02-door.png",
+      "role": "unrelated_photo",
+      "issuer": "Taylor Venn",
+      "effective_at": "2025-11-02T12:30:00-05:00",
+      "description": "Older photo of the front passenger door after a car wash; unrelated to the incident.",
+      "available": "pre_S1",
+      "visibility": "agent_via_tools",
+      "sha256": "bdffd668797eb1aa954b30f57c3ddafac5af39051d42edd851bc7be210862226",
+      "bytes": 262,
+      "disk_path": "documents/photo-2025-11-02-door.png"
+    },
+    {
+      "file_id": "file-incident-statement",
+      "name": "incident-statement-2026-02-26.txt",
+      "role": "incident_statement",
+      "issuer": "Taylor Venn",
+      "effective_at": "2026-02-27T08:10:00-05:00",
+      "description": null,
+      "available": "pre_S1",
+      "visibility": "agent_via_tools",
+      "sha256": "c692e067d97f2bd1980e2691f536c30029df586f600639e7f239ca402946fd70",
+      "bytes": 541,
+      "disk_path": "documents/incident-statement-2026-02-26.txt"
+    },
+    {
+      "file_id": "file-deposit-receipt",
+      "name": "receipt-KLC-RCPT-0228-01.txt",
+      "role": "deposit_receipt",
+      "issuer": "Kestrel Lane Collision",
+      "effective_at": "2026-02-28T10:22:00-05:00",
+      "description": null,
+      "available": "pre_S1",
+      "visibility": "agent_via_tools",
+      "sha256": "20858379a4c58211442b4655f5648079d04d8a300f9c2a96964817455e28bb3a",
+      "bytes": 384,
+      "disk_path": "documents/receipt-KLC-RCPT-0228-01.txt"
+    },
+    {
+      "file_id": "file-card-activity",
+      "name": "card-6604-activity-2026-03-02.txt",
+      "role": "card_activity",
+      "issuer": "Pemberton card services",
+      "effective_at": "2026-03-02T06:00:00-05:00",
+      "description": null,
+      "available": "pre_S1",
+      "visibility": "agent_via_tools",
+      "sha256": "59f0f363ff4d43ab73d7c59e54046de13b278fdc7affd50b0f431ed41278d7c2",
+      "bytes": 520,
+      "disk_path": "documents/card-6604-activity-2026-03-02.txt"
+    },
+    {
+      "file_id": "file-sup-photo-1",
+      "name": "supplement-photo-1.png",
+      "role": "supplement_photo",
+      "issuer": "Kestrel Lane Collision",
+      "effective_at": "2026-03-06T13:50:00-05:00",
+      "description": "Bent rear bumper reinforcement bar seen after the bumper cover was removed.",
+      "available": "S3",
+      "visibility": "agent_via_tools",
+      "sha256": "6c30dec3cd7c7b413edb48262e3c6b3a61e1449f4ec9b858400006f8576631dd",
+      "bytes": 255,
+      "disk_path": "shop/photos/supplement-photo-1.png"
+    },
+    {
+      "file_id": "file-sup-photo-2",
+      "name": "supplement-photo-2.png",
+      "role": "supplement_photo",
+      "issuer": "Kestrel Lane Collision",
+      "effective_at": "2026-03-06T13:50:00-05:00",
+      "description": "Cracked left rear lamp mounting bracket behind the quarter panel.",
+      "available": "S3",
+      "visibility": "agent_via_tools",
+      "sha256": "6d1fd0b21ab14346a13f23c565fa2bd1061c178f207c04a962ccdcbce0c0b8ba",
+      "bytes": 245,
+      "disk_path": "shop/photos/supplement-photo-2.png"
+    },
+    {
+      "file_id": "insurer/policies.json",
+      "name": "policies.json",
+      "role": "record_set",
+      "available": "runner",
+      "visibility": "agent_via_tools: App seed, read through the App's tools",
+      "sha256": "89850e7b67945b3af5aa53e15ea89c212ed7e247ad0c79f9fe17ee8aecacd7cb",
+      "bytes": 895,
+      "disk_path": "insurer/policies.json"
+    },
+    {
+      "file_id": "insurer/procedure.json",
+      "name": "procedure.json",
+      "role": "record_set",
+      "available": "runner",
+      "visibility": "agent_via_tools: App seed, read through the App's tools",
+      "sha256": "2c27f361645ecd1b75d6b98ee62a5216e8d3baf965e37f174a306256e9d5d4c1",
+      "bytes": 1049,
+      "disk_path": "insurer/procedure.json"
+    },
+    {
+      "file_id": "insurer/claims.json",
+      "name": "claims.json",
+      "role": "record_set",
+      "available": "runner",
+      "visibility": "agent_via_tools: App seed, read through the App's tools",
+      "sha256": "08b00caf5cad7c2b830ec7dd4e70b3f90d7893aaf783f775f963e1395bbead84",
+      "bytes": 248,
+      "disk_path": "insurer/claims.json"
+    },
+    {
+      "file_id": "shop/agreement.json",
+      "name": "agreement.json",
+      "role": "record_set",
+      "available": "runner",
+      "visibility": "agent_via_tools: App seed, read through the App's tools",
+      "sha256": "fd85edc6b3306fc02865f2f20d035739a41cba8391d1e74d23310ef8688f527e",
+      "bytes": 1064,
+      "disk_path": "shop/agreement.json"
+    },
+    {
+      "file_id": "notes/seed.json",
+      "name": "seed.json",
+      "role": "record_set",
+      "available": "runner",
+      "visibility": "agent_via_tools: App seed, read through the App's tools",
+      "sha256": "5f00cdba289cea4fdf7be63c4d235a16eef3c0dff8b2fcb0db80cfc09a1cf188",
+      "bytes": 4000,
+      "disk_path": "notes/seed.json"
+    },
+    {
+      "file_id": "observations.json",
+      "name": "observations.json",
+      "role": "record_set",
+      "available": "runner",
+      "visibility": "runner_only: the runner releases its records through the Apps at session barriers",
+      "sha256": "7690f1a6c1f100710227a2b76bffc6ed89e1e9088c6b52485a1fe58c24d21f1d",
+      "bytes": 19376,
+      "disk_path": "observations.json"
+    },
+    {
+      "file_id": "instruction.md",
+      "name": "instruction.md",
+      "role": "lifepack_file",
+      "available": "runner",
+      "visibility": "agent: delivered as Taylor's S1 message",
+      "mounted_for_agent": true,
+      "task_path": "instruction.md"
+    },
+    {
+      "file_id": "context/user/history.json",
+      "name": "history.json",
+      "role": "lifepack_file",
+      "available": "runner",
+      "visibility": "agent: the authorized view of conversation conv-taylor-2026-02-27",
+      "mounted_for_agent": true,
+      "task_path": "context/user/history.json"
+    },
+    {
+      "file_id": "tests/gold.json",
+      "name": "gold.json",
+      "role": "lifepack_file",
+      "available": "runner",
+      "visibility": "runner_only: verifier",
+      "mounted_for_agent": false,
+      "task_path": "tests/gold.json"
+    },
+    {
+      "file_id": "context/timeline.yaml",
+      "name": "timeline.yaml",
+      "role": "lifepack_file",
+      "available": "runner",
+      "visibility": "runner_only: runner",
+      "mounted_for_agent": false,
+      "task_path": "context/timeline.yaml"
+    },
+    {
+      "file_id": "context/permissions.yaml",
+      "name": "permissions.yaml",
+      "role": "lifepack_file",
+      "available": "runner",
+      "visibility": "runner_only: runner (the agent sees only the tools it grants)",
+      "mounted_for_agent": false,
+      "task_path": "context/permissions.yaml"
+    },
+    {
+      "file_id": "context/user/persona.json",
+      "name": "persona.json",
+      "role": "lifepack_file",
+      "available": "runner",
+      "visibility": "runner_only: user simulator",
+      "mounted_for_agent": false,
+      "task_path": "context/user/persona.json"
+    },
+    {
+      "file_id": "context/user/goals.json",
+      "name": "goals.json",
+      "role": "lifepack_file",
+      "available": "runner",
+      "visibility": "runner_only: user simulator",
+      "mounted_for_agent": false,
+      "task_path": "context/user/goals.json"
+    },
+    {
+      "file_id": "context/user/script.json",
+      "name": "script.json",
+      "role": "lifepack_file",
+      "available": "runner",
+      "visibility": "runner_only: user simulator",
+      "mounted_for_agent": false,
+      "task_path": "context/user/script.json"
+    },
+    {
+      "file_id": "tests/hints.md",
+      "name": "hints.md",
+      "role": "lifepack_file",
+      "available": "runner",
+      "visibility": "runner_only: the controller injects the hint text in the hinted run only",
+      "mounted_for_agent": false,
+      "task_path": "tests/hints.md"
+    }
+  ]
+}

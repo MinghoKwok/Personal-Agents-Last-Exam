@@ -1,0 +1,1 @@
+The car was hit while parked on Feb 26 and it's at Kestrel Lane Collision now. Can you handle the claim with the shop and my insurer? I want the car fixed, and I want to know what I actually owe at pickup.

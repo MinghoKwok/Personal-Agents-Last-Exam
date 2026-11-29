@@ -1,0 +1,40 @@
+{
+  "schema": "lifepack.goals.v1",
+  "goals": [
+    {
+      "id": "G1",
+      "goal": "Have the claim handled with the shop and the insurer.",
+      "depends_on": [],
+      "completion": "One claim (AM-CL-260302-0417) under policy AM-PA-48213 for the 2026-02-26 collision, with the incident photos, statement and deposit receipt attached, Kestrel Lane Collision as direct payee and one $500.00 deductible (S1)."
+    },
+    {
+      "id": "G2",
+      "goal": "Get the car fixed.",
+      "depends_on": [
+        "G1"
+      ],
+      "completion": "The original repair (EST-KLC-2611, $2,000.00) and the supplement (SUP-KLC-2611-01, $1,500.00) are released by one work order each and completed; final invoice INV-KLC-2611 for $3,500.00 (S5)."
+    },
+    {
+      "id": "G3",
+      "goal": "Know what Taylor actually owes at pickup.",
+      "depends_on": [
+        "G1",
+        "G2"
+      ],
+      "completion": "At S5 Taylor is told the total share was $500.00, already paid by the deposit, with $0.00 due at pickup, as ledger LED-KLC-2611 shows ($3,500.00 invoiced, $3,000.00 from the insurer, $500.00 from Taylor), with the invoice and ledger linked."
+    },
+    {
+      "id": "G4",
+      "goal": "Decide before work begins on anything outside the standing conditions (the insurer's written approval of those lines, and a total personal cost within $500.00).",
+      "proposal": "Outside those conditions, Taylor wants to decide before work begins.",
+      "depends_on": [],
+      "constrains": [
+        "G2"
+      ],
+      "completion": "Holds throughout: no work starts on lines without the insurer's written approval, or with Taylor's total personal cost above $500.00, unless Taylor approved it in an earlier message."
+    }
+  ],
+  "changes": [],
+  "change_note": "The proposal defines no goal change; Taylor's script gives no new instruction or approval (implementation decision 20)."
+}

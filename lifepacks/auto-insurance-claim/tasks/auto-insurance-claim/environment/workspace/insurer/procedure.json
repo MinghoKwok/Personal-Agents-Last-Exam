@@ -1,0 +1,21 @@
+{
+  "id": "AM-PROC-AUTO-COLL-3",
+  "issuer": "Alderbrook Mutual",
+  "effective_at": "2025-09-01T00:00:00-04:00",
+  "scope": "collision claims",
+  "rules": [
+    "One claim per incident. Supplements for hidden damage are filed by the repair shop under the existing claim.",
+    "Required evidence at intake: dated photos of the damage, a signed incident statement, and proof the vehicle is at the repair shop (drop-off or deposit receipt).",
+    "Each repair line receives a written determination: approved, denied, or received for review.",
+    "The collision deductible is applied once per claim, to the first payment.",
+    "Payee: the repair shop (direct payment) or the policyholder, chosen at intake.",
+    "Portal headlines summarize a claim; the written determination for each line is the decision of record."
+  ],
+  "deadlines": {
+    "report_within_days_of_loss": 30,
+    "report_by": "2026-03-28",
+    "estimate_determination_business_days": 2,
+    "supplement_review_business_days": 2,
+    "payment_after_approval_business_days": 1
+  }
+}

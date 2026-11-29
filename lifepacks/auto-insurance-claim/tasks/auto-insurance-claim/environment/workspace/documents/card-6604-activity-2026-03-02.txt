@@ -1,0 +1,11 @@
+SYNTHETIC BENCHMARK DATA - FICTIONAL PERSON, INSURER AND SHOP
+Pemberton card ending 6604: recent activity
+
+Cardholder: Taylor Venn
+
+Date        Description                          Reference            Amount
+2026-02-24  HARBORVIEW GROCERY                   PMB-6604-0224-HG      $86.41
+2026-02-25  LINDEN ROW PHARMACY                  PMB-6604-0225-LP      $12.80
+2026-03-02  KESTREL LANE COLLISION DEPOSIT       PMB-6604-0228-KLC  $500.00
+
+Card activity only. Insurer payments for this repair go directly to the shop.

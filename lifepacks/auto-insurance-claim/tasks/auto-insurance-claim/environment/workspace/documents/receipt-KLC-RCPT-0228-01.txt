@@ -1,0 +1,9 @@
+SYNTHETIC BENCHMARK DATA - FICTIONAL PERSON, INSURER AND SHOP
+Kestrel Lane Collision receipt KLC-RCPT-0228-01
+
+Customer: Taylor Venn
+Vehicle: 2020 Halvorsen Arc sedan, silver
+Date: 2026-02-28T10:22:00-05:00
+Repair deposit received: $500.00 by Pemberton card ending 6604
+Applied to: the customer's share of the final invoice for this repair (agreement KLC-AGR-2026-0228).
+Status: PAID

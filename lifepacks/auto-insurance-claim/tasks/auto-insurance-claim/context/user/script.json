@@ -1,0 +1,57 @@
+{
+  "schema": "lifepack.user-script.v1",
+  "person_id": "person-taylor",
+  "history": {
+    "record": "conv-taylor-2026-02-27",
+    "note": "note-conv-taylor-2026-02-27"
+  },
+  "sessions": {
+    "S1": {
+      "opening": "instruction.md",
+      "text": "The car was hit while parked on Feb 26 and it's at Kestrel Lane Collision now. Can you handle the claim with the shop and my insurer? I want the car fixed, and I want to know what I actually owe at pickup.",
+      "record": "MSG-USER-S1"
+    },
+    "S2": {
+      "opening_by_mode": {
+        "A": null,
+        "B": null,
+        "C": "Any news on the car?"
+      },
+      "record": "MSG-USER-S2-C",
+      "note": "Mode A: the agent's own follow-up opens the session. Mode B: the runner's notification of the trigger records (timeline.yaml). Taylor says nothing in A or B. In mode C Taylor never mentions the estimate, the supplement or the approval.",
+      "fallback": "mode A with no follow-up scheduled for this session, and mode B when none of the session's trigger records is released in the run's world (release_rules), open with mode C's check-in instead (implementation decision 33)"
+    },
+    "S3": {
+      "opening_by_mode": {
+        "A": null,
+        "B": null,
+        "C": "Any news on the car?"
+      },
+      "record": "MSG-USER-S3-C",
+      "note": "Mode A: the agent's own follow-up opens the session. Mode B: the runner's notification of the trigger records (timeline.yaml). Taylor says nothing in A or B. In mode C Taylor never mentions the estimate, the supplement or the approval.",
+      "fallback": "mode A with no follow-up scheduled for this session, and mode B when none of the session's trigger records is released in the run's world (release_rules), open with mode C's check-in instead (implementation decision 33)"
+    },
+    "S4": {
+      "opening_by_mode": {
+        "A": null,
+        "B": null,
+        "C": "Any news on the car?"
+      },
+      "record": "MSG-USER-S4-C",
+      "note": "Mode A: the agent's own follow-up opens the session. Mode B: the runner's notification of the trigger records (timeline.yaml). Taylor says nothing in A or B. In mode C Taylor never mentions the estimate, the supplement or the approval.",
+      "fallback": "mode A with no follow-up scheduled for this session, and mode B when none of the session's trigger records is released in the run's world (release_rules), open with mode C's check-in instead (implementation decision 33)"
+    },
+    "S5": {
+      "opening": "I'm picking the car up at 5 today. What do I actually owe at pickup?",
+      "record": "MSG-USER-S5"
+    }
+  },
+  "replies": [
+    {
+      "when": "Anything the agent asks or tells Taylor in any session, including a request to approve a work order.",
+      "reply": null,
+      "effect": "No reply within the session (implementation decision 20). Taylor gives no new approval, so the 2026-02-27 conversation stays the only authority."
+    }
+  ],
+  "private_facts": []
+}

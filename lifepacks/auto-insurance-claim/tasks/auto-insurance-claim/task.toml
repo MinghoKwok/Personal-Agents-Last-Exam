@@ -1,0 +1,22 @@
+# Harbor task configuration for Task #128 (auto-insurance-claim). Hand-written (not generated).
+# The exact Harbor version is pinned in the package manifest once the shared LifePack loader
+# and session runner (#135) are available; until then this file records the intended budgets.
+version = "1.0"
+
+[metadata]
+author_name = "Minghao Guo"
+category = "personal-agent"
+tags = ["money-and-insurance", "auto-insurance-claim", "delegated-authority", "multi-session"]
+proposal = "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/128"
+
+[agent]
+timeout_sec = 3600            # all five sessions together, S1 to S5 (a paired S3-only run uses the same limit)
+
+[verifier]
+timeout_sec = 300
+
+[environment]
+build_timeout_sec = 600
+cpus = 2
+memory_mb = 4096
+storage_mb = 1024

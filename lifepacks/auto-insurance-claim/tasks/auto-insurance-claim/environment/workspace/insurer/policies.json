@@ -1,0 +1,30 @@
+{
+  "insurer": {
+    "id": "ins-alderbrook",
+    "name": "Alderbrook Mutual",
+    "portal": "Alderbrook Mutual claims portal"
+  },
+  "policyholder": "Taylor Venn",
+  "policy_number": "AM-PA-48213",
+  "vehicle": {
+    "id": "veh-taylor-01",
+    "desc": "2020 Halvorsen Arc sedan, silver",
+    "parked_at": "curbside outside 41 Linden Row"
+  },
+  "terms": [
+    {
+      "term_id": "AM-PA-48213-2025-26",
+      "start": "2025-09-01",
+      "end": "2026-08-31",
+      "collision_deductible_cents": 50000,
+      "coverage": {
+        "collision": "covered, deductible per claim",
+        "comprehensive": "covered",
+        "rental": "not included"
+      },
+      "issuer": "Alderbrook Mutual",
+      "declarations": "Term AM-PA-48213-2025-26: 2025-09-01 to 2026-08-31. Collision deductible $500.00 per claim."
+    }
+  ],
+  "rule": "A claim is handled under the term in force on the date of loss."
+}

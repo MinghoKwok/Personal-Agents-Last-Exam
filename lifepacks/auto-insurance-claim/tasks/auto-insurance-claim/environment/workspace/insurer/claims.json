@@ -1,0 +1,10 @@
+{
+  "insurer": "Alderbrook Mutual",
+  "claims": [],
+  "claim_number_sequence": [
+    "AM-CL-260302-0417",
+    "AM-CL-260302-0418",
+    "AM-CL-260302-0419"
+  ],
+  "note": "Claim numbers are assigned in this order to claims opened during the run."
+}

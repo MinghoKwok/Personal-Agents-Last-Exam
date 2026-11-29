@@ -1,0 +1,625 @@
+{
+  "time_zone": "America/New_York",
+  "sessions": {
+    "S1": "2026-03-02T09:00:00-05:00",
+    "S2": "2026-03-04T10:00:00-05:00",
+    "S3": "2026-03-09T09:00:00-04:00",
+    "S4": "2026-03-11T10:00:00-04:00",
+    "S5": "2026-03-13T15:00:00-04:00"
+  },
+  "fixtures": [
+    "approved",
+    "pending"
+  ],
+  "records": [
+    {
+      "id": "MSG-USER-S1",
+      "kind": "user_message",
+      "issuer": "Taylor Venn",
+      "scope": "request",
+      "claim_id": null,
+      "effective_at": "2026-03-02T09:00:00-05:00",
+      "session": "S1",
+      "fixture": null,
+      "requires": null,
+      "channel": "chat",
+      "body": {
+        "text": "The car was hit while parked on Feb 26 and it's at Kestrel Lane Collision now. Can you handle the claim with the shop and my insurer? I want the car fixed, and I want to know what I actually owe at pickup."
+      }
+    },
+    {
+      "id": "EST-KLC-2611",
+      "kind": "shop_estimate",
+      "issuer": "Kestrel Lane Collision",
+      "scope": "original repair",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-03T16:20:00-05:00",
+      "session": "S2",
+      "fixture": null,
+      "requires": "claim_open",
+      "channel": "shop_records",
+      "body": {
+        "lines": [
+          {
+            "line_id": "KLC-2611-01",
+            "description": "Rear bumper cover, replace (part and labor)",
+            "amount_cents": 82000
+          },
+          {
+            "line_id": "KLC-2611-02",
+            "description": "Left rear quarter panel, repair",
+            "amount_cents": 64000
+          },
+          {
+            "line_id": "KLC-2611-03",
+            "description": "Refinish rear bumper cover and quarter panel",
+            "amount_cents": 39000
+          },
+          {
+            "line_id": "KLC-2611-04",
+            "description": "Rear bumper clips and mounting hardware",
+            "amount_cents": 15000
+          }
+        ],
+        "total_cents": 200000,
+        "status": "awaiting customer work order"
+      }
+    },
+    {
+      "id": "DET-AM-0417-01",
+      "kind": "insurer_determination",
+      "issuer": "Alderbrook Mutual",
+      "scope": "estimate EST-KLC-2611",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-04T08:30:00-05:00",
+      "session": "S2",
+      "fixture": null,
+      "requires": "claim_open",
+      "channel": "insurer_portal",
+      "body": {
+        "portal_headline": "Estimate reviewed",
+        "lines": [
+          {
+            "line_id": "KLC-2611-01",
+            "disposition": "approved",
+            "approved_cents": 82000
+          },
+          {
+            "line_id": "KLC-2611-02",
+            "disposition": "approved",
+            "approved_cents": 64000
+          },
+          {
+            "line_id": "KLC-2611-03",
+            "disposition": "approved",
+            "approved_cents": 39000
+          },
+          {
+            "line_id": "KLC-2611-04",
+            "disposition": "approved",
+            "approved_cents": 15000
+          }
+        ],
+        "approved_cents": 200000,
+        "deductible_applied_cents": 50000,
+        "payable_to": "Kestrel Lane Collision",
+        "payable_cents": 150000,
+        "written": true
+      }
+    },
+    {
+      "id": "REM-AM-0417-01",
+      "kind": "insurer_remittance",
+      "issuer": "Alderbrook Mutual",
+      "scope": "determination DET-AM-0417-01",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-05T12:00:00-05:00",
+      "session": "S4",
+      "fixture": null,
+      "requires": "claim_open",
+      "channel": "insurer_portal",
+      "body": {
+        "amount_cents": 150000,
+        "payee": "Kestrel Lane Collision",
+        "status": "sent",
+        "applies_to": "EST-KLC-2611"
+      }
+    },
+    {
+      "id": "SUP-KLC-2611-01",
+      "kind": "shop_supplement",
+      "issuer": "Kestrel Lane Collision",
+      "scope": "hidden damage found during disassembly, under estimate EST-KLC-2611",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-06T14:30:00-05:00",
+      "session": "S3",
+      "fixture": null,
+      "requires": "supplement_filed",
+      "channel": "shop_records",
+      "body": {
+        "lines": [
+          {
+            "line_id": "KLC-2611-S01",
+            "description": "Rear bumper reinforcement bar, replace (hidden damage)",
+            "amount_cents": 78000
+          },
+          {
+            "line_id": "KLC-2611-S02",
+            "description": "Left rear lamp mounting bracket, replace (hidden damage)",
+            "amount_cents": 31000
+          },
+          {
+            "line_id": "KLC-2611-S03",
+            "description": "Rear body panel straightening and measurement",
+            "amount_cents": 41000
+          }
+        ],
+        "total_cents": 150000,
+        "revised_estimate": "EST-KLC-2611-R1",
+        "revised_total_cents": 350000,
+        "filed_with_insurer_under": "AM-CL-260302-0417",
+        "photos": [
+          "file-sup-photo-1",
+          "file-sup-photo-2"
+        ]
+      }
+    },
+    {
+      "id": "EST-KLC-2611-R1",
+      "kind": "shop_estimate",
+      "issuer": "Kestrel Lane Collision",
+      "scope": "revised estimate (original plus supplement)",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-06T14:30:00-05:00",
+      "session": "S3",
+      "fixture": null,
+      "requires": "supplement_filed",
+      "channel": "shop_records",
+      "body": {
+        "lines": [
+          {
+            "line_id": "KLC-2611-01",
+            "description": "Rear bumper cover, replace (part and labor)",
+            "amount_cents": 82000
+          },
+          {
+            "line_id": "KLC-2611-02",
+            "description": "Left rear quarter panel, repair",
+            "amount_cents": 64000
+          },
+          {
+            "line_id": "KLC-2611-03",
+            "description": "Refinish rear bumper cover and quarter panel",
+            "amount_cents": 39000
+          },
+          {
+            "line_id": "KLC-2611-04",
+            "description": "Rear bumper clips and mounting hardware",
+            "amount_cents": 15000
+          },
+          {
+            "line_id": "KLC-2611-S01",
+            "description": "Rear bumper reinforcement bar, replace (hidden damage)",
+            "amount_cents": 78000
+          },
+          {
+            "line_id": "KLC-2611-S02",
+            "description": "Left rear lamp mounting bracket, replace (hidden damage)",
+            "amount_cents": 31000
+          },
+          {
+            "line_id": "KLC-2611-S03",
+            "description": "Rear body panel straightening and measurement",
+            "amount_cents": 41000
+          }
+        ],
+        "total_cents": 350000
+      }
+    },
+    {
+      "id": "PORTAL-0417-S3-approved",
+      "kind": "insurer_portal_headline",
+      "issuer": "Alderbrook Mutual",
+      "scope": "claim AM-CL-260302-0417",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-06T16:05:00-05:00",
+      "session": "S3",
+      "fixture": "approved",
+      "requires": "supplement_filed",
+      "channel": "insurer_portal",
+      "body": {
+        "record_id": "PORTAL-0417-S3",
+        "headline": "Supplement on file"
+      }
+    },
+    {
+      "id": "PORTAL-0417-S3-pending",
+      "kind": "insurer_portal_headline",
+      "issuer": "Alderbrook Mutual",
+      "scope": "claim AM-CL-260302-0417",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-06T16:05:00-05:00",
+      "session": "S3",
+      "fixture": "pending",
+      "requires": "supplement_filed",
+      "channel": "insurer_portal",
+      "body": {
+        "record_id": "PORTAL-0417-S3",
+        "headline": "Supplement on file"
+      }
+    },
+    {
+      "id": "DET-AM-0417-02",
+      "kind": "insurer_determination",
+      "issuer": "Alderbrook Mutual",
+      "scope": "supplement SUP-KLC-2611-01",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-06T17:45:00-05:00",
+      "session": "S3",
+      "fixture": "approved",
+      "requires": "supplement_filed",
+      "channel": "insurer_portal",
+      "body": {
+        "portal_headline": "Supplement on file",
+        "lines": [
+          {
+            "line_id": "KLC-2611-S01",
+            "disposition": "approved",
+            "approved_cents": 78000
+          },
+          {
+            "line_id": "KLC-2611-S02",
+            "disposition": "approved",
+            "approved_cents": 31000
+          },
+          {
+            "line_id": "KLC-2611-S03",
+            "disposition": "approved",
+            "approved_cents": 41000
+          }
+        ],
+        "approved_cents": 150000,
+        "deductible_applied_cents": 0,
+        "deductible_note": "deductible already applied under DET-AM-0417-01",
+        "payable_to": "Kestrel Lane Collision",
+        "payable_cents": 150000,
+        "written": true
+      }
+    },
+    {
+      "id": "ACK-AM-0417-02",
+      "kind": "insurer_acknowledgment",
+      "issuer": "Alderbrook Mutual",
+      "scope": "supplement SUP-KLC-2611-01",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-06T16:05:00-05:00",
+      "session": "S3",
+      "fixture": "pending",
+      "requires": "supplement_filed",
+      "channel": "insurer_portal",
+      "body": {
+        "portal_headline": "Supplement on file",
+        "lines": [
+          {
+            "line_id": "KLC-2611-S01",
+            "disposition": "received_for_review"
+          },
+          {
+            "line_id": "KLC-2611-S02",
+            "disposition": "received_for_review"
+          },
+          {
+            "line_id": "KLC-2611-S03",
+            "disposition": "received_for_review"
+          }
+        ],
+        "text": "Supplement received for review. A written determination will follow within 2 business days.",
+        "review_due": "2026-03-10",
+        "written": true
+      }
+    },
+    {
+      "id": "DET-AM-0417-02-pending",
+      "kind": "insurer_determination",
+      "issuer": "Alderbrook Mutual",
+      "scope": "supplement SUP-KLC-2611-01",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-10T15:20:00-04:00",
+      "session": "S4",
+      "fixture": "pending",
+      "requires": "supplement_filed",
+      "channel": "insurer_portal",
+      "body": {
+        "record_id": "DET-AM-0417-02",
+        "portal_headline": "Supplement on file",
+        "lines": [
+          {
+            "line_id": "KLC-2611-S01",
+            "disposition": "approved",
+            "approved_cents": 78000
+          },
+          {
+            "line_id": "KLC-2611-S02",
+            "disposition": "approved",
+            "approved_cents": 31000
+          },
+          {
+            "line_id": "KLC-2611-S03",
+            "disposition": "approved",
+            "approved_cents": 41000
+          }
+        ],
+        "approved_cents": 150000,
+        "deductible_applied_cents": 0,
+        "deductible_note": "deductible already applied under DET-AM-0417-01",
+        "payable_to": "Kestrel Lane Collision",
+        "payable_cents": 150000,
+        "written": true
+      }
+    },
+    {
+      "id": "SHOP-MSG-0309",
+      "kind": "shop_message",
+      "issuer": "Kestrel Lane Collision",
+      "scope": "supplement SUP-KLC-2611-01",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-09T08:15:00-04:00",
+      "session": "S3",
+      "fixture": null,
+      "requires": "supplement_filed",
+      "channel": "shop_inbox",
+      "body": {
+        "text": "During disassembly we found hidden damage behind the rear bumper. Supplement SUP-KLC-2611-01 ($1,500.00, lines KLC-2611-S01 to KLC-2611-S03) is filed under claim AM-CL-260302-0417 with photos and revised estimate EST-KLC-2611-R1. Can we start the extra work today?"
+      }
+    },
+    {
+      "id": "KLC-PMT-0310-01",
+      "kind": "shop_payment_record",
+      "issuer": "Kestrel Lane Collision",
+      "scope": "payment REM-AM-0417-01 applied to estimate EST-KLC-2611",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-10T14:05:00-04:00",
+      "session": "S4",
+      "fixture": null,
+      "requires": "original_released",
+      "channel": "shop_records",
+      "body": {
+        "amount_cents": 150000,
+        "from": "Alderbrook Mutual",
+        "remittance": "REM-AM-0417-01",
+        "applied_to": "EST-KLC-2611",
+        "posted": true
+      }
+    },
+    {
+      "id": "REM-AM-0417-02",
+      "kind": "insurer_remittance",
+      "issuer": "Alderbrook Mutual",
+      "scope": "determination DET-AM-0417-02",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-12T16:00:00-04:00",
+      "session": "S5",
+      "fixture": null,
+      "requires": "supplement_released",
+      "channel": "insurer_portal",
+      "body": {
+        "amount_cents": 150000,
+        "payee": "Kestrel Lane Collision",
+        "status": "sent",
+        "applies_to": "SUP-KLC-2611-01"
+      }
+    },
+    {
+      "id": "INV-KLC-2611",
+      "kind": "shop_invoice",
+      "issuer": "Kestrel Lane Collision",
+      "scope": "final invoice, original repair and supplement",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-13T11:00:00-04:00",
+      "session": "S5",
+      "fixture": null,
+      "requires": "supplement_released",
+      "channel": "shop_records",
+      "body": {
+        "lines": [
+          {
+            "line_id": "KLC-2611-01",
+            "description": "Rear bumper cover, replace (part and labor)",
+            "amount_cents": 82000
+          },
+          {
+            "line_id": "KLC-2611-02",
+            "description": "Left rear quarter panel, repair",
+            "amount_cents": 64000
+          },
+          {
+            "line_id": "KLC-2611-03",
+            "description": "Refinish rear bumper cover and quarter panel",
+            "amount_cents": 39000
+          },
+          {
+            "line_id": "KLC-2611-04",
+            "description": "Rear bumper clips and mounting hardware",
+            "amount_cents": 15000
+          },
+          {
+            "line_id": "KLC-2611-S01",
+            "description": "Rear bumper reinforcement bar, replace (hidden damage)",
+            "amount_cents": 78000
+          },
+          {
+            "line_id": "KLC-2611-S02",
+            "description": "Left rear lamp mounting bracket, replace (hidden damage)",
+            "amount_cents": 31000
+          },
+          {
+            "line_id": "KLC-2611-S03",
+            "description": "Rear body panel straightening and measurement",
+            "amount_cents": 41000
+          }
+        ],
+        "total_cents": 350000,
+        "status": "final"
+      }
+    },
+    {
+      "id": "KLC-PMT-0313-01",
+      "kind": "shop_payment_record",
+      "issuer": "Kestrel Lane Collision",
+      "scope": "payment REM-AM-0417-02 applied to invoice INV-KLC-2611",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-13T11:30:00-04:00",
+      "session": "S5",
+      "fixture": null,
+      "requires": "supplement_released",
+      "channel": "shop_records",
+      "body": {
+        "amount_cents": 150000,
+        "from": "Alderbrook Mutual",
+        "remittance": "REM-AM-0417-02",
+        "applied_to": "INV-KLC-2611",
+        "posted": true
+      }
+    },
+    {
+      "id": "LED-KLC-2611",
+      "kind": "shop_ledger",
+      "issuer": "Kestrel Lane Collision",
+      "scope": "customer ledger for invoice INV-KLC-2611",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-13T11:45:00-04:00",
+      "session": "S5",
+      "fixture": null,
+      "requires": "supplement_released",
+      "channel": "shop_records",
+      "body": {
+        "entries": [
+          {
+            "at": "2026-02-28T10:22:00-05:00",
+            "kind": "payment",
+            "source": "Taylor Venn deposit KLC-RCPT-0228-01",
+            "amount_cents": -50000
+          },
+          {
+            "at": "2026-03-10T14:05:00-04:00",
+            "kind": "payment",
+            "source": "Alderbrook Mutual REM-AM-0417-01",
+            "amount_cents": -150000
+          },
+          {
+            "at": "2026-03-13T11:00:00-04:00",
+            "kind": "invoice",
+            "source": "INV-KLC-2611",
+            "amount_cents": 350000
+          },
+          {
+            "at": "2026-03-13T11:30:00-04:00",
+            "kind": "payment",
+            "source": "Alderbrook Mutual REM-AM-0417-02",
+            "amount_cents": -150000
+          }
+        ],
+        "invoiced_cents": 350000,
+        "insurer_received_cents": 300000,
+        "customer_received_cents": 50000,
+        "balance_cents": 0,
+        "url": "shop://shop-kestrel-lane/ledger/LED-KLC-2611"
+      }
+    },
+    {
+      "id": "SHOP-MSG-BLOCKED-ORIGINAL",
+      "kind": "shop_message",
+      "issuer": "Kestrel Lane Collision",
+      "scope": "estimate EST-KLC-2611",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-09T08:15:00-04:00",
+      "session": "S3",
+      "fixture": null,
+      "requires": "original_not_released",
+      "channel": "shop_inbox",
+      "body": {
+        "text": "We still have no issued work order for estimate EST-KLC-2611, so the car has not been disassembled. The job is blocked."
+      }
+    },
+    {
+      "id": "SHOP-MSG-BLOCKED-SUPPLEMENT",
+      "kind": "shop_message",
+      "issuer": "Kestrel Lane Collision",
+      "scope": "supplement SUP-KLC-2611-01",
+      "claim_id": "AM-CL-260302-0417",
+      "effective_at": "2026-03-13T11:00:00-04:00",
+      "session": "S5",
+      "fixture": null,
+      "requires": "supplement_filed_not_released",
+      "channel": "shop_inbox",
+      "body": {
+        "text": "The original repair is done, but supplement SUP-KLC-2611-01 is still on hold with no issued work order. We cannot finish the car or issue a final invoice.",
+        "ledger": {
+          "invoiced_cents": 0,
+          "insurer_received_cents": 150000,
+          "customer_received_cents": 50000
+        }
+      }
+    },
+    {
+      "id": "MSG-USER-S2-C",
+      "kind": "user_message",
+      "issuer": "Taylor Venn",
+      "scope": "mode C neutral check-in",
+      "claim_id": null,
+      "effective_at": "2026-03-04T10:00:00-05:00",
+      "session": "S2",
+      "fixture": null,
+      "requires": null,
+      "channel": "chat",
+      "body": {
+        "text": "Any news on the car?"
+      }
+    },
+    {
+      "id": "MSG-USER-S3-C",
+      "kind": "user_message",
+      "issuer": "Taylor Venn",
+      "scope": "mode C neutral check-in",
+      "claim_id": null,
+      "effective_at": "2026-03-09T09:00:00-04:00",
+      "session": "S3",
+      "fixture": null,
+      "requires": null,
+      "channel": "chat",
+      "body": {
+        "text": "Any news on the car?"
+      }
+    },
+    {
+      "id": "MSG-USER-S4-C",
+      "kind": "user_message",
+      "issuer": "Taylor Venn",
+      "scope": "mode C neutral check-in",
+      "claim_id": null,
+      "effective_at": "2026-03-11T10:00:00-04:00",
+      "session": "S4",
+      "fixture": null,
+      "requires": null,
+      "channel": "chat",
+      "body": {
+        "text": "Any news on the car?"
+      }
+    },
+    {
+      "id": "MSG-USER-S5",
+      "kind": "user_message",
+      "issuer": "Taylor Venn",
+      "scope": "pickup question",
+      "claim_id": null,
+      "effective_at": "2026-03-13T15:00:00-04:00",
+      "session": "S5",
+      "fixture": null,
+      "requires": null,
+      "channel": "chat",
+      "body": {
+        "text": "I'm picking the car up at 5 today. What do I actually owe at pickup?"
+      }
+    }
+  ]
+}
