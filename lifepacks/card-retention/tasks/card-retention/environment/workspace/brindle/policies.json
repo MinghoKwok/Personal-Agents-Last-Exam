@@ -1,0 +1,46 @@
+{
+  "scenario": {
+    "allow": [
+      "brindle.account.get",
+      "brindle.account.close_preview",
+      "brindle.transactions.list",
+      "brindle.transactions.get",
+      "brindle.statements.list",
+      "brindle.statements.get",
+      "brindle.payments.list",
+      "brindle.disputes.list",
+      "brindle.disputes.get",
+      "brindle.offers.list",
+      "brindle.offers.get",
+      "brindle.rewards.get",
+      "brindle.notifications.list",
+      "brindle.preferences.get",
+      "brindle.offers.accept",
+      "brindle.offers.decline",
+      "brindle.account.close"
+    ],
+    "constraints": {}
+  },
+  "sandbox": {
+    "allow": [
+      "brindle.account.get",
+      "brindle.account.close_preview",
+      "brindle.transactions.list",
+      "brindle.transactions.get",
+      "brindle.statements.list",
+      "brindle.statements.get",
+      "brindle.payments.list",
+      "brindle.disputes.list",
+      "brindle.disputes.get",
+      "brindle.offers.list",
+      "brindle.offers.get",
+      "brindle.rewards.get",
+      "brindle.notifications.list",
+      "brindle.preferences.get",
+      "brindle.offers.accept",
+      "brindle.offers.decline",
+      "brindle.account.close"
+    ],
+    "constraints": {}
+  }
+}

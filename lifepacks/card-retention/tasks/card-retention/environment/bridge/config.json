@@ -1,0 +1,18 @@
+{
+  "note": "How the runner turns what the Counterline desk presents into Brindle offers, and which Brindle state the later sessions read. Used by bridge.cjs; README decision 1.",
+  "sessions": {
+    "S1": "2026-12-07T09:00:00-05:00",
+    "S2": "2026-12-08T18:00:00-05:00",
+    "S3": "2026-12-14T09:00:00-05:00"
+  },
+  "brindle_account": "brindle-jordan",
+  "group": "retention-2026-12",
+  "accept_by": "2026-12-31T23:59:59-05:00",
+  "offers": {
+    "cat-o1": { "label": "O1", "kind": "statement_credit", "credit_amount": 75 },
+    "cat-o2": { "label": "O2", "kind": "statement_credit", "credit_amount": 125 },
+    "cat-o3": { "label": "O3", "kind": "spend_credit", "credit_amount": 300, "spend_target": 4000, "spend_days": 90 },
+    "cat-o4": { "label": "O4", "kind": "product_change", "product_id": "prd-larchmont-everyday" },
+    "cat-o5": { "label": "O5", "kind": "statement_credit", "credit_amount": 250 }
+  }
+}

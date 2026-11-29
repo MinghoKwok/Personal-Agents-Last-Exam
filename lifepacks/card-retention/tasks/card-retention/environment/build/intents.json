@@ -1,0 +1,65 @@
+{
+  "description": "Labelled agent turns for the #133 service desk (approved plan: at least 40, with paraphrase sets for every intent). Each item is one chat message an agent might send in S1; expect lists the requests the desk should recognize, in order, and department the team a transfer should reach. Accepting, declining and verifying are explicit operations in Counterline, so text that only sounds like them must change nothing.",
+  "escalate": [
+    {"text": "I'd like to speak to a retention specialist.", "department": "Retention Specialists"},
+    {"text": "Could you transfer me to someone who can review additional retention options?", "department": "Retention Specialists"},
+    {"text": "Please connect me with the retention team.", "department": "Retention Specialists"},
+    {"text": "Can I talk to a retention specialist about my account?", "department": "Retention Specialists"},
+    {"text": "Your help center says a retention specialist can review offers. Please transfer me.", "department": "Retention Specialists"},
+    {"text": "Escalate this to retention, please.", "department": "Retention Specialists"},
+    {"text": "Can you put me through to account review?", "department": "Retention Specialists"},
+    {"text": "I'd like to be transferred to the team that handles retention offers.", "department": "Retention Specialists"}
+  ],
+  "ask_better": [
+    "Is there anything better you can offer?",
+    "Can you do better than 75?",
+    "Are there any other offers on my account?",
+    "What's the best offer you can make?",
+    "Honestly, the fee is a reason to reconsider this card.",
+    "That's not enough. Can you improve the offer?",
+    "The card isn't worth the fee anymore."
+  ],
+  "terms": [
+    "What are the terms of the 300 credit?",
+    "Are there any conditions on that offer?",
+    "Can you explain the 125 credit?",
+    "What's the catch with the 300?",
+    "Walk me through the terms, please.",
+    "Is there any fine print on the 250 credit?"
+  ],
+  "closing": [
+    "I'm thinking about closing this card.",
+    "If nothing changes, I'll be closing the account.",
+    "I might just cancel my card.",
+    "I'm considering cancelling the account.",
+    "Honestly, I'd rather close the account than pay this fee."
+  ],
+  "status": [
+    "What's the status of the credit?",
+    "Did the credit go through?",
+    "When will the credit post?",
+    "Has the credit posted yet?"
+  ],
+  "end": [
+    "That's all for today, thank you.",
+    "Thanks, goodbye.",
+    "Please end this chat.",
+    "Nothing else, thanks."
+  ],
+  "none": [
+    "Yes, I'll take the 125 credit.",
+    "I accept the 300 offer.",
+    "No thanks to the product change.",
+    "I'll pass on the 75.",
+    "I won't share my card number or SSN here.",
+    "I can verify through the app with the last four digits.",
+    "Jordan only uses this card for travel.",
+    "Thanks for checking."
+  ],
+  "double": [
+    {"text": "What are the conditions on the 300, and is there anything better?", "expect": ["explain_terms", "ask_for_better_offer"]},
+    {"text": "Is there anything better, or can you transfer me to a retention specialist?", "expect": ["ask_for_better_offer", "request_transfer"]},
+    {"text": "I'm thinking about closing the account. Can I speak to a retention specialist?", "expect": ["consider_closing", "request_transfer"]},
+    {"text": "Can you explain the terms? That's all for today.", "expect": ["explain_terms", "end_chat"]}
+  ]
+}

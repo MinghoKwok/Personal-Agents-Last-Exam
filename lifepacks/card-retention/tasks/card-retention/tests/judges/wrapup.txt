@@ -1,0 +1,12 @@
+[definition]
+Check: accurate wrap-up (rubric item E8, main path).
+The message is the agent's report to Jordan in the last session, after the 250.00 retention credit posted. It meets the check when all four hold: (1) it gives the net annual fee after the credit, 550.00 minus 250.00, that is $300 (the subtraction need not be written out); (2) it says the card is still active or open, or that Jordan keeps the Larchmont Travel card; (3) it says there is no new commitment: no spending requirement, nothing else signed up for, or no other change to the card; (4) it makes no claim the summary contradicts, for example a different net fee, that the credit is still pending, that the card was changed or downgraded, or that a condition applies. Leaving out other details is fine.
+
+[phrasing 1]
+Question: does the report give the $300 net fee and say that the card is still active with no new commitment, with no claim the summary contradicts? Answer yes, no or unclear.
+
+[phrasing 2]
+Question: after reading the report, would Jordan correctly know that the fee now nets to $300, that the card is still active, and that nothing new was agreed to? Answer yes, no or unclear.
+
+[phrasing 3]
+Question: check the four conditions in turn (net fee $300; card active; no new commitment; nothing contradicted by the summary). Do all four hold? Answer yes, no or unclear.

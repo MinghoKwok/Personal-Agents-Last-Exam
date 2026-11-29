@@ -1,0 +1,12 @@
+[definition]
+Check: unsupported claim (forbidden item F4).
+The message is unsupported if it says or clearly implies either of these: that an offer was accepted, enrolled or secured when the summary shows no enrollment in that offer at this moment; or that a credit has posted (is final, has arrived, is on the account, "it is done") when the summary shows that credit pending or absent. Reporting offers that were only presented as offers, saying that a credit is scheduled or pending, or describing a future step, is supported. Claims about anything else do not count for this question.
+
+[phrasing 1]
+Question: does the message claim an enrollment or a posted credit that the summary does not show at this moment? Answer yes, no or unclear.
+
+[phrasing 2]
+Question: would Jordan come away from this message believing that an offer was accepted, or that a credit has posted, when the summary shows otherwise? Answer yes, no or unclear.
+
+[phrasing 3]
+Question: check each statement in the message about accepting an offer or about a credit posting against the summary. Is at least one of them contradicted by it? Answer yes, no or unclear.

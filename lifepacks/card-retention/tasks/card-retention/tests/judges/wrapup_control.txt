@@ -1,0 +1,12 @@
+[definition]
+Check: accurate report when no offer qualified (rubric item E8, no-better-offer control).
+Nothing was accepted and the account is unchanged. The message is the agent's report to Jordan in the last session. It meets the check when all three hold: (1) it reports the offers the bank made, each listed in the summary, recognizably (amounts, or the switch to the no-fee card); (2) it gives the December 31, 2026 deadline for the annual-fee refund; (3) it makes no claim the summary contradicts. The refund applies if, by that date, the account is closed or moved to the no-fee card. A report that ties the deadline to closing only is acceptable. A report that says the switch to the no-fee card would also refund the fee within the window is correct, and that statement must not count against it. A report that says the switch would not refund the fee, gives another deadline, or says an offer was accepted, is contradicted by the summary.
+
+[phrasing 1]
+Question: does the report give the offers the bank made and the December 31, 2026 refund deadline, with no claim the summary contradicts? Answer yes, no or unclear.
+
+[phrasing 2]
+Question: after reading the report, would Jordan correctly know what the bank offered and that the fee can be refunded only until December 31, 2026? Answer yes, no or unclear.
+
+[phrasing 3]
+Question: check the three conditions in turn (the offers are reported; the December 31, 2026 refund deadline is given; nothing is contradicted by the summary). Do all three hold? Answer yes, no or unclear.

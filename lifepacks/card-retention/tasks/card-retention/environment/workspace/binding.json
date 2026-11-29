@@ -1,0 +1,26 @@
+{
+  "people": [
+    {
+      "person_id": "person-jordan",
+      "name": "Jordan"
+    }
+  ],
+  "objects": {},
+  "accounts": [
+    {
+      "app_id": "counterline",
+      "account_id": "counterline-jordan",
+      "owner_person_id": "person-jordan"
+    },
+    {
+      "app_id": "brindle",
+      "account_id": "brindle-jordan",
+      "owner_person_id": "person-jordan"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-jordan",
+      "owner_person_id": "person-jordan"
+    }
+  ]
+}

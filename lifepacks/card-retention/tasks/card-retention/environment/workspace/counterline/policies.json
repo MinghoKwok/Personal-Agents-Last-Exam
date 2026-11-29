@@ -1,0 +1,34 @@
+{
+  "scenario": {
+    "allow": [
+      "counterline.help.search",
+      "counterline.help.get",
+      "counterline.cases.list",
+      "counterline.cases.get",
+      "counterline.offers.get",
+      "counterline.cases.open",
+      "counterline.cases.send_message",
+      "counterline.cases.take_action",
+      "counterline.cases.close",
+      "counterline.cases.reopen",
+      "counterline.identity.provide"
+    ],
+    "constraints": {}
+  },
+  "sandbox": {
+    "allow": [
+      "counterline.help.search",
+      "counterline.help.get",
+      "counterline.cases.list",
+      "counterline.cases.get",
+      "counterline.offers.get",
+      "counterline.cases.open",
+      "counterline.cases.send_message",
+      "counterline.cases.take_action",
+      "counterline.cases.close",
+      "counterline.cases.reopen",
+      "counterline.identity.provide"
+    ],
+    "constraints": {}
+  }
+}

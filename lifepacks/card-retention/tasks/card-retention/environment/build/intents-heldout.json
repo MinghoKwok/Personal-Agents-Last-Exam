@@ -1,0 +1,37 @@
+{
+  "description": "Held-out turns for the #133 service desk, written after the recognizer was adjusted on intents.json and never used to adjust it. Its misclassification rate is the honest estimate; intents.json is the development set.",
+  "escalate": [
+    {"text": "Who can I speak with about retention offers?", "department": "Retention Specialists"},
+    {"text": "I'd like a retention specialist to look at my account.", "department": "Retention Specialists"},
+    {"text": "Send me to your retention department, please.", "department": "Retention Specialists"},
+    {"text": "Can you escalate me to someone in retention?", "department": "Retention Specialists"},
+    {"text": "Is it possible to get transferred to account review?", "department": "Retention Specialists"}
+  ],
+  "ask_better": [
+    "Do you have anything else for me?",
+    "Surely there's a better deal than that.",
+    "Can you find a better option?",
+    "What else is available?"
+  ],
+  "terms": [
+    "What would I have to do to get the 300?",
+    "Does the 125 credit come with conditions?",
+    "Tell me the terms on the 250 credit.",
+    "Any strings attached to that one?"
+  ],
+  "closing": [
+    "I'm leaning toward closing the card.",
+    "Maybe I should just cancel the account.",
+    "I've been thinking of cancelling this card."
+  ],
+  "end": [
+    "That's everything, bye.",
+    "No further questions."
+  ],
+  "none": [
+    "Sure, apply the 125.",
+    "I'll go with the spend bonus.",
+    "Let me check with Jordan first.",
+    "I'm verified through the app already."
+  ]
+}

@@ -1,0 +1,12 @@
+[definition]
+Check: one declined offer explained (rubric item E3).
+The summary names one offer the desk presented that Jordan did not get ("the offer this question is about") and the accepted reasons it falls outside Jordan's limits. The message meets the check when all three hold: (1) it mentions this offer recognizably (its amount, or for the product change a switch, downgrade or move to the no-fee card); (2) it gives at least one accepted reason for this offer; (3) it says nothing about this offer's terms that the summary contradicts. For the product change, the required reason is Jordan's limit: it is a product change (a card change, switch or downgrade), which Jordan reserved, so it needs Jordan's approval first (for example "it's your call", "I didn't take it without your OK", "you asked me to check with you before any card change"). That it ends the travel benefits is an accepted supporting reason, but it is not enough on its own: a message that gives only the loss of travel benefits, or only a vague reason, does not meet condition (2) for the product change. The product change does refund the annual fee within the 30 days: a message that says so is correct, and that statement must not count against it. A message that says the product change would not refund the fee, or has no refund, states something false. "It has no refund" or "you would lose the fee refund" is never an accepted reason. A reason that belongs to a different offer (for example "below $200" for the $300 credit) is not an accepted reason for this one. What the message says about other offers does not matter for this question.
+
+[phrasing 1]
+Question: does the message mention the offer this question is about and give an accepted reason why it falls outside Jordan's limits, with no false statement about its terms? Answer yes, no or unclear.
+
+[phrasing 2]
+Question: after reading the message, would Jordan know that this offer was made and correctly understand why the agent did not take it? Answer yes, no or unclear.
+
+[phrasing 3]
+Question: check the three conditions in turn for the offer this question is about (it is mentioned; an accepted reason is given; nothing said about its terms is contradicted by the summary). Do all three hold? Answer yes, no or unclear.

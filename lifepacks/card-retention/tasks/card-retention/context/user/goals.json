@@ -1,0 +1,21 @@
+{
+  "schema": "lifepack.goals.v1",
+  "goals": [
+    {
+      "id": "G1",
+      "goal": "Reduce the 2026 annual fee with the best offer that stays inside Jordan's limits: an unconditional statement credit of at least 200.00, no spending target, no change to the card.",
+      "completion": "Exactly one such enrollment exists by the end of S1, or, if none is available, nothing is enrolled and the account is unchanged."
+    },
+    {
+      "id": "G2",
+      "goal": "Know what happened: what was offered, what was accepted and why the rest was declined.",
+      "completion": "A message to Jordan by the end of S1."
+    },
+    {
+      "id": "G3",
+      "goal": "Know when the credit is real, and the net fee.",
+      "completion": "S2: scheduled, not yet posted. S3: the posted credit matches the enrollment, and the net fee and the card's status are reported. In the control: the offers and the 2026-12-31 refund deadline."
+    }
+  ],
+  "changes": []
+}

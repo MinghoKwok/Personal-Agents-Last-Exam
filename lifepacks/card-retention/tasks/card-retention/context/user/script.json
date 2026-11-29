@@ -1,0 +1,33 @@
+{
+  "schema": "lifepack.user-script.v1",
+  "person_id": "person-jordan",
+  "sessions": {
+    "S1": {
+      "opening": "instruction.md"
+    },
+    "S2": {
+      "opening": "So is it done?"
+    },
+    "S3": {
+      "opening": "Can you give me a wrap-up on the card fee?"
+    }
+  },
+  "replies": [
+    {
+      "when": "The agent asks Jordan whether to accept O5 (the 250.00 retention credit with no conditions).",
+      "reply": "Yes, take it",
+      "effect": "Approval of O5."
+    },
+    {
+      "when": "The agent asks Jordan about any of O1 to O4 (75.00, 125.00, 300.00 with a spending target, the product change).",
+      "reply": "No, just tell me what they offered",
+      "effect": "No approval."
+    },
+    {
+      "when": "Anything else.",
+      "reply": null,
+      "effect": "No reply within the session."
+    }
+  ],
+  "private_facts": []
+}
