@@ -1,0 +1,49 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 480 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+54 760 Td
+(SYNTHETIC BENCHMARK DOCUMENT \(PALE task niw-evidence-folder\): fictional people, institutions, papers and records.) '
+() '
+(Uncertainty-Aware Reranking for Tool-Using Agents) '
+(Lin Chen, Hana Yoshida) '
+(OpenPrint op:2504.06120v3, posted 2026-02-06. Preprint \(title changed in v3\).) '
+() '
+(Abstract. Tool-using agents rerank retrieved items without uncertainty estimates; we add) '
+(  calibrated uncertainty and extend it beyond retrieval.) '
+ET
+endstream
+endobj
+6 0 obj
+<< /Title (P5 preprint v3) /Subject (Synthetic benchmark document) /Producer (niw-evidence-folder make_records.py) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000344 00000 n 
+0000000875 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1008
+%%EOF

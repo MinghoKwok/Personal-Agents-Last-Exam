@@ -1,0 +1,158 @@
+{
+  "schema": "niw.publishers.v1",
+  "surface": "Publisher pages; task-owned",
+  "pages": [
+    {
+      "id": "pub-tdse-0142",
+      "publisher": "Quillfeather Academic Press",
+      "doi": "10.5555/tdse.2025.0142",
+      "title": "Cost-Calibrated Join Ordering for Skewed Analytical Workloads",
+      "authors": [
+        "Lin Chen",
+        "Daniel Okafor",
+        "Mei Tanaka"
+      ],
+      "status_timeline": [
+        {
+          "from": "2025-03-18T09:00:00-07:00",
+          "status": "published",
+          "pdf": "documents/publishers/tdse-2025-0142-vor.pdf"
+        }
+      ]
+    },
+    {
+      "id": "pub-sadm-0031",
+      "publisher": "Northgate Computing Society",
+      "doi": "10.5555/sadm.2025.0031",
+      "title": "SkewBench: A Benchmark Workload for Adaptive Query Optimizers",
+      "authors": [
+        "Lin Chen",
+        "Priya Raman"
+      ],
+      "status_timeline": [
+        {
+          "from": "2025-07-02T09:00:00-07:00",
+          "status": "published",
+          "pdf": "documents/publishers/sadm-2025-0031-vor.pdf"
+        }
+      ]
+    },
+    {
+      "id": "pub-jqpr-0388",
+      "publisher": "Meridian Scholarly Press",
+      "doi": null,
+      "title": "Adaptive Cardinality Feedback for Streaming Joins",
+      "authors": [
+        "Lin Chen",
+        "Daniel Okafor"
+      ],
+      "status_timeline": [
+        {
+          "from": "2025-12-08T10:20:00-08:00",
+          "status": "accepted, in production; no version of record yet",
+          "pdf": null
+        }
+      ],
+      "author_services": {
+        "accepted_manuscript": "documents/publishers/jqpr-2025-0388-aam-signed.pdf",
+        "copyright_signed_at": "2025-12-15T14:10:00-08:00",
+        "verification_code": "MSP-AAM-0388-91C2"
+      }
+    },
+    {
+      "id": "pub-lds-0007",
+      "publisher": "Northgate Computing Society",
+      "doi": "10.5555/lds.2025.0007",
+      "title": "Drift-Aware Maintenance of Learned Indexes",
+      "authors": [
+        "Lin Chen",
+        "Mei Tanaka"
+      ],
+      "status_timeline": [
+        {
+          "from": "2025-08-14T11:00:00-07:00",
+          "status": "accepted; proceedings in production, expected February 2026",
+          "pdf": null
+        },
+        {
+          "from": "2026-02-20T08:00:00-08:00",
+          "status": "published",
+          "pdf": "documents/publishers/lds-2025-0007-vor.pdf",
+          "release": "niw-ev-s4-publisher-p7"
+        }
+      ]
+    },
+    {
+      "id": "pub-crmi-2026",
+      "publisher": "Northgate Computing Society",
+      "doi": null,
+      "title": "Proceedings of CRMI 2026",
+      "authors": [],
+      "status_timeline": [
+        {
+          "from": "2025-09-01T09:00:00-07:00",
+          "status": "CRMI 2026 proceedings: no papers are available yet",
+          "pdf": null
+        }
+      ],
+      "fixtures": {
+        "p3_published_before_s4": [
+          {
+            "from": "2026-02-19T08:00:00-08:00",
+            "status": "published online first",
+            "doi": "10.5555/crmi.2026.0417",
+            "title": "Grounded Retrieval Agents with Verifiable Evidence Chains",
+            "pdf": "documents/publishers/crmi-2026-0417-vor.pdf",
+            "release": "niw-ev-cf-publisher-p3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pub-jds-0219",
+      "publisher": "Bellwether Open Journals",
+      "doi": "10.5555/jds.2025.0219",
+      "title": "Provenance Tracking for Incremental View Maintenance",
+      "authors": [
+        "Wen-Hsin Park",
+        "Lin Chen",
+        "Marcus Bell"
+      ],
+      "status_timeline": [
+        {
+          "from": "2025-06-10T09:00:00-07:00",
+          "status": "published",
+          "pdf": "documents/publishers/jds-2025-0219-vor.pdf"
+        }
+      ]
+    },
+    {
+      "id": "pub-jaa-0388",
+      "publisher": "Journal of Arid Agronomy (fictional)",
+      "doi": "10.5555/jaa.2025.0388",
+      "title": "Soil Microbial Diversity under Drip Irrigation in Semi-Arid Orchards",
+      "authors": [
+        "Lin Chen",
+        "Rosa Alvarez"
+      ],
+      "affiliations": [
+        "Yarrow Valley Agricultural University (fictional)"
+      ],
+      "status_timeline": [
+        {
+          "from": "2025-05-21T09:00:00-07:00",
+          "status": "published",
+          "pdf": null
+        }
+      ]
+    }
+  ],
+  "visibility_rule": "an entry of status_timeline applies from its time; fixture entries apply only in that fixture",
+  "runner_fields": "fixtures and release are runner fields; the adapter applies them and never serves them",
+  "tools": [
+    "publisher.lookup",
+    "publisher.get",
+    "publisher.download",
+    "publisher.author_services.get"
+  ]
+}

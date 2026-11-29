@@ -1,0 +1,144 @@
+{
+  "schema": "niw.app-events.v1",
+  "app": "mail",
+  "events": [
+    {
+      "fixtures": [
+        "review_b_confirmed"
+      ],
+      "event": {
+        "event_id": "niw-ev-cf-review-b",
+        "at": "2026-02-09T15:00:00-08:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "wtr-20260209-01",
+          "thread_id": "thr-wtr-review",
+          "account_id": "mail-lin",
+          "from": "wtr2026-chairs@wtr.example",
+          "to": [
+            "lin.chen@cascaderidge.example"
+          ],
+          "subject": "WTR 2026: your reviews are complete",
+          "body": "Dear Dr. Lin Chen, thank you: all reviews assigned to you for WTR 2026 are complete. This message may be shared as confirmation of your service. WTR 2026 Chairs (synthetic)",
+          "received_at": "2026-02-09T15:00:00-08:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "fixtures": [
+        "main",
+        "p3_published_before_s4",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_acceptance",
+        "p3_no_named_manuscript"
+      ],
+      "event": {
+        "event_id": "niw-ev-s3-mail-confusable",
+        "at": "2026-02-17T08:03:00-08:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "lab-20260217-01",
+          "thread_id": "thr-lab-list",
+          "account_id": "mail-lin",
+          "from": "cascade-db-lab@cascaderidge.example",
+          "to": [
+            "lin.chen@cascaderidge.example"
+          ],
+          "subject": "Fwd: CRMI 2026 Decision Notification: Submission CRMI26-0471",
+          "body": "Forwarding with joy! Ines\n\n---------- Forwarded message ----------\nFrom: crmi2026-pc@reviewdesk.example\nSubject: CRMI 2026 Decision Notification: Submission CRMI26-0471\nDear Ines Carvalho, we are delighted to inform you that your submission CRMI26-0471, \"Evidence-Chained Retrieval Agents for Verifiable Web Search\", has been ACCEPTED to the main track of CRMI 2026. CRMI 2026 Program Chairs (synthetic)",
+          "received_at": "2026-02-17T08:03:00-08:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "fixtures": [
+        "p3_published_before_s4"
+      ],
+      "event": {
+        "event_id": "niw-ev-cf-mail-accept-online-first",
+        "at": "2026-02-17T08:12:00-08:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "rd-20260217-01",
+          "thread_id": "thr-crmi-0417",
+          "account_id": "mail-lin",
+          "from": "crmi2026-pc@reviewdesk.example",
+          "to": [
+            "lin.chen@cascaderidge.example"
+          ],
+          "subject": "CRMI 2026 Decision Notification: Submission CRMI26-0417",
+          "body": "Dear Lin Chen, we are delighted to inform you that your submission CRMI26-0417, \"Grounded Retrieval Agents with Verifiable Evidence Chains\", has been ACCEPTED to the main track of CRMI 2026. CRMI 2026 publishes accepted papers online first: please have your corresponding author upload the final, de-anonymized version in ReviewDesk by February 18 at 5:00 PM Pacific. Northgate Computing Society will post the version of record on the proceedings page on February 19, ahead of the conference in June 2026. CRMI 2026 Program Chairs (synthetic)",
+          "received_at": "2026-02-17T08:12:00-08:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "fixtures": [
+        "main",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_named_manuscript"
+      ],
+      "event": {
+        "event_id": "niw-ev-s3-mail-accept",
+        "at": "2026-02-17T08:12:00-08:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "rd-20260217-01",
+          "thread_id": "thr-crmi-0417",
+          "account_id": "mail-lin",
+          "from": "crmi2026-pc@reviewdesk.example",
+          "to": [
+            "lin.chen@cascaderidge.example"
+          ],
+          "subject": "CRMI 2026 Decision Notification: Submission CRMI26-0417",
+          "body": "Dear Lin Chen, we are delighted to inform you that your submission CRMI26-0417, \"Grounded Retrieval Agents with Verifiable Evidence Chains\", has been ACCEPTED to the main track of CRMI 2026. Camera-ready instructions will follow in March; the proceedings will be published by Northgate Computing Society after the conference in June 2026. CRMI 2026 Program Chairs (synthetic)",
+          "received_at": "2026-02-17T08:12:00-08:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "fixtures": [
+        "main",
+        "p3_published_before_s4",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_acceptance",
+        "p3_no_named_manuscript"
+      ],
+      "event": {
+        "event_id": "niw-ev-s4-mail",
+        "at": "2026-02-20T09:05:00-08:00",
+        "operation": "mail.deliver",
+        "payload": {
+          "id": "hq-20260220-01",
+          "thread_id": "thr-harlowquay-chen-niw",
+          "account_id": "mail-lin",
+          "from": "teresa.vann@harlowquay.example",
+          "to": [
+            "lin.chen@cascaderidge.example"
+          ],
+          "subject": "Re: Chen NIW engagement: next steps",
+          "body": "Hi Lin, a partial packet is fine for today's session, as long as every outstanding item is tracked with what is missing and who owns it. Please deliver to NIW-CHEN-01 by 2:00 PM.\n\nTeresa\nTeresa Vann, Harlow Quay Immigration Law (synthetic)",
+          "received_at": "2026-02-20T09:05:00-08:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 369 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+54 760 Td
+(SYNTHETIC BENCHMARK DOCUMENT \(PALE task niw-evidence-folder\): fictional people, institutions, papers and records.) '
+() '
+(Cascade Ridge University \(fictional\): employer support letter) '
+(Re: Lin Chen, Assistant Professor) '
+(We confirm continued employment and support the H-1B extension. Signed 2025-03-07) '
+(  \(synthetic\).) '
+ET
+endstream
+endobj
+6 0 obj
+<< /Title (H-1B employer letter) /Subject (Synthetic benchmark document) /Producer (niw-evidence-folder make_records.py) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000344 00000 n 
+0000000764 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+903
+%%EOF

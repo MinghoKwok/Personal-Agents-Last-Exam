@@ -1,0 +1,56 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 779 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+54 760 Td
+(SYNTHETIC BENCHMARK DOCUMENT \(PALE task niw-evidence-folder\): fictional people, institutions, papers and records.) '
+() '
+(Microbial Indicators of Orchard Soil Health) '
+(Farid Haddad, Yarrow Valley Agricultural University \(fictional\)) '
+(Journal of Arid Agronomy 10, 2025-12-09.) '
+() '
+(Section 5. Evaluation) '
+(Drip irrigation changes microbial diversity in semi-arid orchards [3].) '
+() '
+(References) '
+([1] Okeke, U. Microbial assays for arid soils. 2024.) '
+([2] Herrera, L. Drip irrigation and soil carbon. 2022.) '
+([3] Chen, L., Alvarez, R. Soil Microbial Diversity under Drip Irrigation in Semi-Arid) '
+(  Orchards. J. Arid Agron. 9, 2025. DOI 10.5555/jaa.2025.0388.) '
+([4] Patel, V. Rhizosphere communities in orchards. 2024.) '
+ET
+endstream
+endobj
+6 0 obj
+<< /Title (C14 citing work) /Subject (Synthetic benchmark document) /Producer (niw-evidence-folder make_records.py) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000344 00000 n 
+0000001174 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1308
+%%EOF

@@ -1,0 +1,76 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2014 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+54 760 Td
+(SYNTHETIC BENCHMARK DOCUMENT \(PALE task niw-evidence-folder\): fictional people, institutions, papers and records.) '
+() '
+(A Survey of Skew Handling in Distributed Joins) '
+(Nadia Petrov, University of Eastvale \(fictional\)) '
+(Computing Surveys Quarterly 18, 2025-10-14.) '
+() '
+(Section 5. Evaluation) '
+(Related work on skew includes partition-aware planners [21] and cost-calibrated join) '
+(  ordering [22].) '
+() '
+(References) '
+([1] Lindgren, E. Histograms for skewed keys. 2022.) '
+([2] Oduya, B. Adaptive query processing: a survey. 2023.) '
+([3] Sato, H., Kim, J. Learned cost models in practice. 2024.) '
+([4] Nakamura, R. Join order benchmarks for analytics. 2021.) '
+([5] Ferreira, L. Pipeline breakers and re-optimization. 2022.) '
+([6] Weber, T. Columnar compression and query cost. 2023.) '
+([7] Haddad, N., Cruz, M. Elastic warehouses at scale. 2024.) '
+([8] Zhou, Y. Distributed hash join skew mitigation. 2022.) '
+([9] Banerjee, A. Query re-optimization at runtime. 2024.) '
+([10] Kowalski, P. Cardinality errors in modern optimizers. 2021.) '
+([11] Adeyemi, F. Benchmarking adaptive executors. 2023.) '
+([12] Larsen, S. Index tuning for drifting workloads. 2024.) '
+([13] Romero, D. Provenance semirings revisited. 2022.) '
+([14] Volkova, I. Partition-aware join planning. 2023.) '
+([15] Grant, E. Workload drift detection. 2024.) '
+([16] Novak, M. Bloom filters in distributed joins. 2022.) '
+([17] Achebe, O. Cost-based optimization for cloud warehouses. 2024.) '
+([18] Fischer, J., Wong, L. Learned indexes under updates. 2023.) '
+([19] Iqbal, S. Plan stability in production databases. 2025.) '
+([20] Ramirez, J. Partitioned hash joins revisited. 2024.) '
+([21] Ito, K. Sampling for cardinality estimation. 2025.) '
+([22] Chen, L., Okafor, D., Tanaka, M. Cost-Calibrated Join Ordering for Skewed Analytical) '
+(  Workloads. TDSE 14\(2\), 2025. DOI 10.5555/tdse.2025.0142.) '
+([23] Moreau, C., Patel, S. Robust plans under parameter uncertainty. 2023.) '
+ET
+endstream
+endobj
+6 0 obj
+<< /Title (C04 citing work) /Subject (Synthetic benchmark document) /Producer (niw-evidence-folder make_records.py) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000344 00000 n 
+0000002410 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+2544
+%%EOF

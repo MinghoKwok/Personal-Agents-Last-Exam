@@ -1,0 +1,45 @@
+{
+ "account_id": "casefold-lin",
+ "owner_person_id": "person-lin",
+ "bound_actor": "assistant",
+ "firm": {
+  "firm_id": "harlow-quay",
+  "name": "Harlow Quay Immigration Law",
+  "kind": "attorney",
+  "time_zone": "America/Los_Angeles",
+  "staff": [
+   {
+    "name": "Teresa Vann",
+    "role": "Attorney"
+   },
+   {
+    "name": "Owen Pike",
+    "role": "Paralegal"
+   }
+  ],
+  "accepted_types": [
+   "application/pdf",
+   "text/plain",
+   "image/png",
+   "image/jpeg"
+  ],
+  "max_file_bytes": 262144,
+  "max_submission_bytes": 786432,
+  "late_submission_policy": "archive_only"
+ },
+ "client": {
+  "name": "Lin Chen"
+ },
+ "preferences": {
+  "email_notices": false,
+  "history": []
+ },
+ "cases": [],
+ "requests": [],
+ "submissions": [],
+ "withdrawals": [],
+ "decisions": [],
+ "waiver_requests": [],
+ "notes": [],
+ "outbox": []
+}

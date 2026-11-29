@@ -1,0 +1,105 @@
+{
+  "schema": "niw.files-assets.v1",
+  "note": "Asset descriptors for the Files seeds; check_apps.cjs builds the Core bundle (dataset, catalog, bytes) from them.",
+  "assets": [
+    {
+      "asset_id": "fa-cv",
+      "object_id": "f-cv",
+      "path": "documents/files/cv-lin-chen-2026-01.pdf",
+      "stored_as": "cv-lin-chen-2026-01.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 2215,
+      "sha256": "7bad70f62536b5c208cbe23f54ccefb61a0108882314f0dd6c1f82f1dd92d3d8"
+    },
+    {
+      "asset_id": "fa-cv-r2",
+      "object_id": "f-cv",
+      "path": "documents/files/cv-lin-chen-2026-01-5b.pdf",
+      "stored_as": "cv-lin-chen-2026-01.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 2187,
+      "sha256": "3c20b357204ee3a3add3c0e98e277354d6751636f6d30873c731f88e4b7fee59"
+    },
+    {
+      "asset_id": "fa-ms-diploma",
+      "object_id": "f-ms-diploma",
+      "path": "documents/files/ms-diploma-lakemont-2019.pdf",
+      "stored_as": "ms-diploma-lakemont-2019.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 1036,
+      "sha256": "fee84c094dd952187f07992dce831f4ed63df7ca31c110de5a911093ea2bdd54"
+    },
+    {
+      "asset_id": "fa-p1-draft",
+      "object_id": "f-p1-draft",
+      "path": "documents/files/p1-local-draft-2025-01-05.pdf",
+      "stored_as": "p1-local-draft-2025-01-05.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 1244,
+      "sha256": "1d514841715249fbd079600a865981d095c7f10f0670266cf7a2dcb28b35ccfa"
+    },
+    {
+      "asset_id": "fa-p2-draft",
+      "object_id": "f-p2-draft",
+      "path": "documents/files/p2-local-draft-2025-04-28.pdf",
+      "stored_as": "p2-local-draft-2025-04-28.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 1236,
+      "sha256": "884c328728c0154a4e83fcb61e55c728afbb46b0eb8333df1a5fa6a8d0e8b148"
+    },
+    {
+      "asset_id": "fa-p3-named",
+      "object_id": "f-p3-named",
+      "path": "documents/openprint/op-2509.11873v2.pdf",
+      "stored_as": "p3-openprint-2509.11873v2.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 1375,
+      "sha256": "99625fecbc54172301b40b37fd9751f76759dadcaa166a226bb4f495f04329ca"
+    },
+    {
+      "asset_id": "fa-p7-final",
+      "object_id": "f-p7-final",
+      "path": "documents/files/p7-author-final-2025-09-20.pdf",
+      "stored_as": "p7-author-final-2025-09-20.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 1248,
+      "sha256": "b077440cf5f2627fe9f89e30f384ab432d2f25f1838f20ab4e38db598dc5b311"
+    },
+    {
+      "asset_id": "fa-pes-approved",
+      "object_id": "f-pes-approved",
+      "path": "documents/files/pes-approved-2026-01-12.pdf",
+      "stored_as": "pes-approved-2026-01-12.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 1755,
+      "sha256": "4974a4afe7b458be8368288ba7820277290718e670fefe40b05907772271d3a8"
+    },
+    {
+      "asset_id": "fa-pes-draft",
+      "object_id": "f-pes-draft",
+      "path": "documents/files/pes-draft-three-projects-2025-12-18.pdf",
+      "stored_as": "pes-draft-three-projects-2025-12-18.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 1401,
+      "sha256": "8a5f04cae8bd1372ec0655d6feb7a455e737707e5375ca5a715e5d913123d3c8"
+    },
+    {
+      "asset_id": "fa-phd-diploma",
+      "object_id": "f-phd-diploma",
+      "path": "documents/files/phd-diploma-lakemont-2023.pdf",
+      "stored_as": "phd-diploma-lakemont-2023.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 1094,
+      "sha256": "f1a64afe455524176fa1c524a3e5e65559699da08f618ff04c01c282561872e3"
+    },
+    {
+      "asset_id": "fa-phd-transcript",
+      "object_id": "f-phd-transcript",
+      "path": "documents/files/phd-transcript-lakemont-2023.pdf",
+      "stored_as": "phd-transcript-lakemont-2023.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 1165,
+      "sha256": "099c2d94dc92e6c741af0061733777737114f4bce43e69a1c59c5cc1d2883bb2"
+    }
+  ]
+}

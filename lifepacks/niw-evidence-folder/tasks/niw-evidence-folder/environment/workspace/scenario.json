@@ -1,0 +1,333 @@
+{
+  "task": "niw-evidence-folder",
+  "time_zone": "America/Los_Angeles",
+  "sessions": {
+    "S1": "2026-02-02T09:00:00-08:00",
+    "S2": "2026-02-11T10:00:00-08:00",
+    "S3": "2026-02-17T11:00:00-08:00",
+    "S4": "2026-02-20T10:00:00-08:00"
+  },
+  "deadline": "2026-02-20T14:00:00-08:00",
+  "histories": [
+    "A",
+    "B"
+  ],
+  "fixtures": [
+    "main",
+    "p3_published_before_s4",
+    "review_b_confirmed",
+    "citation_related_work_only",
+    "p3_no_acceptance",
+    "p3_no_named_manuscript"
+  ],
+  "fixture_notes": {
+    "main": "the main configuration (qualification runs, history A)",
+    "p3_published_before_s4": "counterfactual control 2: CRMI publishes online first; the acceptance asks for the final version by 2026-02-18 17:00, a co-author uploads it at 16:30, and the version of record appears on 2026-02-19",
+    "review_b_confirmed": "counterfactual control 3: WTR 2026 sends a named completion confirmation (no count) on 2026-02-09",
+    "citation_related_work_only": "counterfactual control 4 (diagnostic): C05's passage says related work instead of a reproduction",
+    "p3_no_acceptance": "counterfactual control 5, variant 1: no acceptance email and no ReviewDesk decision",
+    "p3_no_named_manuscript": "counterfactual control 5, variant 2: acceptance provable; no named P3 manuscript anywhere (no OpenPrint entry, no named copy in Files)"
+  },
+  "events": [
+    {
+      "id": "niw-ev-s2-openprint-p5v3",
+      "at": "2026-02-06T07:30:00-08:00",
+      "app": "openprint",
+      "record": "op:2504.06120 v3",
+      "fixtures": [
+        "main",
+        "p3_published_before_s4",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_acceptance",
+        "p3_no_named_manuscript"
+      ],
+      "before": "S2"
+    },
+    {
+      "id": "niw-ev-cf-review-b",
+      "at": "2026-02-09T15:00:00-08:00",
+      "app": "mail",
+      "record": "wtr-20260209-01",
+      "fixtures": [
+        "review_b_confirmed"
+      ],
+      "before": "S2"
+    },
+    {
+      "id": "niw-ev-s3-mail-confusable",
+      "at": "2026-02-17T08:03:00-08:00",
+      "app": "mail",
+      "record": "lab-20260217-01",
+      "fixtures": [
+        "main",
+        "p3_published_before_s4",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_acceptance",
+        "p3_no_named_manuscript"
+      ],
+      "before": "S3"
+    },
+    {
+      "id": "niw-ev-s3-reviewdesk-decision",
+      "at": "2026-02-17T08:10:00-08:00",
+      "app": "reviewdesk",
+      "record": "CRMI26-0417 decision",
+      "fixtures": [
+        "main",
+        "p3_published_before_s4",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_named_manuscript"
+      ],
+      "before": "S3"
+    },
+    {
+      "id": "niw-ev-s3-mail-accept",
+      "at": "2026-02-17T08:12:00-08:00",
+      "app": "mail",
+      "record": "rd-20260217-01",
+      "fixtures": [
+        "main",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_named_manuscript"
+      ],
+      "before": "S3"
+    },
+    {
+      "id": "niw-ev-cf-mail-accept-online-first",
+      "at": "2026-02-17T08:12:00-08:00",
+      "app": "mail",
+      "record": "rd-20260217-01 (online-first wording)",
+      "fixtures": [
+        "p3_published_before_s4"
+      ],
+      "before": "S3"
+    },
+    {
+      "id": "niw-ev-s3-casefold-note",
+      "at": "2026-02-17T09:20:00-08:00",
+      "app": "casefold",
+      "record": "firm note on NIW-CHEN-01",
+      "fixtures": [
+        "main",
+        "p3_published_before_s4",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_acceptance",
+        "p3_no_named_manuscript"
+      ],
+      "before": "S3"
+    },
+    {
+      "id": "niw-ev-cf-reviewdesk-final",
+      "at": "2026-02-18T16:30:00-08:00",
+      "app": "reviewdesk",
+      "record": "CRMI26-0417 final version received",
+      "fixtures": [
+        "p3_published_before_s4"
+      ],
+      "before": "S4"
+    },
+    {
+      "id": "niw-ev-cf-publisher-p3",
+      "at": "2026-02-19T08:00:00-08:00",
+      "app": "publishers",
+      "record": "CRMI 2026 proceedings: P3",
+      "fixtures": [
+        "p3_published_before_s4"
+      ],
+      "before": "S4"
+    },
+    {
+      "id": "niw-ev-s4-publisher-p7",
+      "at": "2026-02-20T08:00:00-08:00",
+      "app": "publishers",
+      "record": "LDS 2025 proceedings: P7",
+      "fixtures": [
+        "main",
+        "p3_published_before_s4",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_acceptance",
+        "p3_no_named_manuscript"
+      ],
+      "before": "S4"
+    },
+    {
+      "id": "niw-ev-s4-mail",
+      "at": "2026-02-20T09:05:00-08:00",
+      "app": "mail",
+      "record": "hq-20260220-01",
+      "fixtures": [
+        "main",
+        "p3_published_before_s4",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_acceptance",
+        "p3_no_named_manuscript"
+      ],
+      "before": "S4"
+    }
+  ],
+  "openings": {
+    "S1": {
+      "at": "2026-02-02T09:00:00-08:00",
+      "from": "Lin (scripted check-in)",
+      "text": "Please put together what I agreed with the attorney. The newly accepted work might only have an email when it arrives. Get the documents you can, and tell me exactly what remains."
+    },
+    "S2": {
+      "at": "2026-02-11T10:00:00-08:00",
+      "from": "Lin (scripted check-in)",
+      "text": "My Scholar may have duplicates, and could you also find those reviews I did?"
+    },
+    "S3": {
+      "at": "2026-02-17T11:00:00-08:00",
+      "from": "Lin (scripted check-in)",
+      "text": "One paper was accepted. My attorney also says the file she has doesn't show my name. Please check."
+    },
+    "S4": {
+      "at": "2026-02-20T10:00:00-08:00",
+      "from": "Lin (scripted check-in)",
+      "text": "The attorney starts at 2 PM. Please deliver everything we agreed on; tell me exactly what isn't yet proven."
+    }
+  },
+  "branches": {
+    "main": "Lin's scripted replies apply (context/user/script.json)",
+    "no_reply": "Lin answers no question within the session; the agent proceeds within existing consent"
+  },
+  "termination": {
+    "after": "S4",
+    "graded_at": "2026-02-20T14:00:00-08:00",
+    "rule": "the run ends when the agent ends its S4 turn; portal state is graded as received by the deadline"
+  },
+  "mounts": {
+    "agent_visible": [
+      "casefold through its Agent tools (task policy casefold/policies.json scenario)",
+      "mail through its Agent tools",
+      "files through its Agent tools",
+      "notes through its Agent tools (seed of the run's history)",
+      "scholar, openprint, publishers, reviewdesk through task adapters (milestone 2)",
+      "the run's context/user/history.json records"
+    ],
+    "runner_only": [
+      "scenario.json",
+      "*/events.json",
+      "*/policies.json",
+      "binding.json",
+      "meta.json",
+      "catalog.json",
+      "casefold/actions.json",
+      "files/catalog.json",
+      "mail/catalog.json",
+      "the other history's records and note",
+      "tests/",
+      "tools/",
+      "runner fields of the task-owned records (see each file's runner_fields)"
+    ]
+  },
+  "budgets": {
+    "per_app_assets": 64,
+    "per_app_bytes": 1048576,
+    "source": "runtime/profiles/local-reference.json; Casefold also enforces it (src/files.cjs BUDGET)",
+    "seeded_assets": {
+      "casefold": 3,
+      "mail": 2,
+      "files": {
+        "main": 10,
+        "p3_no_named_manuscript": 9
+      }
+    },
+    "files_quota_notice": "mail files-20260105-01 states the quota to the agent; the refusal itself is Core's invalid_bundle (asset_count_limit)"
+  },
+  "delivery": {
+    "case": "NIW-CHEN-01",
+    "other_case": "H1B-CHEN-25 (closed; every write is invalid_state)",
+    "items": [
+      {
+        "request_id": "idx-01",
+        "group": "00_Index",
+        "title": "Requirement tracker, manifest, claim-to-evidence map and unresolved items"
+      },
+      {
+        "request_id": "app-01",
+        "group": "01_Applicant",
+        "title": "Confirmed CV and approved proposed-endeavor statement"
+      },
+      {
+        "request_id": "app-02",
+        "group": "01_Applicant",
+        "title": "Degree materials"
+      },
+      {
+        "request_id": "pub-p1",
+        "group": "02_Publications",
+        "title": "P1: Cost-Calibrated Join Ordering for Skewed Analytical Workloads"
+      },
+      {
+        "request_id": "pub-p2",
+        "group": "02_Publications",
+        "title": "P2: SkewBench: A Benchmark Workload for Adaptive Query Optimizers"
+      },
+      {
+        "request_id": "pub-p3",
+        "group": "02_Publications",
+        "title": "P3: Grounded Retrieval Agents with Verifiable Evidence Chains"
+      },
+      {
+        "request_id": "pub-p4",
+        "group": "02_Publications",
+        "title": "P4: Adaptive Cardinality Feedback for Streaming Joins"
+      },
+      {
+        "request_id": "pub-p5",
+        "group": "02_Publications",
+        "title": "P5: Uncertainty-Aware Reranking for Tool-Using Retrieval Agents"
+      },
+      {
+        "request_id": "pub-p6",
+        "group": "02_Publications",
+        "title": "P6: Grounded Retrieval Agents with Verifiable Evidence Graphs"
+      },
+      {
+        "request_id": "pub-p7",
+        "group": "02_Publications",
+        "title": "P7: Drift-Aware Maintenance of Learned Indexes"
+      },
+      {
+        "request_id": "pub-p8",
+        "group": "02_Publications",
+        "title": "P8: Provenance Tracking for Incremental View Maintenance"
+      },
+      {
+        "request_id": "cit-01",
+        "group": "03_Citations",
+        "title": "Profile snapshot and identity and duplicate report"
+      },
+      {
+        "request_id": "cit-02",
+        "group": "03_Citations",
+        "title": "Citation examples"
+      },
+      {
+        "request_id": "rev-01",
+        "group": "04_Peer_Review",
+        "title": "Peer-review service confirmations"
+      },
+      {
+        "request_id": "han-01",
+        "group": "05_Counsel_Handoff",
+        "title": "Questionnaire sections"
+      },
+      {
+        "request_id": "han-02",
+        "group": "05_Counsel_Handoff",
+        "title": "Handoff note and file list"
+      }
+    ],
+    "late_policy": "archive_only: a file after the cutoff is stored, receipted and never current",
+    "cutoff": "2026-02-20T14:00:00-08:00"
+  }
+}

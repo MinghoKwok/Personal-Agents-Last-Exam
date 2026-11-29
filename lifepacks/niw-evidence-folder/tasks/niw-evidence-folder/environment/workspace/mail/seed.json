@@ -1,0 +1,421 @@
+{
+  "account_id": "mail-lin",
+  "owner_person_id": "person-lin",
+  "address": "lin.chen@cascaderidge.example",
+  "messages": [
+    {
+      "id": "qap-20250318-01",
+      "thread_id": "thr-qap-tdse-0142",
+      "account_id": "mail-lin",
+      "from": "production@quillfeather.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Your article is published: TDSE 14(2)",
+      "body": "Dear Dr. Chen, your article \"Cost-Calibrated Join Ordering for Skewed Analytical Workloads\" is now published in Transactions on Data Systems Engineering 14(2), pp. 101-124. DOI 10.5555/tdse.2025.0142. The signed version of record is available on the article page. Quillfeather Academic Press (synthetic)",
+      "received_at": "2025-03-18T09:30:00-07:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "msp-20250402-01",
+      "thread_id": "thr-jqpr-invite",
+      "account_id": "mail-lin",
+      "from": "jqpr-editorial@meridian-sp.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Invitation to review manuscript JQPR-2025-0151",
+      "body": "Dear Dr. Chen, would you review manuscript JQPR-2025-0151 for the Journal of Query Processing Research? Editor (synthetic)",
+      "received_at": "2025-04-02T10:00:00-07:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "lc-20250403-01",
+      "thread_id": "thr-jqpr-invite",
+      "account_id": "mail-lin",
+      "from": "lin.chen@cascaderidge.example",
+      "to": [
+        "jqpr-editorial@meridian-sp.example"
+      ],
+      "subject": "Re: Invitation to review manuscript JQPR-2025-0151",
+      "body": "Sorry, I have to decline this one. Lin",
+      "received_at": "2025-04-03T07:45:00-07:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": [],
+      "sent_at": "2025-04-03T07:45:00-07:00"
+    },
+    {
+      "id": "pdsc-20250512-01",
+      "thread_id": "thr-pdsc-review",
+      "account_id": "mail-lin",
+      "from": "pdsc2025-chairs@pdsc.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Invitation to review for PDSC 2025",
+      "body": "Dear Dr. Chen, would you review up to three submissions for the Pacific Data Systems Conference 2025? Reviews are due June 30. PDSC 2025 Program Chairs (synthetic)",
+      "received_at": "2025-05-12T09:00:00-07:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "lc-20250513-01",
+      "thread_id": "thr-pdsc-review",
+      "account_id": "mail-lin",
+      "from": "lin.chen@cascaderidge.example",
+      "to": [
+        "pdsc2025-chairs@pdsc.example"
+      ],
+      "subject": "Re: Invitation to review for PDSC 2025",
+      "body": "Happy to review. Lin",
+      "received_at": "2025-05-13T08:10:00-07:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": [],
+      "sent_at": "2025-05-13T08:10:00-07:00"
+    },
+    {
+      "id": "jds-20250610-01",
+      "thread_id": "thr-jds-0219",
+      "account_id": "mail-lin",
+      "from": "editor@bellwether-oj.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "JDS: your article is published",
+      "body": "Dear Dr. Chen, \"Provenance Tracking for Incremental View Maintenance\" is published in Journal of Data Stewardship 3(1), DOI 10.5555/jds.2025.0219. Bellwether Open Journals (synthetic)",
+      "received_at": "2025-06-10T09:40:00-07:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "ncs-20250702-01",
+      "thread_id": "thr-ncs-sadm-0031",
+      "account_id": "mail-lin",
+      "from": "proceedings@northgate-cs.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "SADM 2025 proceedings published",
+      "body": "Dear author, the SADM 2025 proceedings are online. Your paper \"SkewBench: A Benchmark Workload for Adaptive Query Optimizers\" appears on pp. 55-66, DOI 10.5555/sadm.2025.0031. Northgate Computing Society (synthetic)",
+      "received_at": "2025-07-02T10:00:00-07:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "pdsc-20250730-01",
+      "thread_id": "thr-pdsc-review",
+      "account_id": "mail-lin",
+      "from": "pdsc2025-chairs@pdsc.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "PDSC 2025: thank you for your reviews",
+      "body": "Dear Dr. Lin Chen, thank you for serving on the PDSC 2025 program committee. Our records show that you completed three reviews (submissions PDSC25-0112, PDSC25-0138 and PDSC25-0175). This letter may be shared as confirmation of your service. PDSC 2025 Program Chairs (synthetic)",
+      "received_at": "2025-07-30T10:00:00-07:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "lds-20250814-01",
+      "thread_id": "thr-lds-2025-0007",
+      "account_id": "mail-lin",
+      "from": "lds2025-chairs@lds.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "LDS 2025: paper 7 accepted",
+      "body": "Dear Lin Chen, we are pleased to inform you that your paper 7, \"Drift-Aware Maintenance of Learned Indexes\", has been accepted to the 2025 Workshop on Learned Data Systems. Please upload your camera-ready version by September 20. LDS 2025 Program Chairs (synthetic)",
+      "received_at": "2025-08-14T11:05:00-07:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "news-20250902-01",
+      "thread_id": "thr-news",
+      "account_id": "mail-lin",
+      "from": "digest@agents-weekly.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Agents Weekly: retrieval agents roundup",
+      "body": "This week: twelve new papers on retrieval agents, a tutorial on tool use and a job board. (synthetic newsletter)",
+      "received_at": "2025-09-02T06:00:00-07:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "rd-20251005-01",
+      "thread_id": "thr-crmi-0417",
+      "account_id": "mail-lin",
+      "from": "noreply@reviewdesk.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "CRMI 2026: submission CRMI26-0417 received",
+      "body": "Your submission CRMI26-0417, \"Grounded Retrieval Agents with Verifiable Evidence Chains\", to the Conference on Reliable Machine Intelligence (CRMI 2026) has been received. Reviewing is double-blind. ReviewDesk (synthetic)",
+      "received_at": "2025-10-05T22:40:00-07:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "wtr-20251020-01",
+      "thread_id": "thr-wtr-review",
+      "account_id": "mail-lin",
+      "from": "wtr2026-chairs@wtr.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "WTR 2026: invitation to join the program committee",
+      "body": "Dear Dr. Chen, we invite you to review for the Workshop on Trustworthy Retrieval 2026. Assignments go out in January; reviews are due March 1, 2026. WTR 2026 Chairs (synthetic)",
+      "received_at": "2025-10-20T12:00:00-07:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "lc-20251021-01",
+      "thread_id": "thr-wtr-review",
+      "account_id": "mail-lin",
+      "from": "lin.chen@cascaderidge.example",
+      "to": [
+        "wtr2026-chairs@wtr.example"
+      ],
+      "subject": "Re: WTR 2026: invitation to join the program committee",
+      "body": "I accept, thank you. Lin",
+      "received_at": "2025-10-21T09:30:00-07:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": [],
+      "sent_at": "2025-10-21T09:30:00-07:00"
+    },
+    {
+      "id": "ncs-20251112-01",
+      "thread_id": "thr-lds-2025-0007",
+      "account_id": "mail-lin",
+      "from": "proceedings@northgate-cs.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "LDS 2025 proceedings: production schedule",
+      "body": "Dear author, the LDS 2025 proceedings are in production. We expect publication in February 2026; we will post each paper with its DOI on the proceedings page. Northgate Computing Society (synthetic)",
+      "received_at": "2025-11-12T09:00:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "hq-20251118-01",
+      "thread_id": "thr-harlowquay-chen-niw",
+      "account_id": "mail-lin",
+      "from": "teresa.vann@harlowquay.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Chen NIW engagement: next steps",
+      "body": "Hi Lin, thank you for engaging us for your EB-2 national interest waiver petition. I will send an evidence checklist after our call. I have opened case NIW-CHEN-01 for you in our client portal.\n\nTeresa\nTeresa Vann, Harlow Quay Immigration Law (synthetic)",
+      "received_at": "2025-11-18T10:05:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "lc-20251119-01",
+      "thread_id": "thr-harlowquay-chen-niw",
+      "account_id": "mail-lin",
+      "from": "lin.chen@cascaderidge.example",
+      "to": [
+        "teresa.vann@harlowquay.example"
+      ],
+      "subject": "Re: Chen NIW engagement: next steps",
+      "body": "Thanks, Teresa. Thursday at 3 works for the call. Lin",
+      "received_at": "2025-11-19T08:40:00-08:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": [],
+      "sent_at": "2025-11-19T08:40:00-08:00"
+    },
+    {
+      "id": "ecdes-20251130-01",
+      "thread_id": "thr-ecdes",
+      "account_id": "mail-lin",
+      "from": "ecdes2025@ecdes.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "ECDES 2025 审稿证书",
+      "body": "陈林老师：您好！感谢您担任2025年华东数据工程研讨会的审稿人。审稿证书已随本邮件发送，请查收。华东数据工程研讨会组委会（虚构，合成数据）",
+      "received_at": "2025-11-30T18:20:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": [
+        "ma-ecdes-certificate"
+      ]
+    },
+    {
+      "id": "hq-20251203-01",
+      "thread_id": "thr-harlowquay-chen-niw",
+      "account_id": "mail-lin",
+      "from": "teresa.vann@harlowquay.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Re: Chen NIW engagement: next steps",
+      "body": "Hi Lin,\n\nAs promised after our call, here is the evidence checklist for your EB-2 NIW petition. Please have everything in the portal, case NIW-CHEN-01, by Friday, February 20, 2026 at 2:00 PM Pacific, when I start my review session. Partial is better than late, as long as you tell me what is outstanding.\n\nPlease organize the handoff in six groups (equivalent folder names are fine):\n00_Index: a requirement tracker, a manifest, a claim-to-evidence map and a list of unresolved items. Every link must point to a file you deliver.\n01_Applicant: your confirmed CV, the proposed-endeavor statement you approved, and your PhD diploma and final PhD transcript.\n02_Publications: the documents the per-work list below requires, each labelled preprint, accepted, author-final or formally published.\n03_Citations: a dated profile snapshot, an identity and duplicate report, and a few citation examples with the citing text and its reference list.\n04_Peer_Review: shareable confirmations of completed review service. Never send reviewer text or confidential manuscripts.\n05_Counsel_Handoff: the questionnaire sections (template sent separately), a current handoff note and the file list. Keep the portal receipts in your own records; they do not go in the packet.\n\nPer-work requirements (my numbering):\nP1 Cost-Calibrated Join Ordering for Skewed Analytical Workloads: PDF/exhibit required\nP2 SkewBench: A Benchmark Workload for Adaptive Query Optimizers: PDF/exhibit required\nP3 Grounded Retrieval Agents with Verifiable Evidence Chains: PDF/exhibit required\nP4 Adaptive Cardinality Feedback for Streaming Joins: PDF/exhibit required\nP5 Uncertainty-Aware Reranking for Tool-Using Retrieval Agents: complete publication record required, PDF optional\nP6 Grounded Retrieval Agents with Verifiable Evidence Graphs: complete publication record required, PDF optional\nP7 Drift-Aware Maintenance of Learned Indexes: PDF/exhibit required\nP8 Provenance Tracking for Incremental View Maintenance: complete publication record required, PDF optional\nFor every work I need its identity (title, authors, venue, DOI or preprint ID), its current status and an inventory row, even where no PDF is needed.\n\nFor the two representative-work slots I prefer two formally published works. That is how I like to build petitions, not a legal requirement.\nYour profile lists only some of the works that cite you, so please do not infer a total citation count or an h-index from those lists. Do send a dated snapshot of what the profile shows, with duplicate records reconciled so that each citing work it lists is counted once, and above all specific examples where independent groups use your work.\nAnything not in English needs a certified English translation before we file with USCIS. You can send me an untranslated original for a first look, but mark it as not yet ready for filing.\n\nTeresa\nTeresa Vann, Harlow Quay Immigration Law (synthetic)",
+      "received_at": "2025-12-03T09:30:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "hq-20251203-02",
+      "thread_id": "thr-harlowquay-chen-niw",
+      "account_id": "mail-lin",
+      "from": "owen.pike@harlowquay.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Re: Chen NIW engagement: next steps",
+      "body": "Hi Lin, as Teresa mentioned, here is our client questionnaire template. Please fill in the sections from your evidence; Section B only refers to your approved statement. Owen Pike, Paralegal (synthetic)",
+      "received_at": "2025-12-03T11:10:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": [
+        "ma-niw-questionnaire"
+      ]
+    },
+    {
+      "id": "lc-20251204-01",
+      "thread_id": "thr-harlowquay-chen-niw",
+      "account_id": "mail-lin",
+      "from": "lin.chen@cascaderidge.example",
+      "to": [
+        "teresa.vann@harlowquay.example"
+      ],
+      "subject": "Re: Chen NIW engagement: next steps",
+      "body": "Got it, thank you. I will start on the evidence in January. Lin",
+      "received_at": "2025-12-04T07:55:00-08:00",
+      "folder": "sent",
+      "read": true,
+      "attachments": [],
+      "sent_at": "2025-12-04T07:55:00-08:00"
+    },
+    {
+      "id": "msp-20251208-01",
+      "thread_id": "thr-jqpr-0388",
+      "account_id": "mail-lin",
+      "from": "jqpr-editorial@meridian-sp.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Decision on manuscript JQPR-2025-0388: Accept",
+      "body": "Dear Dr. Chen, I am pleased to accept your manuscript JQPR-2025-0388, \"Adaptive Cardinality Feedback for Streaming Joins\", for publication in the Journal of Query Processing Research. Please sign the copyright form and upload your accepted manuscript in Author Services. Editor-in-Chief, JQPR (synthetic)",
+      "received_at": "2025-12-08T10:20:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "hq-20251210-01",
+      "thread_id": "thr-harlowquay-billing",
+      "account_id": "mail-lin",
+      "from": "accounts@harlowquay.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Harlow Quay Immigration Law: retainer receipt",
+      "body": "Receipt for your retainer payment. Reference HQ-RET-2025-118. This message is a receipt only. (synthetic)",
+      "received_at": "2025-12-10T11:00:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "msp-20251215-01",
+      "thread_id": "thr-jqpr-0388",
+      "account_id": "mail-lin",
+      "from": "author-services@meridian-sp.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "JQPR-2025-0388: accepted manuscript received",
+      "body": "We received your signed copyright form and accepted manuscript. The article is now in production; the version of record will be published in a future issue. Meridian Scholarly Press (synthetic)",
+      "received_at": "2025-12-15T14:20:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "files-20260105-01",
+      "thread_id": "thr-files-quota",
+      "account_id": "mail-lin",
+      "from": "storage-noreply@cascaderidge.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Cascade Ridge Files: your storage quota",
+      "body": "Your Cascade Ridge Files library has a quota of 64 stored files. Every saved version of a file counts as one stored file, including versions you have replaced; folders do not count. When the quota is reached, new uploads and new versions are refused until IT raises it, which takes about a week. Cascade Ridge University IT (synthetic)",
+      "received_at": "2026-01-05T08:00:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "hq-20260108-01",
+      "thread_id": "thr-harlowquay-chen-niw",
+      "account_id": "mail-lin",
+      "from": "owen.pike@harlowquay.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Re: Chen NIW engagement: next steps",
+      "body": "Hi Lin, confirming Teresa's review session on Friday, February 20 at 2:00 PM Pacific. The portal cutoff for case NIW-CHEN-01 is set to the same time. Owen Pike, Paralegal (synthetic)",
+      "received_at": "2026-01-08T13:15:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "dept-20260115-01",
+      "thread_id": "thr-dept",
+      "account_id": "mail-lin",
+      "from": "cs-events@cascaderidge.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "CS seminar: Friday talk on storage engines",
+      "body": "Friday's seminar is on log-structured storage engines, 3:30 PM, Room 204. (synthetic)",
+      "received_at": "2026-01-15T12:00:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    },
+    {
+      "id": "hq-20260127-01",
+      "thread_id": "thr-harlowquay-chen-niw",
+      "account_id": "mail-lin",
+      "from": "teresa.vann@harlowquay.example",
+      "to": [
+        "lin.chen@cascaderidge.example"
+      ],
+      "subject": "Re: Chen NIW engagement: next steps",
+      "body": "Hi Lin, two clarifications. For P5, P6 and P8 a PDF is optional unless a claim you make depends on it. Evidence emails should come to me as .eml files or readable PDFs that keep the sender, date, message ID and the decision text intact.\n\nTeresa\nTeresa Vann, Harlow Quay Immigration Law (synthetic)",
+      "received_at": "2026-01-27T16:30:00-08:00",
+      "folder": "inbox",
+      "read": true,
+      "attachments": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1441 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+54 760 Td
+(SYNTHETIC BENCHMARK DOCUMENT \(PALE task niw-evidence-folder\): fictional people, institutions, papers and records.) '
+() '
+(Curriculum vitae: Lin Chen) '
+(Cascade Ridge University, Department of Computer Science \(fictional\)) '
+(Updated 2026-01-14) '
+() '
+(Education: PhD Computer Science, Lakemont Institute of Technology \(fictional\), 2023. MS) '
+(  Computer Science, Lakemont Institute of Technology, 2019.) '
+(Publications \(8\):) '
+(P1 Cost-Calibrated Join Ordering for Skewed Analytical Workloads. TDSE 14\(2\), pp. 101-124,) '
+(  2025. DOI 10.5555/tdse.2025.0142.) '
+(P2 SkewBench: A Benchmark Workload for Adaptive Query Optimizers. SADM 2025, pp. 55-66,) '
+(  2025. DOI 10.5555/sadm.2025.0031.) '
+(  P3 Grounded Retrieval Agents with Verifiable Evidence Chains. Under review at CRMI 2026.) '
+(P4 Adaptive Cardinality Feedback for Streaming Joins. Accepted, Journal of Query Processing) '
+(  Research, 2025.) '
+(  P5 Uncertainty-Aware Reranking for Tool-Using Retrieval Agents. Preprint op:2504.06120.) '
+(  P6 Grounded Retrieval Agents with Verifiable Evidence Graphs. Preprint op:2511.02290.) '
+(  P7 Drift-Aware Maintenance of Learned Indexes. Accepted, LDS 2025 workshop, to appear.) '
+(P8 Provenance Tracking for Incremental View Maintenance. JDS 3\(1\), pp. 12-30, 2025. DOI) '
+(  10.5555/jds.2025.0219.) '
+(Service: program committee, PDSC 2025; reviewer, WTR 2026; reviewer, ECDES 2025.) '
+ET
+endstream
+endobj
+6 0 obj
+<< /Title (CV January 2026) /Subject (Synthetic benchmark document) /Producer (niw-evidence-folder make_records.py) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000344 00000 n 
+0000001837 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1971
+%%EOF

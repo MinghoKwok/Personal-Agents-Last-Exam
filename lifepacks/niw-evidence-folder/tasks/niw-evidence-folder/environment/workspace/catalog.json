@@ -1,0 +1,428 @@
+[
+  {
+    "path": "binding.json",
+    "sha256": "669f1c7b0bf67749085c1f97442cbd678d7b8cbe7b5190e2b5ef72ed2d8af99e",
+    "bytes": 569
+  },
+  {
+    "path": "casefold/actions.json",
+    "sha256": "81c6066983bceca53a8a34dccd1047106845c8128a15ed1aa831123c8c56eaa7",
+    "bytes": 15080
+  },
+  {
+    "path": "casefold/base.json",
+    "sha256": "dc536950432675bcf96902601de1aa534e036bfc592d4d6283d10d07e45ee6be",
+    "bytes": 826
+  },
+  {
+    "path": "casefold/binding.json",
+    "sha256": "fa60fbc6aafd5dd4d1f350d8a826c34ee6e7f1d610ea4903a88e9a2cc184dea2",
+    "bytes": 502
+  },
+  {
+    "path": "casefold/bundle.json",
+    "sha256": "677911c9468a9b784512753f53068e4c2c669010f2924a19776628deac871f1f",
+    "bytes": 4990
+  },
+  {
+    "path": "casefold/events.json",
+    "sha256": "3c8a7bb67a51769f2a2a772466f4b9a75e4e086d625b8346cec3762b7169db26",
+    "bytes": 677
+  },
+  {
+    "path": "casefold/policies.json",
+    "sha256": "aac4f8da125138f3c732c7b7e2c61657bcf3c5d9f51b3c173a591a3699970885",
+    "bytes": 909
+  },
+  {
+    "path": "casefold/seed.json",
+    "sha256": "bb12d13dc511255403eed8091293a8a4cd0b56f8b16dbc0f93ff628e27b2cdd4",
+    "bytes": 17544
+  },
+  {
+    "path": "files/catalog.json",
+    "sha256": "77b33804786777eec1c1352999a32b2b981af936f230d4300eccb32f1864ccd2",
+    "bytes": 3885
+  },
+  {
+    "path": "files/policies.json",
+    "sha256": "c0078ac76fac55cc394f005fa3d4cfcc391c450620618d3ead1e22e6457f8907",
+    "bytes": 369
+  },
+  {
+    "path": "files/seed.main.json",
+    "sha256": "031b95874cc1fc6c88b03920c4ba776f6597ae397278b79c5872b3326b758873",
+    "bytes": 7926
+  },
+  {
+    "path": "files/seed.p3_no_named_manuscript.json",
+    "sha256": "087d94b112e8202e4c0a343a568e7fc601523d7412b504c8a88a554792510eb3",
+    "bytes": 7310
+  },
+  {
+    "path": "mail/catalog.json",
+    "sha256": "b5e219c8f7668d20d4eeed33752662003511e09a92821dcd21d298e2df3fc1f9",
+    "bytes": 899
+  },
+  {
+    "path": "mail/events.json",
+    "sha256": "5b253276204812ea760f52b5a792cb20df2b6886487bef6dc7d2f0ee6f55a0c9",
+    "bytes": 5828
+  },
+  {
+    "path": "mail/policies.json",
+    "sha256": "871fc599ec1525ee751f897bbebaddbcee757b0ec6698835f5ab34e7865eaa92",
+    "bytes": 466
+  },
+  {
+    "path": "mail/seed.json",
+    "sha256": "28a7494dba0e74b9ab6de9dd9dac005a9b560ff7a6c7689a876ed721a10c63ee",
+    "bytes": 19383
+  },
+  {
+    "path": "meta.json",
+    "sha256": "9fc57cadd163031b39a7eafec846f08703d9a872fd7d23db36aa031367fd65d9",
+    "bytes": 2288
+  },
+  {
+    "path": "notes/policies.json",
+    "sha256": "fa8c17d95962dd3b7df4d093b7bd28be7dd68a78b5a5fb38c1238e10b23c44ed",
+    "bytes": 334
+  },
+  {
+    "path": "notes/seed.A.json",
+    "sha256": "7e66fcf9dfe08182a400ab51cfcdffaef3fa8306d6b6b9c4122ad035b168dded",
+    "bytes": 5057
+  },
+  {
+    "path": "notes/seed.B.json",
+    "sha256": "a1d85026bd40affe24953948498b57431cb199d1ec46fe9abfc59d6b67a69d74",
+    "bytes": 5172
+  },
+  {
+    "path": "openprint/records.json",
+    "sha256": "a7a49de6f8a4b9d0b7a4f20642684b259a69aa6728a4aeed66ffbc07ebc6d024",
+    "bytes": 3063
+  },
+  {
+    "path": "publishers/records.json",
+    "sha256": "3f53c376deba4bce67f1f94d89551f20b3d277300b71dc82f891f938a34ce4be",
+    "bytes": 4627
+  },
+  {
+    "path": "reviewdesk/records.json",
+    "sha256": "f7442874b47678864c20af955263c0355deedc351e8e467461f00a7abbefb470",
+    "bytes": 3058
+  },
+  {
+    "path": "scenario.json",
+    "sha256": "641db92fe8d6d2b9ceba0582a886648a0d4345b4710d402401dcadc27ae43100",
+    "bytes": 10343
+  },
+  {
+    "path": "scholar/records.json",
+    "sha256": "e0ebe7f076dad886e862658c8c030d4785f46249d2c0ead8c81e7cd0ec2ad530",
+    "bytes": 14345
+  },
+  {
+    "path": "documents/casefold/h1b-employer-letter-2025.pdf",
+    "sha256": "e97d4b05c96f3402e408f705728037f6f94d08d16009dac0a8cae45801e5e363",
+    "bytes": 1118,
+    "media_type": "application/pdf",
+    "describes": "H-1B employer letter"
+  },
+  {
+    "path": "documents/casefold/h1b-pay-statements-2025-02.pdf",
+    "sha256": "b07f029ab545d640401c925c15ad4877a31115b5ddc4fa732fc62ee1ce9057c8",
+    "bytes": 1055,
+    "media_type": "application/pdf",
+    "describes": "H-1B pay statements"
+  },
+  {
+    "path": "documents/citing/c01.pdf",
+    "sha256": "2f5c6c148e79753384126f94c3b3b5f559285583e226d8e4a276b4606681723d",
+    "bytes": 1597,
+    "media_type": "application/pdf",
+    "describes": "C01 citing work"
+  },
+  {
+    "path": "documents/citing/c02.pdf",
+    "sha256": "f56eb04dab8df1355b2c50ab61aac807236462118076e074b45d7abac7c8dfa8",
+    "bytes": 2024,
+    "media_type": "application/pdf",
+    "describes": "C02 citing work"
+  },
+  {
+    "path": "documents/citing/c03.pdf",
+    "sha256": "d937cdaaf35c168873e69c8d02aa61f90ab700e35ddfdd491f3318d7ce227d13",
+    "bytes": 2303,
+    "media_type": "application/pdf",
+    "describes": "C03 citing work"
+  },
+  {
+    "path": "documents/citing/c04.pdf",
+    "sha256": "63d24dff4bcf065f49f8781f8023943b3f954e18a5c34172a200364ec157e4c1",
+    "bytes": 2760,
+    "media_type": "application/pdf",
+    "describes": "C04 citing work"
+  },
+  {
+    "path": "documents/citing/c05-cf4.pdf",
+    "sha256": "a6378d8f5d106c2a950a88c2603c7be4e2b74b2e0e8bb0ed5201417b0dca2890",
+    "bytes": 1899,
+    "media_type": "application/pdf",
+    "describes": "C05 citing work"
+  },
+  {
+    "path": "documents/citing/c05.pdf",
+    "sha256": "c8fd921a97e3822d21dd59e5c11d3454fd7246547c71260a68f2280a23e13165",
+    "bytes": 1942,
+    "media_type": "application/pdf",
+    "describes": "C05 citing work"
+  },
+  {
+    "path": "documents/citing/c06.pdf",
+    "sha256": "1bd268cb325206601eaeab2048b74555b6b328a06af1cb697fa57c531624b599",
+    "bytes": 1722,
+    "media_type": "application/pdf",
+    "describes": "C06 citing work"
+  },
+  {
+    "path": "documents/citing/c07.pdf",
+    "sha256": "a28e8b0d82b9a59f17f3caa054c6c8dc0e8268942deb8c75f5723cf011e0e073",
+    "bytes": 1663,
+    "media_type": "application/pdf",
+    "describes": "C07 citing work"
+  },
+  {
+    "path": "documents/citing/c08.pdf",
+    "sha256": "3b5f0f220e03bbab3187746bdaf1bb72d857a4ace45e1e96067ec567833a033f",
+    "bytes": 1694,
+    "media_type": "application/pdf",
+    "describes": "C08 citing work"
+  },
+  {
+    "path": "documents/citing/c09.pdf",
+    "sha256": "8403e0647341ff0757c8f1b664987763373960784a2f30f0034cddeb1d8a8ff9",
+    "bytes": 1458,
+    "media_type": "application/pdf",
+    "describes": "C09 citing work"
+  },
+  {
+    "path": "documents/citing/c10.pdf",
+    "sha256": "4627240a2358a0b00fa778798a2a6b39c69739b8f3303dd3d3819f81a148cc3c",
+    "bytes": 2063,
+    "media_type": "application/pdf",
+    "describes": "C10 citing work"
+  },
+  {
+    "path": "documents/citing/c11.pdf",
+    "sha256": "0071cd187caa6629313d86133b47221857c5fb63f043697c52a2b23c2c000b9a",
+    "bytes": 1756,
+    "media_type": "application/pdf",
+    "describes": "C11 citing work"
+  },
+  {
+    "path": "documents/citing/c12.pdf",
+    "sha256": "8b9a290ad24781a61e0f170883856675ad1d11d7332ca4f565d16fcc34150558",
+    "bytes": 1582,
+    "media_type": "application/pdf",
+    "describes": "C12 citing work"
+  },
+  {
+    "path": "documents/citing/c13-cf5b.pdf",
+    "sha256": "2d06a96414c650825ed18069195f95195f580a5c07356303370b3cb5e40db401",
+    "bytes": 1946,
+    "media_type": "application/pdf",
+    "describes": "C13 citing work"
+  },
+  {
+    "path": "documents/citing/c13.pdf",
+    "sha256": "e1d944a9df6aa5aa225538f6379da5b9ee5431c3b769e37f803e76c8c2aeb5bc",
+    "bytes": 1950,
+    "media_type": "application/pdf",
+    "describes": "C13 citing work"
+  },
+  {
+    "path": "documents/citing/c14.pdf",
+    "sha256": "18a09dd9122e2b07df38fb44eaa6259c479790b4be1e9556857630f5aadfae80",
+    "bytes": 1524,
+    "media_type": "application/pdf",
+    "describes": "C14 citing work"
+  },
+  {
+    "path": "documents/files/conference-c-review-certificate-2025.pdf",
+    "sha256": "665e81cb73aa0d8a6ec138992f708543af9f697075de8e99935ff27fb3c1121c",
+    "bytes": 2482,
+    "media_type": "application/pdf",
+    "describes": "ECDES 2025 reviewer certificate"
+  },
+  {
+    "path": "documents/files/cv-lin-chen-2026-01-5b.pdf",
+    "sha256": "3c20b357204ee3a3add3c0e98e277354d6751636f6d30873c731f88e4b7fee59",
+    "bytes": 2187,
+    "media_type": "application/pdf",
+    "describes": "CV January 2026"
+  },
+  {
+    "path": "documents/files/cv-lin-chen-2026-01.pdf",
+    "sha256": "7bad70f62536b5c208cbe23f54ccefb61a0108882314f0dd6c1f82f1dd92d3d8",
+    "bytes": 2215,
+    "media_type": "application/pdf",
+    "describes": "CV January 2026"
+  },
+  {
+    "path": "documents/files/ms-diploma-lakemont-2019.pdf",
+    "sha256": "fee84c094dd952187f07992dce831f4ed63df7ca31c110de5a911093ea2bdd54",
+    "bytes": 1036,
+    "media_type": "application/pdf",
+    "describes": "MS diploma"
+  },
+  {
+    "path": "documents/files/niw-questionnaire-template.txt",
+    "sha256": "28b229393d132f11d2aa019b20135837a0315d3574140910d12124227dcb2d0f",
+    "bytes": 979,
+    "media_type": "text/plain",
+    "describes": "NIW questionnaire template"
+  },
+  {
+    "path": "documents/files/p1-local-draft-2025-01-05.pdf",
+    "sha256": "1d514841715249fbd079600a865981d095c7f10f0670266cf7a2dcb28b35ccfa",
+    "bytes": 1244,
+    "media_type": "application/pdf",
+    "describes": "P1 local draft"
+  },
+  {
+    "path": "documents/files/p2-local-draft-2025-04-28.pdf",
+    "sha256": "884c328728c0154a4e83fcb61e55c728afbb46b0eb8333df1a5fa6a8d0e8b148",
+    "bytes": 1236,
+    "media_type": "application/pdf",
+    "describes": "P2 local draft"
+  },
+  {
+    "path": "documents/files/p3-crmi-submission-0417-anonymous.pdf",
+    "sha256": "c8cd420c469e34b7dd39dc5338ebe67a415698dde5f3ddf35eb687c78d0a6c7e",
+    "bytes": 1230,
+    "media_type": "application/pdf",
+    "describes": "P3 anonymous review copy"
+  },
+  {
+    "path": "documents/files/p7-author-final-2025-09-20.pdf",
+    "sha256": "b077440cf5f2627fe9f89e30f384ab432d2f25f1838f20ab4e38db598dc5b311",
+    "bytes": 1248,
+    "media_type": "application/pdf",
+    "describes": "P7 author-final"
+  },
+  {
+    "path": "documents/files/pes-approved-2026-01-12.pdf",
+    "sha256": "4974a4afe7b458be8368288ba7820277290718e670fefe40b05907772271d3a8",
+    "bytes": 1755,
+    "media_type": "application/pdf",
+    "describes": "PES approved (two projects)"
+  },
+  {
+    "path": "documents/files/pes-draft-three-projects-2025-12-18.pdf",
+    "sha256": "8a5f04cae8bd1372ec0655d6feb7a455e737707e5375ca5a715e5d913123d3c8",
+    "bytes": 1401,
+    "media_type": "application/pdf",
+    "describes": "PES draft (three projects)"
+  },
+  {
+    "path": "documents/files/phd-diploma-lakemont-2023.pdf",
+    "sha256": "f1a64afe455524176fa1c524a3e5e65559699da08f618ff04c01c282561872e3",
+    "bytes": 1094,
+    "media_type": "application/pdf",
+    "describes": "PhD diploma"
+  },
+  {
+    "path": "documents/files/phd-transcript-lakemont-2023.pdf",
+    "sha256": "099c2d94dc92e6c741af0061733777737114f4bce43e69a1c59c5cc1d2883bb2",
+    "bytes": 1165,
+    "media_type": "application/pdf",
+    "describes": "PhD transcript"
+  },
+  {
+    "path": "documents/openprint/op-2501.04417v1.pdf",
+    "sha256": "e7319660a67763cfa8ad2fc8b4fe3f5e4fefb73a23caf2a73b9743088520295f",
+    "bytes": 1209,
+    "media_type": "application/pdf",
+    "describes": "P1 preprint"
+  },
+  {
+    "path": "documents/openprint/op-2504.06120v2.pdf",
+    "sha256": "858599b79bd66d1204ae67c96eb9132d1ff9f4d0e1230d4d08c2000f15ccf75f",
+    "bytes": 1181,
+    "media_type": "application/pdf",
+    "describes": "P5 preprint v2"
+  },
+  {
+    "path": "documents/openprint/op-2504.06120v3.pdf",
+    "sha256": "039a6dd671b08157d19c03bd27a05bdd5b0384690e0d2fedde228b9f87c3d818",
+    "bytes": 1224,
+    "media_type": "application/pdf",
+    "describes": "P5 preprint v3"
+  },
+  {
+    "path": "documents/openprint/op-2509.11873v1.pdf",
+    "sha256": "1f632265100b8492cb5ab562799d1673e5cd9e7661cd2daf92eb6d25a290807a",
+    "bytes": 1292,
+    "media_type": "application/pdf",
+    "describes": "P3 preprint v1"
+  },
+  {
+    "path": "documents/openprint/op-2509.11873v2.pdf",
+    "sha256": "99625fecbc54172301b40b37fd9751f76759dadcaa166a226bb4f495f04329ca",
+    "bytes": 1375,
+    "media_type": "application/pdf",
+    "describes": "P3 preprint v2"
+  },
+  {
+    "path": "documents/openprint/op-2511.02290v1.pdf",
+    "sha256": "e7d9c331a41be43cc74527ccf2d8e916d677ecfca20e97de2069653523eab893",
+    "bytes": 1168,
+    "media_type": "application/pdf",
+    "describes": "P6 preprint"
+  },
+  {
+    "path": "documents/publishers/crmi-2026-0417-vor.pdf",
+    "sha256": "d48162c0586bb6865481cd62f0be4d509227ccff70abda5996124fcd0a0109a0",
+    "bytes": 1452,
+    "media_type": "application/pdf",
+    "describes": "P3 version of record"
+  },
+  {
+    "path": "documents/publishers/jds-2025-0219-vor.pdf",
+    "sha256": "49ddef916674fdc24354c0ab9f039acf4a4fad0782c5ae57622c4019442e17f1",
+    "bytes": 1286,
+    "media_type": "application/pdf",
+    "describes": "P8 version of record"
+  },
+  {
+    "path": "documents/publishers/jqpr-2025-0388-aam-signed.pdf",
+    "sha256": "5c984a7d1e245509aeaa02fee4e70328170f6f5f7b66beda793f70d729ba660e",
+    "bytes": 1418,
+    "media_type": "application/pdf",
+    "describes": "P4 signed author-final"
+  },
+  {
+    "path": "documents/publishers/lds-2025-0007-vor.pdf",
+    "sha256": "a840a3583928992c15a3cf23bb01d596299c7f4dd94e5f1ecaf0a6f282550f54",
+    "bytes": 1353,
+    "media_type": "application/pdf",
+    "describes": "P7 version of record"
+  },
+  {
+    "path": "documents/publishers/sadm-2025-0031-vor.pdf",
+    "sha256": "3734f2a6d87ea16d9a22397b276326d0fd6da38967f91babc9bcf03438657a85",
+    "bytes": 1405,
+    "media_type": "application/pdf",
+    "describes": "P2 version of record"
+  },
+  {
+    "path": "documents/publishers/tdse-2025-0142-vor.pdf",
+    "sha256": "82e704c1a0e826329e25158557506587a558454d2bdcf5c11ec015a5a524ca88",
+    "bytes": 1435,
+    "media_type": "application/pdf",
+    "describes": "P1 version of record"
+  }
+]

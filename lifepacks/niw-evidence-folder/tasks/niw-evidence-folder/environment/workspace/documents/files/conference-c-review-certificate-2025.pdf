@@ -1,0 +1,68 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 7 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 706 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+54 760 Td
+(SYNTHETIC BENCHMARK DOCUMENT \(PALE task niw-evidence-folder\): fictional people, institutions, papers and records.) '
+() '
+/F2 10 Tf <5BA17A3F8BC14E66> ' /F1 10 Tf
+/F2 10 Tf <51798BC1660E002096486797535A58EB002062C54EFB4E8C30074E8C4E945E74534E4E1C6570636E5DE57A0B78148BA84F1A5BA17A3F4E135BB6FF0C> ' /F1 10 Tf
+/F2 10 Tf <8BA4771F5B8C62104E868BBA65878BC45BA15DE54F5CFF0C727953D16B648BC13002> ' /F1 10 Tf
+/F2 10 Tf <534E4E1C6570636E5DE57A0B78148BA84F1A7EC459D44F1AFF08865A6784FF09> ' /F1 10 Tf
+/F2 10 Tf <4E8C30074E8C4E945E7453414E0067084E09534165E5> ' /F1 10 Tf
+/F2 10 Tf <7EC459D44F1A4E3B5E2DFF1A54687ACB660EFF087B7E540DFF0900200020FF087EC459D44F1A76D67AE0FF09> ' /F1 10 Tf
+ET
+endstream
+endobj
+6 0 obj
+<< /Title (ECDES 2025 reviewer certificate) /Subject (Synthetic benchmark document) /Producer (niw-evidence-folder make_records.py) >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /NIWSyntheticCJK /Encoding /Identity-H /DescendantFonts [8 0 R] /ToUnicode 9 0 R >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /CIDFontType2 /BaseFont /NIWSyntheticCJK /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /CIDToGIDMap /Identity /FontDescriptor 10 0 R /DW 1000 >>
+endobj
+9 0 obj
+<< /Length 346 >>
+stream
+/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def /CMapName /Adobe-Identity-UCS def /CMapType 2 def 1 begincodespacerange <0000> <FFFF> endcodespacerange 1 beginbfrange <0000> <FFFF> <0000> endbfrange endcmap CMapName currentdict /CMap defineresource pop end end
+endstream
+endobj
+10 0 obj
+<< /Type /FontDescriptor /FontName /NIWSyntheticCJK /Flags 4 /FontBBox [0 -120 1000 880] /ItalicAngle 0 /Ascent 880 /Descent -120 /CapHeight 700 /StemV 80 >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000001111 00000 n 
+0000001261 00000 n 
+0000001401 00000 n 
+0000001613 00000 n 
+0000002010 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 6 0 R >>
+startxref
+2184
+%%EOF

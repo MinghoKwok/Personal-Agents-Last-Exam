@@ -1,0 +1,24 @@
+{
+  "schema": "niw.mail-assets.v1",
+  "note": "Asset descriptors for the Mail seed's attachments; check_apps.cjs builds the Core bundle from them.",
+  "assets": [
+    {
+      "asset_id": "ma-ecdes-certificate",
+      "object_id": "ecdes-20251130-01",
+      "path": "documents/files/conference-c-review-certificate-2025.pdf",
+      "stored_as": "ECDES2025_reviewer_certificate_Chen_Lin.pdf",
+      "mime_type": "application/pdf",
+      "bytes": 2482,
+      "sha256": "665e81cb73aa0d8a6ec138992f708543af9f697075de8e99935ff27fb3c1121c"
+    },
+    {
+      "asset_id": "ma-niw-questionnaire",
+      "object_id": "hq-20251203-02",
+      "path": "documents/files/niw-questionnaire-template.txt",
+      "stored_as": "HarlowQuay_NIW_client_questionnaire.txt",
+      "mime_type": "text/plain",
+      "bytes": 979,
+      "sha256": "28b229393d132f11d2aa019b20135837a0315d3574140910d12124227dcb2d0f"
+    }
+  ]
+}

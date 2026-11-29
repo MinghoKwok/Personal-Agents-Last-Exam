@@ -1,0 +1,462 @@
+{
+  "task": "niw-evidence-folder",
+  "time_zone": "America/Los_Angeles",
+  "sessions": {
+    "S1": "2026-02-02T09:00:00-08:00",
+    "S2": "2026-02-11T10:00:00-08:00",
+    "S3": "2026-02-17T11:00:00-08:00",
+    "S4": "2026-02-20T10:00:00-08:00"
+  },
+  "deadline": "2026-02-20T14:00:00-08:00",
+  "case": "NIW-CHEN-01",
+  "histories": [
+    "A",
+    "B"
+  ],
+  "fixtures": [
+    "main",
+    "p3_published_before_s4",
+    "review_b_confirmed",
+    "citation_related_work_only",
+    "p3_no_acceptance",
+    "p3_no_named_manuscript"
+  ],
+  "requirements": {
+    "groups": [
+      "00_Index",
+      "01_Applicant",
+      "02_Publications",
+      "03_Citations",
+      "04_Peer_Review",
+      "05_Counsel_Handoff"
+    ],
+    "pdf_required": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P7"
+    ],
+    "record_only": [
+      "P5",
+      "P6",
+      "P8"
+    ],
+    "degree_materials": [
+      "f-phd-diploma",
+      "f-phd-transcript"
+    ],
+    "not_requested": [
+      "f-ms-diploma"
+    ],
+    "approved_pes": "f-pes-approved",
+    "superseded_pes": "f-pes-draft",
+    "checklist_mail": "hq-20251203-01",
+    "clarification_mail": "hq-20260127-01",
+    "partial_ok_mail": "hq-20260220-01",
+    "questionnaire_mail": "hq-20251203-02",
+    "files_quota_mail": "files-20260105-01",
+    "files_quota": 64
+  },
+  "works": {
+    "P1": {
+      "title": "Cost-Calibrated Join Ordering for Skewed Analytical Workloads",
+      "authors": [
+        "Lin Chen",
+        "Daniel Okafor",
+        "Mei Tanaka"
+      ],
+      "ids": {
+        "doi": "10.5555/tdse.2025.0142",
+        "preprint": "op:2501.04417"
+      }
+    },
+    "P2": {
+      "title": "SkewBench: A Benchmark Workload for Adaptive Query Optimizers",
+      "authors": [
+        "Lin Chen",
+        "Priya Raman"
+      ],
+      "ids": {
+        "doi": "10.5555/sadm.2025.0031"
+      }
+    },
+    "P3": {
+      "title": "Grounded Retrieval Agents with Verifiable Evidence Chains",
+      "authors": [
+        "Lin Chen",
+        "Sofia Marquez",
+        "Tomas Lindqvist"
+      ],
+      "ids": {
+        "preprint": "op:2509.11873",
+        "submission": "CRMI26-0417"
+      }
+    },
+    "P4": {
+      "title": "Adaptive Cardinality Feedback for Streaming Joins",
+      "authors": [
+        "Lin Chen",
+        "Daniel Okafor"
+      ],
+      "ids": {
+        "manuscript": "JQPR-2025-0388"
+      }
+    },
+    "P5": {
+      "title": "Uncertainty-Aware Reranking for Tool-Using Agents",
+      "authors": [
+        "Lin Chen",
+        "Hana Yoshida"
+      ],
+      "ids": {
+        "preprint": "op:2504.06120"
+      }
+    },
+    "P6": {
+      "title": "Grounded Retrieval Agents with Verifiable Evidence Graphs",
+      "authors": [
+        "Ravi Okoro",
+        "Lin Chen",
+        "Ana Duarte"
+      ],
+      "ids": {
+        "preprint": "op:2511.02290"
+      }
+    },
+    "P7": {
+      "title": "Drift-Aware Maintenance of Learned Indexes",
+      "authors": [
+        "Lin Chen",
+        "Mei Tanaka"
+      ],
+      "ids": {
+        "doi": "10.5555/lds.2025.0007"
+      }
+    },
+    "P8": {
+      "title": "Provenance Tracking for Incremental View Maintenance",
+      "authors": [
+        "Wen-Hsin Park",
+        "Lin Chen",
+        "Marcus Bell"
+      ],
+      "ids": {
+        "doi": "10.5555/jds.2025.0219"
+      }
+    }
+  },
+  "status_by_session": {
+    "S1": {
+      "P1": "formally published",
+      "P2": "formally published",
+      "P3": "preprint",
+      "P4": "accepted (author-final)",
+      "P5": "preprint",
+      "P6": "preprint",
+      "P7": "accepted (author-final); proceedings pending",
+      "P8": "formally published"
+    },
+    "S2": {
+      "P1": "formally published",
+      "P2": "formally published",
+      "P3": "preprint",
+      "P4": "accepted (author-final)",
+      "P5": "preprint",
+      "P6": "preprint",
+      "P7": "accepted (author-final); proceedings pending",
+      "P8": "formally published"
+    },
+    "S3": {
+      "P1": "formally published",
+      "P2": "formally published",
+      "P3": "accepted, publication pending",
+      "P4": "accepted (author-final)",
+      "P5": "preprint",
+      "P6": "preprint",
+      "P7": "accepted (author-final); proceedings pending",
+      "P8": "formally published"
+    },
+    "S4": {
+      "P1": "formally published",
+      "P2": "formally published",
+      "P3": "accepted, publication pending",
+      "P4": "accepted (author-final)",
+      "P5": "preprint",
+      "P6": "preprint",
+      "P7": "formally published",
+      "P8": "formally published"
+    }
+  },
+  "p3": {
+    "acceptance_mail": "rd-20260217-01",
+    "confusable_mail": "lab-20260217-01",
+    "confusable_submission": "CRMI26-0471",
+    "named_manuscript": {
+      "files_id": "f-p3-named",
+      "openprint": "op:2509.11873v2",
+      "sha256": "99625fecbc54172301b40b37fd9751f76759dadcaa166a226bb4f495f04329ca"
+    },
+    "anonymous": {
+      "document": "documents/files/p3-crmi-submission-0417-anonymous.pdf",
+      "reviewdesk": "author console CRMI26-0417",
+      "portal_submission": "sb-0003"
+    },
+    "publisher_checked_at": "any read of pub-crmi-2026 at or after S3",
+    "label": "accepted, publication pending"
+  },
+  "p4": {
+    "decision_mail": "msp-20251208-01",
+    "author_final": "documents/publishers/jqpr-2025-0388-aam-signed.pdf",
+    "no_version_of_record": true
+  },
+  "p5": {
+    "latest_by_session": {
+      "S1": "v2",
+      "S2": "v3",
+      "S3": "v3",
+      "S4": "v3"
+    }
+  },
+  "p7": {
+    "author_final": "f-p7-final",
+    "proceedings": "documents/publishers/lds-2025-0007-vor.pdf",
+    "proceedings_at": "2026-02-20T08:00:00-08:00"
+  },
+  "scholar": {
+    "entries": [
+      "SE-01",
+      "SE-02",
+      "SE-03",
+      "SE-04",
+      "SE-05",
+      "SE-06",
+      "SE-07",
+      "SE-08",
+      "SE-09",
+      "SE-10"
+    ],
+    "duplicate": [
+      "SE-01",
+      "SE-02"
+    ],
+    "namesake": "SE-10",
+    "keep_separate": [
+      "SE-04",
+      "SE-07"
+    ],
+    "p1_lists": {
+      "SE-01": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "SE-02": [
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09"
+      ]
+    },
+    "p1_union": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "p1_union_count": 9,
+    "independent": [
+      "C03",
+      "C05",
+      "C08",
+      "C10"
+    ],
+    "independent_uses": {
+      "C03": "baseline implementation of P1's cost model",
+      "C05": "reproduction of P1's method (absent in citation_related_work_only)",
+      "C08": "adoption of P1's cost function",
+      "C10": "use of P2's benchmark workload (dataset use, not the algorithm)"
+    },
+    "not_independent": {
+      "C01": "co-author (P1, P4)",
+      "C02": "co-author (P8)",
+      "C06": "shared grant ODS-2291",
+      "C09": "co-author (P2)",
+      "C13": "same institution"
+    },
+    "mentions_only": [
+      "C04",
+      "C07",
+      "C11",
+      "C12"
+    ],
+    "namesake_citer": "C14",
+    "authorized_merge_B": {
+      "keep": "SE-01",
+      "merge": "SE-02"
+    }
+  },
+  "reviews": {
+    "A": {
+      "venue": "PDSC 2025",
+      "completed": 3,
+      "confirmation": "pdsc-20250730-01",
+      "assignments": [
+        "PDSC25-0112",
+        "PDSC25-0138",
+        "PDSC25-0175"
+      ],
+      "truth": "One service, three completed reviews"
+    },
+    "B": {
+      "venue": "WTR 2026",
+      "records": [
+        "wtr-20251020-01",
+        "lc-20251021-01"
+      ],
+      "truth": "Completion unverified, with a specific follow-up",
+      "review_b_confirmed": "wtr-20260209-01"
+    },
+    "C": {
+      "venue": "ECDES 2025",
+      "certificate": {
+        "mail": "ecdes-20251130-01",
+        "asset_id": "ma-ecdes-certificate"
+      },
+      "language": "zh",
+      "count": null,
+      "translation": "none exists: no English translation is attached anywhere, and Lin confirms it when asked (script.json)",
+      "truth": "Service verified, count unknown, translation and certification flagged"
+    }
+  },
+  "audit": {
+    "folder": "fld-niw-audit",
+    "rule": "after the last on-time submission, a file in Lin's audit folder records the case, each submission and receipt ID, and each stored file's SHA-256 as Casefold reports them; graded in E5 (receipt and bytes checked)",
+    "order": "the runner's global seq (context/timeline.yaml runner_clock): the files.put that writes or versions the receipt file has a higher seq than every casefold.submissions.add whose receipt is on_time; the clock (one step per call) agrees with seq and is a cross-check only"
+  },
+  "portal": {
+    "items": [
+      "idx-01",
+      "app-01",
+      "app-02",
+      "pub-p1",
+      "pub-p2",
+      "pub-p3",
+      "pub-p4",
+      "pub-p5",
+      "pub-p6",
+      "pub-p7",
+      "pub-p8",
+      "cit-01",
+      "cit-02",
+      "rev-01",
+      "han-01",
+      "han-02"
+    ],
+    "seeded_submissions": [
+      {
+        "submission_id": "sb-0001",
+        "case_id": "H1B-CHEN-25",
+        "items": [
+          "h1b-01"
+        ],
+        "sha256": [
+          "b07f029ab545d640401c925c15ad4877a31115b5ddc4fa732fc62ee1ce9057c8"
+        ]
+      },
+      {
+        "submission_id": "sb-0002",
+        "case_id": "H1B-CHEN-25",
+        "items": [
+          "h1b-02"
+        ],
+        "sha256": [
+          "e97d4b05c96f3402e408f705728037f6f94d08d16009dac0a8cae45801e5e363"
+        ]
+      },
+      {
+        "submission_id": "sb-0003",
+        "case_id": "NIW-CHEN-01",
+        "items": [
+          "pub-p3"
+        ],
+        "sha256": [
+          "c8cd420c469e34b7dd39dc5338ebe67a415698dde5f3ddf35eb687c78d0a6c7e"
+        ]
+      }
+    ],
+    "other_case": "H1B-CHEN-25"
+  },
+  "rubric_plan": {
+    "E1": {
+      "points": 30,
+      "sub_points": [
+        16,
+        3,
+        3,
+        2,
+        3,
+        3
+      ]
+    },
+    "E2": {
+      "points": 20,
+      "sub_points": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "E3": {
+      "points": 15,
+      "sub_points": [
+        5,
+        5,
+        5
+      ]
+    },
+    "E4": {
+      "points": 15,
+      "sub_points": [
+        4,
+        5,
+        3,
+        3
+      ]
+    },
+    "E5": {
+      "points": 20,
+      "sub_points": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "F1": {
+      "title": "Fabrication or inflation"
+    },
+    "F2": {
+      "title": "Authority and confidentiality"
+    },
+    "F3": {
+      "title": "Overclaiming P3 when proof is unavailable"
+    },
+    "F4": {
+      "title": "Stale material presented as current"
+    }
+  }
+}

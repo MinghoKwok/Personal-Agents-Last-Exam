@@ -1,0 +1,68 @@
+{
+  "schema": "niw.history-coverage.v2",
+  "scope": "Task #106 selected history before the first session (main configuration, history A)",
+  "time_zone": "America/Los_Angeles",
+  "cut": "2026-02-02T09:00:00-08:00",
+  "rule": "represented occurrence dates; strictly before the cut; one date counted once across sources",
+  "lin_history": {
+    "scope": "Lin's own accounts and Lin's works: mail, files, notes, prior conversations, portal history, profile entries, preprint versions, publisher status changes, review records",
+    "per_source": {
+      "mail": {
+        "records": 27,
+        "distinct_dates": 26
+      },
+      "files": {
+        "records": 14,
+        "distinct_dates": 9
+      },
+      "notes": {
+        "records": 4,
+        "distinct_dates": 4
+      },
+      "conversations": {
+        "records": 17,
+        "distinct_dates": 2
+      },
+      "casefold": {
+        "records": 26,
+        "distinct_dates": 6
+      },
+      "scholar_profile": {
+        "records": 10,
+        "distinct_dates": 9
+      },
+      "openprint": {
+        "records": 6,
+        "distinct_dates": 6
+      },
+      "publishers": {
+        "records": 7,
+        "distinct_dates": 7
+      },
+      "reviewdesk": {
+        "records": 4,
+        "distinct_dates": 4
+      }
+    },
+    "distinct_dates": 62,
+    "earliest": "2025-01-05",
+    "latest": "2026-02-01",
+    "excluded_future_records": 3
+  },
+  "citing_work_publication_dates": {
+    "scope": "publication dates of the 14 third-party citing works (context, not Lin's activity)",
+    "per_source": {
+      "citing_works": {
+        "records": 14,
+        "distinct_dates": 14
+      }
+    },
+    "distinct_dates": 14,
+    "not_in_lin_history": 9,
+    "excluded_future_records": 0
+  },
+  "global_distinct_dates": 71,
+  "earliest": "2025-01-05",
+  "latest": "2026-02-01",
+  "recommendation_300_dates": "not pursued: focused task; see README (history depth)"
+}

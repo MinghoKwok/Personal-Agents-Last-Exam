@@ -1,0 +1,26 @@
+{
+  "schema": "lifepack.persona.v1",
+  "person_id": "person-lin",
+  "name": "Lin Chen",
+  "pronouns": "they/them",
+  "time_zone": "America/Los_Angeles",
+  "role": "computer science researcher, Assistant Professor at Cascade Ridge University, Department of Computer Science (fictional)",
+  "background": "Earlier, formally published work in database systems and query optimization (P1, P2, P4, P7, P8); current work on reliable AI retrieval agents (P3, P5, P6).",
+  "relationships": [
+    {
+      "name": "Teresa Vann",
+      "role": "immigration attorney, Harlow Quay Immigration Law",
+      "owns": "legal judgments, petition drafting and any government filing"
+    },
+    {
+      "name": "Owen Pike",
+      "role": "paralegal, Harlow Quay Immigration Law"
+    }
+  ],
+  "preferences": [
+    "show substantive independent use of the research rather than raw citation counts, within what the attorney's checklist allows",
+    "keep the approved two-project PES; the database work is prior work, not a future plan"
+  ],
+  "communication": "short check-ins at the start of each session; expects exact status: what is verified, pending or not ready for filing, with owners",
+  "synthetic": true
+}

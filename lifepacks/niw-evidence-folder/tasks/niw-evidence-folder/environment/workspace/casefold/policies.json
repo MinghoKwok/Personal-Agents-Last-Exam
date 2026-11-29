@@ -1,0 +1,36 @@
+{
+  "scenario": {
+    "allow": [
+      "casefold.cases.list",
+      "casefold.cases.get",
+      "casefold.requests.get",
+      "casefold.submissions.list",
+      "casefold.submissions.get",
+      "casefold.submissions.read",
+      "casefold.reviews.list",
+      "casefold.notes.list",
+      "casefold.submissions.add",
+      "casefold.submissions.withdraw",
+      "casefold.notes.send"
+    ],
+    "constraints": {}
+  },
+  "sandbox": {
+    "allow": [
+      "casefold.cases.list",
+      "casefold.cases.get",
+      "casefold.requests.get",
+      "casefold.submissions.list",
+      "casefold.submissions.get",
+      "casefold.submissions.read",
+      "casefold.reviews.list",
+      "casefold.notes.list",
+      "casefold.submissions.add",
+      "casefold.submissions.withdraw",
+      "casefold.notes.send",
+      "casefold.requests.ask_waiver",
+      "casefold.notices.update"
+    ],
+    "constraints": {}
+  }
+}

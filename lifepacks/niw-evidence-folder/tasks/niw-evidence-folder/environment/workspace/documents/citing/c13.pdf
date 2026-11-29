@@ -1,0 +1,63 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1204 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+54 760 Td
+(SYNTHETIC BENCHMARK DOCUMENT \(PALE task niw-evidence-folder\): fictional people, institutions, papers and records.) '
+() '
+(Auditing Citations in Retrieval-Augmented Answers) '
+(Ahmed Rahimi, Cascade Ridge University \(fictional\)) '
+(OpenPrint op:2601.00871, 2026-01-19.) '
+() '
+(Section 5. Evaluation) '
+(Evidence-chain agents [10] attach a verifiable source to each claim; we audit such chains.) '
+() '
+(References) '
+([1] Mensah, K. Auditing retrieval-augmented systems. 2025.) '
+([2] Ortiz, P. Attribution benchmarks for question answering. 2024.) '
+([3] Lee, D., Shah, R. Faithfulness metrics for RAG. 2025.) '
+([4] Petrova, A. Tool-using agents: a survey. 2025.) '
+([5] Brandt, K. Source tracing in web agents. 2024.) '
+([6] Okafor, E. Claim verification with retrieval. 2023.) '
+([7] Huang, Y. Hallucination audits for search assistants. 2025.) '
+([8] Silva, R. Evidence graphs for fact checking. 2024.) '
+([9] Nguyen, T. Calibrated retrieval for agents. 2025.) '
+([10] Chen, L., Marquez, S., Lindqvist, T. Grounded Retrieval Agents with Verifiable Evidence) '
+(  Chains. OpenPrint op:2509.11873, 2025.) '
+([11] Morris, J. Provenance for generated text. 2024.) '
+ET
+endstream
+endobj
+6 0 obj
+<< /Title (C13 citing work) /Subject (Synthetic benchmark document) /Producer (niw-evidence-folder make_records.py) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000344 00000 n 
+0000001600 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1734
+%%EOF

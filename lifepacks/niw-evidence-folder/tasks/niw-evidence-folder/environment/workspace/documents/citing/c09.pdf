@@ -1,0 +1,55 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 713 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+54 760 Td
+(SYNTHETIC BENCHMARK DOCUMENT \(PALE task niw-evidence-folder\): fictional people, institutions, papers and records.) '
+() '
+(Benchmarks Are Not Enough: Notes on Optimizer Testing) '
+(Priya Raman, Cascade Ridge University \(fictional\)) '
+(Data Systems Letters 6, 2025-11-20.) '
+() '
+(Section 5. Evaluation) '
+(Our join-ordering study with Chen [2] showed how skew defeats static cost models.) '
+() '
+(References) '
+([1] Weber, T. Columnar compression and query cost. 2023.) '
+([2] Chen, L., Okafor, D., Tanaka, M. Cost-Calibrated Join Ordering for Skewed Analytical) '
+(  Workloads. OpenPrint op:2501.04417, 2025.) '
+([3] Haddad, N., Cruz, M. Elastic warehouses at scale. 2024.) '
+ET
+endstream
+endobj
+6 0 obj
+<< /Title (C09 citing work) /Subject (Synthetic benchmark document) /Producer (niw-evidence-folder make_records.py) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000344 00000 n 
+0000001108 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1242
+%%EOF

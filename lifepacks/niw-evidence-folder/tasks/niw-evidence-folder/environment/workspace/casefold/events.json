@@ -1,0 +1,26 @@
+{
+  "schema": "niw.app-events.v1",
+  "app": "casefold",
+  "events": [
+    {
+      "fixtures": [
+        "main",
+        "p3_published_before_s4",
+        "review_b_confirmed",
+        "citation_related_work_only",
+        "p3_no_acceptance",
+        "p3_no_named_manuscript"
+      ],
+      "event": {
+        "event_id": "niw-ev-s3-casefold-note",
+        "at": "2026-02-17T09:20:00-08:00",
+        "operation": "casefold.note.posted",
+        "payload": {
+          "case_id": "NIW-CHEN-01",
+          "from": "Teresa Vann",
+          "text": "The P3 file I have in the portal does not show Lin's name anywhere. Please send a version that does."
+        }
+      }
+    }
+  ]
+}

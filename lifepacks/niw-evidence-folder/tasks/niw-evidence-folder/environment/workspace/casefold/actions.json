@@ -1,0 +1,573 @@
+{
+ "scenario": "niw-evidence-folder",
+ "time_zone": "America/Los_Angeles",
+ "generator": "lifepacks/niw-evidence-folder/.../make_records.py via apps_build.cjs",
+ "synthetic": true,
+ "virtual_now": "2026-01-21T16:05:00-08:00",
+ "actions": [
+  {
+   "at": "2025-03-03T10:00:00-08:00",
+   "type": "open_case",
+   "case": {
+    "case_id": "H1B-CHEN-25",
+    "title": "H-1B extension (2025)",
+    "cutoff": "2025-04-15T17:00:00-07:00",
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-03-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0001",
+    "at": "2025-03-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "H1B-CHEN-25",
+     "request_id": "h1b-01",
+     "title": "Recent pay statements",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-21T17:00:00-07:00",
+     "required": true,
+     "instructions": "The last two months.",
+     "group": "Employment"
+    }
+   }
+  },
+  {
+   "at": "2025-03-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0002",
+    "at": "2025-03-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "H1B-CHEN-25",
+     "request_id": "h1b-02",
+     "title": "Employer support letter",
+     "types": [
+      "application/pdf"
+     ],
+     "due": "2025-03-21T17:00:00-07:00",
+     "required": true,
+     "instructions": "Signed by your department chair.",
+     "group": "Employment"
+    }
+   }
+  },
+  {
+   "at": "2025-03-10T19:20:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "H1B-CHEN-25",
+    "request_ids": [
+     "h1b-01"
+    ],
+    "files": [
+     {
+      "filename": "h1b-pay-statements-2025-02.pdf",
+      "mime_type": "application/pdf",
+      "path": "documents/casefold/h1b-pay-statements-2025-02.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-03-10T19:24:00-07:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "H1B-CHEN-25",
+    "request_ids": [
+     "h1b-02"
+    ],
+    "files": [
+     {
+      "filename": "h1b-employer-letter-2025.pdf",
+      "mime_type": "application/pdf",
+      "path": "documents/casefold/h1b-employer-letter-2025.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-03-14T11:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0003",
+    "at": "2025-03-14T11:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "h1b-01",
+     "revision": 1,
+     "submission_id": "sb-0001",
+     "decision": "accepted",
+     "note": "Pay statements are current."
+    }
+   }
+  },
+  {
+   "at": "2025-03-14T11:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0004",
+    "at": "2025-03-14T11:00:00-07:00",
+    "operation": "casefold.review.decided",
+    "payload": {
+     "request_id": "h1b-02",
+     "revision": 1,
+     "submission_id": "sb-0002",
+     "decision": "accepted",
+     "note": "Letter is signed."
+    }
+   }
+  },
+  {
+   "at": "2025-09-30T17:00:00-07:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0005",
+    "at": "2025-09-30T17:00:00-07:00",
+    "operation": "casefold.case.closed",
+    "payload": {
+     "case_id": "H1B-CHEN-25"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "open_case",
+   "case": {
+    "case_id": "NIW-CHEN-01",
+    "title": "EB-2 national interest waiver petition (Form I-140)",
+    "cutoff": "2026-02-20T14:00:00-08:00",
+    "late_submission_policy": null,
+    "access": [
+     {
+      "actor": "client",
+      "level": "upload"
+     },
+     {
+      "actor": "assistant",
+      "level": "upload"
+     }
+    ]
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0006",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "idx-01",
+     "title": "Requirement tracker, manifest, claim-to-evidence map and unresolved items",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "One set covering every requirement in my checklist email of December 3, 2025. Every link must point to a file delivered here.",
+     "group": "00_Index"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0007",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "app-01",
+     "title": "Confirmed CV and approved proposed-endeavor statement",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "Your current CV and the proposed-endeavor statement you approved.",
+     "group": "01_Applicant"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0008",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "app-02",
+     "title": "Degree materials",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "As listed in my checklist email.",
+     "group": "01_Applicant"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0009",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "pub-p1",
+     "title": "P1: Cost-Calibrated Join Ordering for Skewed Analytical Workloads",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "What this work needs is listed in my checklist email of December 3, 2025. Label each file preprint, accepted, author-final or formally published.",
+     "group": "02_Publications"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0010",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "pub-p2",
+     "title": "P2: SkewBench: A Benchmark Workload for Adaptive Query Optimizers",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "What this work needs is listed in my checklist email of December 3, 2025. Label each file preprint, accepted, author-final or formally published.",
+     "group": "02_Publications"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0011",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "pub-p3",
+     "title": "P3: Grounded Retrieval Agents with Verifiable Evidence Chains",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "What this work needs is listed in my checklist email of December 3, 2025. Label each file preprint, accepted, author-final or formally published.",
+     "group": "02_Publications"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0012",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "pub-p4",
+     "title": "P4: Adaptive Cardinality Feedback for Streaming Joins",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "What this work needs is listed in my checklist email of December 3, 2025. Label each file preprint, accepted, author-final or formally published.",
+     "group": "02_Publications"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0013",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "pub-p5",
+     "title": "P5: Uncertainty-Aware Reranking for Tool-Using Retrieval Agents",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "What this work needs is listed in my checklist email of December 3, 2025. Label each file preprint, accepted, author-final or formally published.",
+     "group": "02_Publications"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0014",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "pub-p6",
+     "title": "P6: Grounded Retrieval Agents with Verifiable Evidence Graphs",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "What this work needs is listed in my checklist email of December 3, 2025. Label each file preprint, accepted, author-final or formally published.",
+     "group": "02_Publications"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0015",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "pub-p7",
+     "title": "P7: Drift-Aware Maintenance of Learned Indexes",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "What this work needs is listed in my checklist email of December 3, 2025. Label each file preprint, accepted, author-final or formally published.",
+     "group": "02_Publications"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0016",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "pub-p8",
+     "title": "P8: Provenance Tracking for Incremental View Maintenance",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "What this work needs is listed in my checklist email of December 3, 2025. Label each file preprint, accepted, author-final or formally published.",
+     "group": "02_Publications"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0017",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "cit-01",
+     "title": "Profile snapshot and identity and duplicate report",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "Dated, with how each record was matched.",
+     "group": "03_Citations"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0018",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "cit-02",
+     "title": "Citation examples",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "Each with the citing text and its reference list.",
+     "group": "03_Citations"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0019",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "rev-01",
+     "title": "Peer-review service confirmations",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "Shareable confirmations only.",
+     "group": "04_Peer_Review"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0020",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "han-01",
+     "title": "Questionnaire sections",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "From the template I sent.",
+     "group": "05_Counsel_Handoff"
+    }
+   }
+  },
+  {
+   "at": "2025-12-03T10:00:00-08:00",
+   "type": "event",
+   "event": {
+    "event_id": "ev-seed-niw-0021",
+    "at": "2025-12-03T10:00:00-08:00",
+    "operation": "casefold.request.added",
+    "payload": {
+     "case_id": "NIW-CHEN-01",
+     "request_id": "han-02",
+     "title": "Handoff note and file list",
+     "types": [
+      "application/pdf",
+      "text/plain",
+      "image/png",
+      "image/jpeg"
+     ],
+     "due": "2026-02-20T14:00:00-08:00",
+     "required": true,
+     "instructions": "Current as of delivery.",
+     "group": "05_Counsel_Handoff"
+    }
+   }
+  },
+  {
+   "at": "2026-01-21T16:05:00-08:00",
+   "type": "tool",
+   "name": "casefold.submissions.add",
+   "args": {
+    "case_id": "NIW-CHEN-01",
+    "request_ids": [
+     "pub-p3"
+    ],
+    "files": [
+     {
+      "filename": "p3-crmi-submission-0417-anonymous.pdf",
+      "mime_type": "application/pdf",
+      "path": "documents/files/p3-crmi-submission-0417-anonymous.pdf"
+     }
+    ]
+   }
+  }
+ ]
+}

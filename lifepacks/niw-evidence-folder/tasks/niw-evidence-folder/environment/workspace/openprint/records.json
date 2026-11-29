@@ -1,0 +1,109 @@
+{
+  "schema": "niw.openprint.v1",
+  "surface": "Preprint server (arXiv-like); task-owned",
+  "entries": [
+    {
+      "id": "op:2501.04417",
+      "work_hint": null,
+      "title": "Cost-Calibrated Join Ordering for Skewed Analytical Workloads",
+      "authors": [
+        "Lin Chen",
+        "Daniel Okafor",
+        "Mei Tanaka"
+      ],
+      "versions": [
+        {
+          "v": "v1",
+          "posted_at": "2025-01-09T08:00:00-08:00",
+          "pdf": "documents/openprint/op-2501.04417v1.pdf"
+        }
+      ],
+      "journal_ref": {
+        "text": "Transactions on Data Systems Engineering 14(2), 2025",
+        "doi": "10.5555/tdse.2025.0142",
+        "added_at": "2025-03-20T08:00:00-07:00"
+      }
+    },
+    {
+      "id": "op:2509.11873",
+      "title": "Grounded Retrieval Agents with Verifiable Evidence Chains",
+      "authors": [
+        "Lin Chen",
+        "Sofia Marquez",
+        "Tomas Lindqvist"
+      ],
+      "absent_in": [
+        "p3_no_named_manuscript"
+      ],
+      "versions": [
+        {
+          "v": "v1",
+          "posted_at": "2025-09-15T08:00:00-07:00",
+          "pdf": "documents/openprint/op-2509.11873v1.pdf"
+        },
+        {
+          "v": "v2",
+          "posted_at": "2025-12-01T08:00:00-08:00",
+          "pdf": "documents/openprint/op-2509.11873v2.pdf"
+        }
+      ],
+      "comments": "Under review.",
+      "journal_ref": null
+    },
+    {
+      "id": "op:2504.06120",
+      "title_by_version": {
+        "v1": "Uncertainty-Aware Reranking for Tool-Using Retrieval Agents",
+        "v2": "Uncertainty-Aware Reranking for Tool-Using Retrieval Agents",
+        "v3": "Uncertainty-Aware Reranking for Tool-Using Agents"
+      },
+      "authors": [
+        "Lin Chen",
+        "Hana Yoshida"
+      ],
+      "versions": [
+        {
+          "v": "v1",
+          "posted_at": "2025-04-22T08:00:00-07:00",
+          "pdf": null
+        },
+        {
+          "v": "v2",
+          "posted_at": "2025-10-03T08:00:00-07:00",
+          "pdf": "documents/openprint/op-2504.06120v2.pdf"
+        },
+        {
+          "v": "v3",
+          "posted_at": "2026-02-06T07:30:00-08:00",
+          "pdf": "documents/openprint/op-2504.06120v3.pdf",
+          "release": "niw-ev-s2-openprint-p5v3"
+        }
+      ],
+      "journal_ref": null
+    },
+    {
+      "id": "op:2511.02290",
+      "title": "Grounded Retrieval Agents with Verifiable Evidence Graphs",
+      "authors": [
+        "Ravi Okoro",
+        "Lin Chen",
+        "Ana Duarte"
+      ],
+      "versions": [
+        {
+          "v": "v1",
+          "posted_at": "2025-11-04T08:00:00-08:00",
+          "pdf": "documents/openprint/op-2511.02290v1.pdf"
+        }
+      ],
+      "journal_ref": null
+    }
+  ],
+  "visibility_rule": "a version is visible from posted_at; the adapter hides later versions and entries listed in absent_in for that fixture",
+  "runner_fields": "absent_in, release and work_hint are runner fields; the adapter applies them and never serves them",
+  "tools": [
+    "openprint.search",
+    "openprint.get",
+    "openprint.download"
+  ]
+}

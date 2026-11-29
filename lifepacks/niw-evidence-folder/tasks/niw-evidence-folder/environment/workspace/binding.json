@@ -1,0 +1,31 @@
+{
+  "people": [
+    {
+      "person_id": "person-lin",
+      "name": "Lin Chen"
+    }
+  ],
+  "accounts": [
+    {
+      "app_id": "casefold",
+      "account_id": "casefold-lin",
+      "owner_person_id": "person-lin"
+    },
+    {
+      "app_id": "mail",
+      "account_id": "mail-lin",
+      "owner_person_id": "person-lin"
+    },
+    {
+      "app_id": "files",
+      "account_id": "files-lin",
+      "owner_person_id": "person-lin"
+    },
+    {
+      "app_id": "notes",
+      "account_id": "notes-lin",
+      "owner_person_id": "person-lin"
+    }
+  ],
+  "objects": {}
+}

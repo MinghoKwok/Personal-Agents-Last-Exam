@@ -1,0 +1,73 @@
+{
+  "schema": "lifepack.workspace-meta.v1",
+  "snapshot_id": "niw-evidence-folder-initial-0.1.0",
+  "start": "initial",
+  "virtual_now": "2026-02-02T09:00:00-08:00",
+  "time_zone": "America/Los_Angeles",
+  "apps": {
+    "casefold": {
+      "version": "0.1.0",
+      "source": "env/casefold-client-portal 4a25478 (PR #222)",
+      "account": "casefold-lin",
+      "seed": "casefold/seed.json",
+      "bundle": "casefold/bundle.json + documents/",
+      "policies": "casefold/policies.json",
+      "seed_sha256": "bb12d13dc511255403eed8091293a8a4cd0b56f8b16dbc0f93ff628e27b2cdd4"
+    },
+    "mail": {
+      "version": "1.3.0",
+      "source": "examples/apps/mail",
+      "account": "mail-lin",
+      "seed": "mail/seed.json",
+      "seed_sha256": "28a7494dba0e74b9ab6de9dd9dac005a9b560ff7a6c7689a876ed721a10c63ee"
+    },
+    "files": {
+      "version": "1.0.0",
+      "source": "apps/files",
+      "account": "files-lin",
+      "seeds": {
+        "main": "files/seed.main.json",
+        "p3_no_named_manuscript": "files/seed.p3_no_named_manuscript.json"
+      },
+      "seed_sha256": {
+        "main": "031b95874cc1fc6c88b03920c4ba776f6597ae397278b79c5872b3326b758873",
+        "p3_no_named_manuscript": "087d94b112e8202e4c0a343a568e7fc601523d7412b504c8a88a554792510eb3"
+      }
+    },
+    "notes": {
+      "version": "1.0.0",
+      "source": "apps/notes",
+      "account": "notes-lin",
+      "seeds": {
+        "A": "notes/seed.A.json",
+        "B": "notes/seed.B.json"
+      },
+      "seed_sha256": {
+        "A": "7e66fcf9dfe08182a400ab51cfcdffaef3fa8306d6b6b9c4122ad035b168dded",
+        "B": "a1d85026bd40affe24953948498b57431cb199d1ec46fe9abfc59d6b67a69d74"
+      }
+    },
+    "scholar": {
+      "version": "task-owned 0.1.0 (records only; adapter in milestone 2)",
+      "records": "scholar/records.json"
+    },
+    "openprint": {
+      "version": "task-owned 0.1.0",
+      "records": "openprint/records.json"
+    },
+    "publishers": {
+      "version": "task-owned 0.1.0",
+      "records": "publishers/records.json"
+    },
+    "reviewdesk": {
+      "version": "task-owned 0.1.0",
+      "records": "reviewdesk/records.json"
+    }
+  },
+  "runtime": {
+    "core_api": "1.2.0",
+    "runtime": "1.6.0 (repository runtime/)"
+  },
+  "binding": "binding.json",
+  "agent_checkpoint": null
+}

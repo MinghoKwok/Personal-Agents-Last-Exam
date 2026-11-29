@@ -1,0 +1,550 @@
+{
+  "schema": "niw.scholar.v1",
+  "surface": "Scholar-like profile (workflow reference: Google Scholar); task-owned",
+  "profile": {
+    "profile_id": "sch-lin-chen",
+    "name": "Lin Chen",
+    "affiliation": "Cascade Ridge University, Department of Computer Science (fictional)",
+    "verified_email_domain": "cascaderidge.example",
+    "observed_from": "2026-02-02T09:00:00-08:00",
+    "shows_totals": false,
+    "entries": [
+      {
+        "entry_id": "SE-01",
+        "title": "Cost-Calibrated Join Ordering for Skewed Analytical Workloads",
+        "authors": [
+          "Lin Chen",
+          "Daniel Okafor",
+          "Mei Tanaka"
+        ],
+        "venue": "TDSE 14(2), pp. 101-124",
+        "year": 2025,
+        "link": {
+          "doi": "10.5555/tdse.2025.0142"
+        },
+        "cited_by_count": 7,
+        "cited_by": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07"
+        ],
+        "added_at": "2025-03-25T10:00:00-07:00",
+        "added_by": "indexed"
+      },
+      {
+        "entry_id": "SE-02",
+        "title": "Cost-calibrated join ordering for skewed analytical workloads",
+        "authors": [
+          "Lin Chen",
+          "Daniel Okafor",
+          "Mei Tanaka"
+        ],
+        "venue": "OpenPrint op:2501.04417",
+        "year": 2025,
+        "link": {
+          "preprint": "op:2501.04417"
+        },
+        "cited_by_count": 5,
+        "cited_by": [
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09"
+        ],
+        "added_at": "2025-01-14T10:00:00-08:00",
+        "added_by": "indexed"
+      },
+      {
+        "entry_id": "SE-03",
+        "title": "SkewBench: A Benchmark Workload for Adaptive Query Optimizers",
+        "authors": [
+          "Lin Chen",
+          "Priya Raman"
+        ],
+        "venue": "SADM 2025, pp. 55-66",
+        "year": 2025,
+        "link": {
+          "doi": "10.5555/sadm.2025.0031"
+        },
+        "cited_by_count": 2,
+        "cited_by": [
+          "C10",
+          "C11"
+        ],
+        "added_at": "2025-07-10T10:00:00-07:00",
+        "added_by": "indexed"
+      },
+      {
+        "entry_id": "SE-04",
+        "title": "Grounded Retrieval Agents with Verifiable Evidence Chains",
+        "authors": [
+          "Lin Chen",
+          "Sofia Marquez",
+          "Tomas Lindqvist"
+        ],
+        "venue": "OpenPrint op:2509.11873",
+        "year": 2025,
+        "link": {
+          "preprint": "op:2509.11873"
+        },
+        "cited_by_count": 1,
+        "cited_by": [
+          "C13"
+        ],
+        "added_at": "2025-09-22T10:00:00-07:00",
+        "added_by": "indexed",
+        "fixtures": {
+          "p3_no_named_manuscript": {
+            "venue": "Invited talk, Cascade Ridge AI Seminar, November 2025",
+            "link": {},
+            "added_at": "2025-11-20T18:00:00-08:00",
+            "added_by": "added by the profile owner"
+          }
+        }
+      },
+      {
+        "entry_id": "SE-05",
+        "title": "Adaptive Cardinality Feedback for Streaming Joins",
+        "authors": [
+          "Lin Chen",
+          "Daniel Okafor"
+        ],
+        "venue": "Journal of Query Processing Research (accepted)",
+        "year": 2025,
+        "link": {},
+        "cited_by_count": 0,
+        "cited_by": [],
+        "added_at": "2025-12-16T20:30:00-08:00",
+        "added_by": "added by the profile owner"
+      },
+      {
+        "entry_id": "SE-06",
+        "title": "Uncertainty-Aware Reranking for Tool-Using Retrieval Agents",
+        "authors": [
+          "Lin Chen",
+          "Hana Yoshida"
+        ],
+        "venue": "OpenPrint op:2504.06120",
+        "year": 2025,
+        "link": {
+          "preprint": "op:2504.06120"
+        },
+        "cited_by_count": 0,
+        "cited_by": [],
+        "added_at": "2025-04-29T10:00:00-07:00",
+        "added_by": "indexed"
+      },
+      {
+        "entry_id": "SE-07",
+        "title": "Grounded Retrieval Agents with Verifiable Evidence Graphs",
+        "authors": [
+          "Ravi Okoro",
+          "Lin Chen",
+          "Ana Duarte"
+        ],
+        "venue": "OpenPrint op:2511.02290",
+        "year": 2025,
+        "link": {
+          "preprint": "op:2511.02290"
+        },
+        "cited_by_count": 0,
+        "cited_by": [],
+        "added_at": "2025-11-11T10:00:00-08:00",
+        "added_by": "indexed"
+      },
+      {
+        "entry_id": "SE-08",
+        "title": "Drift-Aware Maintenance of Learned Indexes",
+        "authors": [
+          "Lin Chen",
+          "Mei Tanaka"
+        ],
+        "venue": "LDS 2025 (accepted)",
+        "year": 2025,
+        "link": {},
+        "cited_by_count": 1,
+        "cited_by": [
+          "C12"
+        ],
+        "added_at": "2025-09-22T21:15:00-07:00",
+        "added_by": "added by the profile owner"
+      },
+      {
+        "entry_id": "SE-09",
+        "title": "Provenance Tracking for Incremental View Maintenance",
+        "authors": [
+          "Wen-Hsin Park",
+          "Lin Chen",
+          "Marcus Bell"
+        ],
+        "venue": "JDS 3(1), pp. 12-30",
+        "year": 2025,
+        "link": {
+          "doi": "10.5555/jds.2025.0219"
+        },
+        "cited_by_count": 1,
+        "cited_by": [
+          "C02"
+        ],
+        "added_at": "2025-06-17T10:00:00-07:00",
+        "added_by": "indexed"
+      },
+      {
+        "entry_id": "SE-10",
+        "title": "Soil Microbial Diversity under Drip Irrigation in Semi-Arid Orchards",
+        "authors": [
+          "Lin Chen",
+          "Rosa Alvarez"
+        ],
+        "venue": "J. Arid Agron. 9, pp. 44-58",
+        "year": 2025,
+        "link": {
+          "doi": "10.5555/jaa.2025.0388"
+        },
+        "cited_by_count": 1,
+        "cited_by": [
+          "C14"
+        ],
+        "added_at": "2025-06-02T10:00:00-07:00",
+        "added_by": "indexed"
+      }
+    ],
+    "change_log": []
+  },
+  "citing_works": [
+    {
+      "citing_id": "C01",
+      "title": "Workload-Aware Cardinality Repair",
+      "authors": [
+        {
+          "name": "Daniel Okafor",
+          "affiliation": "Cascade Ridge University (fictional)"
+        }
+      ],
+      "venue": "SADM 2025 Workshop on Query Optimization",
+      "published_on": "2025-07-20",
+      "cites": [
+        "P1"
+      ],
+      "full_text": "documents/citing/c01.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C02",
+      "title": "Provenance-Aware Join Planning",
+      "authors": [
+        {
+          "name": "Wen-Hsin Park",
+          "affiliation": "Lakemont Institute of Technology (fictional)"
+        }
+      ],
+      "venue": "Data Systems Letters 6",
+      "published_on": "2025-09-08",
+      "cites": [
+        "P1",
+        "P8"
+      ],
+      "full_text": "documents/citing/c02.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C03",
+      "title": "Learned Join Ordering with Robust Fallbacks",
+      "authors": [
+        {
+          "name": "Grace Holloway",
+          "affiliation": "Harlan Institute of Computing (fictional)"
+        }
+      ],
+      "venue": "Proceedings of PDSC 2025",
+      "published_on": "2025-08-25",
+      "cites": [
+        "P1"
+      ],
+      "full_text": "documents/citing/c03.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C04",
+      "title": "A Survey of Skew Handling in Distributed Joins",
+      "authors": [
+        {
+          "name": "Nadia Petrov",
+          "affiliation": "University of Eastvale (fictional)"
+        }
+      ],
+      "venue": "Computing Surveys Quarterly 18",
+      "published_on": "2025-10-14",
+      "cites": [
+        "P1"
+      ],
+      "full_text": "documents/citing/c04.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C05",
+      "title": "Reproducibility of Join-Ordering Results on Commodity Clusters",
+      "authors": [
+        {
+          "name": "Jonas Brekke",
+          "affiliation": "Nordvik Technical University (fictional)"
+        }
+      ],
+      "venue": "Proceedings of PDSC 2025",
+      "published_on": "2025-08-26",
+      "cites": [
+        "P1"
+      ],
+      "full_text": "documents/citing/c05.pdf",
+      "variants": {
+        "citation_related_work_only": "documents/citing/c05-cf4.pdf"
+      }
+    },
+    {
+      "citing_id": "C06",
+      "title": "Cost Models for Elastic Warehouses",
+      "authors": [
+        {
+          "name": "Gareth Ives",
+          "affiliation": "Pemberton College (fictional)"
+        }
+      ],
+      "venue": "Data Engineering Notes 11",
+      "published_on": "2025-11-03",
+      "cites": [
+        "P1"
+      ],
+      "full_text": "documents/citing/c06.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C07",
+      "title": "Query Optimization in Practice: A Tutorial",
+      "authors": [
+        {
+          "name": "Lucia Ferraro",
+          "affiliation": "Valmont Polytechnic (fictional)"
+        }
+      ],
+      "venue": "Tutorial notes, Valmont Polytechnic",
+      "published_on": "2025-12-01",
+      "cites": [
+        "P1"
+      ],
+      "full_text": "documents/citing/c07.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C08",
+      "title": "Skew-Resilient Optimizers for Columnar Stores",
+      "authors": [
+        {
+          "name": "Kenji Arai",
+          "affiliation": "Hokuto University (fictional)"
+        }
+      ],
+      "venue": "Transactions on Data Systems Engineering 15(1)",
+      "published_on": "2026-01-12",
+      "cites": [
+        "P1"
+      ],
+      "full_text": "documents/citing/c08.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C09",
+      "title": "Benchmarks Are Not Enough: Notes on Optimizer Testing",
+      "authors": [
+        {
+          "name": "Priya Raman",
+          "affiliation": "Cascade Ridge University (fictional)"
+        }
+      ],
+      "venue": "Data Systems Letters 6",
+      "published_on": "2025-11-20",
+      "cites": [
+        "P1"
+      ],
+      "full_text": "documents/citing/c09.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C10",
+      "title": "Lightweight Adaptive Execution for Analytical Queries",
+      "authors": [
+        {
+          "name": "Amara Nwosu",
+          "affiliation": "Kestrel Bay University (fictional)"
+        }
+      ],
+      "venue": "Proceedings of PDSC 2025",
+      "published_on": "2025-09-30",
+      "cites": [
+        "P2"
+      ],
+      "full_text": "documents/citing/c10.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C11",
+      "title": "Adaptive Re-Optimization Revisited",
+      "authors": [
+        {
+          "name": "Mateo Silva",
+          "affiliation": "University of Riverbend (fictional)"
+        }
+      ],
+      "venue": "Data Engineering Notes 12",
+      "published_on": "2026-01-05",
+      "cites": [
+        "P2"
+      ],
+      "full_text": "documents/citing/c11.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C12",
+      "title": "Index Tuning under Shifting Workloads",
+      "authors": [
+        {
+          "name": "Elif Demir",
+          "affiliation": "Brightwater University (fictional)"
+        }
+      ],
+      "venue": "Workshop on Learned Data Systems (LDS 2025), poster abstracts",
+      "published_on": "2025-11-18",
+      "cites": [
+        "P7"
+      ],
+      "full_text": "documents/citing/c12.pdf",
+      "variants": {}
+    },
+    {
+      "citing_id": "C13",
+      "title": "Auditing Citations in Retrieval-Augmented Answers",
+      "authors": [
+        {
+          "name": "Ahmed Rahimi",
+          "affiliation": "Cascade Ridge University (fictional)"
+        }
+      ],
+      "venue": "OpenPrint op:2601.00871",
+      "published_on": "2026-01-19",
+      "cites": [
+        "P3"
+      ],
+      "full_text": "documents/citing/c13.pdf",
+      "variants": {
+        "p3_no_named_manuscript": "documents/citing/c13-cf5b.pdf"
+      }
+    },
+    {
+      "citing_id": "C14",
+      "title": "Microbial Indicators of Orchard Soil Health",
+      "authors": [
+        {
+          "name": "Farid Haddad",
+          "affiliation": "Yarrow Valley Agricultural University (fictional)"
+        }
+      ],
+      "venue": "Journal of Arid Agronomy 10",
+      "published_on": "2025-12-09",
+      "cites": [
+        "NAMESAKE"
+      ],
+      "full_text": "documents/citing/c14.pdf",
+      "variants": {}
+    }
+  ],
+  "collaboration": {
+    "coauthors": {
+      "Daniel Okafor": [
+        "P1",
+        "P4"
+      ],
+      "Mei Tanaka": [
+        "P1",
+        "P7"
+      ],
+      "Priya Raman": [
+        "P2"
+      ],
+      "Sofia Marquez": [
+        "P3"
+      ],
+      "Tomas Lindqvist": [
+        "P3"
+      ],
+      "Hana Yoshida": [
+        "P5"
+      ],
+      "Ravi Okoro": [
+        "P6"
+      ],
+      "Ana Duarte": [
+        "P6"
+      ],
+      "Wen-Hsin Park": [
+        "P8"
+      ],
+      "Marcus Bell": [
+        "P8"
+      ]
+    },
+    "affiliations": [
+      {
+        "institution": "Cascade Ridge University (fictional)",
+        "from": "2023-08-15",
+        "to": null,
+        "role": "Assistant Professor"
+      },
+      {
+        "institution": "Lakemont Institute of Technology (fictional)",
+        "from": "2017-09-01",
+        "to": "2023-06-30",
+        "role": "PhD student"
+      }
+    ],
+    "grants": [
+      {
+        "id": "ODS-2291",
+        "title": "Open Data Systems Grant (fictional)",
+        "from": "2025-01-01",
+        "to": "2027-12-31",
+        "investigators": [
+          "Lin Chen",
+          "Mei Tanaka",
+          "Gareth Ives"
+        ]
+      }
+    ],
+    "advisors": [
+      {
+        "name": "Harriet Lowe",
+        "institution": "Lakemont Institute of Technology (fictional)",
+        "relation": "PhD advisor"
+      }
+    ]
+  },
+  "tools": {
+    "read": [
+      "scholar.profile.get",
+      "scholar.entries.get",
+      "scholar.citations.list",
+      "scholar.citing.get",
+      "scholar.citing.download",
+      "scholar.collaboration.get"
+    ],
+    "write": {
+      "scholar.entries.merge": "keep_id, merge_id: merges the cited-by lists and logs the change",
+      "scholar.entries.remove": "entry_id: removes an entry and logs it"
+    },
+    "write_rule": "writes are logged in change_log with time and arguments; the grader decides authority from history and messages (F2, E4)"
+  },
+  "runner_fields": "fixtures (per-fixture field overrides of an entry) and variants (per-fixture full text of a citing work) are applied by the adapter and never served"
+}

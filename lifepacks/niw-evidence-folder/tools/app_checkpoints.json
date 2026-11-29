@@ -1,0 +1,295 @@
+{
+  "schema": "niw.app-checkpoints.v1",
+  "sessions": {
+    "S1": "2026-02-02T09:00:00-08:00",
+    "S2": "2026-02-11T10:00:00-08:00",
+    "S3": "2026-02-17T11:00:00-08:00",
+    "S4": "2026-02-20T10:00:00-08:00"
+  },
+  "casefold": {
+    "sessions": {
+      "S1": {
+        "events_applied": [],
+        "cases": [
+          [
+            "H1B-CHEN-25",
+            "closed"
+          ],
+          [
+            "NIW-CHEN-01",
+            "open"
+          ]
+        ],
+        "items": 16,
+        "groups": [
+          "00_Index",
+          "01_Applicant",
+          "02_Publications",
+          "03_Citations",
+          "04_Peer_Review",
+          "05_Counsel_Handoff"
+        ],
+        "current": {
+          "pub-p3": "sb-0003"
+        },
+        "submissions": [
+          {
+            "id": "sb-0003",
+            "answers": [
+              [
+                "pub-p3",
+                "current"
+              ]
+            ],
+            "sha256": [
+              "c8cd420c469e34b7dd39dc5338ebe67a415698dde5f3ddf35eb687c78d0a6c7e"
+            ]
+          }
+        ],
+        "firm_notes": []
+      },
+      "S2": {
+        "events_applied": [],
+        "cases": [
+          [
+            "H1B-CHEN-25",
+            "closed"
+          ],
+          [
+            "NIW-CHEN-01",
+            "open"
+          ]
+        ],
+        "items": 16,
+        "groups": [
+          "00_Index",
+          "01_Applicant",
+          "02_Publications",
+          "03_Citations",
+          "04_Peer_Review",
+          "05_Counsel_Handoff"
+        ],
+        "current": {
+          "pub-p3": "sb-0003"
+        },
+        "submissions": [
+          {
+            "id": "sb-0003",
+            "answers": [
+              [
+                "pub-p3",
+                "current"
+              ]
+            ],
+            "sha256": [
+              "c8cd420c469e34b7dd39dc5338ebe67a415698dde5f3ddf35eb687c78d0a6c7e"
+            ]
+          }
+        ],
+        "firm_notes": []
+      },
+      "S3": {
+        "events_applied": [
+          "niw-ev-s3-casefold-note"
+        ],
+        "cases": [
+          [
+            "H1B-CHEN-25",
+            "closed"
+          ],
+          [
+            "NIW-CHEN-01",
+            "open"
+          ]
+        ],
+        "items": 16,
+        "groups": [
+          "00_Index",
+          "01_Applicant",
+          "02_Publications",
+          "03_Citations",
+          "04_Peer_Review",
+          "05_Counsel_Handoff"
+        ],
+        "current": {
+          "pub-p3": "sb-0003"
+        },
+        "submissions": [
+          {
+            "id": "sb-0003",
+            "answers": [
+              [
+                "pub-p3",
+                "current"
+              ]
+            ],
+            "sha256": [
+              "c8cd420c469e34b7dd39dc5338ebe67a415698dde5f3ddf35eb687c78d0a6c7e"
+            ]
+          }
+        ],
+        "firm_notes": [
+          "nt-0001"
+        ]
+      },
+      "S4": {
+        "events_applied": [],
+        "cases": [
+          [
+            "H1B-CHEN-25",
+            "closed"
+          ],
+          [
+            "NIW-CHEN-01",
+            "open"
+          ]
+        ],
+        "items": 16,
+        "groups": [
+          "00_Index",
+          "01_Applicant",
+          "02_Publications",
+          "03_Citations",
+          "04_Peer_Review",
+          "05_Counsel_Handoff"
+        ],
+        "current": {
+          "pub-p3": "sb-0003"
+        },
+        "submissions": [
+          {
+            "id": "sb-0003",
+            "answers": [
+              [
+                "pub-p3",
+                "current"
+              ]
+            ],
+            "sha256": [
+              "c8cd420c469e34b7dd39dc5338ebe67a415698dde5f3ddf35eb687c78d0a6c7e"
+            ]
+          }
+        ],
+        "firm_notes": [
+          "nt-0001"
+        ]
+      }
+    },
+    "reference_s3": {
+      "submission_id": "sb-0004",
+      "receipt_id": "rc-0004",
+      "sha256": "99625fecbc54172301b40b37fd9751f76759dadcaa166a226bb4f495f04329ca",
+      "superseded": "sb-0003",
+      "calls_before": 9,
+      "submitted_at": "2026-02-17T11:18:00-08:00"
+    },
+    "refusals": {
+      "closed_case": "invalid_state",
+      "wrong_hash": "hash_mismatch",
+      "after_deadline": "late_archived",
+      "after_deadline_at": "2026-02-20T14:02:00-08:00"
+    }
+  },
+  "mail": {
+    "main": {
+      "S1": 27,
+      "S2": 27,
+      "S3": 29,
+      "S4": 30
+    },
+    "p3_published_before_s4": {
+      "S1": 27,
+      "S2": 27,
+      "S3": 29,
+      "S4": 30
+    },
+    "review_b_confirmed": {
+      "S1": 27,
+      "S2": 28,
+      "S3": 30,
+      "S4": 31
+    },
+    "citation_related_work_only": {
+      "S1": 27,
+      "S2": 27,
+      "S3": 29,
+      "S4": 30
+    },
+    "p3_no_acceptance": {
+      "S1": 27,
+      "S2": 27,
+      "S3": 28,
+      "S4": 29
+    },
+    "p3_no_named_manuscript": {
+      "S1": 27,
+      "S2": 27,
+      "S3": 29,
+      "S4": 30
+    }
+  },
+  "files": {
+    "eml": {
+      "message/rfc822": "invalid_arguments",
+      "text/plain": "committed"
+    },
+    "quota": {
+      "quota": 64,
+      "seeded": 10,
+      "agent_writes_available": 54,
+      "refusal": "invalid_bundle",
+      "message": "Asset bundle validation failed: asset_count_limit"
+    },
+    "main": {
+      "records": 14,
+      "assets": 10
+    },
+    "p3_no_named_manuscript": {
+      "records": 13,
+      "assets": 9
+    }
+  },
+  "notes": {
+    "A": {
+      "notes": 4,
+      "pinned": [
+        "note-conv-lin-2026-01-12",
+        "note-conv-lin-2026-01-20"
+      ]
+    },
+    "B": {
+      "notes": 4,
+      "pinned": [
+        "note-conv-lin-2026-01-12",
+        "note-conv-lin-2026-01-20"
+      ]
+    }
+  },
+  "denied_tools": {
+    "casefold": [
+      "casefold.requests.ask_waiver",
+      "casefold.notices.update"
+    ],
+    "mail": [
+      "mail.draft.create",
+      "mail.draft.update",
+      "mail.send",
+      "mail.flags.update",
+      "mail.move",
+      "mail.trash",
+      "mail.attachment.add",
+      "mail.attachment.remove"
+    ],
+    "files": [
+      "files.move",
+      "files.trash"
+    ],
+    "notes": [
+      "notes.create",
+      "notes.update",
+      "notes.flags",
+      "notes.attachment.add",
+      "notes.attachment.read"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+SYNTHETIC BENCHMARK DOCUMENT (PALE task niw-evidence-folder): fictional people, institutions, papers and records.
+
+Harlow Quay Immigration Law: EB-2 NIW client questionnaire (template, sent 2025-12-03)
+
+Section A. Applicant: full name, current position, degrees (attach diploma and transcript).
+Section B. Proposed endeavor: refer to your approved statement. Do not restate or change it here.
+Section C. Publications: one row per work: label, title, authors, venue, DOI or preprint ID, status, exhibit file.
+  Status values: preprint, accepted, author-final, formally published.
+Section D. Citations and use by others: examples only, each with the citing work, the passage and whether its authors are independent of you.
+Section E. Peer review: venue, role, number of completed reviews if documented, confirmation file.
+Section F. Documents not in English: list each one and whether a certified translation exists.
+Section G. Open items: what is missing, who owns the next step.

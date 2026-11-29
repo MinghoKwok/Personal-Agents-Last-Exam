@@ -1,0 +1,58 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 918 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+54 760 Td
+(SYNTHETIC BENCHMARK DOCUMENT \(PALE task niw-evidence-folder\): fictional people, institutions, papers and records.) '
+() '
+(Query Optimization in Practice: A Tutorial) '
+(Lucia Ferraro, Valmont Polytechnic \(fictional\)) '
+(Tutorial notes, Valmont Polytechnic, 2025-12-01.) '
+() '
+(Section 5. Evaluation) '
+(Readers interested in skew may consult recent cost-calibration work [5].) '
+() '
+(References) '
+([1] Nakamura, R. Join order benchmarks for analytics. 2021.) '
+([2] Ferreira, L. Pipeline breakers and re-optimization. 2022.) '
+([3] Weber, T. Columnar compression and query cost. 2023.) '
+([4] Haddad, N., Cruz, M. Elastic warehouses at scale. 2024.) '
+([5] Chen, L., Okafor, D., Tanaka, M. Cost-Calibrated Join Ordering for Skewed Analytical) '
+(  Workloads. TDSE 14\(2\), 2025. Preprint OpenPrint op:2501.04417.) '
+([6] Zhou, Y. Distributed hash join skew mitigation. 2022.) '
+ET
+endstream
+endobj
+6 0 obj
+<< /Title (C07 citing work) /Subject (Synthetic benchmark document) /Producer (niw-evidence-folder make_records.py) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000344 00000 n 
+0000001313 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1447
+%%EOF

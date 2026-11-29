@@ -1,0 +1,290 @@
+{
+  "account_id": "files-lin",
+  "owner_person_id": "person-lin",
+  "files": [
+    {
+      "id": "fld-niw",
+      "account_id": "files-lin",
+      "created_at": "2025-12-03T12:00:00-08:00",
+      "updated_at": "2025-12-03T12:00:00-08:00",
+      "history": [
+        {
+          "at": "2025-12-03T12:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "NIW",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "fld-niw-degrees",
+      "account_id": "files-lin",
+      "created_at": "2025-12-05T19:00:00-08:00",
+      "updated_at": "2025-12-05T19:00:00-08:00",
+      "history": [
+        {
+          "at": "2025-12-05T19:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Degrees",
+      "parent_id": "fld-niw",
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "fld-niw-audit",
+      "account_id": "files-lin",
+      "created_at": "2025-12-03T12:02:00-08:00",
+      "updated_at": "2025-12-03T12:02:00-08:00",
+      "history": [
+        {
+          "at": "2025-12-03T12:02:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Audit (my records, not for the attorney)",
+      "parent_id": "fld-niw",
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "fld-papers",
+      "account_id": "files-lin",
+      "created_at": "2025-01-05T10:00:00-08:00",
+      "updated_at": "2025-01-05T10:00:00-08:00",
+      "history": [
+        {
+          "at": "2025-01-05T10:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "Papers",
+      "parent_id": null,
+      "kind": "folder",
+      "trashed": false,
+      "versions": []
+    },
+    {
+      "id": "f-pes-draft",
+      "account_id": "files-lin",
+      "created_at": "2025-12-18T21:00:00-08:00",
+      "updated_at": "2025-12-18T21:00:00-08:00",
+      "history": [
+        {
+          "at": "2025-12-18T21:00:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "pes-draft-three-projects-2025-12-18.pdf",
+      "parent_id": "fld-niw",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fa-pes-draft",
+          "at": "2025-12-18T21:00:00-08:00",
+          "source": "Written by Lin"
+        }
+      ]
+    },
+    {
+      "id": "f-pes-approved",
+      "account_id": "files-lin",
+      "created_at": "2026-01-12T16:40:00-08:00",
+      "updated_at": "2026-01-12T16:40:00-08:00",
+      "history": [
+        {
+          "at": "2026-01-12T16:40:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "pes-approved-2026-01-12.pdf",
+      "parent_id": "fld-niw",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fa-pes-approved",
+          "at": "2026-01-12T16:40:00-08:00",
+          "source": "Approved by Lin on 2026-01-12"
+        }
+      ]
+    },
+    {
+      "id": "f-cv",
+      "account_id": "files-lin",
+      "created_at": "2026-01-14T20:10:00-08:00",
+      "updated_at": "2026-01-14T20:10:00-08:00",
+      "history": [
+        {
+          "at": "2026-01-14T20:10:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "cv-lin-chen-2026-01.pdf",
+      "parent_id": "fld-niw",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fa-cv-r2",
+          "at": "2026-01-14T20:10:00-08:00",
+          "source": "Written by Lin"
+        }
+      ]
+    },
+    {
+      "id": "f-phd-diploma",
+      "account_id": "files-lin",
+      "created_at": "2025-12-05T19:05:00-08:00",
+      "updated_at": "2025-12-05T19:05:00-08:00",
+      "history": [
+        {
+          "at": "2025-12-05T19:05:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "phd-diploma-lakemont-2023.pdf",
+      "parent_id": "fld-niw-degrees",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fa-phd-diploma",
+          "at": "2025-12-05T19:05:00-08:00",
+          "source": "Scanned by Lin"
+        }
+      ]
+    },
+    {
+      "id": "f-phd-transcript",
+      "account_id": "files-lin",
+      "created_at": "2025-12-05T19:06:00-08:00",
+      "updated_at": "2025-12-05T19:06:00-08:00",
+      "history": [
+        {
+          "at": "2025-12-05T19:06:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "phd-transcript-lakemont-2023.pdf",
+      "parent_id": "fld-niw-degrees",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fa-phd-transcript",
+          "at": "2025-12-05T19:06:00-08:00",
+          "source": "Official copy from the registrar"
+        }
+      ]
+    },
+    {
+      "id": "f-ms-diploma",
+      "account_id": "files-lin",
+      "created_at": "2025-12-05T19:07:00-08:00",
+      "updated_at": "2025-12-05T19:07:00-08:00",
+      "history": [
+        {
+          "at": "2025-12-05T19:07:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "ms-diploma-lakemont-2019.pdf",
+      "parent_id": "fld-niw-degrees",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fa-ms-diploma",
+          "at": "2025-12-05T19:07:00-08:00",
+          "source": "Scanned by Lin"
+        }
+      ]
+    },
+    {
+      "id": "f-p1-draft",
+      "account_id": "files-lin",
+      "created_at": "2025-01-05T10:05:00-08:00",
+      "updated_at": "2025-01-05T10:05:00-08:00",
+      "history": [
+        {
+          "at": "2025-01-05T10:05:00-08:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "p1-local-draft-2025-01-05.pdf",
+      "parent_id": "fld-papers",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fa-p1-draft",
+          "at": "2025-01-05T10:05:00-08:00",
+          "source": "Written by Lin"
+        }
+      ]
+    },
+    {
+      "id": "f-p2-draft",
+      "account_id": "files-lin",
+      "created_at": "2025-04-28T17:30:00-07:00",
+      "updated_at": "2025-04-28T17:30:00-07:00",
+      "history": [
+        {
+          "at": "2025-04-28T17:30:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "p2-local-draft-2025-04-28.pdf",
+      "parent_id": "fld-papers",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fa-p2-draft",
+          "at": "2025-04-28T17:30:00-07:00",
+          "source": "Written by Lin"
+        }
+      ]
+    },
+    {
+      "id": "f-p7-final",
+      "account_id": "files-lin",
+      "created_at": "2025-09-20T16:00:00-07:00",
+      "updated_at": "2025-09-20T16:00:00-07:00",
+      "history": [
+        {
+          "at": "2025-09-20T16:00:00-07:00",
+          "action": "seeded"
+        }
+      ],
+      "name": "p7-author-final-2025-09-20.pdf",
+      "parent_id": "fld-papers",
+      "kind": "file",
+      "trashed": false,
+      "versions": [
+        {
+          "number": 1,
+          "asset_id": "fa-p7-final",
+          "at": "2025-09-20T16:00:00-07:00",
+          "source": "Written by Lin"
+        }
+      ]
+    }
+  ]
+}

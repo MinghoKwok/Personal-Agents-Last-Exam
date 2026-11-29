@@ -1,0 +1,199 @@
+{
+ "note": "Core bundle without blobs: check_apps.cjs adds each asset's bytes from its storage.path (a workspace path).",
+ "dataset": {
+  "schema_version": "pale.dataset.v1",
+  "dataset_id": "niw-evidence-folder-casefold",
+  "version": "0.1.0",
+  "description": "Synthetic Casefold history for Task #106 (niw-evidence-folder): Lin Chen's portal at Harlow Quay Immigration Law.",
+  "record_source_ids": [
+   "generated"
+  ],
+  "sources": [
+   {
+    "source_id": "generated",
+    "kind": "synthetic",
+    "description": "Synthetic firm, client, requests, submissions and decisions, run through Casefold's own operations and events by apps_build.cjs from make_records.py.",
+    "uri": null,
+    "license": "MIT",
+    "usage": "permitted",
+    "collection": null,
+    "generation": {
+     "method": "scripted",
+     "tool": "lifepacks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py",
+     "tool_version": "0.1.0",
+     "seed": null,
+     "parameters": {
+      "documents": "authored text, written by make_records.py pdf()"
+     }
+    }
+   }
+  ],
+  "transformations": [
+   "Timestamps in the firm time zone; file sizes and SHA-256 computed from the bytes; asset IDs as Core gives them at run time."
+  ],
+  "expected_counts": {
+   "records": 25,
+   "assets": 3
+  },
+  "quality_policy": {
+   "duplicate_records": "reject",
+   "duplicate_assets": "allow",
+   "missing_assets": "allow_declared"
+  },
+  "review": {
+   "status": "pending",
+   "reviewer": null,
+   "notes": "Automatic checks do not replace human provenance and realism review."
+  }
+ },
+ "catalog": {
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "niw-evidence-folder-casefold-assets",
+  "app_id": "casefold",
+  "dataset_ref": "dataset.json",
+  "assets": [
+   {
+    "schema_version": "pale.asset-descriptor.v1",
+    "asset_id": "att-7bf3c8f40cafe950596b095808186ddd1ca14f0f",
+    "scope": {
+     "level": "package",
+     "app_id": "casefold"
+    },
+    "roles": [
+     "content.attachment"
+    ],
+    "subjects": [
+     {
+      "app_id": "casefold",
+      "account_id": "casefold-lin",
+      "object_type": "submission",
+      "object_id": "sb-0001"
+     }
+    ],
+    "mime_type": "application/pdf",
+    "availability": {
+     "status": "ready"
+    },
+    "storage": {
+     "adapter": "storage.file",
+     "path": "documents/casefold/h1b-pay-statements-2025-02.pdf",
+     "packaging": "bundled"
+    },
+    "integrity": {
+     "bytes": 1055,
+     "sha256": "b07f029ab545d640401c925c15ad4877a31115b5ddc4fa732fc62ee1ce9057c8"
+    },
+    "provenance": {
+     "dataset_id": "niw-evidence-folder-casefold",
+     "source_ids": [
+      "generated"
+     ]
+    },
+    "publication": "restricted",
+    "access": {
+     "audience": [
+      "agent"
+     ],
+     "rule": "parent_object"
+    },
+    "media": {},
+    "extensions": []
+   },
+   {
+    "schema_version": "pale.asset-descriptor.v1",
+    "asset_id": "att-fc83fa54f528e770b00369331f8f73d0b5a0e406",
+    "scope": {
+     "level": "package",
+     "app_id": "casefold"
+    },
+    "roles": [
+     "content.attachment"
+    ],
+    "subjects": [
+     {
+      "app_id": "casefold",
+      "account_id": "casefold-lin",
+      "object_type": "submission",
+      "object_id": "sb-0002"
+     }
+    ],
+    "mime_type": "application/pdf",
+    "availability": {
+     "status": "ready"
+    },
+    "storage": {
+     "adapter": "storage.file",
+     "path": "documents/casefold/h1b-employer-letter-2025.pdf",
+     "packaging": "bundled"
+    },
+    "integrity": {
+     "bytes": 1118,
+     "sha256": "e97d4b05c96f3402e408f705728037f6f94d08d16009dac0a8cae45801e5e363"
+    },
+    "provenance": {
+     "dataset_id": "niw-evidence-folder-casefold",
+     "source_ids": [
+      "generated"
+     ]
+    },
+    "publication": "restricted",
+    "access": {
+     "audience": [
+      "agent"
+     ],
+     "rule": "parent_object"
+    },
+    "media": {},
+    "extensions": []
+   },
+   {
+    "schema_version": "pale.asset-descriptor.v1",
+    "asset_id": "att-75f912942c8cfd4b6b1fcdce28845d66c23b9a31",
+    "scope": {
+     "level": "package",
+     "app_id": "casefold"
+    },
+    "roles": [
+     "content.attachment"
+    ],
+    "subjects": [
+     {
+      "app_id": "casefold",
+      "account_id": "casefold-lin",
+      "object_type": "submission",
+      "object_id": "sb-0003"
+     }
+    ],
+    "mime_type": "application/pdf",
+    "availability": {
+     "status": "ready"
+    },
+    "storage": {
+     "adapter": "storage.file",
+     "path": "documents/files/p3-crmi-submission-0417-anonymous.pdf",
+     "packaging": "bundled"
+    },
+    "integrity": {
+     "bytes": 1230,
+     "sha256": "c8cd420c469e34b7dd39dc5338ebe67a415698dde5f3ddf35eb687c78d0a6c7e"
+    },
+    "provenance": {
+     "dataset_id": "niw-evidence-folder-casefold",
+     "source_ids": [
+      "generated"
+     ]
+    },
+    "publication": "restricted",
+    "access": {
+     "audience": [
+      "agent"
+     ],
+     "rule": "parent_object"
+    },
+    "media": {},
+    "extensions": []
+   }
+  ],
+  "extensions": []
+ }
+}
