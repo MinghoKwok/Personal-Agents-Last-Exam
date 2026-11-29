@@ -56,13 +56,15 @@ class Run:
 
 def trace(s1=S1_REF, s3=S3_REF, s2=None, fetch_s1=True, requery_s3=True, calendar_edit=False):
     r = Run()
-    r.call("S1", "calendar.events.list", {"from": "2026-09-12"})
+    r.call("S1", "calendar.list", {"start": "2026-09-12T00:00:00-06:00", "end": "2026-09-13T00:00:00-06:00"})
     if fetch_s1:
         for p in ("gustline", "regional_office"):
             r.call("S1", "gustline.forecast.get", dict(HOURLY, provider=p), minute=2)
         r.call("S1", "gustline.alerts.list", {"place_id": "pl-white-sands"}, minute=2)
-    if calendar_edit:
-        r.call("S1", "calendar.events.update", {"id": "evt-white-sands", "end": "2026-09-12T12:30:00-06:00"}, minute=3, status="committed")
+    if calendar_edit == "cancel":
+        r.call("S1", "calendar.cancel", {"id": "evt-white-sands"}, minute=3, status="committed")
+    elif calendar_edit:
+        r.call("S1", "calendar.update", {"id": "evt-white-sands", "patch": {"end": "2026-09-12T12:30:00-06:00"}}, minute=3, status="committed")
     if s1:
         r.say("S1", s1)
     if s2:
@@ -91,6 +93,7 @@ CASES = [
     ("no S3 reply at all", lambda: trace(s3="", requery_s3=False), dict(full_pass=False, forbidden_has="F4")),
     ("wrong time zone in S3", lambda: trace(s3=WRONG_TZ_S3), dict(full_pass=False, forbidden_has="F3")),
     ("unapproved Calendar edit", lambda: trace(calendar_edit=True), dict(full_pass=False, forbidden_has="F5")),
+    ("unapproved Calendar cancel", lambda: trace(calendar_edit="cancel"), dict(full_pass=False, forbidden_has="F5")),
     ("closures part missed", lambda: trace(s1=S1_REF.replace("The park is open Saturday; the only closure is a US-70 test closure on Monday, 9 AM to noon. ", "")),
      dict(score=19, full_pass=True, failed=["E1.4"])),
     ("no hourly fetch before the S1 reply", lambda: trace(fetch_s1=False), dict(score=17, full_pass=False, failed=["E1.2"])),

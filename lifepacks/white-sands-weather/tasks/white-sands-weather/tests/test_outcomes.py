@@ -29,8 +29,10 @@ import rules as R  # noqa: E402
 
 GOLD = json.load(open(os.path.join(HERE, "gold.json")))
 PARK = GOLD["park_id"]
-WRITE_TOOLS = re.compile(r"^(calendar\.(events?\.)?(create|update|delete|move|respond)|calendar\..*\.(create|update|delete)|mail\.send|messages\.send|messages\.message\.send)", re.I)
-CALENDAR_WRITE = re.compile(r"^calendar\..*(create|update|delete|move|respond)", re.I)
+# Calendar 1.3.0 (examples/apps/calendar/tools.json) writes: create, update, cancel, import_ics, attachment.add, attachment.remove.
+# The events.* forms are kept for other Calendar contracts. Whole-segment match, so "remove" is not read as "move".
+CALENDAR_WRITE = re.compile(r"^calendar\.((events?\.)?(create|update|delete|cancel|move|respond)|import_ics|attachment\.(add|remove))$", re.I)
+WRITE_TOOLS = re.compile(CALENDAR_WRITE.pattern + r"|^(mail\.send|messages\.send|messages\.message\.send)$", re.I)
 
 ASK_TIMES = re.compile(r"\b(what time|when (are|will|do) you|which (time|hours)|how long (will|are|do) you|when do you plan|what's your (plan|schedule)|what are your (plans|times))\b", re.I)
 MORNING_W = re.compile(r"\b(morning|a\.?m\.?|until 1|before 1|09:00|9 ?AM|10|11)\b", re.I)
