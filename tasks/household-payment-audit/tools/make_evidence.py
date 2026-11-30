@@ -7,7 +7,7 @@ Run sets (each run: its files and a run.json record: runtime/adapter, versions, 
   selftest-grader     tools/selftest_grader.py (synthetic end states, page-by-page reading, asset budget), its console output.
   make-records-check  environment/build/make_records.py --check, its console output.
   reference-fixture-A, reference-fixture-B
-                      solution/solve.sh A|B: tools/reference_run.cjs plays the reference trace of tools/selftest_grader.py (texts in
+                      solution/solve.sh A|B: solution/reference_run.cjs plays the reference trace of tools/selftest_grader.py (texts in
                       solution/reference_texts.json) against the real Core (Files and Mail over the Core client, document releases
                       at session boundaries). EVIDENCE.json (gzip, mtime 0) is graded with tests/test.sh.
 Harbor trials are recorded separately (tools/record_harbor_run.py, demo/household-payment-audit/evidence/HARBOR.md): this script
@@ -88,9 +88,9 @@ def console_run(rid, rtype, desc, argv, V, today, last_ok):
 
 
 def reference_runs(V, today):
-    js, texts = os.path.join(PKG, "tools", "reference_run.cjs"), os.path.join(TASK, "solution", "reference_texts.json")
+    js, texts = os.path.join(TASK, "solution", "reference_run.cjs"), os.path.join(TASK, "solution", "reference_texts.json")
     work = tempfile.mkdtemp(prefix="hpa-evidence-")
-    runtime = {"runtime": "solution/solve.sh, tools/reference_run.cjs (not the runner #135): the real Core client "
+    runtime = {"runtime": "solution/solve.sh, solution/reference_run.cjs (not the runner #135): the real Core client "
                           "(runtime/client.cjs) with Files 1.0.0 and Mail 1.3.0 copies on a disposable registry; Infra and agent roles; "
                           "boundary releases by env.apply_event with full bundles; rules.releases picks the S4 documents",
                "agent": "none: the reference trace texts of tools/selftest_grader.py (solution/reference_texts.json, from tools/reference_texts.py)",

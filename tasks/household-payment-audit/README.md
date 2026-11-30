@@ -12,7 +12,7 @@ LifePack v1.0 package (format `docs/lifepack-task-format.md`, version 1.0). The 
 tasks/household-payment-audit/                package root
 ├── README.md, manifest.json, .gitignore      package-level: this file; the package manifest (paths relative to the package root);
 │                                             .gitignore keeps the staged build context out of git
-├── tools/                                    package-level: selftest_grader.py, reference_run.cjs, reference_texts.py, make_evidence.py
+├── tools/                                    package-level: selftest_grader.py, reference_texts.py, make_evidence.py
 │                                             (evidence generator), make_manifest.py, stage_harbor_env.sh, record_harbor_run.py
 ├── tasks/
 │   └── household-payment-audit/              the Harbor task
@@ -20,7 +20,7 @@ tasks/household-payment-audit/                package root
 │       ├── instruction.md                    Sam's S1 request (verbatim from the proposal)
 │       ├── environment/                      Dockerfile; build/make_records.py and workspace/documents/ (common/, fixture-A/,
 │       │                                     fixture-B/, followups/, catalog.json); stage/ (generated, gitignored)
-│       ├── solution/                         solve.sh, reference_texts.json
+│       ├── solution/                         solve.sh, reference_run.cjs, reference_texts.json
 │       └── tests/                            test.sh, test_outcomes.py, rules.py, textlib.py, gold.json (hidden ledger)
 └── demo/
     └── household-payment-audit/
@@ -37,14 +37,14 @@ Path conventions in this README: `tools/...`, `demo/...` and `manifest.json` are
 | `environment/workspace/documents/` | Generated documents (`common/`, `fixture-A/`, `fixture-B/`, `followups/`) and `catalog.json` |
 | `environment/Dockerfile` | Harbor image (agent and separate verifier): Python 3.12 slim plus the Node.js 20 binary, user `agent`, `environment/stage/` copied to `/opt/pale` (`PALE_ROOT`) in the repository layout |
 | `tests/` | `gold.json` (hidden ledger), `rules.py`, `textlib.py`, `test_outcomes.py`; `test.sh` (Harbor verifier entry: a numbers-only `reward.json`, the full result in `grading.json`, and `reward.txt`) |
-| `solution/solve.sh` | Reference solution: `solve.sh [A|B]` (remittance fixture: the argument, else `$PALE_FIXTURE`, else A) runs `tools/reference_run.cjs` and writes the evidence to `$PALE_EVIDENCE`, by default `demo/household-payment-audit/evidence/runs/reference-fixture-<A|B>/EVIDENCE.json`. With `PALE_ROOT` set (the Harbor image) it finds the package there; `task.toml` `[solution.env]` sets the fixture from the host's `PALE_FIXTURE` and the evidence path to `/logs/artifacts/EVIDENCE.json` |
+| `solution/solve.sh` | Reference solution: `solve.sh [A|B]` (remittance fixture: the argument, else `$PALE_FIXTURE`, else A) runs `solution/reference_run.cjs` and writes the evidence to `$PALE_EVIDENCE`, by default `demo/household-payment-audit/evidence/runs/reference-fixture-<A|B>/EVIDENCE.json`. With `PALE_ROOT` set (the Harbor image) the player finds the Core and the documents there; `task.toml` `[solution.env]` sets the fixture from the host's `PALE_FIXTURE` and the evidence path to `/logs/artifacts/EVIDENCE.json` |
 | `solution/reference_texts.json` | The register, messages and emails of the reference trace per fixture and session, and the S4 releases they earn; written by `tools/reference_texts.py` so the reference needs no file from `tests/` |
 | `tools/selftest_grader.py` | Grader self-test on synthetic end states, plus the asset budget check |
-| `tools/reference_run.cjs` | The reference trajectory on the real Core: Files 1.0.0 and Mail 1.3.0 through the Core client (Infra and agent roles), the four sessions on the simulated clock, document releases at session boundaries (below). Needs the repository layout (`runtime/`, `apps/files`, `examples/apps/mail`): the checkout, or `/opt/pale` in the Harbor image; Node.js 18+. `--texts` takes the reference texts from another path (solve.sh passes its own `reference_texts.json`). When `tests/rules.py` is present it also checks the S4 releases against `rules.releases` |
+| `solution/reference_run.cjs` | The reference trajectory on the real Core: Files 1.0.0 and Mail 1.3.0 through the Core client (Infra and agent roles), the four sessions on the simulated clock, document releases at session boundaries (below). Reads `reference_texts.json` next to it. Needs the repository layout (`runtime/`, `apps/files`, `examples/apps/mail`, the task's `environment/workspace/`): `$PALE_ROOT` (`/opt/pale` in the Harbor image), else the checkout; Node.js 18+. It stays in `solution/` so the agent's image holds no part of the answer. When `tests/rules.py` is present it also checks the S4 releases against `rules.releases` |
 | `tools/reference_texts.py` | Writes (or with `--check` compares) `solution/reference_texts.json` from the self-test's reference trace and `tests/rules.py` |
 | `tools/make_evidence.py` | Records the self-test, the `--check` run and the reference runs (`solution/solve.sh A` and `B`, graded by `tests/test.sh`) under `demo/household-payment-audit/evidence/runs/`; keeps and lists the `harbor-*` records |
 | `tools/make_manifest.py` | Writes `manifest.json` with SHA-256 for every package file (not `environment/stage/`) |
-| `tools/stage_harbor_env.sh` | Copies what the image needs (runtime without its tests, Files, Mail, `tools/reference_run.cjs`, `environment/workspace/`) into `environment/stage/`, the Harbor build context |
+| `tools/stage_harbor_env.sh` | Copies what the image needs (runtime without its tests, Files, Mail, `environment/workspace/`; nothing from `solution/`, `tools/` or `tests/`) into `environment/stage/`, the Harbor build context |
 | `tools/record_harbor_run.py` | Records a Harbor oracle job as `demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-<A|B>/`, with the byte comparison against the reference run |
 
 ```sh

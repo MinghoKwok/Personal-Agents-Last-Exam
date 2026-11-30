@@ -1,6 +1,6 @@
 # Harbor image for Task #129 (household-payment-audit). Build context: this environment/ directory (Harbor's docker
-# environment). Run tools/stage_harbor_env.sh first: it copies the Core runtime, the Files and Mail Apps, the reference
-# player and the workspace documents into stage/ in the repository layout. The same image serves the separate verifier
+# environment). Run tools/stage_harbor_env.sh first: it copies the Core runtime, the Files and Mail Apps and the workspace
+# documents into stage/ in the repository layout; no reference file (solution/, tools/, tests/) enters the image. The same image serves the separate verifier
 # (task.toml [verifier] environment_mode = "separate"), which needs python3 for tests/test.sh.
 # Python 3.12 from its official slim image and the Node.js 20 binary from the official Node image: the build needs no
 # package download. Both bases are pinned by tag and digest (harbor lint unpinned-image); recorded in

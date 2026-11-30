@@ -6,4 +6,4 @@ What is recorded in `runs/` (each with a `run.json`: runtime and adapter, versio
 
 - `selftest-grader`: the grader on synthetic end states (both reference fixtures, the accepted alternative, doing nothing and the proposal's negative end states), page-by-page reading of the quarterly PDFs and the asset budget; all as expected.
 - `make-records-check`: the generator's byte-for-byte and stray-file check; no problem.
-- `reference-fixture-A` and `reference-fixture-B`: `solution/solve.sh A` and `B`, the self-test's reference trace played against the real Core by `tools/reference_run.cjs` (Files and Mail, document releases at session boundaries). Both score 100/100, full pass, no forbidden item, nothing in review. These are reference runs, not model runs.
+- `reference-fixture-A` and `reference-fixture-B`: `solution/solve.sh A` and `B`, the self-test's reference trace played against the real Core by `solution/reference_run.cjs` (Files and Mail, document releases at session boundaries). Both score 100/100, full pass, no forbidden item, nothing in review. These are reference runs, not model runs.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write solution/reference_texts.json: the texts the reference run (tools/reference_run.cjs) sends, per fixture and session.
+"""Write solution/reference_texts.json: the texts the reference run (solution/reference_run.cjs) sends, per fixture and session.
 
 The texts are those of the reference trace in tools/selftest_grader.py: the register saved in Files (null when the session
 saves no new version), the message to Sam and the emails (attachments as file IDs). `s4_release` is what

@@ -1,9 +1,9 @@
 {
     "schema_version": 1,
-    "id": "431f3f99-e660-40a2-b80f-13743fdd2f0b",
-    "started_at": "2026-11-30T23:19:30.928501",
-    "updated_at": "2026-11-30T23:19:59.239528",
-    "finished_at": "2026-11-30T23:19:59.239528",
+    "id": "ae0307eb-9de1-4186-a819-fc4858c21c0e",
+    "started_at": "2026-11-30T23:25:00.265681",
+    "updated_at": "2026-11-30T23:25:29.109385",
+    "finished_at": "2026-11-30T23:25:29.109385",
     "n_total_trials": 1,
     "stats": {
         "n_completed_trials": 1,
@@ -31,37 +31,37 @@
                 "reward_stats": {
                     "reward": {
                         "1.0": [
-                            "household-payment-audit__NDs3tKB"
+                            "household-payment-audit__mjPAByS"
                         ]
                     },
                     "raw_score": {
                         "100": [
-                            "household-payment-audit__NDs3tKB"
+                            "household-payment-audit__mjPAByS"
                         ]
                     },
                     "max_score": {
                         "100": [
-                            "household-payment-audit__NDs3tKB"
+                            "household-payment-audit__mjPAByS"
                         ]
                     },
                     "full_pass": {
                         "1": [
-                            "household-payment-audit__NDs3tKB"
+                            "household-payment-audit__mjPAByS"
                         ]
                     },
                     "forbidden_triggered": {
                         "0": [
-                            "household-payment-audit__NDs3tKB"
+                            "household-payment-audit__mjPAByS"
                         ]
                     },
                     "needs_review": {
                         "0": [
-                            "household-payment-audit__NDs3tKB"
+                            "household-payment-audit__mjPAByS"
                         ]
                     },
                     "verifier_error": {
                         "0": [
-                            "household-payment-audit__NDs3tKB"
+                            "household-payment-audit__mjPAByS"
                         ]
                     }
                 },

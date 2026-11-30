@@ -13,14 +13,14 @@
   },
   "command": "PALE_FIXTURE=B HARBOR_TELEMETRY=0 harbor run -p tasks/household-payment-audit/tasks/household-payment-audit -a oracle -o <jobs> --job-name hpa-oracle-fixture-B --no-delete -n 1 -y",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 28.15,
+  "real_duration_sec": 28.67,
   "phase_duration_sec": {
-    "environment_setup": 1.63,
-    "agent_execution": 2.79,
-    "verifier": 13.03
+    "environment_setup": 1.66,
+    "agent_execution": 3.16,
+    "verifier": 13.16
   },
-  "task_checksum": "2cc1f8bdc2b847483eecc13a929a8ade7181df6e82069e676c9dcf565448df55",
-  "trial_name": "household-payment-audit__NDs3tKB",
+  "task_checksum": "1815dc5e1bb44f46e3885d8c6181aca4811f81c7f5ff34e8edcfae3dcfb03201",
+  "trial_name": "household-payment-audit__mjPAByS",
   "models": {
     "agent": "none: oracle (scripted reference trace)",
     "judges": "none"
@@ -57,7 +57,7 @@
   "files": [
     {
       "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/job/result.json",
-      "sha256": "72da0a05dcf897bbbea7a5164680ff2ff05c2fa9982778810aa43bf76ac6f83c",
+      "sha256": "7b26e3ed179ecbb7cbddf0595ddecfbd1876bb0d20d77615aab80f9ca79a84e1",
       "bytes": 2505
     },
     {
@@ -67,22 +67,22 @@
     },
     {
       "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/job/job.log",
-      "sha256": "22c317710a23c7903149a354807f3b188fae748948099a085404830a1fa9c78a",
+      "sha256": "a61c1e51c14083a7905082274b25ef29d834d6246df8aad1727bb51e76c31205",
       "bytes": 306
     },
     {
       "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/result.json",
-      "sha256": "99fd2a8dad81c241f764bc410d18261288f9d592ac69acbb794a42195ee202f7",
+      "sha256": "7d843534c7b6aebdc81e3ac7030a338c8c186f10ca7ec3993b1b2fff2ac169a5",
       "bytes": 4271
     },
     {
       "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/config.json",
-      "sha256": "f6af60f830f47f818ad941fde45bef8a8164990f1ae4d9c21c183819f161f51a",
+      "sha256": "93c44372775018c0e0f342d39c7685a51f63d7fb6deba4ed18becec5c41cb1e4",
       "bytes": 2108
     },
     {
       "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/trial.log",
-      "sha256": "2118b27dfcba681c16e5bed62e62c749bc8616732316f92ea7c2417b8b3c5c97",
+      "sha256": "1153a8383aa68c3bb58037aa5f11a517a0caf272b75df1ed843ada49a76f76d8",
       "bytes": 228
     },
     {

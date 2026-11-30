@@ -5,20 +5,20 @@
   "description": "reference trace, fixture A, on the real Core (solution/solve.sh)",
   "fixture": "A",
   "runtime_adapter": {
-    "runtime": "solution/solve.sh, tools/reference_run.cjs (not the runner #135): the real Core client (runtime/client.cjs) with Files 1.0.0 and Mail 1.3.0 copies on a disposable registry; Infra and agent roles; boundary releases by env.apply_event with full bundles; rules.releases picks the S4 documents",
+    "runtime": "solution/solve.sh, solution/reference_run.cjs (not the runner #135): the real Core client (runtime/client.cjs) with Files 1.0.0 and Mail 1.3.0 copies on a disposable registry; Infra and agent roles; boundary releases by env.apply_event with full bundles; rules.releases picks the S4 documents",
     "agent": "none: the reference trace texts of tools/selftest_grader.py (solution/reference_texts.json, from tools/reference_texts.py)",
     "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
     "harbor": "not used",
     "reference_sha256": {
-      "tasks/household-payment-audit/solution/solve.sh": "6fc5cded5f3f2f4444b4b1f5be5595dbff4e300a1053a8fef9e0506159f254a4",
-      "tools/reference_run.cjs": "237df317ff597232a2e8adfb3212da3e71a40dfaf93e9b5236efa6defd875866",
+      "tasks/household-payment-audit/solution/solve.sh": "9e123483296ecca1778882578bb424a0c7bd776274882d94276fa2913f364c3b",
+      "tasks/household-payment-audit/solution/reference_run.cjs": "3cd73de2994853d793675b00cb77cf3a8f25c4f94b08c78c561376c82fcb83b4",
       "tasks/household-payment-audit/solution/reference_texts.json": "2de648466f156edaf6258e3bb8225ef0c45c85383224f49a6f58a0981bb72649"
     }
   },
   "versions": {
     "package_id": "household-payment-audit",
     "package_version": "0.1.0-dev",
-    "git_head": "431785816b1a6bae78e99fcbd225c163f6f014ad",
+    "git_head": "55f9892cb957e36cacf493803b9499b3ae445841",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -30,7 +30,7 @@
   },
   "command": "PALE_EVIDENCE=OUT/A/EVIDENCE.json bash tasks/household-payment-audit/tasks/household-payment-audit/solution/solve.sh A; PALE_EVIDENCE=OUT/A/EVIDENCE.json PALE_VERIFIER_OUT=<dir> bash tasks/household-payment-audit/tasks/household-payment-audit/tests/test.sh",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 2.31,
+  "real_duration_sec": 2.29,
   "models": {
     "agent": "none: scripted reference trace",
     "judges": "none"

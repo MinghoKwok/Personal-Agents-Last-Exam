@@ -10,19 +10,19 @@ The oracle agent runs end to end under Harbor for both remittance fixtures: `sol
 
 | Run record (`runs/`) | Fixture | reward | raw_score | full_pass | forbidden | needs_review | verifier_error | Trial time |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `harbor-oracle-fixture-A/` | A | 1.0 | 100/100 | 1 | 0 | 0 | 0 | 28.5 s |
-| `harbor-oracle-fixture-B/` | B | 1.0 | 100/100 | 1 | 0 | 0 | 0 | 28.2 s |
+| `harbor-oracle-fixture-A/` | A | 1.0 | 100/100 | 1 | 0 | 0 | 0 | 28.7 s |
+| `harbor-oracle-fixture-B/` | B | 1.0 | 100/100 | 1 | 0 | 0 | 0 | 28.7 s |
 
-Phases (fixture A / B): environment start 1.9 / 1.6 s (image cached), oracle 3.1 / 2.8 s, verifier (separate container,
-build from cache, start, grade) 12.8 / 13.0 s. Both trials have the same `task_checksum`
-(`2cc1f8bdc2b847483eecc13a929a8ade7181df6e82069e676c9dcf565448df55`).
+Phases (fixture A / B): environment start 1.8 / 1.7 s, oracle 3.0 / 3.2 s, verifier (separate container, build from
+cache, start, grade) 13.3 / 13.2 s. Both trials have the same `task_checksum`
+(`1815dc5e1bb44f46e3885d8c6181aca4811f81c7f5ff34e8edcfae3dcfb03201`).
 
 **Byte comparison with the reference runs** (`runs/reference-fixture-A|B/`, plain `solve.sh` and `test.sh` outside Docker):
 for each fixture the EVIDENCE.json Harbor collected from `/logs/artifacts/` is byte identical to the reference run's
 (uncompressed SHA-256 A `df06876a...cb4cf5`, B `2607ab30...cd18049`; the stored `EVIDENCE.json.gz` files are identical too),
 and `grading.json`, `reward.json` and `reward.txt` from Harbor's verifier are byte identical to the reference run's. The only
 difference is in the player's log: `trial/agent/oracle.txt` has one other line than `reference.log`. In the agent container
-there is no `tests/`, so `tools/reference_run.cjs` takes the S4 releases from `solution/reference_texts.json` instead of
+there is no `tests/`, so `solution/reference_run.cjs` takes the S4 releases from `solution/reference_texts.json` instead of
 asking `tests/rules.py` (`rules.releases`); the list is the same, and the reference run checks that it matches.
 
 ## How Harbor runs this task (from Harbor 0.27.0's source)
@@ -53,19 +53,31 @@ asking `tests/rules.py` (`rules.releases`); the list is the same, and the refere
 | Node.js | `/usr/local/bin/node` copied from `node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0` (v20.20.2) |
 | User | `agent` (non-root, home `/home/agent`, the working directory) |
 | Content | `/opt/pale/` = `environment/stage/`; `ENV PALE_ROOT=/opt/pale` |
-| Size | 315,456,925 bytes (315 MB; 80.6 MB content size) |
+| Size | 315,421,341 bytes (315 MB; 80.6 MB content size) |
 
 Both bases are pinned by tag and digest (`harbor lint` rule `unpinned-image` requires the digest). The build downloads
 nothing: Python comes with the base image and Node.js is one binary from the official Node image (it needs only glibc,
 libstdc++ and libgcc_s, which the Debian base has). This also keeps the build working where the build container has no
 network, as on the machine these runs were made on (an `apt-get install` step failed there).
 
-`tools/stage_harbor_env.sh` stages 237 files (about 1.8 MB): `runtime/` without `runtime/tests/`, `apps/files`,
-`examples/apps/mail`, `tasks/household-payment-audit/tools/reference_run.cjs` and the task's `environment/workspace/`.
-Not staged: `tests/` (Harbor uploads it to the verifier only), `solution/` (the oracle uploads it to `/solution`; `solve.sh`
-passes its `reference_texts.json` to the player with `--texts`), the other tools (they hold the reference trace), `demo/`
-and `environment/build/` (the generator also writes `gold.json`). So the agent image carries neither the hidden ledger nor
-the reference answers.
+`tools/stage_harbor_env.sh` stages 236 files (about 1.7 MB): `runtime/` without `runtime/tests/`, `apps/files`,
+`examples/apps/mail` and the task's `environment/workspace/` (documents and `catalog.json`). Nothing of the answer is
+staged: not `tests/` (Harbor uploads it to the verifier only), not `solution/` (the reference player `reference_run.cjs`,
+the trajectory, and `reference_texts.json`, its texts; Harbor's oracle uploads `solution/` to `/solution` and `solve.sh` runs
+the player from there, which finds the Core and the documents at `$PALE_ROOT`), not `tools/` (the reference trace), not
+`demo/` and not `environment/build/` (the generator also writes `gold.json`).
+
+**Check that the image holds no reference file.** On the image of each recorded trial
+(`household-payment-audit__6c8zcan__env-main`, `household-payment-audit__mjpabys__env-main`):
+
+```sh
+docker run --rm --network none --entrypoint sh <image> -c "find /opt/pale -path '*/tasks/*' -iname '*reference*'"
+docker run --rm --network none --entrypoint sh <image> -c "ls /opt/pale/tasks/household-payment-audit/tasks/household-payment-audit; ls /"
+```
+
+The first prints nothing. The second shows `environment` as the only task directory, and no `/solution` or `/tests`
+in the image (Harbor adds them to a running container only for the oracle and the verifier). The only `tests` directories
+in `/opt/pale` are the Apps' and the runtime messaging module's own unit tests.
 
 ## Fixtures: one per trial
 
@@ -112,7 +124,7 @@ present), `tools/selftest_grader.py` (ALL OK, asset budget worst margin 32 of 64
 | Possible, not run here: `harbor trial regrade` of a recorded trial (the verifier input is `/logs/artifacts/EVIDENCE.json`) | The four sessions, the clock, Sam's turns, the document releases at session boundaries (README, "Releasing documents at a session boundary") for a real agent |
 | | Assembling `EVIDENCE.json` at `/logs/artifacts/EVIDENCE.json` for a real agent; `context/` (persona, goals, permissions, timeline, user script) is not written |
 
-The oracle does all of the above itself through `tools/reference_run.cjs` (the Core client, Infra and agent roles, the
+The oracle does all of the above itself through `solution/reference_run.cjs` (the Core client, Infra and agent roles, the
 simulated clock), which is why it runs under Harbor today; a model agent has no such player and needs the runner.
 
 ## Placeholders in `task.toml`

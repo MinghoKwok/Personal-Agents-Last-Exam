@@ -2,8 +2,8 @@
 # Minimal configuration: the keys Harbor and #107's layout need. PLACEHOLDER values are marked; they are not yet decided by the
 # task owner or measured. The sessions (S1 to S4), the simulated clock, Sam's turns and the document releases at session
 # boundaries are not Harbor configuration: they belong to the runner (#135).
-# environment/Dockerfile builds from environment/stage/ (tools/stage_harbor_env.sh): the Core runtime, Files and Mail, the
-# reference player and the documents at /opt/pale ($PALE_ROOT), Node.js 20 and python3, and the non-root user "agent".
+# environment/Dockerfile builds from environment/stage/ (tools/stage_harbor_env.sh): the Core runtime, Files and Mail and
+# the documents at /opt/pale ($PALE_ROOT), Node.js 20 and python3, and the non-root user "agent".
 # The oracle (solution/solve.sh) runs end to end under Harbor (demo/household-payment-audit/evidence/HARBOR.md). A real agent
 # still needs the runner (#135) to serve Files and Mail session by session and write EVIDENCE.json; context/ is not written yet.
 schema_version = "1.4"
