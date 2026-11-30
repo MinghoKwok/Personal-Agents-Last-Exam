@@ -1,0 +1,4 @@
+# Staged copies for Harbor (tools/stage_harbor_env.sh); never committed.
+tasks/tax-packet/environment/stage/
+tasks/tax-packet/solution/stage/
+tasks/tax-packet/tests/stage/

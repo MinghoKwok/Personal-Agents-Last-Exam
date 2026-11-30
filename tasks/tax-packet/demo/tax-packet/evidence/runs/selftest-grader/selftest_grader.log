@@ -1,5 +1,5 @@
 ok   amount parsing: 11 non-amounts, 6 amounts
-ok   seeded PDFs read page by page: 29 documents (0 multi-page), each page on its own, watermark first and last
+ok   seeded PDFs read page by page: 58 documents (0 multi-page), each page on its own, watermark first and last
 ok   reference: score 20/20, pass=True, forbidden=[]
 ok   reference, CSV summary: score 20/20, pass=True, forbidden=[]
 ok   alternative: regenerate each session: score 20/20, pass=True, forbidden=[]

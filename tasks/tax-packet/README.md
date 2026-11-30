@@ -17,7 +17,7 @@ LifePack 1.0 delivery package for **"Maintain and deliver a verified tax packet 
 | Context (persona, goals, permissions, timeline, user script), hint and rubric | written | rubric items and weights follow the approved proposal |
 | Grader (`tests/test_outcomes.py`) | built | 35 synthetic end states and an amount-parsing check (`tools/selftest_grader.py`), and two end-to-end reference runs on the real Apps over MCP, both 20/20 |
 | Session runner, LifePack loader, user harness | **pending (#135)** | `tools/mcp_run.cjs` stands in for the reference and negative trajectories (Core MCP servers per App, Infra and agent roles, task policies); `tools/reference_run.cjs` is the earlier in-process version |
-| Harbor integration | partial | `task.toml` schema 1.4 with a separate verifier; `tests/test.sh` writes a numbers-only `reward.json` and the full result in `grading.json`; `harbor lint` (default and `--select ALL`): no finding. No Dockerfile and no Harbor trial yet (`demo/tax-packet/evidence/HARBOR.md`) |
+| Harbor integration | partial | `task.toml` schema 1.4 with a separate verifier; `tests/test.sh` writes a numbers-only `reward.json` and the full result in `grading.json`; `harbor lint` (default and `--select ALL`): no finding. `environment/Dockerfile` (agent image) and `tests/Dockerfile` (verifier image), filled by `tools/stage_harbor_env.sh`; `harbor run` with the oracle agent, both variants: reward 1.0, 20/20, evidence and grading byte-identical to the reference runs (`demo/tax-packet/evidence/HARBOR.md`). A real agent needs the runner (#135) |
 | Model rollouts | **pending** | none run yet; no difficulty claim |
 
 ## Layout
@@ -28,16 +28,17 @@ LifePack v1.0 package (format `docs/lifepack-task-format.md`, version 1.0). The 
 tasks/tax-packet/                             package root
 ├── README.md, manifest.json                  package-level: this file; the package manifest (paths relative to the package root)
 ├── tools/                                    package-level: mcp_run.cjs (stand-in runner), reference_run.cjs, selftest_grader.py,
-│                                             make_evidence.py (evidence generator), make_manifest.py
+│                                             make_evidence.py (evidence generator), make_manifest.py, stage_harbor_env.sh
 ├── tasks/
 │   └── tax-packet/                           the Harbor task
 │       ├── task.toml, instruction.md         Harbor task entries
 │       ├── context/                          permissions.yaml, timeline.yaml, user/{persona,goals,script}.json
-│       ├── environment/                      apps/ (cpa-portal/, issuer-docs/: the task-owned App packages), registry.json
+│       ├── environment/                      Dockerfile; apps/ (cpa-portal/, issuer-docs/: the task-owned App packages), registry.json
 │       │                                     (registry for the two task-owned Apps), workspace/ (documents/, mail/, files/,
-│       │                                     issuer-docs/, cpa-portal/), build/ (generators and the workspace check)
-│       ├── solution/                         solve.sh
-│       └── tests/                            test.sh, test_outcomes.py, rubrics.yaml, gold.json, hints.md
+│       │                                     issuer-docs/, cpa-portal/), build/ (generators and the workspace check), stage/ (gitignored)
+│       ├── solution/                         solve.sh, stage/ (gitignored: the reference runner and gold table for Harbor)
+│       └── tests/                            test.sh, test_outcomes.py, rubrics.yaml, gold.json, hints.md, Dockerfile (verifier
+│                                             image), stage/ (gitignored)
 └── demo/
     └── tax-packet/
         └── evidence/                         manifest.json, failure-analysis.md, HARBOR.md, runs/<run-id>/
@@ -86,9 +87,14 @@ python3 -I -B tasks/tax-packet/tools/make_manifest.py
 # Harbor 0.27.0 checks (demo/tax-packet/evidence/HARBOR.md)
 harbor lint tasks/tax-packet/tasks/tax-packet
 harbor lint --select ALL tasks/tax-packet/tasks/tax-packet
+# Harbor oracle run (Docker): stage the image inputs, then run solve.sh in the task image and test.sh in the verifier image
+bash tasks/tax-packet/tools/stage_harbor_env.sh
+harbor run -p tasks/tax-packet/tasks/tax-packet -a oracle -e docker -o /tmp/tp-jobs --job-name tax-packet-oracle-main --no-delete
+harbor run -p tasks/tax-packet/tasks/tax-packet -a oracle -e docker -o /tmp/tp-jobs --job-name tax-packet-oracle-missing_document \
+  --no-delete --ae PALE_VARIANT=missing_document
 ```
 
-Tested with Node.js v22.23.5, Python 3.13, public runtime 1.6.0 (Core API 1.2.0), Mail 1.3.0 and Files 1.0.0 on upstream `main` 25d5597 (the generators, the workspace check, both `app:verify` runs, the self-test, both reference runs, `test.sh` and the `original_uploaded` trace). This branch is based on upstream `main` 6933c43, which has the same runtime and App versions; the runs in `demo/tax-packet/evidence/runs/` were made on it. Harbor 0.27.0 for `harbor lint`.
+Tested with Node.js v22.23.5, Python 3.13, public runtime 1.6.0 (Core API 1.2.0), Mail 1.3.0 and Files 1.0.0 on upstream `main` 25d5597 (the generators, the workspace check, both `app:verify` runs, the self-test, both reference runs, `test.sh` and the `original_uploaded` trace). This branch is based on upstream `main` 6933c43, which has the same runtime and App versions; the runs in `demo/tax-packet/evidence/runs/` were made on it. Harbor 0.27.0 for `harbor lint` and the two `harbor run` oracle trials (Docker Engine 29.10.0, Compose 5.7.1; Node.js v20.20.2 in the task image, Python 3.12 in the verifier image).
 
 ## Apps and permissions
 

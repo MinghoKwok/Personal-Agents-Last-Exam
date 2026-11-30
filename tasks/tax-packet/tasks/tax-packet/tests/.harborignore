@@ -1,0 +1,4 @@
+# tests/stage/ and the Dockerfile are build inputs of the verifier image (tests/Dockerfile), not verifier files.
+stage/
+Dockerfile
+__pycache__/

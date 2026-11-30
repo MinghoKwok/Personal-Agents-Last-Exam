@@ -11,7 +11,8 @@ Run sets (each run: its evidence, the verifier's files and a run.json record: ru
               tests/test.sh. evidence.json is stored gzip-compressed (evidence.json.gz, mtime 0).
   selftest-grader
               tools/selftest_grader.py (synthetic end states; no Core), its console output.
-No Harbor trial is run here (demo/tax-packet/evidence/HARBOR.md). No model is called; token usage is 0.
+No Harbor trial is run here: the harbor-* records (Harbor oracle trials, demo/tax-packet/evidence/HARBOR.md) are added by hand
+and listed as they are. No model is called; token usage is 0.
 
 Usage (from the repository root):
   python3 -I -B tasks/tax-packet/tools/make_evidence.py

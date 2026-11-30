@@ -1,0 +1,4 @@
+# Build context: only the Dockerfile and the staged tree (tools/stage_harbor_env.sh in the package).
+*
+!Dockerfile
+!stage/

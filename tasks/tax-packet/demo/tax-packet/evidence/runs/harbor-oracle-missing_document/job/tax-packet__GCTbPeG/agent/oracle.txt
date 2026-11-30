@@ -1,0 +1,1 @@
+{"trace":"reference","variant":"missing_document","as_is":false,"sessions":5,"tool_calls":38,"rejected":0,"findings":0}

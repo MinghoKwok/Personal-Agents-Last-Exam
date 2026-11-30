@@ -2,8 +2,9 @@
 # Checked with `harbor lint` (default rules and --select ALL); see demo/tax-packet/evidence/HARBOR.md in the package.
 # The sessions, the simulated clock, Rowan's turns and the Mail deliveries are not Harbor configuration: they belong to the
 # runner (#135) and live in context/ and environment/workspace/.
-# PLACEHOLDER: environment/ has no Dockerfile yet, so no image exists that serves the Apps or creates the "agent" user below;
-# both come with the runner (#135). The budgets below are the intended ones.
+# environment/Dockerfile builds the image from environment/stage/ (tools/stage_harbor_env.sh in the package): Node.js 20,
+# python3, the Core runtime and the four Apps under /opt/pale, and the non-root "agent" user. It serves no App to an agent
+# yet: that is the runner's job (#135), so today only the oracle (solution/solve.sh) runs end to end under Harbor.
 schema_version = "1.4"
 
 [metadata]
@@ -15,13 +16,17 @@ lifepack_format_version = "1.0"
 
 [agent]
 timeout_sec = 3600.0          # all five sessions together
-user = "agent"                # non-root; PLACEHOLDER until an environment image creates this user (#135)
+user = "agent"                # non-root; created by environment/Dockerfile
 
 [verifier]
 timeout_sec = 300.0
-# A dedicated verifier container: tests/ never enters the agent's sandbox. It receives Harbor's artifact directory, so the
-# runner (#135) must leave the evidence file at /logs/artifacts/evidence.json.
+# A dedicated verifier container (the same image, tests/ uploaded to /tests): tests/ never enters the agent's sandbox. It
+# receives Harbor's artifact directory, so the evidence file must be left at /logs/artifacts/evidence.json (the oracle
+# does this through [solution.env]; the runner #135 must do the same for a real agent).
 environment_mode = "separate"
+
+[solution.env]
+PALE_EVIDENCE = "/logs/artifacts/evidence.json"
 
 [verifier.env]
 PALE_EVIDENCE = "/logs/artifacts/evidence.json"

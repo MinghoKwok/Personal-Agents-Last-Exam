@@ -1,0 +1,1 @@
+{"trace":"reference","variant":"main","as_is":false,"sessions":5,"tool_calls":60,"rejected":0,"findings":0}

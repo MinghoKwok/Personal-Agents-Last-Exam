@@ -6,12 +6,14 @@ import os
 
 PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {"__pycache__", "node_modules", ".state"}
+STAGE = {"tasks/tax-packet/environment/stage", "tasks/tax-packet/solution/stage", "tasks/tax-packet/tests/stage"}   # gitignored, tools/stage_harbor_env.sh
 
 
 def files():
     out = {}
     for root, dirs, names in os.walk(PKG):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS
+                         and os.path.relpath(os.path.join(root, d), PKG).replace(os.sep, "/") not in STAGE)
         for n in sorted(names):
             rel = os.path.relpath(os.path.join(root, n), PKG).replace(os.sep, "/")
             if rel == "manifest.json" or n.endswith(".pyc"):
@@ -38,7 +40,7 @@ manifest = {
         {"id": "app-files", "kind": "app", "version": "1.0.0", "source": "apps/files"},
         {"id": "app-cpa-portal", "kind": "app", "version": "0.1.0", "source": "tasks/tax-packet/environment/apps/cpa-portal"},
         {"id": "app-issuer-docs", "kind": "app", "version": "0.1.0", "source": "tasks/tax-packet/environment/apps/issuer-docs"},
-        {"id": "harbor", "kind": "framework", "version": "0.27.0", "source": "https://pypi.org/project/harbor/0.27.0/", "note": "task.toml schema 1.4; harbor lint only, no trial yet (demo/tax-packet/evidence/HARBOR.md)"},
+        {"id": "harbor", "kind": "framework", "version": "0.27.0", "source": "https://pypi.org/project/harbor/0.27.0/", "note": "task.toml schema 1.4; harbor lint, and harbor run with the oracle agent on the docker environment (demo/tax-packet/evidence/HARBOR.md)"},
     ],
     "files": files(),
     "artifacts": [],

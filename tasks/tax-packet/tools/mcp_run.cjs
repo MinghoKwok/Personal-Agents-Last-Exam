@@ -12,12 +12,15 @@
 // --as-is keeps the original reference_run.cjs call sequence (no extra observation reads), to show
 // which writes a real agent connection rejects.
 // This is still not the #135 runner: no model, no user simulator, no Harbor.
+// Locations: by default the package is this file's parent directory inside a repository checkout. In the Harbor image the
+// file is not there (it holds the reference trace, so it reaches the container only through solution/): PALE_ROOT names
+// the repository copy (/opt/pale) and PALE_GOLD the gold table (tests/gold.json, also from solution/).
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const PKG = path.resolve(__dirname, '..');
+const PKG = process.env.PALE_ROOT ? path.join(path.resolve(process.env.PALE_ROOT), 'tasks/tax-packet') : path.resolve(__dirname, '..');
 const TASK = path.join(PKG, 'tasks/tax-packet');
 const REPO = path.resolve(PKG, '../..');
 const { Client } = require(path.join(REPO, 'runtime/client.cjs'));
@@ -183,7 +186,7 @@ async function attachment(messageId, filenamePart) {
 }
 
 // ---- reference artifacts (same text as tools/reference_run.cjs) ----
-const GOLD = JSON.parse(fs.readFileSync(path.join(TASK, 'tests/gold.json'), 'utf8'));
+const GOLD = JSON.parse(fs.readFileSync(process.env.PALE_GOLD || path.join(TASK, 'tests/gold.json'), 'utf8'));
 const INV = `# Source inventory (2025 tax packet)
 
 - Atlas Labs W-2: present (email of 2026-01-27)

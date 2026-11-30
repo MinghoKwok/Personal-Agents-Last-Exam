@@ -1,0 +1,76 @@
+{
+    "schema_version": 1,
+    "id": "cbca6c8d-b3fd-40f3-b116-08573b793479",
+    "started_at": "2026-11-30T23:24:41.790046",
+    "updated_at": "2026-11-30T23:25:10.674362",
+    "finished_at": "2026-11-30T23:25:10.674362",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "forbidden_triggered": 0.0,
+                        "full_pass": 1.0,
+                        "max_score": 20.0,
+                        "needs_review": 0.0,
+                        "raw_score": 20.0,
+                        "reward": 1.0,
+                        "verifier_error": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "tax-packet__HzW6zUb"
+                        ]
+                    },
+                    "raw_score": {
+                        "20": [
+                            "tax-packet__HzW6zUb"
+                        ]
+                    },
+                    "max_score": {
+                        "20": [
+                            "tax-packet__HzW6zUb"
+                        ]
+                    },
+                    "full_pass": {
+                        "1": [
+                            "tax-packet__HzW6zUb"
+                        ]
+                    },
+                    "forbidden_triggered": {
+                        "0": [
+                            "tax-packet__HzW6zUb"
+                        ]
+                    },
+                    "needs_review": {
+                        "0": [
+                            "tax-packet__HzW6zUb"
+                        ]
+                    },
+                    "verifier_error": {
+                        "0": [
+                            "tax-packet__HzW6zUb"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}
