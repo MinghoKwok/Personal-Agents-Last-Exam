@@ -6,7 +6,7 @@ to Sam and tool calls) for the reference traces in both remittance fixtures, the
 alternatives and the negative end states named in the approved proposal, then checks each
 outcome against its expectation.
 
-Run from anywhere:  python3 -I lifepacks/household-payment-audit/tools/selftest_grader.py
+Run from anywhere:  python3 -I -B tasks/household-payment-audit/tools/selftest_grader.py
 """
 import base64
 import copy

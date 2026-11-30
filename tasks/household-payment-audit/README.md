@@ -4,17 +4,46 @@ Approved proposal: `proposals/task/household-payment-audit.md` on branch `task/h
 This package currently holds the data generator, the hidden ledger and the grader; the rest of the
 LifePack layout is still to come.
 
+## Layout
+
+LifePack v1.0 package (format `docs/lifepack-task-format.md`, version 1.0). The package root is `tasks/household-payment-audit/` in this repository, so that task implementation changes stay under the repository's `tasks/` root. Task catalog: one task, `household-payment-audit`, at `tasks/household-payment-audit/` inside the package; its demo and evidence at `demo/household-payment-audit/`.
+
+```text
+tasks/household-payment-audit/                package root
+├── README.md, manifest.json                  package-level: this file; the package manifest (paths relative to the package root)
+├── tools/                                    package-level: selftest_grader.py, make_evidence.py (evidence generator), make_manifest.py
+├── tasks/
+│   └── household-payment-audit/              the Harbor task
+│       ├── task.toml                         Harbor task configuration (minimal; placeholders marked)
+│       ├── environment/                      build/make_records.py and workspace/documents/ (common/, fixture-A/, fixture-B/,
+│       │                                     followups/, catalog.json)
+│       └── tests/                            test.sh, test_outcomes.py, rules.py, textlib.py, gold.json (hidden ledger)
+└── demo/
+    └── household-payment-audit/
+        └── evidence/                         manifest.json, failure-analysis.md, HARBOR.md, runs/<run-id>/
+```
+
+Not written yet: `instruction.md`, `context/` (persona, goals, permissions, timeline, user script), `environment/Dockerfile`, `solution/`, `tests/hints.md` and `tests/rubrics.yaml`. `harbor lint` reports the missing `instruction.md` (`demo/household-payment-audit/evidence/HARBOR.md`).
+
+Path conventions in this README: `tools/...`, `demo/...` and `manifest.json` are relative to the package root; `task.toml`, `environment/...` and `tests/...` are relative to the task directory (`tasks/household-payment-audit/` in the package, `tasks/household-payment-audit/tasks/household-payment-audit/` in the repository). Commands are written from the repository root.
+
 | Path | What it is |
 | --- | --- |
-| `tasks/household-payment-audit/environment/build/make_records.py` | Deterministic generator for the documents, `catalog.json` and `tests/gold.json` |
-| `tasks/household-payment-audit/environment/workspace/documents/` | Generated documents (`common/`, `fixture-A/`, `fixture-B/`, `followups/`) and `catalog.json` |
-| `tasks/household-payment-audit/tests/` | `gold.json` (hidden ledger), `rules.py`, `textlib.py`, `test_outcomes.py` |
+| `environment/build/make_records.py` | Deterministic generator for the documents, `catalog.json` and `tests/gold.json` |
+| `environment/workspace/documents/` | Generated documents (`common/`, `fixture-A/`, `fixture-B/`, `followups/`) and `catalog.json` |
+| `tests/` | `gold.json` (hidden ledger), `rules.py`, `textlib.py`, `test_outcomes.py`; `test.sh` (Harbor verifier entry: a numbers-only `reward.json`, the full result in `grading.json`, and `reward.txt`) |
 | `tools/selftest_grader.py` | Grader self-test on synthetic end states, plus the asset budget check |
+| `tools/make_evidence.py` | Records the self-test, the `--check` run and, with `HPA_STANDIN` set, the stand-in reference runs under `demo/household-payment-audit/evidence/runs/` |
+| `tools/make_manifest.py` | Writes `manifest.json` with SHA-256 for every package file |
 
 ```sh
-python3 -I -B tasks/household-payment-audit/environment/build/make_records.py           # regenerate
-python3 -I -B tasks/household-payment-audit/environment/build/make_records.py --check   # byte compare, stray files
-python3 -I -B tools/selftest_grader.py
+python3 -I -B tasks/household-payment-audit/tasks/household-payment-audit/environment/build/make_records.py           # regenerate
+python3 -I -B tasks/household-payment-audit/tasks/household-payment-audit/environment/build/make_records.py --check   # byte compare, stray files
+python3 -I -B tasks/household-payment-audit/tools/selftest_grader.py
+PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=/tmp/verifier bash tasks/household-payment-audit/tasks/household-payment-audit/tests/test.sh
+HPA_STANDIN=/path/to/standin python3 -I -B tasks/household-payment-audit/tools/make_evidence.py
+python3 -I -B tasks/household-payment-audit/tools/make_manifest.py
+harbor lint tasks/household-payment-audit/tasks/household-payment-audit          # Harbor 0.27.0; see HARBOR.md
 ```
 
 ## Document set (deviation from the proposal)

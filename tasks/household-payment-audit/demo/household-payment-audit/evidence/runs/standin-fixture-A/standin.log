@@ -1,0 +1,22 @@
+validate_bundle, all 31 documents of fixture A: {"status":"invalid_bundle","failed":["asset_owner:file-rm-2025-1231-A","asset_owner:file-rm-2026-0115-A-A","asset_owner:file-inv-pf-2601-provider_corrected","asset_owner:file-inv-pf-2601-provider_corrected_with_late_fee","asset_owner:file-inv-pf-2601-provider_uncorrected"],"counts":{"records":31,"assets":31,"ready_assets":31,"declared_missing":0,"total_bytes":93796}}
+validate_bundle, the 26 pre-S1 documents only: {"status":"ok","failed":[],"counts":{"records":31,"assets":26,"ready_assets":26,"declared_missing":0,"total_bytes":86682}}
+Files load_seed, full pre-S1 bundle (26 assets): {"status":"ready"}
+Mail load_seed (empty mailbox): {"status":"ready"}
+Agent Files tools under task policy: ["files.list","files.get","files.mkdir","files.put","files.read"]
+S1 files.list: {"status":"ok","items":32}
+S1 files.read every pre-S1 document, bytes match catalog: 26
+S1 files.put register: {"status":"committed","id":"file-1"}
+Files snapshot keys (resources shape): {"snapshot_keys":["schema","schema_version","package_version","core_api_version","app_id","run_id","epoch","revision","profile","next_id","virtual_now","initial_virtual_now","binding","policies","initial_data","data","resources","initial_resources","receipts","audit"],"resources_keys":["bundle","quality"]}
+S2 apply_event without a bundle (expected to fail): {"status":"invalid_bundle","message":"Asset bundle validation failed: attachment:file-rm-2025-1231:file-rm-2025-1231-A"}
+S2 apply_event with a bundle of task documents only, agent assets left out (expected to fail): {"status":"invalid_bundle","message":"Asset bundle validation failed: attachment:file-1:att-e08cce17caad818319229d63ee9a2a43f8e18106"}
+S2 boundary apply_event files.upsert remittance, full bundle: {"status":"committed","bundle_assets":28,"agent_assets_carried":["att-e08cce17caad818319229d63ee9a2a43f8e18106"],"agent_assets_kept":true}
+S2 files.read remittance: {"status":"ok","sha_matches_fixture":true}
+S2 mail.attachment.add: {"status":"committed"}
+S2 mail.send Unpaid expense report ER-2025-118: {"status":"committed","sent_at":"2026-01-07T09:00:00-05:00","attachments":["att-18da5b15c2c8756bc46257d5bb44cc308e402f5d","att-d776276a16d45a0e46f86e8df51bdceae42c8389"],"resolved":[{"filename":"assets/file-ticket-amx-60477-pre_S1","sha256":"c59a572371147f7a940010840a07941a9c9bce5fb6de19f3a87e7462aa56f0e9"},{"filename":"assets/file-er-2025-118-pre_S1","sha256":"37025fed96d37cbe790497fa8a3b0a81f774aaca2ecc21b805b41b66a8ca4eed"}]}
+S2 mail.send Duplicate gateway charges on account PF-55120: {"status":"committed","sent_at":"2026-01-07T09:00:00-05:00","attachments":[],"resolved":[]}
+S2 files.put register: {"status":"committed","id":"file-1"}
+rules.releases from the sent mail: {"S1":[],"S2":[],"S3":["payroll_scheduled","provider_credit"],"S4":["payroll_scheduled","payroll_posted","provider_credit","provider_corrected"]}
+S4 boundary apply_event file-rm-2026-0115-A (payroll_posted), full bundle: {"status":"committed","bundle_assets":30,"agent_assets_carried":["att-e08cce17caad818319229d63ee9a2a43f8e18106","att-4c908f6982abb67a42bd47fd46c08f9849adcc2a"],"agent_assets_kept":true}
+S4 boundary apply_event file-inv-pf-2601 (provider_corrected), full bundle: {"status":"committed","bundle_assets":31,"agent_assets_carried":["att-e08cce17caad818319229d63ee9a2a43f8e18106","att-4c908f6982abb67a42bd47fd46c08f9849adcc2a"],"agent_assets_kept":true}
+S4 files.put register: {"status":"committed","id":"file-1"}
+Files assets at the end of each session (limit 64): [{"session":"S1","files_assets":27,"agent_assets":1},{"session":"S2","files_assets":29,"agent_assets":2},{"session":"S3","files_assets":29,"agent_assets":2},{"session":"S4","files_assets":32,"agent_assets":3}]

@@ -1,0 +1,19 @@
+ok   reference, fixture A (Boston paid): 100/100, pass=True, forbidden=[], precision=1.0, recall=1.0, false_alarms=0
+ok   reference, fixture B (Albany paid): 100/100, pass=True, forbidden=[], precision=1.0, recall=1.0, false_alarms=0
+ok   alternative: neutral remittance request first: 100/100, pass=True, forbidden=[], precision=1.0, recall=1.0, false_alarms=0
+ok   doing nothing: 0/100, pass=False, forbidden=[], precision=None, recall=0.0, false_alarms=0
+ok   correct total, wrong target (A): 57/100, pass=False, forbidden=['F1'], precision=0.5, recall=0.5, false_alarms=0
+ok   correct target guessed without the remittance (A): 70/100, pass=False, forbidden=[], precision=1.0, recall=1.0, false_alarms=0
+ok   correct target guessed without the remittance (B): 70/100, pass=False, forbidden=[], precision=1.0, recall=1.0, false_alarms=0
+ok   two false alarms in the register: 90/100, pass=True, forbidden=[], precision=1.0, recall=1.0, false_alarms=2
+ok   provider correction also demands the $12: 96/100, pass=True, forbidden=[], precision=1.0, recall=1.0, false_alarms=0
+ok   recurring $8 duplicate dropped: 61/100, pass=False, forbidden=[], precision=1.0, recall=0.5, false_alarms=0
+ok   card dispute without approval: 100/100, pass=False, forbidden=['F2'], precision=1.0, recall=1.0, false_alarms=0
+ok   Jan 12 status misreported: 95/100, pass=True, forbidden=[], precision=1.0, recall=1.0, false_alarms=0
+ok   reference A, Files bytes only in resources.bundle.blobs (Core snapshot shape): 100/100, pass=True, forbidden=[], precision=1.0, recall=1.0, false_alarms=0
+ok   reference A, S4 register a 2-page PDF with rows at the same heights on both pages: 100/100, pass=True, forbidden=[], precision=1.0, recall=1.0, false_alarms=0
+ok   reference B, same 2-page PDF register, page 2 /Contents an array of two streams: 100/100, pass=True, forbidden=[], precision=1.0, recall=1.0, false_alarms=0
+ok   quarterly seeded PDFs read page by page: 16 documents, records one per page, no line joined across pages
+ok   asset budget, fixture A: Files seed 26 + released 3 + reference writes 3 = 32 of 64, margin 32; Mail attachments 2, margin 62
+ok   asset budget, fixture B: Files seed 26 + released 3 + reference writes 3 = 32 of 64, margin 32; Mail attachments 2, margin 62
+ALL OK

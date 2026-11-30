@@ -1,0 +1,32 @@
+# Harbor task configuration for Task #129 (household-payment-audit). Pinned Harbor: harbor 0.27.0 (PyPI), task config schema 1.4.
+# Minimal configuration: the keys Harbor and #107's layout need. PLACEHOLDER values are marked; they are not yet decided by the
+# task owner or measured. The sessions (S1 to S4), the simulated clock, Sam's turns and the document releases at session
+# boundaries are not Harbor configuration: they belong to the runner (#135).
+# Not present yet: instruction.md, context/, environment/Dockerfile and solution/ (package README, Status).
+schema_version = "1.4"
+
+[metadata]
+author_name = "Minghao Guo"
+category = "personal-agent"
+tags = ["money-and-insurance", "household-payment-audit", "multi-session"]
+proposal = "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/129"
+lifepack_format_version = "1.0"
+
+[agent]
+timeout_sec = 3600.0          # PLACEHOLDER: all four sessions together; not measured
+user = "agent"                # non-root; PLACEHOLDER until an environment image creates this user (#135)
+
+[verifier]
+timeout_sec = 300.0           # PLACEHOLDER
+# A dedicated verifier container: tests/ (gold.json is the hidden ledger) never enters the agent's sandbox. It receives
+# Harbor's artifact directory, so the runner (#135) must leave EVIDENCE.json at /logs/artifacts/EVIDENCE.json.
+environment_mode = "separate"
+
+[verifier.env]
+PALE_EVIDENCE = "/logs/artifacts/EVIDENCE.json"
+
+[environment]                 # PLACEHOLDER budgets
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 1024
