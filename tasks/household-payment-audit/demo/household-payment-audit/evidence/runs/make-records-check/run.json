@@ -10,7 +10,7 @@
   "versions": {
     "package_id": "household-payment-audit",
     "package_version": "0.1.0-dev",
-    "git_head": "fea47d40afb832886bcc250d80d019f03602bfc1",
+    "git_head": "d19cfd364ae21865c0197de7d248ba0ab996a53a",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",

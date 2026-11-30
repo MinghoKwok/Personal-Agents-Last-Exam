@@ -17,7 +17,7 @@
   "versions": {
     "package_id": "household-payment-audit",
     "package_version": "0.1.0-dev",
-    "git_head": "fea47d40afb832886bcc250d80d019f03602bfc1",
+    "git_head": "d19cfd364ae21865c0197de7d248ba0ab996a53a",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -29,7 +29,7 @@
   },
   "command": "python3 -I -B <standin>/hpa_texts.py tasks/household-payment-audit OUT; FIXTURE=B node <standin>/payment_audit.cjs . OUT/B; PALE_EVIDENCE=OUT/B/EVIDENCE.json PALE_VERIFIER_OUT=<dir> bash tasks/household-payment-audit/tasks/household-payment-audit/tests/test.sh",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 2.58,
+  "real_duration_sec": 2.33,
   "models": {
     "agent": "none: scripted reference trace",
     "judges": "none"

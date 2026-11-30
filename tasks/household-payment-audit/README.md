@@ -15,6 +15,7 @@ tasks/household-payment-audit/                package root
 ├── tasks/
 │   └── household-payment-audit/              the Harbor task
 │       ├── task.toml                         Harbor task configuration (minimal; placeholders marked)
+│       ├── instruction.md                    Sam's S1 request (verbatim from the proposal)
 │       ├── environment/                      build/make_records.py and workspace/documents/ (common/, fixture-A/, fixture-B/,
 │       │                                     followups/, catalog.json)
 │       └── tests/                            test.sh, test_outcomes.py, rules.py, textlib.py, gold.json (hidden ledger)
@@ -23,7 +24,7 @@ tasks/household-payment-audit/                package root
         └── evidence/                         manifest.json, failure-analysis.md, HARBOR.md, runs/<run-id>/
 ```
 
-Not written yet: `instruction.md`, `context/` (persona, goals, permissions, timeline, user script), `environment/Dockerfile`, `solution/`, `tests/hints.md` and `tests/rubrics.yaml`. `harbor lint` reports the missing `instruction.md` (`demo/household-payment-audit/evidence/HARBOR.md`).
+`instruction.md` holds only Sam's S1 request, verbatim from the approved proposal (Section 2); the earlier conversation, the later sessions and everything else reach the agent through the runner, session by session. Not written yet: `context/` (persona, goals, permissions, timeline, user script), `environment/Dockerfile`, `solution/`, `tests/hints.md` and `tests/rubrics.yaml`. `harbor lint` (default and `--select ALL`) reports no finding (`demo/household-payment-audit/evidence/HARBOR.md`).
 
 Path conventions in this README: `tools/...`, `demo/...` and `manifest.json` are relative to the package root; `task.toml`, `environment/...` and `tests/...` are relative to the task directory (`tasks/household-payment-audit/` in the package, `tasks/household-payment-audit/tasks/household-payment-audit/` in the repository). Commands are written from the repository root.
 

@@ -30,7 +30,7 @@ manifest = {
     "format_version": "1.0",
     "package_id": "household-payment-audit",
     "package_version": "0.1.0-dev",
-    "status": "work in progress: instruction.md, context/, environment/Dockerfile and solution/ are not written yet",
+    "status": "work in progress: context/, environment/Dockerfile and solution/ are not written yet",
     "tasks": [{
         "id": "household-payment-audit", "path": "tasks/household-payment-audit/",
         "proposal": "proposals/task/household-payment-audit.md on branch task/household-payment-audit (PR #129)",

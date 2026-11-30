@@ -166,7 +166,7 @@ def main():
         "generated_by": "tools/make_evidence.py (paths relative to the package root)", "generated_on": today, "versions": V,
         "scored_batch": None,
         "scored_batch_note": ("no scored batch yet: no model rollout and no hinted run (the runner #135 does not exist yet, the task has no "
-                              "instruction.md or context yet, and no live model call is made here)."),
+                              "context files yet, and no live model call is made here)."),
         "failure_analysis": "demo/household-payment-audit/evidence/failure-analysis.md",
         "harbor_instructions": "demo/household-payment-audit/evidence/HARBOR.md",
         "history_coverage": None, "history_coverage_note": "no history file and no history counter exist in this package yet",
