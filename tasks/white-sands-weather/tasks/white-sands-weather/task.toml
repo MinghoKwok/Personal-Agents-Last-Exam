@@ -2,8 +2,10 @@
 # Minimal configuration: the keys Harbor and #107's layout need. PLACEHOLDER values are marked; they are not yet decided by the
 # task owner or measured. The sessions (S1 to S3, and S2 when it fires), the simulated clock, Kai's turns and the Gustline
 # events are not Harbor configuration: they belong to the runner (#135).
-# Not present yet: context/ and environment/Dockerfile (package README, Status). solution/solve.sh runs the package's
-# tools/reference_run.cjs on the Core and Gustline; PLACEHOLDER: no image provides them in the agent container yet (#135).
+# environment/Dockerfile builds the image from environment/stage/ (filled by the package's tools/stage_harbor_env.sh): Node 20,
+# python3, the Core and Gustline (#126, not merged) under /opt/pale, the non-root user "agent". Harbor's oracle agent runs
+# solution/solve.sh there; the separate verifier is built from the same image (no tests/Dockerfile). Not present yet: context/
+# (package README, Status), and the runner (#135) that serves the Apps to a real agent.
 schema_version = "1.4"
 
 [metadata]
@@ -15,12 +17,12 @@ lifepack_format_version = "1.0"
 
 [agent]
 timeout_sec = 3600.0          # PLACEHOLDER: the sibling packages' value, not measured for this task
-user = "agent"                # non-root; PLACEHOLDER until an environment image creates this user (#135)
+user = "agent"                # non-root; created by environment/Dockerfile
 
 [verifier]
 timeout_sec = 300.0           # PLACEHOLDER
 # A dedicated verifier container: tests/ (gold.json, rules) never enters the agent's sandbox. It receives Harbor's artifact
-# directory, so the runner (#135) must leave EVIDENCE.json at /logs/artifacts/EVIDENCE.json.
+# directory: solution/solve.sh, and later the runner (#135), leave EVIDENCE.json at /logs/artifacts/EVIDENCE.json.
 environment_mode = "separate"
 
 [verifier.env]

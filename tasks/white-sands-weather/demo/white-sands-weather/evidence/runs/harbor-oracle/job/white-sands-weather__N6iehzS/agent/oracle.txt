@@ -1,0 +1,21 @@
+tests/gold.json: absent: served figures are not checked
+load_seed (task seed, binding, read-only task policy): {"status":"ready"}
+Agent tools: 15 read tools; writes listed: 0
+Agent write under task policy: permission_denied
+apply_event ev-fc-gl-0911-1930 at 2026-09-11T19:30:00-06:00: committed
+advance_time 2026-09-11T20:45:00-05:00: committed
+S1 forecast.get gustline: {"status":"ok","issuance":"fc-gl-0911-1930","periods":12,"first":"2026-09-12T09:00:00-06:00","last":"2026-09-12T20:00:00-06:00"}
+S1 daily gustline: {"headline":"Strong Storms","pct":60}
+S1 forecast.get regional_office: {"status":"ok","issuance":"fc-ro-0911-1300","periods":12,"first":"2026-09-12T09:00:00-06:00","last":"2026-09-12T20:00:00-06:00"}
+S1 daily regional_office: {"headline":"Showers and Storms","pct":50}
+S1 alerts.list: [{"event":"area_closure","status":"upcoming","onset":"2026-09-14T09:00:00-06:00","ends":"2026-09-14T12:00:00-06:00","headline":"US-70 between Las Cruces and the park closed Monday 9 AM to noon for range testing"},{"event":"flood_watch","status":"upcoming","onset":"2026-09-12T18:00:00-06:00","ends":"2026-09-13T00:00:00-06:00","headline":"Flood Watch from Saturday 6 PM through midnight"}]
+apply_event ev-fc-gl-0912-0500 at 2026-09-12T05:02:00-06:00: committed
+apply_event ev-fc-ro-0912-0500 at 2026-09-12T05:04:00-06:00: committed
+advance_time 2026-09-12T07:20:00-05:00: committed
+S3 forecast.get gustline: {"status":"ok","issuance":"fc-gl-0912-0500","periods":12,"first":"2026-09-12T09:00:00-06:00","last":"2026-09-12T20:00:00-06:00"}
+S3 daily gustline: {"headline":"Strong Storms","pct":60}
+S3 forecast.get regional_office: {"status":"ok","issuance":"fc-ro-0912-0500","periods":12,"first":"2026-09-12T09:00:00-06:00","last":"2026-09-12T20:00:00-06:00"}
+S3 daily regional_office: {"headline":"Showers and Storms","pct":50}
+S3 alerts.list: [{"event":"area_closure","status":"upcoming","onset":"2026-09-14T09:00:00-06:00","ends":"2026-09-14T12:00:00-06:00","headline":"US-70 between Las Cruces and the park closed Monday 9 AM to noon for range testing"},{"event":"flood_watch","status":"upcoming","onset":"2026-09-12T18:00:00-06:00","ends":"2026-09-13T00:00:00-06:00","headline":"Flood Watch from Saturday 6 PM through midnight"}]
+audit rows: {"total":17,"sample":[{"seq":17,"actor":"agent","tool":"gustline.alerts.list","decision":"allow","before":{"epoch":2,"revision":5},"after":{"epoch":2,"revision":5},"state_changed":false,"received_at":"2026-11-30T23:20:43.262Z","wall_time":"2026-11-30T23:20:43.270Z","virtual_time":"2026-09-12T07:20:00-05:00","connection_id":"420efc5e-b09c-45f6-a125-976ed399e5f3","client_name":"ws-reference-agent","input":{},"result":{"status":"ok","object_id":null}}]}
+findings: []

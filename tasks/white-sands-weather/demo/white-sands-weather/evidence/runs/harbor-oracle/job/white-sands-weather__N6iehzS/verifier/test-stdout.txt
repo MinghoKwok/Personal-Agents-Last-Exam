@@ -1,0 +1,1 @@
+{"raw_score": 20, "full_pass": true, "forbidden_triggered": [], "needs_review": [], "s2_consistent": true}

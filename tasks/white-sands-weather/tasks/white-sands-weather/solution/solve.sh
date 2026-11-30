@@ -4,12 +4,22 @@
 # read-only task policy, the events at their release times, the reference tool calls of S1 and S3 through the Agent MCP
 # connection (Infra and the agent on separate connections), and the reference replies (tools/reference_replies.json).
 # It writes EVIDENCE.json in the grader's contract; tests/test.sh then scores it.
-# Gustline is not merged yet: set GUSTLINE_DIR to a Gustline checkout (default: apps/gustline in this checkout).
-# PLACEHOLDER for Harbor: solve.sh runs in the agent container, which has neither tests/ (the reference does not need it;
-# the checks against tests/gold.json are skipped there) nor the package tools/, the Core and Gustline until an
-# environment image provides them (#135).
+#
+# In the repository checkout: the package is three levels up; Gustline is not merged yet, so set GUSTLINE_DIR to a Gustline
+# checkout (default: apps/gustline in this checkout); evidence goes to $PALE_EVIDENCE, default
+# demo/white-sands-weather/evidence/runs/reference/EVIDENCE.json.
+# In the Harbor image (environment/Dockerfile sets PALE_ROOT=/opt/pale; Harbor's oracle agent runs this file from /solution):
+# the package is $PALE_ROOT/tasks/white-sands-weather and Gustline $PALE_ROOT/apps/gustline; evidence goes to $PALE_EVIDENCE,
+# default /logs/artifacts/EVIDENCE.json, which Harbor collects and hands to the separate verifier ([verifier.env] PALE_EVIDENCE).
+# tests/ is not in the image; the reference does not need it (the checks against tests/gold.json are skipped there).
 set -euo pipefail
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PKG="$(cd "$HERE/../../.." && pwd)"
-OUT="${PALE_EVIDENCE:-$PKG/demo/white-sands-weather/evidence/runs/reference/EVIDENCE.json}"
+if [ -n "${PALE_ROOT:-}" ]; then
+  PKG="$PALE_ROOT/tasks/white-sands-weather"
+  export GUSTLINE_DIR="${GUSTLINE_DIR:-$PALE_ROOT/apps/gustline}"
+  OUT="${PALE_EVIDENCE:-/logs/artifacts/EVIDENCE.json}"
+else
+  HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  PKG="$(cd "$HERE/../../.." && pwd)"
+  OUT="${PALE_EVIDENCE:-$PKG/demo/white-sands-weather/evidence/runs/reference/EVIDENCE.json}"
+fi
 node "$PKG/tools/reference_run.cjs" --out "$OUT"

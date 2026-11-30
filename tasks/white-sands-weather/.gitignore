@@ -1,0 +1,2 @@
+# Docker build context staged by tools/stage_harbor_env.sh; never commit it.
+/tasks/white-sands-weather/environment/stage/

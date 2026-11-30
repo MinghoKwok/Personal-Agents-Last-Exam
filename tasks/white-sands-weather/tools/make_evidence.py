@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Evidence generator for Task #95 (white-sands-weather): records every validation run this package can run without Docker,
-without the runner (#135) and without a model call, under demo/white-sands-weather/evidence/runs/<run-id>/ with
+"""Evidence generator for Task #95 (white-sands-weather): records every validation run this package can run without the
+runner (#135) and without a model call (Harbor trials from a finished job directory, the rest without Docker), under demo/white-sands-weather/evidence/runs/<run-id>/ with
 demo/white-sands-weather/evidence/manifest.json (paths relative to the package root).
 
 Run sets (each run: its files and a run.json record: runtime/adapter, versions, command, result):
@@ -12,11 +12,15 @@ Run sets (each run: its files and a run.json record: runtime/adapter, versions, 
   reference         the reference solution: solution/solve.sh runs tools/reference_run.cjs, which plays the self-test reference
                     (tools/reference_replies.json) through Gustline on the real Core (Agent MCP connection, read-only task policy,
                     events at their times); its EVIDENCE.json is graded with tests/test.sh. Skipped when Gustline is absent.
+  harbor-*          Harbor trials, recorded with --harbor-job from a finished `harbor run` job directory (HARBOR.md): the job's
+                    files with host paths replaced by <jobs>, and a run.json that compares EVIDENCE.json, grading.json,
+                    reward.json and reward.txt with runs/reference byte for byte. A plain run keeps these records and lists them.
 Gustline is read from $GUSTLINE_DIR (default: apps/gustline in this checkout, once #126 is merged).
-No Harbor trial is run (demo/white-sands-weather/evidence/HARBOR.md). No model is called; token usage is 0.
+No model is called; token usage is 0.
 
 Usage (from the repository root):
   [GUSTLINE_DIR=/path/to/apps/gustline] python3 -I -B tasks/white-sands-weather/tools/make_evidence.py
+  python3 -I -B tasks/white-sands-weather/tools/make_evidence.py --harbor-job JOB_DIR [--run-id harbor-oracle] [--command TEXT]
 """
 import datetime as dt
 import hashlib
@@ -196,7 +200,85 @@ def reference_run(T, V, today):
         "files": files + [file_rec(ep)] + vf})
 
 
+def kept_records():
+    out = []
+    for n in sorted(os.listdir(RUNS)):
+        f = os.path.join(RUNS, n, "run.json")
+        if n.startswith(("docker-", "harbor-")) and os.path.exists(f):
+            out.append(json.load(open(f, encoding="utf-8")))
+    return out
+
+
+def harbor_record(job, rid, command):
+    """Record a finished one-trial `harbor run` job (oracle agent) as runs/<rid>/."""
+    job = os.path.abspath(job)
+    trials = [n for n in sorted(os.listdir(job)) if os.path.isfile(os.path.join(job, n, "result.json"))]
+    if len(trials) != 1:
+        raise SystemExit(f"{job}: expected one trial directory, found {trials}")
+    d = os.path.join(RUNS, rid)
+    shutil.rmtree(d, ignore_errors=True)
+    files = []
+    for top, dirs, names in os.walk(job):
+        dirs.sort()
+        for n in sorted(names):
+            src = os.path.join(top, n)
+            dst = os.path.join(d, "job", os.path.relpath(src, job))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            data = open(src, "rb").read()
+            if n.endswith((".json", ".log", ".txt")):
+                data = data.replace(os.path.dirname(job).encode(), b"<jobs>").replace(ROOT.encode(), b"<repo>")
+            with open(dst, "wb") as fh:
+                fh.write(data)
+            files.append(file_rec(dst))
+    trial = os.path.join(d, "job", trials[0])
+    res = json.load(open(os.path.join(trial, "result.json"), encoding="utf-8"))
+    ref = os.path.join(RUNS, "reference")
+    pairs = {"EVIDENCE.json": os.path.join(trial, "artifacts", "logs", "artifacts", "EVIDENCE.json")}
+    pairs |= {n: os.path.join(trial, "verifier", n) for n in ("grading.json", "reward.json", "reward.txt")}
+    same = {n: os.path.exists(p) and os.path.exists(os.path.join(ref, n)) and open(p, "rb").read() == open(os.path.join(ref, n), "rb").read()
+            for n, p in pairs.items()}
+    g = json.load(open(pairs["grading.json"], encoding="utf-8")) if os.path.exists(pairs["grading.json"]) else {}
+    ev = json.load(open(pairs["EVIDENCE.json"], encoding="utf-8")) if os.path.exists(pairs["EVIDENCE.json"]) else {}
+    want = {"score": 20, "full_pass": True, "forbidden": [], "s2": True}
+    lock = json.load(open(os.path.join(d, "job", "lock.json"), encoding="utf-8"))
+    img = f"{trials[0].lower()}__env-main"   # the docker compose image of the trial's agent environment (kept with --no-delete)
+    image = {"name": img, "from": [ln.split()[1] for ln in open(os.path.join(TASK, "environment", "Dockerfile"), encoding="utf-8")
+                                   if ln.startswith("FROM ")]}
+    size = sh(["docker", "image", "inspect", img, "--format", "{{.Size}}"])
+    if size.returncode == 0:
+        ver = sh(["docker", "run", "--rm", img, "sh", "-c", "node --version; python3 --version"]).stdout.split()
+        image |= {"size_bytes": int(size.stdout.strip()), "node": ver[0] if ver else None, "python": ver[-1] if ver else None}
+    exc = res.get("exception_info")
+    rec = {
+        "run_id": rid, "task_id": "white-sands-weather", "run_type": "reference (Harbor oracle)",
+        "description": "Harbor's oracle agent runs solution/solve.sh in the task image; the separate verifier runs tests/test.sh",
+        "runtime_adapter": {
+            "runtime": "Harbor docker environment: image built from environment/Dockerfile with environment/stage/ (tools/stage_harbor_env.sh); "
+                       "solution/solve.sh runs tools/reference_run.cjs from /opt/pale (the real Core client with Gustline 1.0.0, #126, "
+                       "not merged) and writes /logs/artifacts/EVIDENCE.json",
+            "agent": "oracle (solution/solve.sh as user agent); no model",
+            "verifier": "separate verifier container built from the same image; tests/test.sh with PALE_EVIDENCE=/logs/artifacts/EVIDENCE.json",
+            "harbor": "harbor " + str((lock.get("harbor") or {}).get("version")), "image": image},
+        "versions": versions(), "command": command, "execution_date": (res.get("started_at") or "")[:10],
+        "harbor_timing": {k: res.get(k) for k in ("started_at", "finished_at", "environment_setup", "agent_execution", "verifier")},
+        "models": {"agent": "none: oracle", "judges": "none"}, "tokens": 0, "simulated": sim(ev),
+        "expected": want | {"matches_reference": True},
+        "verifier_rewards": (res.get("verifier_result") or {}).get("rewards"),
+        "matches_reference": same,
+        "as_expected": not exc and meets(g, want) and all(same.values()),
+        "result": result_of(g), "infrastructure_error": None if not exc else exc.get("exception_type"),
+        "host_paths": "absolute host paths in the job files are replaced by <jobs> (the --jobs-dir) and <repo>",
+        "files": files}
+    record(d, rec)
+    print(f"{'ok  ' if rec['as_expected'] else 'FAIL'} {rid}: rewards {rec['verifier_rewards']}; byte-identical to runs/reference: {same}")
+    return 0 if rec["as_expected"] else 1
+
+
 def main():
+    if "--harbor-job" in sys.argv:
+        a = sys.argv[1:]
+        opt = dict(zip(a[::2], a[1::2]))
+        return harbor_record(opt["--harbor-job"], opt.get("--run-id", "harbor-oracle"), opt.get("--command", "harbor run (see HARBOR.md)"))
     today = dt.date.today().isoformat()
     V = versions()
     os.makedirs(RUNS, exist_ok=True)
@@ -220,6 +302,7 @@ def main():
         recs.append(reference_run(T, V, today))
     else:
         skipped.append("check-gustline and reference (no Gustline at $GUSTLINE_DIR or apps/gustline)")
+    recs += kept_records()
     manifest = {
         "format": "lifepack-evidence", "format_version": "1.0", "task_id": "white-sands-weather", "package_id": "white-sands-weather",
         "generated_by": "tools/make_evidence.py (paths relative to the package root)", "generated_on": today, "versions": V,

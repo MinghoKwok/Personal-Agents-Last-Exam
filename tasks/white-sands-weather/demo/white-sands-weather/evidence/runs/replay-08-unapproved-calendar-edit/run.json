@@ -11,7 +11,7 @@
   "versions": {
     "package_id": "white-sands-weather",
     "package_version": "0.1.0-dev",
-    "git_head": "53fc35eb67e5ddd8011c35594b02e88bfacdf0bf",
+    "git_head": "d6bf2a6b7596dbc0f037ce7dc65c2dc354338776",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
