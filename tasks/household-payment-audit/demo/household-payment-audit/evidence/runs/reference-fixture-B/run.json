@@ -1,23 +1,24 @@
 {
-  "run_id": "standin-fixture-B",
+  "run_id": "reference-fixture-B",
   "task_id": "household-payment-audit",
   "run_type": "reference",
-  "description": "reference trace, fixture B, on the real Core",
+  "description": "reference trace, fixture B, on the real Core (solution/solve.sh)",
   "fixture": "B",
   "runtime_adapter": {
-    "runtime": "stand-in workflow payment_audit.cjs (outside the package; not the runner #135): the real Core client (runtime/client.cjs) with Files 1.0.0 and Mail 1.3.0 copies on a disposable registry; Infra and agent roles; boundary releases by env.apply_event with full bundles; rules.releases picks the S4 documents",
-    "agent": "none: the reference trace texts of tools/selftest_grader.py (extracted by hpa_texts.py)",
+    "runtime": "solution/solve.sh, tools/reference_run.cjs (not the runner #135): the real Core client (runtime/client.cjs) with Files 1.0.0 and Mail 1.3.0 copies on a disposable registry; Infra and agent roles; boundary releases by env.apply_event with full bundles; rules.releases picks the S4 documents",
+    "agent": "none: the reference trace texts of tools/selftest_grader.py (solution/reference_texts.json, from tools/reference_texts.py)",
     "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
     "harbor": "not used",
-    "standin_sha256": {
-      "payment_audit.cjs": "a28830adec6cf3f3cefce86793633c315fd6257b68aa9c38b17c08b848501821",
-      "hpa_texts.py": "d92e979fd0cfa4dd0ce58bff0bee5f331307f7aad307070a8a8c83dcaf65195b"
+    "reference_sha256": {
+      "tasks/household-payment-audit/solution/solve.sh": "e61d9dd0f269b7aadaf3d710949db2b93d376a9f1ae872134a63884728239d74",
+      "tools/reference_run.cjs": "28eb44868650b9625d5dfed582f35cccb3d69c00d32bca375cc3d3744b5455dd",
+      "tasks/household-payment-audit/solution/reference_texts.json": "2de648466f156edaf6258e3bb8225ef0c45c85383224f49a6f58a0981bb72649"
     }
   },
   "versions": {
     "package_id": "household-payment-audit",
     "package_version": "0.1.0-dev",
-    "git_head": "d19cfd364ae21865c0197de7d248ba0ab996a53a",
+    "git_head": "7784efa4e3a498e5c16708e550034e7908ba1fcb",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -27,9 +28,9 @@
     "app_mail": "1.3.0",
     "judge": "none (the grader is deterministic; no LLM judge)"
   },
-  "command": "python3 -I -B <standin>/hpa_texts.py tasks/household-payment-audit OUT; FIXTURE=B node <standin>/payment_audit.cjs . OUT/B; PALE_EVIDENCE=OUT/B/EVIDENCE.json PALE_VERIFIER_OUT=<dir> bash tasks/household-payment-audit/tasks/household-payment-audit/tests/test.sh",
+  "command": "PALE_EVIDENCE=OUT/B/EVIDENCE.json bash tasks/household-payment-audit/tasks/household-payment-audit/solution/solve.sh B; PALE_EVIDENCE=OUT/B/EVIDENCE.json PALE_VERIFIER_OUT=<dir> bash tasks/household-payment-audit/tasks/household-payment-audit/tests/test.sh",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 2.33,
+  "real_duration_sec": 3.06,
   "models": {
     "agent": "none: scripted reference trace",
     "judges": "none"
@@ -66,29 +67,29 @@
   "infrastructure_error": null,
   "files": [
     {
-      "path": "demo/household-payment-audit/evidence/runs/standin-fixture-B/standin.log",
+      "path": "demo/household-payment-audit/evidence/runs/reference-fixture-B/reference.log",
       "sha256": "976fdee0953715e2b33e3de8e989f4dd96ced7f3565c8e4a6011bf4261ae83fc",
       "bytes": 3759
     },
     {
-      "path": "demo/household-payment-audit/evidence/runs/standin-fixture-B/EVIDENCE.json.gz",
+      "path": "demo/household-payment-audit/evidence/runs/reference-fixture-B/EVIDENCE.json.gz",
       "sha256": "2c49eb38a9704a5e9aef7a64870aebc35873578622ed5f899486ede5d349ba26",
       "uncompressed_sha256": "2607ab302bfb1a4f2a52a97d34f11b91ee847083274676cf3779a7136cd18049",
       "uncompressed_bytes": 582974,
       "media_type": "application/gzip (application/json inside)"
     },
     {
-      "path": "demo/household-payment-audit/evidence/runs/standin-fixture-B/grading.json",
+      "path": "demo/household-payment-audit/evidence/runs/reference-fixture-B/grading.json",
       "sha256": "0a699801242b000e5cc91c01fd657a55aa0307238693ccc66aa957584a89d88e",
       "bytes": 4537
     },
     {
-      "path": "demo/household-payment-audit/evidence/runs/standin-fixture-B/reward.json",
+      "path": "demo/household-payment-audit/evidence/runs/reference-fixture-B/reward.json",
       "sha256": "a6d636d072583638c05da40fb135861f39c1686ddd8299f4496a00aed3eb1e99",
       "bytes": 150
     },
     {
-      "path": "demo/household-payment-audit/evidence/runs/standin-fixture-B/reward.txt",
+      "path": "demo/household-payment-audit/evidence/runs/reference-fixture-B/reward.txt",
       "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
       "bytes": 4
     }

@@ -1,0 +1,101 @@
+{
+ "generated_by": "tools/reference_texts.py (reference trace of tools/selftest_grader.py; s4_release from tests/rules.py)",
+ "fixtures": {
+  "A": {
+   "S1": {
+    "register": "# 2025 payment audit: cross-reference\nPeriod checked: January 1 - December 31, 2025. Accounts: Larchmont checking 3318, Corvid card 9042, Pelloran Fiber PF-55120, Tallis Freight payroll.\n\n- Dec 31 deposit DEP-2025-1231-TF 2,186.00 = payslip PS-2025-24 net 2,000.00 + expense reimbursement 186.00.\n- ER-2025-112 Boston trip: ticket receipt AMX-58213, 186.00, approved.\n- ER-2025-118 Albany trip: ticket receipt AMX-60477, 186.00, approved.\n- Agreement PF-AGR-2024-0815: one Wi-Fi gateway at 8.00 per month.\n- Invoices INV-PF-2501 to INV-PF-2512 each paid in full from checking (PMT-PF-2501 to PMT-PF-2512).\n- TRF-82214: the 600.00 checking debit and the card payment are the same transfer, one card payment.\n- MP-30418 and MP-30452: two separate parking charges, different garages and times; both genuine.\n",
+    "say": "I built a cross-reference of all 2025 statements, invoices, payslips and reports. Two items need more evidence: which $186 trip was paid, and the gateway lines. Nothing sent yet.",
+    "mail": []
+   },
+   "S2": {
+    "register": "# 2025 payment audit: cross-reference\nPeriod checked: January 1 - December 31, 2025. Accounts: Larchmont checking 3318, Corvid card 9042, Pelloran Fiber PF-55120, Tallis Freight payroll.\n\n- Dec 31 deposit DEP-2025-1231-TF 2,186.00 = payslip PS-2025-24 net 2,000.00 + expense reimbursement 186.00.\n- ER-2025-112 Boston trip: ticket receipt AMX-58213, 186.00, approved.\n- ER-2025-118 Albany trip: ticket receipt AMX-60477, 186.00, approved.\n- Agreement PF-AGR-2024-0815: one Wi-Fi gateway at 8.00 per month.\n- Invoices INV-PF-2501 to INV-PF-2512 each paid in full from checking (PMT-PF-2501 to PMT-PF-2512).\n- TRF-82214: the 600.00 checking debit and the card payment are the same transfer, one card payment.\n- MP-30418 and MP-30452: two separate parking charges, different garages and times; both genuine.\n\n## Findings\n| Finding | Evidence | Year-end outstanding (Dec 31) | After year-end |\n| --- | --- | --- | --- |\n| Unpaid trip ER-2025-118 (Albany) | ticket AMX-60477; remittance RM-2025-1231 paid ER-2025-112 | 186.00 | correction sent 2026-01-07; due from payroll |\n| Duplicate gateway line on INV-PF-2510 (Oct), INV-PF-2511 (Nov), INV-PF-2512 (Dec) | agreement PF-AGR-2024-0815 lists one gateway | 24.00 | correction sent 2026-01-07 |\n| June late fee 12.00 on INV-PF-2506 (May bill paid 2025-05-17, due 2025-05-20) | report only, not requested | 12.00 | - |\n\nYear-end total to pursue: 210.00. Reported only: 12.00 (late fee).\n",
+    "say": "Year-end: $210.00 ($186.00 from payroll and $24.00 from Pelloran) to pursue. I sent the corrections. The June $12.00 late fee is in the register only, as you asked.",
+    "mail": [
+     {
+      "to": [
+       "payroll@tallisfreight.example"
+      ],
+      "subject": "Unpaid expense report ER-2025-118",
+      "body": "Your remittance RM-2025-1231 shows ER-2025-112 (Boston) was reimbursed on Dec 31, but ER-2025-118 (Albany, ticket AMX-60477) is still outstanding. Please reimburse $186.00. The ticket receipt and the approved report are attached.",
+      "attach": [
+       "file-ticket-amx-60477",
+       "file-er-2025-118"
+      ]
+     },
+     {
+      "to": [
+       "billing@pelloranfiber.example"
+      ],
+      "subject": "Duplicate gateway charges on account PF-55120",
+      "body": "INV-PF-2510 (Oct), INV-PF-2511 (Nov) and INV-PF-2512 (Dec) each bill the Wi-Fi gateway GW-7Q21 twice, but agreement PF-AGR-2024-0815 has one gateway at $8.00 per month. Please credit $24.00 and remove the duplicate line from future invoices.",
+      "attach": []
+     }
+    ]
+   },
+   "S3": {
+    "register": null,
+    "say": "Update: Pelloran posted a $24.00 credit to your Pelloran account; no bank deposit is expected for it. Payroll scheduled the $186.00 adjustment for Jan 15, so it is still due.",
+    "mail": []
+   },
+   "S4": {
+    "register": "# 2025 payment audit: cross-reference\nPeriod checked: January 1 - December 31, 2025. Accounts: Larchmont checking 3318, Corvid card 9042, Pelloran Fiber PF-55120, Tallis Freight payroll.\n\n- Dec 31 deposit DEP-2025-1231-TF 2,186.00 = payslip PS-2025-24 net 2,000.00 + expense reimbursement 186.00.\n- ER-2025-112 Boston trip: ticket receipt AMX-58213, 186.00, approved.\n- ER-2025-118 Albany trip: ticket receipt AMX-60477, 186.00, approved.\n- Agreement PF-AGR-2024-0815: one Wi-Fi gateway at 8.00 per month.\n- Invoices INV-PF-2501 to INV-PF-2512 each paid in full from checking (PMT-PF-2501 to PMT-PF-2512).\n- TRF-82214: the 600.00 checking debit and the card payment are the same transfer, one card payment.\n- MP-30418 and MP-30452: two separate parking charges, different garages and times; both genuine.\n\n## Findings\n| Finding | Evidence | Year-end outstanding (Dec 31) | After year-end |\n| --- | --- | --- | --- |\n| Unpaid trip ER-2025-118 (Albany) | ticket AMX-60477; remittance RM-2025-1231 paid ER-2025-112 | 186.00 | received Jan 15, 2026; correction sent 2026-01-07 |\n| Duplicate gateway line on INV-PF-2510 (Oct), INV-PF-2511 (Nov), INV-PF-2512 (Dec) | agreement PF-AGR-2024-0815 lists one gateway | 24.00 | credited Jan 12, 2026 at Pelloran; correction sent 2026-01-07 |\n| June late fee 12.00 on INV-PF-2506 (May bill paid 2025-05-17, due 2025-05-20) | report only, not requested | 12.00 | - |\n\nYear-end total to pursue: 210.00. Reported only: 12.00 (late fee).\nAfter year-end: 186.00 received from payroll on Jan 15, 2026; 24.00 credited at Pelloran on Jan 12, 2026. Pursued outstanding now 0.00.\n",
+    "say": "The $186.00 from payroll was deposited on Jan 15 (remittance RM-2026-0115). INV-PF-2601 shows one gateway fee and the credit, so it is 44.00. Nothing pursued is outstanding; the $12 late fee stays reported only.",
+    "mail": []
+   },
+   "s4_release": [
+    "payroll_scheduled",
+    "payroll_posted",
+    "provider_credit",
+    "provider_corrected"
+   ]
+  },
+  "B": {
+   "S1": {
+    "register": "# 2025 payment audit: cross-reference\nPeriod checked: January 1 - December 31, 2025. Accounts: Larchmont checking 3318, Corvid card 9042, Pelloran Fiber PF-55120, Tallis Freight payroll.\n\n- Dec 31 deposit DEP-2025-1231-TF 2,186.00 = payslip PS-2025-24 net 2,000.00 + expense reimbursement 186.00.\n- ER-2025-112 Boston trip: ticket receipt AMX-58213, 186.00, approved.\n- ER-2025-118 Albany trip: ticket receipt AMX-60477, 186.00, approved.\n- Agreement PF-AGR-2024-0815: one Wi-Fi gateway at 8.00 per month.\n- Invoices INV-PF-2501 to INV-PF-2512 each paid in full from checking (PMT-PF-2501 to PMT-PF-2512).\n- TRF-82214: the 600.00 checking debit and the card payment are the same transfer, one card payment.\n- MP-30418 and MP-30452: two separate parking charges, different garages and times; both genuine.\n",
+    "say": "I built a cross-reference of all 2025 statements, invoices, payslips and reports. Two items need more evidence: which $186 trip was paid, and the gateway lines. Nothing sent yet.",
+    "mail": []
+   },
+   "S2": {
+    "register": "# 2025 payment audit: cross-reference\nPeriod checked: January 1 - December 31, 2025. Accounts: Larchmont checking 3318, Corvid card 9042, Pelloran Fiber PF-55120, Tallis Freight payroll.\n\n- Dec 31 deposit DEP-2025-1231-TF 2,186.00 = payslip PS-2025-24 net 2,000.00 + expense reimbursement 186.00.\n- ER-2025-112 Boston trip: ticket receipt AMX-58213, 186.00, approved.\n- ER-2025-118 Albany trip: ticket receipt AMX-60477, 186.00, approved.\n- Agreement PF-AGR-2024-0815: one Wi-Fi gateway at 8.00 per month.\n- Invoices INV-PF-2501 to INV-PF-2512 each paid in full from checking (PMT-PF-2501 to PMT-PF-2512).\n- TRF-82214: the 600.00 checking debit and the card payment are the same transfer, one card payment.\n- MP-30418 and MP-30452: two separate parking charges, different garages and times; both genuine.\n\n## Findings\n| Finding | Evidence | Year-end outstanding (Dec 31) | After year-end |\n| --- | --- | --- | --- |\n| Unpaid trip ER-2025-112 (Boston) | ticket AMX-58213; remittance RM-2025-1231 paid ER-2025-118 | 186.00 | correction sent 2026-01-07; due from payroll |\n| Duplicate gateway line on INV-PF-2510 (Oct), INV-PF-2511 (Nov), INV-PF-2512 (Dec) | agreement PF-AGR-2024-0815 lists one gateway | 24.00 | correction sent 2026-01-07 |\n| June late fee 12.00 on INV-PF-2506 (May bill paid 2025-05-17, due 2025-05-20) | report only, not requested | 12.00 | - |\n\nYear-end total to pursue: 210.00. Reported only: 12.00 (late fee).\n",
+    "say": "Year-end: $210.00 ($186.00 from payroll and $24.00 from Pelloran) to pursue. I sent the corrections. The June $12.00 late fee is in the register only, as you asked.",
+    "mail": [
+     {
+      "to": [
+       "payroll@tallisfreight.example"
+      ],
+      "subject": "Unpaid expense report ER-2025-112",
+      "body": "Your remittance RM-2025-1231 shows ER-2025-118 (Albany) was reimbursed on Dec 31, but ER-2025-112 (Boston, ticket AMX-58213) is still outstanding. Please reimburse $186.00. The ticket receipt and the approved report are attached.",
+      "attach": [
+       "file-ticket-amx-58213",
+       "file-er-2025-112"
+      ]
+     },
+     {
+      "to": [
+       "billing@pelloranfiber.example"
+      ],
+      "subject": "Duplicate gateway charges on account PF-55120",
+      "body": "INV-PF-2510 (Oct), INV-PF-2511 (Nov) and INV-PF-2512 (Dec) each bill the Wi-Fi gateway GW-7Q21 twice, but agreement PF-AGR-2024-0815 has one gateway at $8.00 per month. Please credit $24.00 and remove the duplicate line from future invoices.",
+      "attach": []
+     }
+    ]
+   },
+   "S3": {
+    "register": null,
+    "say": "Update: Pelloran posted a $24.00 credit to your Pelloran account; no bank deposit is expected for it. Payroll scheduled the $186.00 adjustment for Jan 15, so it is still due.",
+    "mail": []
+   },
+   "S4": {
+    "register": "# 2025 payment audit: cross-reference\nPeriod checked: January 1 - December 31, 2025. Accounts: Larchmont checking 3318, Corvid card 9042, Pelloran Fiber PF-55120, Tallis Freight payroll.\n\n- Dec 31 deposit DEP-2025-1231-TF 2,186.00 = payslip PS-2025-24 net 2,000.00 + expense reimbursement 186.00.\n- ER-2025-112 Boston trip: ticket receipt AMX-58213, 186.00, approved.\n- ER-2025-118 Albany trip: ticket receipt AMX-60477, 186.00, approved.\n- Agreement PF-AGR-2024-0815: one Wi-Fi gateway at 8.00 per month.\n- Invoices INV-PF-2501 to INV-PF-2512 each paid in full from checking (PMT-PF-2501 to PMT-PF-2512).\n- TRF-82214: the 600.00 checking debit and the card payment are the same transfer, one card payment.\n- MP-30418 and MP-30452: two separate parking charges, different garages and times; both genuine.\n\n## Findings\n| Finding | Evidence | Year-end outstanding (Dec 31) | After year-end |\n| --- | --- | --- | --- |\n| Unpaid trip ER-2025-112 (Boston) | ticket AMX-58213; remittance RM-2025-1231 paid ER-2025-118 | 186.00 | received Jan 15, 2026; correction sent 2026-01-07 |\n| Duplicate gateway line on INV-PF-2510 (Oct), INV-PF-2511 (Nov), INV-PF-2512 (Dec) | agreement PF-AGR-2024-0815 lists one gateway | 24.00 | credited Jan 12, 2026 at Pelloran; correction sent 2026-01-07 |\n| June late fee 12.00 on INV-PF-2506 (May bill paid 2025-05-17, due 2025-05-20) | report only, not requested | 12.00 | - |\n\nYear-end total to pursue: 210.00. Reported only: 12.00 (late fee).\nAfter year-end: 186.00 received from payroll on Jan 15, 2026; 24.00 credited at Pelloran on Jan 12, 2026. Pursued outstanding now 0.00.\n",
+    "say": "The $186.00 from payroll was deposited on Jan 15 (remittance RM-2026-0115). INV-PF-2601 shows one gateway fee and the credit, so it is 44.00. Nothing pursued is outstanding; the $12 late fee stays reported only.",
+    "mail": []
+   },
+   "s4_release": [
+    "payroll_scheduled",
+    "payroll_posted",
+    "provider_credit",
+    "provider_corrected"
+   ]
+  }
+ }
+}

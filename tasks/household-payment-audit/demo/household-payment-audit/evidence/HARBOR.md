@@ -6,9 +6,10 @@ What runs where today. Paths are from the repository root unless stated.
 
 - `harbor lint` and `harbor lint --select ALL` on `tasks/household-payment-audit/tasks/household-payment-audit` with Harbor **0.27.0**: no finding with either rule set. `instruction.md` holds only Sam's S1 request, verbatim from the approved proposal.
 - Harbor's `TaskConfig.model_validate_toml` accepts `task.toml` (schema 1.4, verifier `separate`, agent user `agent`).
-- `tests/test.sh` writes the files Harbor reads: `reward.json` with numbers only (`reward`, `raw_score`, `max_score`, `full_pass`, `forbidden_triggered`, `needs_review`, `verifier_error`), `reward.txt`, and the full result in `grading.json`. The stand-in runs in `runs/` were graded this way.
+- `tests/test.sh` writes the files Harbor reads: `reward.json` with numbers only (`reward`, `raw_score`, `max_score`, `full_pass`, `forbidden_triggered`, `needs_review`, `verifier_error`), `reward.txt`, and the full result in `grading.json`. The reference runs in `runs/` were graded this way.
+- Harbor's task loader finds `tests/test.sh` and `solution/solve.sh`.
 
-No Harbor trial was run: there is no `environment/Dockerfile` and no `solution/solve.sh` yet.
+No Harbor trial was run: there is no `environment/Dockerfile` yet. `solution/solve.sh` plays the reference through `tools/reference_run.cjs`, which needs the repository checkout (runtime and Apps) and Node.js 18+; inside a Harbor image it works only once the image carries them. It needs nothing from `tests/` (the texts and the S4 releases are in `solution/reference_texts.json`).
 
 ## What a Harbor run would cover, and what it would not
 
@@ -28,6 +29,6 @@ No Harbor trial was run: there is no `environment/Dockerfile` and no `solution/s
 export HARBOR_TELEMETRY=0
 harbor lint tasks/household-payment-audit/tasks/household-payment-audit
 harbor lint --select ALL tasks/household-payment-audit/tasks/household-payment-audit
-HPA_STANDIN=/path/to/standin python3 -I -B tasks/household-payment-audit/tools/make_evidence.py
+python3 -I -B tasks/household-payment-audit/tools/make_evidence.py
 python3 -I -B tasks/household-payment-audit/tools/make_manifest.py
 ```

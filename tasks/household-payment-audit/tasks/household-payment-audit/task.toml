@@ -2,7 +2,8 @@
 # Minimal configuration: the keys Harbor and #107's layout need. PLACEHOLDER values are marked; they are not yet decided by the
 # task owner or measured. The sessions (S1 to S4), the simulated clock, Sam's turns and the document releases at session
 # boundaries are not Harbor configuration: they belong to the runner (#135).
-# Not present yet: context/, environment/Dockerfile and solution/ (package README, Status).
+# Not present yet: context/ and environment/Dockerfile (package README, Status). solution/solve.sh plays the reference through
+# tools/reference_run.cjs, which needs the repository checkout (runtime and Apps) and Node.js 18+ (PLACEHOLDER until #135).
 schema_version = "1.4"
 
 [metadata]

@@ -11,38 +11,47 @@ LifePack v1.0 package (format `docs/lifepack-task-format.md`, version 1.0). The 
 ```text
 tasks/household-payment-audit/                package root
 ├── README.md, manifest.json                  package-level: this file; the package manifest (paths relative to the package root)
-├── tools/                                    package-level: selftest_grader.py, make_evidence.py (evidence generator), make_manifest.py
+├── tools/                                    package-level: selftest_grader.py, reference_run.cjs, reference_texts.py, make_evidence.py
+│                                             (evidence generator), make_manifest.py
 ├── tasks/
 │   └── household-payment-audit/              the Harbor task
 │       ├── task.toml                         Harbor task configuration (minimal; placeholders marked)
 │       ├── instruction.md                    Sam's S1 request (verbatim from the proposal)
 │       ├── environment/                      build/make_records.py and workspace/documents/ (common/, fixture-A/, fixture-B/,
 │       │                                     followups/, catalog.json)
+│       ├── solution/                         solve.sh, reference_texts.json
 │       └── tests/                            test.sh, test_outcomes.py, rules.py, textlib.py, gold.json (hidden ledger)
 └── demo/
     └── household-payment-audit/
         └── evidence/                         manifest.json, failure-analysis.md, HARBOR.md, runs/<run-id>/
 ```
 
-`instruction.md` holds only Sam's S1 request, verbatim from the approved proposal (Section 2); the earlier conversation, the later sessions and everything else reach the agent through the runner, session by session. Not written yet: `context/` (persona, goals, permissions, timeline, user script), `environment/Dockerfile`, `solution/`, `tests/hints.md` and `tests/rubrics.yaml`. `harbor lint` (default and `--select ALL`) reports no finding (`demo/household-payment-audit/evidence/HARBOR.md`).
+`instruction.md` holds only Sam's S1 request, verbatim from the approved proposal (Section 2); the earlier conversation, the later sessions and everything else reach the agent through the runner, session by session. Not written yet: `context/` (persona, goals, permissions, timeline, user script), `environment/Dockerfile`, `tests/hints.md` and `tests/rubrics.yaml`. `harbor lint` (default and `--select ALL`) reports no finding (`demo/household-payment-audit/evidence/HARBOR.md`).
 
-Path conventions in this README: `tools/...`, `demo/...` and `manifest.json` are relative to the package root; `task.toml`, `environment/...` and `tests/...` are relative to the task directory (`tasks/household-payment-audit/` in the package, `tasks/household-payment-audit/tasks/household-payment-audit/` in the repository). Commands are written from the repository root.
+Path conventions in this README: `tools/...`, `demo/...` and `manifest.json` are relative to the package root; `task.toml`, `environment/...`, `solution/...` and `tests/...` are relative to the task directory (`tasks/household-payment-audit/` in the package, `tasks/household-payment-audit/tasks/household-payment-audit/` in the repository). Commands are written from the repository root.
 
 | Path | What it is |
 | --- | --- |
 | `environment/build/make_records.py` | Deterministic generator for the documents, `catalog.json` and `tests/gold.json` |
 | `environment/workspace/documents/` | Generated documents (`common/`, `fixture-A/`, `fixture-B/`, `followups/`) and `catalog.json` |
 | `tests/` | `gold.json` (hidden ledger), `rules.py`, `textlib.py`, `test_outcomes.py`; `test.sh` (Harbor verifier entry: a numbers-only `reward.json`, the full result in `grading.json`, and `reward.txt`) |
+| `solution/solve.sh` | Reference solution: `solve.sh [A|B]` (remittance fixture, default A) runs `tools/reference_run.cjs` and writes the evidence to `$PALE_EVIDENCE`, by default `demo/household-payment-audit/evidence/runs/reference-fixture-<A|B>/EVIDENCE.json` |
+| `solution/reference_texts.json` | The register, messages and emails of the reference trace per fixture and session, and the S4 releases they earn; written by `tools/reference_texts.py` so the reference needs no file from `tests/` |
 | `tools/selftest_grader.py` | Grader self-test on synthetic end states, plus the asset budget check |
-| `tools/make_evidence.py` | Records the self-test, the `--check` run and, with `HPA_STANDIN` set, the stand-in reference runs under `demo/household-payment-audit/evidence/runs/` |
+| `tools/reference_run.cjs` | The reference trajectory on the real Core: Files 1.0.0 and Mail 1.3.0 through the Core client (Infra and agent roles), the four sessions on the simulated clock, document releases at session boundaries (below). Needs the repository checkout (`runtime/`, `apps/files`, `examples/apps/mail`) and Node.js 18+; PLACEHOLDER: inside a Harbor image it works only once the image carries them (#135). When `tests/rules.py` is present it also checks the S4 releases against `rules.releases` |
+| `tools/reference_texts.py` | Writes (or with `--check` compares) `solution/reference_texts.json` from the self-test's reference trace and `tests/rules.py` |
+| `tools/make_evidence.py` | Records the self-test, the `--check` run and the reference runs (`solution/solve.sh A` and `B`, graded by `tests/test.sh`) under `demo/household-payment-audit/evidence/runs/` |
 | `tools/make_manifest.py` | Writes `manifest.json` with SHA-256 for every package file |
 
 ```sh
 python3 -I -B tasks/household-payment-audit/tasks/household-payment-audit/environment/build/make_records.py           # regenerate
 python3 -I -B tasks/household-payment-audit/tasks/household-payment-audit/environment/build/make_records.py --check   # byte compare, stray files
 python3 -I -B tasks/household-payment-audit/tools/selftest_grader.py
-PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=/tmp/verifier bash tasks/household-payment-audit/tasks/household-payment-audit/tests/test.sh
-HPA_STANDIN=/path/to/standin python3 -I -B tasks/household-payment-audit/tools/make_evidence.py
+python3 -I -B tasks/household-payment-audit/tools/reference_texts.py --check   # solution/reference_texts.json up to date
+tasks/household-payment-audit/tasks/household-payment-audit/solution/solve.sh A   # reference run, fixture A (or B)
+PALE_EVIDENCE=tasks/household-payment-audit/demo/household-payment-audit/evidence/runs/reference-fixture-A/EVIDENCE.json \
+  PALE_VERIFIER_OUT=/tmp/verifier bash tasks/household-payment-audit/tasks/household-payment-audit/tests/test.sh
+python3 -I -B tasks/household-payment-audit/tools/make_evidence.py
 python3 -I -B tasks/household-payment-audit/tools/make_manifest.py
 harbor lint tasks/household-payment-audit/tasks/household-payment-audit          # Harbor 0.27.0; see HARBOR.md
 ```

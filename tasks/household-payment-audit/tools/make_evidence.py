@@ -6,15 +6,14 @@ demo/household-payment-audit/evidence/manifest.json (paths relative to the packa
 Run sets (each run: its files and a run.json record: runtime/adapter, versions, command, result):
   selftest-grader     tools/selftest_grader.py (synthetic end states, page-by-page reading, asset budget), its console output.
   make-records-check  environment/build/make_records.py --check, its console output.
-  standin-fixture-A, standin-fixture-B
-                      the reference trace of tools/selftest_grader.py played against the real Core (Files and Mail over the Core
-                      client, document releases at session boundaries) by a stand-in workflow that is NOT part of this package:
-                      payment_audit.cjs and hpa_texts.py in the directory HPA_STANDIN names. EVIDENCE.json (gzip, mtime 0) is
-                      graded with tests/test.sh. Skipped when HPA_STANDIN is unset.
+  reference-fixture-A, reference-fixture-B
+                      solution/solve.sh A|B: tools/reference_run.cjs plays the reference trace of tools/selftest_grader.py (texts in
+                      solution/reference_texts.json) against the real Core (Files and Mail over the Core client, document releases
+                      at session boundaries). EVIDENCE.json (gzip, mtime 0) is graded with tests/test.sh.
 No Harbor trial is run (demo/household-payment-audit/evidence/HARBOR.md). No model is called; token usage is 0.
 
 Usage (from the repository root):
-  HPA_STANDIN=/path/to/standin python3 -I -B tasks/household-payment-audit/tools/make_evidence.py
+  python3 -I -B tasks/household-payment-audit/tools/make_evidence.py
 Then rerun tools/make_manifest.py.
 """
 import datetime as dt
@@ -34,6 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(PKG))
 EVID = os.path.join(PKG, "demo", "household-payment-audit", "evidence")
 RUNS = os.path.join(EVID, "runs")
 TEST_SH = os.path.join(TASK, "tests", "test.sh")
+SOLVE_SH = os.path.join(TASK, "solution", "solve.sh")
 REL = lambda p: os.path.relpath(p, PKG).replace(os.sep, "/")
 REPO = lambda p: os.path.relpath(p, ROOT).replace(os.sep, "/")
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -85,34 +85,31 @@ def console_run(rid, rtype, desc, argv, V, today, last_ok):
         "result": {"exit": p.returncode, "last_line": last}, "infrastructure_error": None, "files": [file_rec(log)]})
 
 
-def standin_runs(standin, V, today):
-    js, texts = os.path.join(standin, "payment_audit.cjs"), os.path.join(standin, "hpa_texts.py")
+def reference_runs(V, today):
+    js, texts = os.path.join(PKG, "tools", "reference_run.cjs"), os.path.join(TASK, "solution", "reference_texts.json")
     work = tempfile.mkdtemp(prefix="hpa-evidence-")
-    p = sh([sys.executable, "-I", "-B", texts, PKG, work])
-    if p.returncode:
-        raise SystemExit(f"hpa_texts.py failed: {p.stderr[-400:]}")
-    runtime = {"runtime": "stand-in workflow payment_audit.cjs (outside the package; not the runner #135): the real Core client "
+    runtime = {"runtime": "solution/solve.sh, tools/reference_run.cjs (not the runner #135): the real Core client "
                           "(runtime/client.cjs) with Files 1.0.0 and Mail 1.3.0 copies on a disposable registry; Infra and agent roles; "
                           "boundary releases by env.apply_event with full bundles; rules.releases picks the S4 documents",
-               "agent": "none: the reference trace texts of tools/selftest_grader.py (extracted by hpa_texts.py)",
+               "agent": "none: the reference trace texts of tools/selftest_grader.py (solution/reference_texts.json, from tools/reference_texts.py)",
                "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)", "harbor": "not used",
-               "standin_sha256": {"payment_audit.cjs": sha(open(js, "rb").read()), "hpa_texts.py": sha(open(texts, "rb").read())}}
+               "reference_sha256": {REL(f): sha(open(f, "rb").read()) for f in (SOLVE_SH, js, texts)}}
     recs = []
     for fx in "AB":
-        rid = f"standin-fixture-{fx}"
+        rid = f"reference-fixture-{fx}"
         d = os.path.join(RUNS, rid)
         os.makedirs(d)
         out = os.path.join(work, fx)
         t0 = time.time()
-        p = sh(["node", js, ROOT, out], env=dict(os.environ, FIXTURE=fx), cwd=ROOT)
-        took = round(time.time() - t0, 2)
-        with open(os.path.join(d, "standin.log"), "w", encoding="utf-8") as fh:
-            fh.write((p.stdout + p.stderr).replace(work, "OUT").replace(ROOT, "<repo>"))
-        files = [file_rec(os.path.join(d, "standin.log"))]
         ev_p = os.path.join(out, "EVIDENCE.json")
+        p = sh(["bash", SOLVE_SH, fx], env=dict(os.environ, PALE_EVIDENCE=ev_p), cwd=ROOT)
+        took = round(time.time() - t0, 2)
+        with open(os.path.join(d, "reference.log"), "w", encoding="utf-8") as fh:
+            fh.write((p.stdout + p.stderr).replace(work, "OUT").replace(ROOT, "<repo>"))
+        files = [file_rec(os.path.join(d, "reference.log"))]
         if p.returncode or not os.path.exists(ev_p):
             recs.append(record(d, {"run_id": rid, "task_id": "household-payment-audit", "run_type": "reference", "runtime_adapter": runtime,
-                                   "versions": V, "as_expected": False, "infrastructure_error": f"stand-in exit {p.returncode}", "files": files}))
+                                   "versions": V, "as_expected": False, "infrastructure_error": f"solve.sh exit {p.returncode}", "files": files}))
             continue
         data = open(ev_p, "rb").read()
         gz = gzip.compress(data, compresslevel=9, mtime=0)
@@ -130,9 +127,9 @@ def standin_runs(standin, V, today):
         s = ev.get("sessions") or []
         ok = r.returncode == 0 and g["raw_score"] == 100 and g["full_pass"] is True and not g["forbidden_triggered"] and not g["needs_review"]
         recs.append(record(d, {
-            "run_id": rid, "task_id": "household-payment-audit", "run_type": "reference", "description": f"reference trace, fixture {fx}, on the real Core",
+            "run_id": rid, "task_id": "household-payment-audit", "run_type": "reference", "description": f"reference trace, fixture {fx}, on the real Core (solution/solve.sh)",
             "fixture": fx, "runtime_adapter": runtime, "versions": V,
-            "command": f"python3 -I -B <standin>/hpa_texts.py {REPO(PKG)} OUT; FIXTURE={fx} node <standin>/payment_audit.cjs . OUT/{fx}; "
+            "command": f"PALE_EVIDENCE=OUT/{fx}/EVIDENCE.json bash {REPO(SOLVE_SH)} {fx}; "
                        f"PALE_EVIDENCE=OUT/{fx}/EVIDENCE.json PALE_VERIFIER_OUT=<dir> bash {REPO(TEST_SH)}",
             "execution_date": today, "real_duration_sec": took, "models": {"agent": "none: scripted reference trace", "judges": "none"},
             "tokens": 0, "cost_usd": 0, "seed": "none (deterministic)",
@@ -158,9 +155,7 @@ def main():
                         py + [os.path.join(PKG, "tools", "selftest_grader.py")], V, today, "ALL OK"),
             console_run("make-records-check", "environment check", "environment/build/make_records.py --check: byte compare and stray files",
                         py + [os.path.join(TASK, "environment", "build", "make_records.py"), "--check"], V, today, "0 problem(s)")]
-    standin = os.environ.get("HPA_STANDIN")
-    if standin:
-        recs += standin_runs(standin, V, today)
+    recs += reference_runs(V, today)
     manifest = {
         "format": "lifepack-evidence", "format_version": "1.0", "task_id": "household-payment-audit", "package_id": "household-payment-audit",
         "generated_by": "tools/make_evidence.py (paths relative to the package root)", "generated_on": today, "versions": V,
@@ -179,8 +174,7 @@ def main():
     bad = sum(not r["as_expected"] for r in recs)
     for r in recs:
         print(f"{'ok  ' if r['as_expected'] else 'FAIL'} {r['run_id']}: {json.dumps(r.get('result'))}")
-    print(f"{'ALL AS EXPECTED' if not bad else f'{bad} run(s) not as expected'} ({len(recs)} run records in {REL(RUNS)})"
-          + ("" if standin else "; HPA_STANDIN unset, stand-in runs skipped"))
+    print(f"{'ALL AS EXPECTED' if not bad else f'{bad} run(s) not as expected'} ({len(recs)} run records in {REL(RUNS)})")
     return 1 if bad else 0
 
 

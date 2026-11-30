@@ -18,7 +18,9 @@ def files():
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
         for n in sorted(names):
             rel = os.path.relpath(os.path.join(root, n), PKG).replace(os.sep, "/")
-            if rel == "manifest.json" or n.endswith(".pyc"):
+            # an uncompressed EVIDENCE.json in runs/ is the default output of solution/solve.sh, not a delivered file
+            # (make_evidence.py keeps only EVIDENCE.json.gz)
+            if rel == "manifest.json" or n.endswith(".pyc") or (n == "EVIDENCE.json" and "/evidence/runs/" in rel):
                 continue
             with open(os.path.join(root, n), "rb") as fh:
                 out[rel] = hashlib.sha256(fh.read()).hexdigest()
@@ -30,7 +32,7 @@ manifest = {
     "format_version": "1.0",
     "package_id": "household-payment-audit",
     "package_version": "0.1.0-dev",
-    "status": "work in progress: context/, environment/Dockerfile and solution/ are not written yet",
+    "status": "work in progress: context/ and environment/Dockerfile are not written yet",
     "tasks": [{
         "id": "household-payment-audit", "path": "tasks/household-payment-audit/",
         "proposal": "proposals/task/household-payment-audit.md on branch task/household-payment-audit (PR #129)",
