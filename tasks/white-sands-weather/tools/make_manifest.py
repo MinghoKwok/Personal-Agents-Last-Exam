@@ -30,7 +30,7 @@ manifest = {
     "format_version": "1.0",
     "package_id": "white-sands-weather",
     "package_version": "0.1.0-dev",
-    "status": "work in progress: instruction.md, context/, environment/Dockerfile and solution/ are not written yet",
+    "status": "work in progress: context/, environment/Dockerfile and solution/ are not written yet",
     "tasks": [{
         "id": "white-sands-weather", "path": "tasks/white-sands-weather/",
         "proposal_url": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/95",

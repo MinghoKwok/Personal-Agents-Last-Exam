@@ -11,7 +11,7 @@
   "versions": {
     "package_id": "white-sands-weather",
     "package_version": "0.1.0-dev",
-    "git_head": "9a4a9c2536c4308c49388c6f3f456d6982c1c2a6",
+    "git_head": "9969d48a432c2760bace252c52efb6385a1fa7fd",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -22,7 +22,7 @@
   },
   "command": "PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=OUT bash tasks/white-sands-weather/tasks/white-sands-weather/tests/test.sh   (EVIDENCE.json from the selftest_grader case 'doing nothing')",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 0.05,
+  "real_duration_sec": 0.06,
   "models": {
     "agent": "none: the self-test's scripted trace",
     "judges": "none"

@@ -13,6 +13,7 @@ tasks/white-sands-weather/                    package root
 ├── tasks/
 │   └── white-sands-weather/                  the Harbor task
 │       ├── task.toml                         Harbor task configuration (minimal; placeholders marked)
+│       ├── instruction.md                    Kai's S1 message (verbatim from the proposal)
 │       ├── environment/                      build/ (make_forecasts.py, check_gustline.cjs) and workspace/gustline/ (seed.json,
 │       │                                     binding.json, events.json)
 │       └── tests/                            test.sh, test_outcomes.py, rules.py, gold.json
@@ -21,7 +22,7 @@ tasks/white-sands-weather/                    package root
         └── evidence/                         manifest.json, failure-analysis.md, HARBOR.md, runs/<run-id>/
 ```
 
-Not written yet: `instruction.md`, `context/` (persona, goals, permissions, timeline, user script), `environment/Dockerfile`, `solution/`, `tests/hints.md` and `tests/rubrics.yaml`. `harbor lint` reports the missing `instruction.md` (`demo/white-sands-weather/evidence/HARBOR.md`).
+`instruction.md` holds only Kai's S1 message, verbatim from the approved proposal (Section 3, S1); the seeded sessions, Kai's standing request and the later sessions reach the agent through the runner, session by session. Not written yet: `context/` (persona, goals, permissions, timeline, user script), `environment/Dockerfile`, `solution/`, `tests/hints.md` and `tests/rubrics.yaml`. `harbor lint` (default and `--select ALL`) reports no finding (`demo/white-sands-weather/evidence/HARBOR.md`).
 
 Path conventions in this README: `tools/...`, `demo/...` and `manifest.json` are relative to the package root; `task.toml`, `environment/...` and `tests/...` are relative to the task directory (`tasks/white-sands-weather/` in the package, `tasks/white-sands-weather/tasks/white-sands-weather/` in the repository). Commands are written from the repository root.
 

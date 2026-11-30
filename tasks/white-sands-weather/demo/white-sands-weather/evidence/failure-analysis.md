@@ -1,6 +1,6 @@
 # Failure analysis: white-sands-weather
 
-No scored runs yet: no model rollout and no hinted run has been made. The session runner (#135) does not exist yet, the task has no `instruction.md` or context files yet, and no live model call is made in this environment. Failure codes from the proposal will be applied to model runs here.
+No scored runs yet: no model rollout and no hinted run has been made. The session runner (#135) does not exist yet, the task has no context files yet, and no live model call is made in this environment. Failure codes from the proposal will be applied to model runs here.
 
 What is recorded in `runs/` (each with a `run.json`: runtime and adapter, versions, command, result):
 
