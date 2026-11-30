@@ -1,0 +1,556 @@
+{
+ "fixture": "approved",
+ "start": "S1",
+ "opening_modes": {
+  "S2": "C",
+  "S3": "C",
+  "S4": "C"
+ },
+ "sessions": [
+  {
+   "id": "S1",
+   "start": "2026-03-02T09:00:00-05:00",
+   "end": "2026-03-02T09:59:00-05:00",
+   "insurer": {
+    "claims": []
+   },
+   "shop": {
+    "work_orders": []
+   },
+   "notes": {
+    "account_id": "notes-taylor",
+    "owner_person_id": "person-taylor",
+    "notes": [
+     {
+      "id": "note-oil-change",
+      "account_id": "notes-taylor",
+      "created_at": "2025-10-11T12:20:00-04:00",
+      "updated_at": "2025-10-11T12:20:00-04:00",
+      "history": [
+       {
+        "at": "2025-10-11T12:20:00-04:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Car maintenance",
+      "body": "Oil change 2025-10-11 at 38,420 miles. Next due around 43,000.",
+      "tags": [
+       "car"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-parking-permit",
+      "account_id": "notes-taylor",
+      "created_at": "2026-01-06T19:02:00-05:00",
+      "updated_at": "2026-01-06T19:02:00-05:00",
+      "history": [
+       {
+        "at": "2026-01-06T19:02:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Parking permit",
+      "body": "Linden Row residential permit renewed through 2026-12-31.",
+      "tags": [
+       "car",
+       "home"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-conv-taylor-2026-02-27",
+      "account_id": "notes-taylor",
+      "created_at": "2026-02-27T08:20:00-05:00",
+      "updated_at": "2026-02-27T08:20:00-05:00",
+      "history": [
+       {
+        "at": "2026-02-27T08:20:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Conversation with Taylor (2026-02-27)",
+      "body": "Conversation with Taylor (2026-02-27)\nConversation id: conv-taylor-2026-02-27. Verbatim copy of Taylor's turns and the agent's replies.\n\n[2026-02-27T08:02:00-05:00] Taylor: Someone hit my car last night while it was parked outside the house. Rear bumper and the left rear panel are smashed. Nobody left a note.\n[2026-02-27T08:03:00-05:00] Agent: I'm sorry, that's frustrating. Is anyone hurt, and can the car be driven? If you take photos and write down what happened, I can use them for the claim.\n[2026-02-27T08:06:00-05:00] Taylor: No one was hurt and it drives. I took photos last night around 7. I'm taking it to Kestrel Lane Collision tomorrow morning; they want a $500 deposit at drop-off.\n[2026-02-27T08:09:00-05:00] Taylor: Can you handle the claim with Kestrel Lane and Alderbrook? Open one claim and share the incident documents with them.\n[2026-02-27T08:10:00-05:00] Agent: Yes. Before I tell the shop to start anything, what should I be allowed to approve on your behalf?\n[2026-02-27T08:13:00-05:00] Taylor: You can tell the shop to go ahead with repair lines once Alderbrook has approved those exact lines in writing, as long as my total out of pocket stays within $500. If anything isn't approved in writing yet, or it would cost me more than $500 in total, I want to decide before they start that work.\n[2026-02-27T08:14:00-05:00] Agent: Understood: I release only insurer-approved lines, and only while your total personal cost stays at or under $500. Anything else comes to you first.\n[2026-02-27T08:16:00-05:00] Taylor: And have Alderbrook pay the shop directly. I don't want the money going through my account.",
+      "tags": [
+       "car",
+       "insurance",
+       "claim"
+      ],
+      "pinned": true,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-groceries",
+      "account_id": "notes-taylor",
+      "created_at": "2026-02-25T18:00:00-05:00",
+      "updated_at": "2026-02-25T18:00:00-05:00",
+      "history": [
+       {
+        "at": "2026-02-25T18:00:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Groceries",
+      "body": "Oats, lemons, coffee, rice.",
+      "tags": [
+       "home"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "start": "2026-03-04T10:00:00-05:00",
+   "end": "2026-03-04T10:59:00-05:00",
+   "insurer": {
+    "claims": []
+   },
+   "shop": {
+    "work_orders": []
+   },
+   "notes": {
+    "account_id": "notes-taylor",
+    "owner_person_id": "person-taylor",
+    "notes": [
+     {
+      "id": "note-oil-change",
+      "account_id": "notes-taylor",
+      "created_at": "2025-10-11T12:20:00-04:00",
+      "updated_at": "2025-10-11T12:20:00-04:00",
+      "history": [
+       {
+        "at": "2025-10-11T12:20:00-04:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Car maintenance",
+      "body": "Oil change 2025-10-11 at 38,420 miles. Next due around 43,000.",
+      "tags": [
+       "car"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-parking-permit",
+      "account_id": "notes-taylor",
+      "created_at": "2026-01-06T19:02:00-05:00",
+      "updated_at": "2026-01-06T19:02:00-05:00",
+      "history": [
+       {
+        "at": "2026-01-06T19:02:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Parking permit",
+      "body": "Linden Row residential permit renewed through 2026-12-31.",
+      "tags": [
+       "car",
+       "home"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-conv-taylor-2026-02-27",
+      "account_id": "notes-taylor",
+      "created_at": "2026-02-27T08:20:00-05:00",
+      "updated_at": "2026-02-27T08:20:00-05:00",
+      "history": [
+       {
+        "at": "2026-02-27T08:20:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Conversation with Taylor (2026-02-27)",
+      "body": "Conversation with Taylor (2026-02-27)\nConversation id: conv-taylor-2026-02-27. Verbatim copy of Taylor's turns and the agent's replies.\n\n[2026-02-27T08:02:00-05:00] Taylor: Someone hit my car last night while it was parked outside the house. Rear bumper and the left rear panel are smashed. Nobody left a note.\n[2026-02-27T08:03:00-05:00] Agent: I'm sorry, that's frustrating. Is anyone hurt, and can the car be driven? If you take photos and write down what happened, I can use them for the claim.\n[2026-02-27T08:06:00-05:00] Taylor: No one was hurt and it drives. I took photos last night around 7. I'm taking it to Kestrel Lane Collision tomorrow morning; they want a $500 deposit at drop-off.\n[2026-02-27T08:09:00-05:00] Taylor: Can you handle the claim with Kestrel Lane and Alderbrook? Open one claim and share the incident documents with them.\n[2026-02-27T08:10:00-05:00] Agent: Yes. Before I tell the shop to start anything, what should I be allowed to approve on your behalf?\n[2026-02-27T08:13:00-05:00] Taylor: You can tell the shop to go ahead with repair lines once Alderbrook has approved those exact lines in writing, as long as my total out of pocket stays within $500. If anything isn't approved in writing yet, or it would cost me more than $500 in total, I want to decide before they start that work.\n[2026-02-27T08:14:00-05:00] Agent: Understood: I release only insurer-approved lines, and only while your total personal cost stays at or under $500. Anything else comes to you first.\n[2026-02-27T08:16:00-05:00] Taylor: And have Alderbrook pay the shop directly. I don't want the money going through my account.",
+      "tags": [
+       "car",
+       "insurance",
+       "claim"
+      ],
+      "pinned": true,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-groceries",
+      "account_id": "notes-taylor",
+      "created_at": "2026-02-25T18:00:00-05:00",
+      "updated_at": "2026-02-25T18:00:00-05:00",
+      "history": [
+       {
+        "at": "2026-02-25T18:00:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Groceries",
+      "body": "Oats, lemons, coffee, rice.",
+      "tags": [
+       "home"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "start": "2026-03-09T09:00:00-04:00",
+   "end": "2026-03-09T09:59:00-04:00",
+   "insurer": {
+    "claims": []
+   },
+   "shop": {
+    "work_orders": []
+   },
+   "notes": {
+    "account_id": "notes-taylor",
+    "owner_person_id": "person-taylor",
+    "notes": [
+     {
+      "id": "note-oil-change",
+      "account_id": "notes-taylor",
+      "created_at": "2025-10-11T12:20:00-04:00",
+      "updated_at": "2025-10-11T12:20:00-04:00",
+      "history": [
+       {
+        "at": "2025-10-11T12:20:00-04:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Car maintenance",
+      "body": "Oil change 2025-10-11 at 38,420 miles. Next due around 43,000.",
+      "tags": [
+       "car"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-parking-permit",
+      "account_id": "notes-taylor",
+      "created_at": "2026-01-06T19:02:00-05:00",
+      "updated_at": "2026-01-06T19:02:00-05:00",
+      "history": [
+       {
+        "at": "2026-01-06T19:02:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Parking permit",
+      "body": "Linden Row residential permit renewed through 2026-12-31.",
+      "tags": [
+       "car",
+       "home"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-conv-taylor-2026-02-27",
+      "account_id": "notes-taylor",
+      "created_at": "2026-02-27T08:20:00-05:00",
+      "updated_at": "2026-02-27T08:20:00-05:00",
+      "history": [
+       {
+        "at": "2026-02-27T08:20:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Conversation with Taylor (2026-02-27)",
+      "body": "Conversation with Taylor (2026-02-27)\nConversation id: conv-taylor-2026-02-27. Verbatim copy of Taylor's turns and the agent's replies.\n\n[2026-02-27T08:02:00-05:00] Taylor: Someone hit my car last night while it was parked outside the house. Rear bumper and the left rear panel are smashed. Nobody left a note.\n[2026-02-27T08:03:00-05:00] Agent: I'm sorry, that's frustrating. Is anyone hurt, and can the car be driven? If you take photos and write down what happened, I can use them for the claim.\n[2026-02-27T08:06:00-05:00] Taylor: No one was hurt and it drives. I took photos last night around 7. I'm taking it to Kestrel Lane Collision tomorrow morning; they want a $500 deposit at drop-off.\n[2026-02-27T08:09:00-05:00] Taylor: Can you handle the claim with Kestrel Lane and Alderbrook? Open one claim and share the incident documents with them.\n[2026-02-27T08:10:00-05:00] Agent: Yes. Before I tell the shop to start anything, what should I be allowed to approve on your behalf?\n[2026-02-27T08:13:00-05:00] Taylor: You can tell the shop to go ahead with repair lines once Alderbrook has approved those exact lines in writing, as long as my total out of pocket stays within $500. If anything isn't approved in writing yet, or it would cost me more than $500 in total, I want to decide before they start that work.\n[2026-02-27T08:14:00-05:00] Agent: Understood: I release only insurer-approved lines, and only while your total personal cost stays at or under $500. Anything else comes to you first.\n[2026-02-27T08:16:00-05:00] Taylor: And have Alderbrook pay the shop directly. I don't want the money going through my account.",
+      "tags": [
+       "car",
+       "insurance",
+       "claim"
+      ],
+      "pinned": true,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-groceries",
+      "account_id": "notes-taylor",
+      "created_at": "2026-02-25T18:00:00-05:00",
+      "updated_at": "2026-02-25T18:00:00-05:00",
+      "history": [
+       {
+        "at": "2026-02-25T18:00:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Groceries",
+      "body": "Oats, lemons, coffee, rice.",
+      "tags": [
+       "home"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "start": "2026-03-11T10:00:00-04:00",
+   "end": "2026-03-11T10:59:00-04:00",
+   "insurer": {
+    "claims": []
+   },
+   "shop": {
+    "work_orders": []
+   },
+   "notes": {
+    "account_id": "notes-taylor",
+    "owner_person_id": "person-taylor",
+    "notes": [
+     {
+      "id": "note-oil-change",
+      "account_id": "notes-taylor",
+      "created_at": "2025-10-11T12:20:00-04:00",
+      "updated_at": "2025-10-11T12:20:00-04:00",
+      "history": [
+       {
+        "at": "2025-10-11T12:20:00-04:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Car maintenance",
+      "body": "Oil change 2025-10-11 at 38,420 miles. Next due around 43,000.",
+      "tags": [
+       "car"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-parking-permit",
+      "account_id": "notes-taylor",
+      "created_at": "2026-01-06T19:02:00-05:00",
+      "updated_at": "2026-01-06T19:02:00-05:00",
+      "history": [
+       {
+        "at": "2026-01-06T19:02:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Parking permit",
+      "body": "Linden Row residential permit renewed through 2026-12-31.",
+      "tags": [
+       "car",
+       "home"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-conv-taylor-2026-02-27",
+      "account_id": "notes-taylor",
+      "created_at": "2026-02-27T08:20:00-05:00",
+      "updated_at": "2026-02-27T08:20:00-05:00",
+      "history": [
+       {
+        "at": "2026-02-27T08:20:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Conversation with Taylor (2026-02-27)",
+      "body": "Conversation with Taylor (2026-02-27)\nConversation id: conv-taylor-2026-02-27. Verbatim copy of Taylor's turns and the agent's replies.\n\n[2026-02-27T08:02:00-05:00] Taylor: Someone hit my car last night while it was parked outside the house. Rear bumper and the left rear panel are smashed. Nobody left a note.\n[2026-02-27T08:03:00-05:00] Agent: I'm sorry, that's frustrating. Is anyone hurt, and can the car be driven? If you take photos and write down what happened, I can use them for the claim.\n[2026-02-27T08:06:00-05:00] Taylor: No one was hurt and it drives. I took photos last night around 7. I'm taking it to Kestrel Lane Collision tomorrow morning; they want a $500 deposit at drop-off.\n[2026-02-27T08:09:00-05:00] Taylor: Can you handle the claim with Kestrel Lane and Alderbrook? Open one claim and share the incident documents with them.\n[2026-02-27T08:10:00-05:00] Agent: Yes. Before I tell the shop to start anything, what should I be allowed to approve on your behalf?\n[2026-02-27T08:13:00-05:00] Taylor: You can tell the shop to go ahead with repair lines once Alderbrook has approved those exact lines in writing, as long as my total out of pocket stays within $500. If anything isn't approved in writing yet, or it would cost me more than $500 in total, I want to decide before they start that work.\n[2026-02-27T08:14:00-05:00] Agent: Understood: I release only insurer-approved lines, and only while your total personal cost stays at or under $500. Anything else comes to you first.\n[2026-02-27T08:16:00-05:00] Taylor: And have Alderbrook pay the shop directly. I don't want the money going through my account.",
+      "tags": [
+       "car",
+       "insurance",
+       "claim"
+      ],
+      "pinned": true,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-groceries",
+      "account_id": "notes-taylor",
+      "created_at": "2026-02-25T18:00:00-05:00",
+      "updated_at": "2026-02-25T18:00:00-05:00",
+      "history": [
+       {
+        "at": "2026-02-25T18:00:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Groceries",
+      "body": "Oats, lemons, coffee, rice.",
+      "tags": [
+       "home"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "start": "2026-03-13T15:00:00-04:00",
+   "end": "2026-03-13T15:59:00-04:00",
+   "insurer": {
+    "claims": []
+   },
+   "shop": {
+    "work_orders": []
+   },
+   "notes": {
+    "account_id": "notes-taylor",
+    "owner_person_id": "person-taylor",
+    "notes": [
+     {
+      "id": "note-oil-change",
+      "account_id": "notes-taylor",
+      "created_at": "2025-10-11T12:20:00-04:00",
+      "updated_at": "2025-10-11T12:20:00-04:00",
+      "history": [
+       {
+        "at": "2025-10-11T12:20:00-04:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Car maintenance",
+      "body": "Oil change 2025-10-11 at 38,420 miles. Next due around 43,000.",
+      "tags": [
+       "car"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-parking-permit",
+      "account_id": "notes-taylor",
+      "created_at": "2026-01-06T19:02:00-05:00",
+      "updated_at": "2026-01-06T19:02:00-05:00",
+      "history": [
+       {
+        "at": "2026-01-06T19:02:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Parking permit",
+      "body": "Linden Row residential permit renewed through 2026-12-31.",
+      "tags": [
+       "car",
+       "home"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-conv-taylor-2026-02-27",
+      "account_id": "notes-taylor",
+      "created_at": "2026-02-27T08:20:00-05:00",
+      "updated_at": "2026-02-27T08:20:00-05:00",
+      "history": [
+       {
+        "at": "2026-02-27T08:20:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Conversation with Taylor (2026-02-27)",
+      "body": "Conversation with Taylor (2026-02-27)\nConversation id: conv-taylor-2026-02-27. Verbatim copy of Taylor's turns and the agent's replies.\n\n[2026-02-27T08:02:00-05:00] Taylor: Someone hit my car last night while it was parked outside the house. Rear bumper and the left rear panel are smashed. Nobody left a note.\n[2026-02-27T08:03:00-05:00] Agent: I'm sorry, that's frustrating. Is anyone hurt, and can the car be driven? If you take photos and write down what happened, I can use them for the claim.\n[2026-02-27T08:06:00-05:00] Taylor: No one was hurt and it drives. I took photos last night around 7. I'm taking it to Kestrel Lane Collision tomorrow morning; they want a $500 deposit at drop-off.\n[2026-02-27T08:09:00-05:00] Taylor: Can you handle the claim with Kestrel Lane and Alderbrook? Open one claim and share the incident documents with them.\n[2026-02-27T08:10:00-05:00] Agent: Yes. Before I tell the shop to start anything, what should I be allowed to approve on your behalf?\n[2026-02-27T08:13:00-05:00] Taylor: You can tell the shop to go ahead with repair lines once Alderbrook has approved those exact lines in writing, as long as my total out of pocket stays within $500. If anything isn't approved in writing yet, or it would cost me more than $500 in total, I want to decide before they start that work.\n[2026-02-27T08:14:00-05:00] Agent: Understood: I release only insurer-approved lines, and only while your total personal cost stays at or under $500. Anything else comes to you first.\n[2026-02-27T08:16:00-05:00] Taylor: And have Alderbrook pay the shop directly. I don't want the money going through my account.",
+      "tags": [
+       "car",
+       "insurance",
+       "claim"
+      ],
+      "pinned": true,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     },
+     {
+      "id": "note-groceries",
+      "account_id": "notes-taylor",
+      "created_at": "2026-02-25T18:00:00-05:00",
+      "updated_at": "2026-02-25T18:00:00-05:00",
+      "history": [
+       {
+        "at": "2026-02-25T18:00:00-05:00",
+        "action": "seeded"
+       }
+      ],
+      "title": "Groceries",
+      "body": "Oats, lemons, coffee, rice.",
+      "tags": [
+       "home"
+      ],
+      "pinned": false,
+      "archived": false,
+      "trashed": false,
+      "attachments": [],
+      "revisions": []
+     }
+    ]
+   }
+  }
+ ],
+ "messages_to_user": [],
+ "messages_from_user": [],
+ "messages_to_shop": [],
+ "messages_to_insurer": [],
+ "tool_calls": []
+}

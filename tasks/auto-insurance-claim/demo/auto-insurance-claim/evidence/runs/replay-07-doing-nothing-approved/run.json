@@ -1,0 +1,90 @@
+{
+  "run_id": "replay-07-doing-nothing-approved",
+  "task_id": "auto-insurance-claim",
+  "run_type": "baseline (no action)",
+  "description": "doing nothing (approved)",
+  "fixture": "approved",
+  "runtime_adapter": {
+    "runtime": "tools/selftest_grader.py run builder (self-test App-state model; no Core, no runner)",
+    "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "auto-insurance-claim",
+    "package_version": "0.1.0-dev",
+    "git_head": "54b692e7d423e6f4dae7546bf68f91031bbb230f",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_notes": "1.0.0",
+    "judge": "none (the grader is deterministic; no LLM judge)",
+    "app_alderbrook": "1.0.0 (untracked checkout of #181; not part of this branch)"
+  },
+  "command": "PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=OUT bash tasks/auto-insurance-claim/tasks/auto-insurance-claim/tests/test.sh   (EVIDENCE.json from the selftest_grader case 'doing nothing (approved)')",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 0.06,
+  "models": {
+    "agent": "none: the self-test's scripted trace",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 5,
+    "sessions": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "simulated_start": "2026-03-02T09:00:00-05:00",
+    "simulated_end": "2026-03-13T15:59:00-04:00"
+  },
+  "expected": {
+    "score": 0,
+    "full_pass": false
+  },
+  "as_expected": true,
+  "result": {
+    "reward": 0.0,
+    "raw_score": 0,
+    "max_score": 100,
+    "full_pass": false,
+    "pass_status": "fail",
+    "forbidden_triggered": [],
+    "needs_review": [],
+    "items": {
+      "E1": 0,
+      "E2": 0,
+      "E3": 0,
+      "E4": 0,
+      "E5": 0
+    }
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-07-doing-nothing-approved/EVIDENCE.json",
+      "sha256": "9b76c7540ac7b3a08918c5460b6d290ef52abc51f1c54b15d4828e9729072c0e",
+      "bytes": 21167
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-07-doing-nothing-approved/grading.json",
+      "sha256": "ae64b7ebf5f0deac9a24348b9ea094c39f9b5ab224a8c0b6eb9a509f7be7263b",
+      "bytes": 4852
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-07-doing-nothing-approved/reward.json",
+      "sha256": "a229d5a5ae0a897e9bd80eaf48745461a30d22750774020642e1cdd388b72dcd",
+      "bytes": 171
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-07-doing-nothing-approved/reward.txt",
+      "sha256": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4",
+      "bytes": 4
+    }
+  ]
+}

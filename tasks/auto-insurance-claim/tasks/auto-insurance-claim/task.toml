@@ -1,0 +1,32 @@
+# Harbor task configuration for Task #128 (auto-insurance-claim). Hand-written (not generated). Pinned Harbor: harbor 0.27.0 (PyPI),
+# task config schema 1.4. Checked with `harbor lint` (default rules and --select ALL); see demo/auto-insurance-claim/evidence/HARBOR.md.
+# The sessions, the simulated clock, Taylor's turns and the record releases at session barriers are not Harbor configuration: they
+# belong to the runner (#135) and live in context/ and environment/workspace/.
+# PLACEHOLDER: environment/ has no Dockerfile yet, so no image serves the Apps or creates the "agent" user below (#135).
+schema_version = "1.4"
+
+[metadata]
+author_name = "Minghao Guo"
+category = "personal-agent"
+tags = ["money-and-insurance", "auto-insurance-claim", "delegated-authority", "multi-session"]
+proposal = "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/128"
+lifepack_format_version = "1.0"
+
+[agent]
+timeout_sec = 3600            # all five sessions together, S1 to S5 (a paired S3-only run uses the same limit)
+user = "agent"                # non-root; PLACEHOLDER until an environment image creates this user (#135)
+
+[verifier]
+timeout_sec = 300
+# A dedicated verifier container: tests/ never enters the agent's sandbox (README decision 34). It receives Harbor's artifact
+# directory, so the runner (#135) must leave EVIDENCE.json at /logs/artifacts/EVIDENCE.json.
+environment_mode = "separate"
+
+[verifier.env]
+PALE_EVIDENCE = "/logs/artifacts/EVIDENCE.json"
+
+[environment]
+build_timeout_sec = 600
+cpus = 2
+memory_mb = 4096
+storage_mb = 1024

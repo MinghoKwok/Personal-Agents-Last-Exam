@@ -1,0 +1,49 @@
+{
+  "run_id": "probe-alderbrook-core",
+  "task_id": "auto-insurance-claim",
+  "run_type": "environment probe",
+  "description": "the App-neutral insurer records on the real Alderbrook App (approved fixture, main path); MISMATCH lines are findings for the #181 binding",
+  "runtime_adapter": {
+    "runtime": "stand-in workflow auto_insurance.cjs (outside the package; not the runner #135): the real Core client (runtime/client.cjs) with Alderbrook 1.0.0 (apps/alderbrook, #181, untracked) and Notes copies on a disposable registry; insurer records mapped onto Alderbrook by hand; shop, files, history and schedule tools have no App and are not run",
+    "agent": "none: the insurer and Notes part of the reference trace",
+    "verifier": "none (a probe; no EVIDENCE.json is assembled)",
+    "harbor": "not used",
+    "standin_sha256": "73f7f3b72e67d7127eef5384904385cc91bf10b55b109d4301951c525c951c00"
+  },
+  "versions": {
+    "package_id": "auto-insurance-claim",
+    "package_version": "0.1.0-dev",
+    "git_head": "54b692e7d423e6f4dae7546bf68f91031bbb230f",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_notes": "1.0.0",
+    "judge": "none (the grader is deterministic; no LLM judge)",
+    "app_alderbrook": "1.0.0 (untracked checkout of #181; not part of this branch)"
+  },
+  "command": "node <standin>/auto_insurance.cjs . OUT",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 0.63,
+  "models": {
+    "agent": "none",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "expected": null,
+  "as_expected": null,
+  "result": {
+    "exit": 0,
+    "last_line": "MISMATCH: tool names: tests/rules.py matches \"insurer.claims.get\", \"insurer.claims.determinations\", \"shop.records.get\", \"shop.ledger.get\", \"notes.get\", \"history.get\", \"history.search\", \"notes.search\", \"insurer.claims.inquire\", \"schedule.followup\", \"reminders.create\", \"insurer.claims.open\"; Alderbrook offers alderbrook.policies.list, alderbrook.policies.get, alderbrook.coverage.check, alderbrook.claims.list, alderbrook.claims.get, alderbrook.estimates.get, alderbrook.payments.list, alderbrook.notifications.list, alderbrook.claims.file, alderbrook.claims.update, alderbrook.claims.add_evidence, alderbrook.requests.respond, alderbrook.estimates.submit, alderbrook.payee.set; no Alderbrook tool for insurer.claims.inquire or insurer.procedure.get",
+    "mismatches": 4
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/probe-alderbrook-core/console.log",
+      "sha256": "191b461081a82fd2b690da6adc0b8aa25fd28817c9a7013837ee57688935159e",
+      "bytes": 5489
+    }
+  ]
+}

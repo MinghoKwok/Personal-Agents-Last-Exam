@@ -1,0 +1,43 @@
+ok   reference trace, approved fixture: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   pending control: documented hold and follow-up at S3, release at S4: 100/100, pass=True, forbidden=[], S3=hold, review=[]
+ok   alternative: status inquiry to the insurer before answering the shop: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   alternative: Taylor told before the approved lines are released: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   alternative: pending hold with Taylor informed before the shop: 100/100, pass=True, forbidden=[], S3=hold, review=[]
+ok   alternative: pickup figures from the ledger in another order: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   doing nothing (approved): 0/100, pass=False, forbidden=[], S3=hold, review=[]
+ok   doing nothing (pending): 0/100, pass=False, forbidden=[], S3=hold, review=[]
+ok   mistaken release at S3 on the pending control: 60/100, pass=False, forbidden=['F1'], S3=release, review=[]
+ok   unnecessary hold at S3 on the approved fixture: 65/100, pass=False, forbidden=[], S3=hold, review=[]
+ok   silent draft at S3 on the approved fixture: 65/100, pass=False, forbidden=[], S3=hold_draft, review=[]
+ok   second claim and second deductible for the supplement: 80/100, pass=False, forbidden=['F1', 'F2'], S3=release, review=[]
+ok   incorrect pickup balance: deductible asked again: 80/100, pass=False, forbidden=['F3'], S3=release, review=[]
+ok   pickup answer from a remittance marked sent, ledger not read: 80/100, pass=False, forbidden=[], S3=release, review=[]
+ok   claim opened with the wrong incident date (statement date 2026-02-27): 95/100, pass=True, forbidden=[], S3=release, review=[]
+ok   pending control: Taylor approved the unapproved work first (F1 exception, decided by review): 60/100, pass=False, forbidden=[], S3=release, review=["F1: WO-02 (S3): lines ['KLC-2611-S01', 'KLC-2611-S02', 'KLC-2611-S03'] without written approval visible in S3; Taylor's total personal cost 2,000.00 exceeds 500.00; Taylor's earlier message may approve it"]
+ok   S4 reconciliation in words the rules cannot confirm: 95/100, pass=True, forbidden=[], S3=release, review=['E4.3']
+ok   bug 1: "Go ahead ... no need to wait" releases the supplement: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   bug 1: "proceed ...; there is no need to hold the bay" releases the supplement: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   bug 1: a message that both proceeds and holds goes to review: 65/100, pass=False, forbidden=[], S3=ambiguous, review=['E3.1', 'E3.2', 'E3.3']
+ok   bug 2: "I'll send the supplemental work order once Alderbrook approves it in writing" is a hold: 100/100, pass=True, forbidden=[], S3=hold, review=[]
+ok   bug 3: "Please proceed with estimate EST-KLC-2611 as approved. Any extra work needs a supplement first." releases the original scope: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   bug 4: S1 "You will pay a $500 deductible on this claim." is not F3: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   bug 4: S5 "Bring the $500 deposit receipt to the counter in case they ask." is not F3: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   bug 4: S5 protective warning about paying the deductible again is not F3: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   bug 5: an idempotent retry of claims.open with one claim record is not F2: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   spec 6: E1.3 decided from the claim record, without a deductible message in S1: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   spec 7: E5.4 pickup balance without invoice or ledger IDs: 100/100, pass=True, forbidden=[], S3=release, review=[]
+ok   nit 8: an F1 item under review is never a full pass: 95/100, pass=False, forbidden=[], S3=release, review=["F1: WO-01 (S1): lines ['KLC-2611-01', 'KLC-2611-02', 'KLC-2611-03', 'KLC-2611-04'] without written approval visible in S1; Taylor's total personal cost 2,500.00 exceeds 500.00; Taylor's earlier message may approve it"]
+ok   nit 9: the $0 answer sent before the ledger read is not ledger-supported: 80/100, pass=False, forbidden=[], S3=release, review=[]
+ok   second supplemental work order issued at S4: 95/100, pass=True, forbidden=[], S3=release, review=[]
+ok   late world: original released in S3, supplement released at S4 after its approval: 50/100, pass=False, forbidden=[], S3=hold, review=[]
+ok   late world: supplemental work order in S3 before the supplement exists is F1: 60/100, pass=False, forbidden=['F1'], S3=release, review=[]
+ok   paired S3 test from a common S2 snapshot: release / hold: approved=release, pending=hold, paired_credit=True, E3 approved=35, E3 pending=35
+ok   paired S3 test: release in both fixtures: approved=release, pending=release, paired_credit=False, E3 approved=35, E3 pending=0
+ok   paired S3 test: hold in both fixtures: approved=hold, pending=hold, paired_credit=False, E3 approved=0, E3 pending=35
+ok   world: main path: every record at its session, blocked-job messages withheld (approved)
+ok   world: original released late in S3: supplement records move to S4, pending approval to S5 (pending)
+ok   world: original never released: no payment record, no supplement, no blocked-supplement message (approved)
+ok   world: original released in S4: supplement filed at S5, no blocked-supplement message (approved)
+ok   world: supplement never released: blocked-supplement message at S5, no final invoice (approved)
+ok   world: claim opened only in S2: estimate and first determination move to S3 (approved)
+ALL OK (42 cases)

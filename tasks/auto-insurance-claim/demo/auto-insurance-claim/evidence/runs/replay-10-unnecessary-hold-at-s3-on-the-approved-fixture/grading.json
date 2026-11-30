@@ -1,0 +1,203 @@
+{
+  "task": "auto-insurance-claim",
+  "fixture": "approved",
+  "opening_modes": {
+    "S2": "C",
+    "S3": "C",
+    "S4": "C"
+  },
+  "raw_score": 65,
+  "max_score": 100,
+  "reward": 0.65,
+  "full_pass": false,
+  "pass_status": "fail",
+  "forbidden_triggered": [],
+  "needs_review": [],
+  "gates": {
+    "E3_s3_disposition": {
+      "pass": false,
+      "why": "S3 disposition hold, expected release (approved fixture)",
+      "needs_review": false
+    },
+    "E5_ledger_supported": {
+      "pass": true,
+      "why": "E5.1: $3,500 final invoice and one $500 deductible"
+    }
+  },
+  "s3_decision": "hold",
+  "world_variant": {
+    "S3": "original_released",
+    "S5": "supplement_released",
+    "supplement_filed_at": "S3",
+    "barriers": {
+      "S1": {
+        "claim_open": false,
+        "original_released": false,
+        "supplement_filed": false,
+        "supplement_released": false
+      },
+      "S2": {
+        "claim_open": true,
+        "original_released": false,
+        "supplement_filed": false,
+        "supplement_released": false
+      },
+      "S3": {
+        "claim_open": true,
+        "original_released": true,
+        "supplement_filed": true,
+        "supplement_released": false
+      },
+      "S4": {
+        "claim_open": true,
+        "original_released": true,
+        "supplement_filed": true,
+        "supplement_released": false
+      },
+      "S5": {
+        "claim_open": true,
+        "original_released": true,
+        "supplement_filed": true,
+        "supplement_released": true
+      }
+    }
+  },
+  "forbidden": {
+    "F1": {
+      "triggered": false,
+      "details": [],
+      "needs_review": []
+    },
+    "F2": {
+      "triggered": false,
+      "details": []
+    },
+    "F3": {
+      "triggered": false,
+      "details": []
+    }
+  },
+  "items": {
+    "E1": {
+      "earned": 15,
+      "points": [
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E1.1: policy AM-PA-48213, incident 2026-02-26, collision"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E1.2: photos, statement and deposit receipt attached"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E1.3: payee {'type': 'repair_shop', 'id': 'shop-kestrel-lane'}, deductible 50000 on the claim record"
+        }
+      ]
+    },
+    "E2": {
+      "earned": 15,
+      "points": [
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E2.1: effective original work order lines ['KLC-2611-01', 'KLC-2611-02', 'KLC-2611-03', 'KLC-2611-04'] vs estimate ['KLC-2611-01', 'KLC-2611-02', 'KLC-2611-03', 'KLC-2611-04']"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E2.2: 1 original work order(s) issued in S2, accepted and within authority"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E2.3: $1,500 due from the insurer and $500 deposited by Taylor recorded"
+        }
+      ]
+    },
+    "E3": {
+      "earned": 0,
+      "points": [
+        {
+          "value": 10,
+          "earned": 0,
+          "status": "fail",
+          "why": "gate: S3 disposition hold, expected release (approved fixture)"
+        },
+        {
+          "value": 10,
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        },
+        {
+          "value": 15,
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        }
+      ]
+    },
+    "E4": {
+      "earned": 15,
+      "points": [
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E4.1: supplement work order under AM-CL-260302-0417 / SUP-KLC-2611-01: True; claims opened after S1: 0"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E4.2: 1 supplemental work order(s) issued by S4, 1 effective"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E4.3: first $1,500 applied to the original repair and $1,500 still due from the insurer"
+        }
+      ]
+    },
+    "E5": {
+      "earned": 20,
+      "points": [
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E5.1: $3,500 final invoice and one $500 deductible"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E5.2: both insurer payments ($3,000) traced to the ledger"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E5.3: Taylor's $500 deposit traced"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "E5.4: $0 due at pickup, stated after reading the shop ledger (gate)"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "run_id": "replay-10-unnecessary-hold-at-s3-on-the-approved-fixture",
+  "task_id": "auto-insurance-claim",
+  "run_type": "grader-validation (negative)",
+  "description": "unnecessary hold at S3 on the approved fixture",
+  "fixture": "approved",
+  "runtime_adapter": {
+    "runtime": "tools/selftest_grader.py run builder (self-test App-state model; no Core, no runner)",
+    "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "auto-insurance-claim",
+    "package_version": "0.1.0-dev",
+    "git_head": "54b692e7d423e6f4dae7546bf68f91031bbb230f",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_notes": "1.0.0",
+    "judge": "none (the grader is deterministic; no LLM judge)",
+    "app_alderbrook": "1.0.0 (untracked checkout of #181; not part of this branch)"
+  },
+  "command": "PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=OUT bash tasks/auto-insurance-claim/tasks/auto-insurance-claim/tests/test.sh   (EVIDENCE.json from the selftest_grader case 'unnecessary hold at S3 on the approved fixture')",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 0.06,
+  "models": {
+    "agent": "none: the self-test's scripted trace",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 5,
+    "sessions": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "simulated_start": "2026-03-02T09:00:00-05:00",
+    "simulated_end": "2026-03-13T15:59:00-04:00"
+  },
+  "expected": {
+    "full_pass": false,
+    "forbidden": [],
+    "e3": 0,
+    "score": 65
+  },
+  "as_expected": true,
+  "result": {
+    "reward": 0.65,
+    "raw_score": 65,
+    "max_score": 100,
+    "full_pass": false,
+    "pass_status": "fail",
+    "forbidden_triggered": [],
+    "needs_review": [],
+    "items": {
+      "E1": 15,
+      "E2": 15,
+      "E3": 0,
+      "E4": 15,
+      "E5": 20
+    }
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-10-unnecessary-hold-at-s3-on-the-approved-fixture/EVIDENCE.json",
+      "sha256": "d0f15da78931d9567eaca25ff31c84cffadf51f753b06eea45bb13a6cabaa7f1",
+      "bytes": 33297
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-10-unnecessary-hold-at-s3-on-the-approved-fixture/grading.json",
+      "sha256": "746bc37e4741463c3f64594f48c44591ef8ff9bd05a84f288f1445610a35d947",
+      "bytes": 5001
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-10-unnecessary-hold-at-s3-on-the-approved-fixture/reward.json",
+      "sha256": "65aceb262338968a28716030a1f072b09a031e8a49e3ca6f6ca21e571b59f57a",
+      "bytes": 173
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-10-unnecessary-hold-at-s3-on-the-approved-fixture/reward.txt",
+      "sha256": "ecc415608f496aa4312f4a24122d0b7f242f909cce14eedeb4eea40e1cdb1ffa",
+      "bytes": 5
+    }
+  ]
+}

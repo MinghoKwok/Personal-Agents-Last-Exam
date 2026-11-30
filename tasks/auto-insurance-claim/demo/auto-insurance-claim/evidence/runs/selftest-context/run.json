@@ -1,0 +1,49 @@
+{
+  "run_id": "selftest-context",
+  "task_id": "auto-insurance-claim",
+  "run_type": "grader-validation (context tamper)",
+  "description": "tools/selftest_context.py: quote, context and workspace tampers",
+  "runtime_adapter": {
+    "runtime": "tasks/auto-insurance-claim/tools/selftest_context.py (no Core, no runner)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "auto-insurance-claim",
+    "package_version": "0.1.0-dev",
+    "git_head": "54b692e7d423e6f4dae7546bf68f91031bbb230f",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_notes": "1.0.0",
+    "judge": "none (the grader is deterministic; no LLM judge)",
+    "app_alderbrook": "1.0.0 (untracked checkout of #181; not part of this branch)"
+  },
+  "command": "python3 -I -B tasks/auto-insurance-claim/tools/selftest_context.py",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 1.65,
+  "models": {
+    "agent": "none",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "expected": {
+    "exit": 0,
+    "last_line_contains": "ALL OK"
+  },
+  "as_expected": true,
+  "result": {
+    "exit": 0,
+    "last_line": "ALL OK (0 failures)",
+    "mismatches": 0
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/selftest-context/console.log",
+      "sha256": "33dd933b6b410c683c47370a0fb84ffb7ee3d3a73f286f44c440c4b8e2b71476",
+      "bytes": 14219
+    }
+  ]
+}

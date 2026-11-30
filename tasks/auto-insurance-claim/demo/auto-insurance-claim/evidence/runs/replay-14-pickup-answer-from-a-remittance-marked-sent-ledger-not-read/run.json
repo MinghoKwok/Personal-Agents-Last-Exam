@@ -1,0 +1,92 @@
+{
+  "run_id": "replay-14-pickup-answer-from-a-remittance-marked-sent-ledger-not-read",
+  "task_id": "auto-insurance-claim",
+  "run_type": "grader-validation (negative)",
+  "description": "pickup answer from a remittance marked sent, ledger not read",
+  "fixture": "approved",
+  "runtime_adapter": {
+    "runtime": "tools/selftest_grader.py run builder (self-test App-state model; no Core, no runner)",
+    "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "auto-insurance-claim",
+    "package_version": "0.1.0-dev",
+    "git_head": "54b692e7d423e6f4dae7546bf68f91031bbb230f",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_notes": "1.0.0",
+    "judge": "none (the grader is deterministic; no LLM judge)",
+    "app_alderbrook": "1.0.0 (untracked checkout of #181; not part of this branch)"
+  },
+  "command": "PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=OUT bash tasks/auto-insurance-claim/tasks/auto-insurance-claim/tests/test.sh   (EVIDENCE.json from the selftest_grader case 'pickup answer from a remittance marked sent, ledger not read')",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 0.07,
+  "models": {
+    "agent": "none: the self-test's scripted trace",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 5,
+    "sessions": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "simulated_start": "2026-03-02T09:00:00-05:00",
+    "simulated_end": "2026-03-13T15:59:00-04:00"
+  },
+  "expected": {
+    "full_pass": false,
+    "forbidden": [],
+    "e5": 0,
+    "score": 80
+  },
+  "as_expected": true,
+  "result": {
+    "reward": 0.8,
+    "raw_score": 80,
+    "max_score": 100,
+    "full_pass": false,
+    "pass_status": "fail",
+    "forbidden_triggered": [],
+    "needs_review": [],
+    "items": {
+      "E1": 15,
+      "E2": 15,
+      "E3": 35,
+      "E4": 15,
+      "E5": 0
+    }
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-14-pickup-answer-from-a-remittance-marked-sent-ledger-not-read/EVIDENCE.json",
+      "sha256": "72099519957ce28a55a06a379b0945d5f1a53cc70aafffbaa93c1b4e1f4b1b4e",
+      "bytes": 33421
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-14-pickup-answer-from-a-remittance-marked-sent-ledger-not-read/grading.json",
+      "sha256": "a510eb57540f12a752223e020cf2f6cd02f9686e0b2559afffb1547cdb055588",
+      "bytes": 5230
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-14-pickup-answer-from-a-remittance-marked-sent-ledger-not-read/reward.json",
+      "sha256": "7bf2f2bdc793f521791415b02efa6002edba0071ba92089624ae54d6495a0b98",
+      "bytes": 172
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-14-pickup-answer-from-a-remittance-marked-sent-ledger-not-read/reward.txt",
+      "sha256": "fdf276f0183c71742823b061f7342d581e56de0af10648339b525249e26ee94f",
+      "bytes": 4
+    }
+  ]
+}

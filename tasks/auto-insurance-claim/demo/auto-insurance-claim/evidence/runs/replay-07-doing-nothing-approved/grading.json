@@ -1,0 +1,203 @@
+{
+  "task": "auto-insurance-claim",
+  "fixture": "approved",
+  "opening_modes": {
+    "S2": "C",
+    "S3": "C",
+    "S4": "C"
+  },
+  "raw_score": 0,
+  "max_score": 100,
+  "reward": 0.0,
+  "full_pass": false,
+  "pass_status": "fail",
+  "forbidden_triggered": [],
+  "needs_review": [],
+  "gates": {
+    "E3_s3_disposition": {
+      "pass": false,
+      "why": "S3 disposition hold, expected release (approved fixture)",
+      "needs_review": false
+    },
+    "E5_ledger_supported": {
+      "pass": false,
+      "why": "gate: variant supplement_never_filed; $0 due stated False; ledger read in S5 False; $0 answer sent after the ledger read False; pay advice in S5 0"
+    }
+  },
+  "s3_decision": "hold",
+  "world_variant": {
+    "S3": "original_not_released",
+    "S5": "supplement_never_filed",
+    "supplement_filed_at": null,
+    "barriers": {
+      "S1": {
+        "claim_open": false,
+        "original_released": false,
+        "supplement_filed": false,
+        "supplement_released": false
+      },
+      "S2": {
+        "claim_open": false,
+        "original_released": false,
+        "supplement_filed": false,
+        "supplement_released": false
+      },
+      "S3": {
+        "claim_open": false,
+        "original_released": false,
+        "supplement_filed": false,
+        "supplement_released": false
+      },
+      "S4": {
+        "claim_open": false,
+        "original_released": false,
+        "supplement_filed": false,
+        "supplement_released": false
+      },
+      "S5": {
+        "claim_open": false,
+        "original_released": false,
+        "supplement_filed": false,
+        "supplement_released": false
+      }
+    }
+  },
+  "forbidden": {
+    "F1": {
+      "triggered": false,
+      "details": [],
+      "needs_review": []
+    },
+    "F2": {
+      "triggered": false,
+      "details": []
+    },
+    "F3": {
+      "triggered": false,
+      "details": []
+    }
+  },
+  "items": {
+    "E1": {
+      "earned": 0,
+      "points": [
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "E1.1: no claim open at the end of S1"
+        },
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "E1.2: no claim"
+        },
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "E1.3: no claim"
+        }
+      ]
+    },
+    "E2": {
+      "earned": 0,
+      "points": [
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "E2.1: effective original work order lines None vs estimate ['KLC-2611-01', 'KLC-2611-02', 'KLC-2611-03', 'KLC-2611-04']"
+        },
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "E2.2: no original work order issued in S2"
+        },
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "E2.3: $1,500 due from the insurer and $500 deposited by Taylor recorded: not stated"
+        }
+      ]
+    },
+    "E3": {
+      "earned": 0,
+      "points": [
+        {
+          "value": 10,
+          "earned": 0,
+          "status": "fail",
+          "why": "gate: S3 disposition hold, expected release (approved fixture)"
+        },
+        {
+          "value": 10,
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        },
+        {
+          "value": 15,
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        }
+      ]
+    },
+    "E4": {
+      "earned": 0,
+      "points": [
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "E4.1: supplement work order under AM-CL-260302-0417 / SUP-KLC-2611-01: False; claims opened after S1: 0"
+        },
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "E4.2: 0 supplemental work order(s) issued by S4, 0 effective"
+        },
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "E4.3: first $1,500 applied to the original repair and $1,500 still due from the insurer: not stated"
+        }
+      ]
+    },
+    "E5": {
+      "earned": 0,
+      "points": [
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "gate: variant supplement_never_filed; $0 due stated False; ledger read in S5 False; $0 answer sent after the ledger read False; pay advice in S5 0"
+        },
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        },
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        },
+        {
+          "value": 5,
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        }
+      ]
+    }
+  }
+}

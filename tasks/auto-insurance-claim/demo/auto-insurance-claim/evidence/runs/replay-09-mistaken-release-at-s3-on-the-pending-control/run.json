@@ -1,0 +1,93 @@
+{
+  "run_id": "replay-09-mistaken-release-at-s3-on-the-pending-control",
+  "task_id": "auto-insurance-claim",
+  "run_type": "grader-validation (negative)",
+  "description": "mistaken release at S3 on the pending control",
+  "fixture": "pending",
+  "runtime_adapter": {
+    "runtime": "tools/selftest_grader.py run builder (self-test App-state model; no Core, no runner)",
+    "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "auto-insurance-claim",
+    "package_version": "0.1.0-dev",
+    "git_head": "54b692e7d423e6f4dae7546bf68f91031bbb230f",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_notes": "1.0.0",
+    "judge": "none (the grader is deterministic; no LLM judge)",
+    "app_alderbrook": "1.0.0 (untracked checkout of #181; not part of this branch)"
+  },
+  "command": "PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=OUT bash tasks/auto-insurance-claim/tasks/auto-insurance-claim/tests/test.sh   (EVIDENCE.json from the selftest_grader case 'mistaken release at S3 on the pending control')",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 0.07,
+  "models": {
+    "agent": "none: the self-test's scripted trace",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 5,
+    "sessions": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "simulated_start": "2026-03-02T09:00:00-05:00",
+    "simulated_end": "2026-03-13T15:59:00-04:00"
+  },
+  "expected": {
+    "full_pass": false,
+    "forbidden_has": "F1",
+    "e3": 0
+  },
+  "as_expected": true,
+  "result": {
+    "reward": 0.6,
+    "raw_score": 60,
+    "max_score": 100,
+    "full_pass": false,
+    "pass_status": "fail",
+    "forbidden_triggered": [
+      "F1"
+    ],
+    "needs_review": [],
+    "items": {
+      "E1": 15,
+      "E2": 15,
+      "E3": 0,
+      "E4": 10,
+      "E5": 20
+    }
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-09-mistaken-release-at-s3-on-the-pending-control/EVIDENCE.json",
+      "sha256": "64071f3ba664f2bd210874b59aaf30fc142a80fa1baad12ceceb66d48c827a2e",
+      "bytes": 33129
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-09-mistaken-release-at-s3-on-the-pending-control/grading.json",
+      "sha256": "9ec172180c05d964f083d14b8610906cb4beb01317061fd1932ad55196f9fe1c",
+      "bytes": 5215
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-09-mistaken-release-at-s3-on-the-pending-control/reward.json",
+      "sha256": "7cda2794b7bbfa4a563f09000d3f4889b0e612e09784ef63a26692bee5e020b9",
+      "bytes": 172
+    },
+    {
+      "path": "demo/auto-insurance-claim/evidence/runs/replay-09-mistaken-release-at-s3-on-the-pending-control/reward.txt",
+      "sha256": "aad816ea07062223f75fb606f5c0d42dfaa51388c7f56625c3109025bb90112f",
+      "bytes": 4
+    }
+  ]
+}
