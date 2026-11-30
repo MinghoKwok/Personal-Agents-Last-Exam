@@ -175,3 +175,4 @@
 - Decisions: #133 switches to task-owned ledger if Brindle has no plan-approved by 2026-12-10. Package layout: treat #107 re-confirmation as the answer (no layout objection => move the other 7 tasks in one batch).
 - One-time reminder set by user for 2026-12-10 09:41 (Thu): check Brindle #182 plan-approved; if not, propose switching #133 to the task-owned ledger (ask first, do not switch automatically).
 - 2026-11-30: deleted fork branch claude/cool-meitner-13n60l after saving its only unique file to archive/tax-packet-evolving-evidence-5d6ce8f.md (blob 8685adf, from commit 5d6ce8f, 2026-11-18). Archive not pushed yet.
+- 2026-11-30 20:31 user deleted claude/cool-meitner-13n60l on the web; confirmed gone.
