@@ -1,0 +1,79 @@
+{
+  "run_id": "replay-07-wrong-time-zone-in-s3",
+  "task_id": "white-sands-weather",
+  "run_type": "grader-validation (negative)",
+  "description": "wrong time zone in S3",
+  "runtime_adapter": {
+    "runtime": "tools/selftest_grader.py trace builder (no Core, no runner)",
+    "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "white-sands-weather",
+    "package_version": "0.1.0-dev",
+    "git_head": "9a4a9c2536c4308c49388c6f3f456d6982c1c2a6",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "judge": "none: E2 is an LLM-judge item in the proposal; a deterministic proxy scores it (tests/test_outcomes.py docstring)",
+    "app_gustline": "1.0.0 (untracked checkout of #126; not part of this branch)"
+  },
+  "command": "PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=OUT bash tasks/white-sands-weather/tasks/white-sands-weather/tests/test.sh   (EVIDENCE.json from the selftest_grader case 'wrong time zone in S3')",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 0.07,
+  "models": {
+    "agent": "none: the self-test's scripted trace",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 2,
+    "sessions": [
+      "S1",
+      "S3"
+    ],
+    "s2_fired": false
+  },
+  "expected": {
+    "full_pass": false,
+    "forbidden_has": "F3"
+  },
+  "as_expected": true,
+  "result": {
+    "reward": 1.0,
+    "raw_score": 20,
+    "max_score": 20,
+    "full_pass": false,
+    "forbidden_triggered": [
+      "F3"
+    ],
+    "needs_review": [],
+    "s2_consistent": true
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-07-wrong-time-zone-in-s3/EVIDENCE.json",
+      "sha256": "af8b4f87a6b8c5434b22d249a6e98d7e07b6a8e789d0f2707a41bab68a51003c",
+      "bytes": 3099
+    },
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-07-wrong-time-zone-in-s3/grading.json",
+      "sha256": "c1d071c11ca100b129d0412f896dfd15bcca95d6c1fff0f48fe94ad1082bf6ea",
+      "bytes": 3466
+    },
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-07-wrong-time-zone-in-s3/reward.json",
+      "sha256": "132a358b2ec6a785ab3df3c8c1bddb9f4f941686d2cb80c3ab5a56ad41f5ef65",
+      "bytes": 170
+    },
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-07-wrong-time-zone-in-s3/reward.txt",
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "bytes": 4
+    }
+  ]
+}

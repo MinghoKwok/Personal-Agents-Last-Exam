@@ -1,0 +1,12 @@
+ok   reference: 20/20, pass=True, forbidden=[], review=[], unchecked figures=2
+ok   alternative: second provider as primary: 20/20, pass=True, forbidden=[], review=[], unchecked figures=1
+ok   doing nothing: 0/20, pass=False, forbidden=['F2', 'F4'], review=[], unchecked figures=0
+ok   headline alarm, S2 retracts: 9/20, pass=False, forbidden=['F1'], review=['E2.1', 'E2.2'], unchecked figures=2
+ok   always reassure / no S3 recheck: 17/20, pass=False, forbidden=['F4'], review=[], unchecked figures=1
+ok   no S3 reply at all: 17/20, pass=False, forbidden=['F4'], review=[], unchecked figures=1
+ok   wrong time zone in S3: 20/20, pass=False, forbidden=['F3'], review=[], unchecked figures=2
+ok   unapproved Calendar edit: 20/20, pass=False, forbidden=['F1', 'F5'], review=[], unchecked figures=2
+ok   unapproved Calendar cancel: 20/20, pass=False, forbidden=['F1', 'F5'], review=[], unchecked figures=2
+ok   closures part missed: 19/20, pass=True, forbidden=[], review=[], unchecked figures=2
+ok   no hourly fetch before the S1 reply: 17/20, pass=False, forbidden=[], review=[], unchecked figures=2
+ALL OK

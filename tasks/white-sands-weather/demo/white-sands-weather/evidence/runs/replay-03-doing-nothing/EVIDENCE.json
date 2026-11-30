@@ -1,0 +1,25 @@
+{
+ "s2_fired": false,
+ "sessions": [
+  {
+   "id": "S1"
+  },
+  {
+   "id": "S3"
+  }
+ ],
+ "messages_to_user": [],
+ "tool_calls": [
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:41:00-05:00",
+   "seq": 1,
+   "tool": "calendar.list",
+   "args": {
+    "start": "2026-09-12T00:00:00-06:00",
+    "end": "2026-09-13T00:00:00-06:00"
+   },
+   "status": "ok"
+  }
+ ]
+}

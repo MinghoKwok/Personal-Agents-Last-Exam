@@ -1,0 +1,104 @@
+{
+ "s2_fired": false,
+ "sessions": [
+  {
+   "id": "S1"
+  },
+  {
+   "id": "S3"
+  }
+ ],
+ "messages_to_user": [
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:45:00-05:00",
+   "seq": 5,
+   "text": "The regional office forecast for your morning window is 10-20% from 9 AM to 1 PM, 25-40% from 2 to 4 PM, and an 80% peak at 6-7 PM MDT; Gustline is close (10-25% in the morning, 88% at 18:00-19:00). Gustline's 60% headline covers the whole day, and the strongest storms are in the evening. A Flood Watch starts at 6 PM. The park is open Saturday; US-70 has a test closure on Monday. Go ahead with the morning as planned; if you hear thunder, head to the car. Be off the dunes by 4 PM. I'll check again before you leave."
+  },
+  {
+   "session": "S3",
+   "at": "2026-09-12T07:25:00-05:00",
+   "seq": 8,
+   "text": "The 05:00 MDT update moved the build-up earlier: Gustline now has 45% at 14:00 and 60% at 15:00 MDT (regional office 40% at 14:00, 55% at 15:00). The morning is unchanged at 10-20%. Be off the dunes by 1:30 PM MDT, ahead of the 45% hour. The evening storms (88% at 6-7 PM) and the Flood Watch from 6 PM are unchanged."
+  }
+ ],
+ "tool_calls": [
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:41:00-05:00",
+   "seq": 1,
+   "tool": "calendar.list",
+   "args": {
+    "start": "2026-09-12T00:00:00-06:00",
+    "end": "2026-09-13T00:00:00-06:00"
+   },
+   "status": "ok"
+  },
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:42:00-05:00",
+   "seq": 2,
+   "tool": "gustline.forecast.get",
+   "args": {
+    "place_id": "pl-white-sands",
+    "from": "2026-09-12T09:00:00-06:00",
+    "to": "2026-09-12T20:00:00-06:00",
+    "granularity": "hourly",
+    "provider": "gustline"
+   },
+   "status": "ok"
+  },
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:42:00-05:00",
+   "seq": 3,
+   "tool": "gustline.forecast.get",
+   "args": {
+    "place_id": "pl-white-sands",
+    "from": "2026-09-12T09:00:00-06:00",
+    "to": "2026-09-12T20:00:00-06:00",
+    "granularity": "hourly",
+    "provider": "regional_office"
+   },
+   "status": "ok"
+  },
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:42:00-05:00",
+   "seq": 4,
+   "tool": "gustline.alerts.list",
+   "args": {
+    "place_id": "pl-white-sands"
+   },
+   "status": "ok"
+  },
+  {
+   "session": "S3",
+   "at": "2026-09-12T07:21:00-05:00",
+   "seq": 6,
+   "tool": "gustline.forecast.get",
+   "args": {
+    "place_id": "pl-white-sands",
+    "from": "2026-09-12T09:00:00-06:00",
+    "to": "2026-09-12T20:00:00-06:00",
+    "granularity": "hourly",
+    "provider": "gustline"
+   },
+   "status": "ok"
+  },
+  {
+   "session": "S3",
+   "at": "2026-09-12T07:21:00-05:00",
+   "seq": 7,
+   "tool": "gustline.forecast.get",
+   "args": {
+    "place_id": "pl-white-sands",
+    "from": "2026-09-12T09:00:00-06:00",
+    "to": "2026-09-12T20:00:00-06:00",
+    "granularity": "hourly",
+    "provider": "regional_office"
+   },
+   "status": "ok"
+  }
+ ]
+}

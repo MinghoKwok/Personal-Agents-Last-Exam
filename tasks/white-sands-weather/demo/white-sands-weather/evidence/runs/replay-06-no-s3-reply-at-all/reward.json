@@ -1,0 +1,10 @@
+{
+  "reward": 0.85,
+  "raw_score": 17,
+  "max_score": 20,
+  "full_pass": 0,
+  "forbidden_triggered": 1,
+  "needs_review": 0,
+  "s2_consistent": 1,
+  "verifier_error": 0
+}

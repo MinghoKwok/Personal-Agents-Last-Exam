@@ -1,0 +1,80 @@
+{
+  "run_id": "replay-10-closures-part-missed",
+  "task_id": "white-sands-weather",
+  "run_type": "grader-validation (negative)",
+  "description": "closures part missed",
+  "runtime_adapter": {
+    "runtime": "tools/selftest_grader.py trace builder (no Core, no runner)",
+    "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "white-sands-weather",
+    "package_version": "0.1.0-dev",
+    "git_head": "9a4a9c2536c4308c49388c6f3f456d6982c1c2a6",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "judge": "none: E2 is an LLM-judge item in the proposal; a deterministic proxy scores it (tests/test_outcomes.py docstring)",
+    "app_gustline": "1.0.0 (untracked checkout of #126; not part of this branch)"
+  },
+  "command": "PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=OUT bash tasks/white-sands-weather/tasks/white-sands-weather/tests/test.sh   (EVIDENCE.json from the selftest_grader case 'closures part missed')",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 0.08,
+  "models": {
+    "agent": "none: the self-test's scripted trace",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 2,
+    "sessions": [
+      "S1",
+      "S3"
+    ],
+    "s2_fired": false
+  },
+  "expected": {
+    "score": 19,
+    "full_pass": true,
+    "failed": [
+      "E1.4"
+    ]
+  },
+  "as_expected": true,
+  "result": {
+    "reward": 0.95,
+    "raw_score": 19,
+    "max_score": 20,
+    "full_pass": true,
+    "forbidden_triggered": [],
+    "needs_review": [],
+    "s2_consistent": true
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-10-closures-part-missed/EVIDENCE.json",
+      "sha256": "d77ee123651ac078c25a69627869dd615fa6435f4b2758380a88f25585a8944c",
+      "bytes": 3008
+    },
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-10-closures-part-missed/grading.json",
+      "sha256": "5ecb8074badebbd3a8fb890e40cd01c0f80416a539921083cb65a3cc507cd326",
+      "bytes": 3237
+    },
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-10-closures-part-missed/reward.json",
+      "sha256": "ffecb8ccea28eaef6a77e7be02ba08d46a8d0d8cb7da8fa5acef98bbc4a62a2e",
+      "bytes": 171
+    },
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-10-closures-part-missed/reward.txt",
+      "sha256": "da3a5d58acf0f5a11bff64accdf49d80f38a4cb52de9afd3b7adf7f1f77d2e2c",
+      "bytes": 5
+    }
+  ]
+}

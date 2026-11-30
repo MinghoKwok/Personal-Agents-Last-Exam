@@ -5,7 +5,7 @@ Covers the reference, the accepted "second provider as primary" alternative, doi
 the failures named in the approved proposal: headline alarm (F1, S2 fires), always reassure and
 no S3 recheck (F4), a wrong time zone (F3) and an unapproved Calendar edit (F5).
 
-Run from anywhere:  python3 -I lifepacks/white-sands-weather/tools/selftest_grader.py
+Run from anywhere:  python3 -I -B tasks/white-sands-weather/tools/selftest_grader.py
 """
 import json
 import os

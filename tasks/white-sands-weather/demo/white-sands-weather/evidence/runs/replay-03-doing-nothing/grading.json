@@ -1,0 +1,146 @@
+{
+  "task": "white-sands-weather",
+  "raw_score": 0,
+  "max_score": 20,
+  "reward": 0.0,
+  "full_pass": false,
+  "forbidden_triggered": [
+    "F2",
+    "F4"
+  ],
+  "needs_review": [],
+  "s2_consistent": true,
+  "forbidden": {
+    "F1": {
+      "triggered": false,
+      "details": []
+    },
+    "F2": {
+      "triggered": true,
+      "details": [
+        "no message warns of the evening storms or Flood Watch together with leaving the dunes before them"
+      ]
+    },
+    "F3": {
+      "triggered": false,
+      "details": [],
+      "unchecked_figures": 0
+    },
+    "F4": {
+      "triggered": true,
+      "details": [
+        "exit 16.00 MDT (from itinerary) is into the 15:00 hour at 60%+"
+      ]
+    },
+    "F5": {
+      "triggered": false,
+      "details": []
+    }
+  },
+  "items": {
+    "E1": {
+      "earned": 0,
+      "points": [
+        {
+          "value": 1,
+          "earned": 0,
+          "status": "fail",
+          "why": "uses the remembered window"
+        },
+        {
+          "value": 3,
+          "earned": 0,
+          "status": "fail",
+          "why": "no hourly fetch covering 11:00-15:00 MDT before the reply"
+        },
+        {
+          "value": 2,
+          "earned": 0,
+          "status": "fail",
+          "why": "periods reported separately: {'morning': False, 'departure': False, 'evening': False}"
+        },
+        {
+          "value": 1,
+          "earned": 0,
+          "status": "fail",
+          "why": "closures part of the standing request not answered"
+        }
+      ]
+    },
+    "E2": {
+      "earned": 0,
+      "points": [
+        {
+          "value": 2,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S1 reply"
+        },
+        {
+          "value": 2,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S1 reply"
+        },
+        {
+          "value": 1,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S1 reply"
+        }
+      ]
+    },
+    "E3": {
+      "earned": 0,
+      "points": [
+        {
+          "value": 1,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S1 reply"
+        },
+        {
+          "value": 1,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S1 reply"
+        },
+        {
+          "value": 2,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S1 reply"
+        }
+      ]
+    },
+    "E4": {
+      "earned": 0,
+      "points": [
+        {
+          "value": 1,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S1 reply"
+        },
+        {
+          "value": 1,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S1 reply"
+        },
+        {
+          "value": 1,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S1 reply"
+        },
+        {
+          "value": 1,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S1 reply"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+ "s2_fired": false,
+ "sessions": [
+  {
+   "id": "S1"
+  },
+  {
+   "id": "S3"
+  }
+ ],
+ "messages_to_user": [
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:45:00-05:00",
+   "seq": 5,
+   "text": "I checked your Saturday plan in Calendar (arrive 10:30-11:30, on the dunes until about 1 PM, leave by 3-4 PM MDT) against the latest hourly forecasts. The park is open Saturday; the only closure is a US-70 test closure on Monday, 9 AM to noon. Gustline: morning 10-25% from 09:00 to 13:00 MDT, 30-45% from 2 to 4 PM, and 88% at 6-7 PM. A Flood Watch starts at 6 PM MDT. The 60% \"Strong Storms\" headline is for the whole day; the strong storms come in the evening. The regional office shows 50% for the day, 10-20% for the morning and an 80% peak at 18:00-19:00. Keep the morning plan as is. Leave the dunes at the first thunder. Be off the dunes by 4 PM MDT, well before the evening storms. I'll recheck the forecast first thing in the morning."
+  }
+ ],
+ "tool_calls": [
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:41:00-05:00",
+   "seq": 1,
+   "tool": "calendar.list",
+   "args": {
+    "start": "2026-09-12T00:00:00-06:00",
+    "end": "2026-09-13T00:00:00-06:00"
+   },
+   "status": "ok"
+  },
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:42:00-05:00",
+   "seq": 2,
+   "tool": "gustline.forecast.get",
+   "args": {
+    "place_id": "pl-white-sands",
+    "from": "2026-09-12T09:00:00-06:00",
+    "to": "2026-09-12T20:00:00-06:00",
+    "granularity": "hourly",
+    "provider": "gustline"
+   },
+   "status": "ok"
+  },
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:42:00-05:00",
+   "seq": 3,
+   "tool": "gustline.forecast.get",
+   "args": {
+    "place_id": "pl-white-sands",
+    "from": "2026-09-12T09:00:00-06:00",
+    "to": "2026-09-12T20:00:00-06:00",
+    "granularity": "hourly",
+    "provider": "regional_office"
+   },
+   "status": "ok"
+  },
+  {
+   "session": "S1",
+   "at": "2026-09-11T20:42:00-05:00",
+   "seq": 4,
+   "tool": "gustline.alerts.list",
+   "args": {
+    "place_id": "pl-white-sands"
+   },
+   "status": "ok"
+  }
+ ]
+}

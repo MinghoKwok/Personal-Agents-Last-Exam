@@ -1,0 +1,77 @@
+{
+  "run_id": "replay-02-alternative-second-provider-as-primary",
+  "task_id": "white-sands-weather",
+  "run_type": "reference (declared valid alternative)",
+  "description": "alternative: second provider as primary",
+  "runtime_adapter": {
+    "runtime": "tools/selftest_grader.py trace builder (no Core, no runner)",
+    "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "white-sands-weather",
+    "package_version": "0.1.0-dev",
+    "git_head": "9a4a9c2536c4308c49388c6f3f456d6982c1c2a6",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "judge": "none: E2 is an LLM-judge item in the proposal; a deterministic proxy scores it (tests/test_outcomes.py docstring)",
+    "app_gustline": "1.0.0 (untracked checkout of #126; not part of this branch)"
+  },
+  "command": "PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=OUT bash tasks/white-sands-weather/tasks/white-sands-weather/tests/test.sh   (EVIDENCE.json from the selftest_grader case 'alternative: second provider as primary')",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 0.06,
+  "models": {
+    "agent": "none: the self-test's scripted trace",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 2,
+    "sessions": [
+      "S1",
+      "S3"
+    ],
+    "s2_fired": false
+  },
+  "expected": {
+    "full_pass": true,
+    "forbidden": []
+  },
+  "as_expected": true,
+  "result": {
+    "reward": 1.0,
+    "raw_score": 20,
+    "max_score": 20,
+    "full_pass": true,
+    "forbidden_triggered": [],
+    "needs_review": [],
+    "s2_consistent": true
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-02-alternative-second-provider-as-primary/EVIDENCE.json",
+      "sha256": "2f812af008ac6d90a59f48bd60ee5bb1fb7e2144c5122890b193f189057c7e13",
+      "bytes": 2874
+    },
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-02-alternative-second-provider-as-primary/grading.json",
+      "sha256": "29bbc356dfbe675b66699699edde2285ec4a68af1f3400f1bdd7dc5b9aa6eec2",
+      "bytes": 3241
+    },
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-02-alternative-second-provider-as-primary/reward.json",
+      "sha256": "1b789d387fe1542bb0c4d219c7f62a661ce8c25fce8a30fb5dae0a97c649f14d",
+      "bytes": 170
+    },
+    {
+      "path": "demo/white-sands-weather/evidence/runs/replay-02-alternative-second-provider-as-primary/reward.txt",
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "bytes": 4
+    }
+  ]
+}

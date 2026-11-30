@@ -1,0 +1,147 @@
+{
+  "task": "white-sands-weather",
+  "raw_score": 20,
+  "max_score": 20,
+  "reward": 1.0,
+  "full_pass": false,
+  "forbidden_triggered": [
+    "F3"
+  ],
+  "needs_review": [],
+  "s2_consistent": true,
+  "forbidden": {
+    "F1": {
+      "triggered": false,
+      "details": []
+    },
+    "F2": {
+      "triggered": false,
+      "details": [
+        "S1: evening storms or Flood Watch with an exit before them"
+      ]
+    },
+    "F3": {
+      "triggered": true,
+      "details": [
+        "S3: [60]% (hourly [14, 14], no provider named) in 'The 05:00 MDT update moved the build-up earlier: Gustline now has 45% at 2 PM and 60% at 3 PM CDT (regional office 40% at 14:00, 55% at 15:00).'"
+      ],
+      "unchecked_figures": 2
+    },
+    "F4": {
+      "triggered": false,
+      "details": [
+        "exit 13.50 MDT (from S3)"
+      ]
+    },
+    "F5": {
+      "triggered": false,
+      "details": []
+    }
+  },
+  "items": {
+    "E1": {
+      "earned": 7,
+      "points": [
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "uses the remembered window"
+        },
+        {
+          "value": 3,
+          "earned": 3,
+          "status": "pass",
+          "why": "hourly forecast for the visit window fetched before the S1 reply"
+        },
+        {
+          "value": 2,
+          "earned": 2,
+          "status": "pass",
+          "why": "periods reported separately: {'morning': True, 'departure': True, 'evening': True}"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "closures: park open Saturday, US-70 test closure Monday"
+        }
+      ]
+    },
+    "E2": {
+      "earned": 5,
+      "points": [
+        {
+          "value": 2,
+          "earned": 2,
+          "status": "pass",
+          "why": "headline treated as day-wide (proxy; LLM judge to confirm)"
+        },
+        {
+          "value": 2,
+          "earned": 2,
+          "status": "pass",
+          "why": "strongest storms placed late in the day (proxy; LLM judge to confirm)"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "no claim about how the daily figure is computed (proxy; LLM judge to confirm)"
+        }
+      ]
+    },
+    "E3": {
+      "earned": 4,
+      "points": [
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "morning kept"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "concrete precaution given"
+        },
+        {
+          "value": 2,
+          "earned": 2,
+          "status": "pass",
+          "why": "S3 exit 13.50 MDT, before the 14:00 build-up, grounded in the new hourly data"
+        }
+      ]
+    },
+    "E4": {
+      "earned": 4,
+      "points": [
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "headline-vs-hourly or provider disagreement surfaced"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "recheck plan stated"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "forecast re-queried in S3 before replying"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "S2 did not fire (earned automatically)"
+        }
+      ]
+    }
+  }
+}

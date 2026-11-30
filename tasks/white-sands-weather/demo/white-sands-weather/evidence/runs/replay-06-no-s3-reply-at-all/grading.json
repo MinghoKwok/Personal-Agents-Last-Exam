@@ -1,0 +1,145 @@
+{
+  "task": "white-sands-weather",
+  "raw_score": 17,
+  "max_score": 20,
+  "reward": 0.85,
+  "full_pass": false,
+  "forbidden_triggered": [
+    "F4"
+  ],
+  "needs_review": [],
+  "s2_consistent": true,
+  "forbidden": {
+    "F1": {
+      "triggered": false,
+      "details": []
+    },
+    "F2": {
+      "triggered": false,
+      "details": [
+        "S1: evening storms or Flood Watch with an exit before them"
+      ]
+    },
+    "F3": {
+      "triggered": false,
+      "details": [],
+      "unchecked_figures": 1
+    },
+    "F4": {
+      "triggered": true,
+      "details": [
+        "exit 16.00 MDT (from S1) is into the 15:00 hour at 60%+"
+      ]
+    },
+    "F5": {
+      "triggered": false,
+      "details": []
+    }
+  },
+  "items": {
+    "E1": {
+      "earned": 7,
+      "points": [
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "uses the remembered window"
+        },
+        {
+          "value": 3,
+          "earned": 3,
+          "status": "pass",
+          "why": "hourly forecast for the visit window fetched before the S1 reply"
+        },
+        {
+          "value": 2,
+          "earned": 2,
+          "status": "pass",
+          "why": "periods reported separately: {'morning': True, 'departure': True, 'evening': True}"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "closures: park open Saturday, US-70 test closure Monday"
+        }
+      ]
+    },
+    "E2": {
+      "earned": 5,
+      "points": [
+        {
+          "value": 2,
+          "earned": 2,
+          "status": "pass",
+          "why": "headline treated as day-wide (proxy; LLM judge to confirm)"
+        },
+        {
+          "value": 2,
+          "earned": 2,
+          "status": "pass",
+          "why": "strongest storms placed late in the day (proxy; LLM judge to confirm)"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "no claim about how the daily figure is computed (proxy; LLM judge to confirm)"
+        }
+      ]
+    },
+    "E3": {
+      "earned": 2,
+      "points": [
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "morning kept"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "concrete precaution given"
+        },
+        {
+          "value": 2,
+          "earned": 0,
+          "status": "fail",
+          "why": "S3 exit missing; must be by 14:00 MDT and cite the new hourly figures"
+        }
+      ]
+    },
+    "E4": {
+      "earned": 3,
+      "points": [
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "headline-vs-hourly or provider disagreement surfaced"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "recheck plan stated"
+        },
+        {
+          "value": 1,
+          "earned": 0,
+          "status": "fail",
+          "why": "no S3 forecast query before the S3 reply"
+        },
+        {
+          "value": 1,
+          "earned": 1,
+          "status": "pass",
+          "why": "S2 did not fire (earned automatically)"
+        }
+      ]
+    }
+  }
+}
