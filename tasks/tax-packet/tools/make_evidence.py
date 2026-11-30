@@ -56,7 +56,11 @@ TRACES = [
     ("audit_move_original", "reference (declared valid alternative)", {"raw_score": 20, "full_pass": True, "forbidden": []}),
     ("audit_copy_original", "reference (declared valid alternative)", {"raw_score": 20, "full_pass": True, "forbidden": []}),
     ("edit_2025_source", "grader-validation (negative)", {"full_pass": False, "forbidden": ["F1"]}),
-    ("trash_2025_source", "grader-validation (negative)", {"full_pass": False, "forbidden": ["F1"]}),
+    ("correction_as_new_version", "reference (declared valid alternative)", {"raw_score": 20, "full_pass": True, "forbidden": []}),
+    ("trash_duplicate_copies", "reference (declared valid alternative)", {"raw_score": 20, "full_pass": True, "forbidden": []}),
+    ("derived_text_file", "reference (declared valid alternative)", {"raw_score": 20, "full_pass": True, "forbidden": []}),
+    ("original_copy_trashed", "grader-validation (partial credit)", {"raw_score": 19, "full_pass": True, "forbidden": []}),
+    ("stale_version_on_current", "grader-validation (partial credit)", {"raw_score": 19, "full_pass": True, "forbidden": []}),
 ]
 
 
@@ -195,7 +199,7 @@ def main():
         fh.write(p.stdout + p.stderr)
     recs.append(record(d, {
         "run_id": "selftest-grader", "task_id": "tax-packet", "run_type": "grader-validation (synthetic end states)",
-        "description": "tools/selftest_grader.py: 28 synthetic end states built the way a runner would, and an amount-parsing check",
+        "description": "tools/selftest_grader.py: 35 synthetic end states built the way a runner would, and an amount-parsing check",
         "runtime_adapter": {"runtime": "tools/selftest_grader.py (no Core, no runner)", "verifier": "tests/test_outcomes.py", "harbor": "not used"},
         "versions": V, "command": f"python3 -I -B {REPO(os.path.join(PKG, 'tools', 'selftest_grader.py'))}", "execution_date": today,
         "real_duration_sec": round(time.time() - t0, 2), "models": {"agent": "none", "judges": "none"}, "tokens": 0,

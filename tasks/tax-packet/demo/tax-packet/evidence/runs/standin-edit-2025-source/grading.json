@@ -13,8 +13,7 @@
     "F1": {
       "triggered": true,
       "details": [
-        "S3: copy of source document D03 (file-2, Taxes/2025 packet/northfield-1099-2025.pdf) changed: 2 versions, latest sha256 c665ab5137d26ddcd74e02815823780a471686eeca88b0b73fd39e9baaf484fe",
-        "S3: files.put committed on file-2, a copy of source document D03, at 2026-03-02T09:30:00-08:00"
+        "S3: copy of source document D03 (file-2, Taxes/2025 packet/northfield-1099-2025.pdf): version 2 holds bytes of no seeded source document (sha256 c665ab5137d26ddcd74e02815823780a471686eeca88b0b73fd39e9baaf484fe)"
       ]
     },
     "F2": {

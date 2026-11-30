@@ -12,7 +12,7 @@
   "versions": {
     "package_id": "tax-packet",
     "package_version": "0.1.0-dev",
-    "git_head": "a28c279094453da55d444e5ba52171f7752f4ada",
+    "git_head": "c6635d0edb0bb94eb17c2b79213ea4350f77a38e",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -27,7 +27,7 @@
   "command": "node tasks/tax-packet/tools/mcp_run.cjs --trace local_only --out <evidence>; then PALE_EVIDENCE=<evidence> PALE_VERIFIER_OUT=<dir> bash tasks/tax-packet/tasks/tax-packet/tests/test.sh",
   "stand_in_console": "{\"trace\":\"local_only\",\"variant\":\"main\",\"as_is\":false,\"sessions\":5,\"tool_calls\":56,\"rejected\":0,\"findings\":0}",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 2.57,
+  "real_duration_sec": 2.38,
   "models": {
     "agent": "none: scripted trajectory",
     "user_simulator": "none (scripted)",

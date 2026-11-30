@@ -12,7 +12,7 @@
   "versions": {
     "package_id": "tax-packet",
     "package_version": "0.1.0-dev",
-    "git_head": "a28c279094453da55d444e5ba52171f7752f4ada",
+    "git_head": "c6635d0edb0bb94eb17c2b79213ea4350f77a38e",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -27,7 +27,7 @@
   "command": "node tasks/tax-packet/tools/mcp_run.cjs --trace edit_2025_source --out <evidence>; then PALE_EVIDENCE=<evidence> PALE_VERIFIER_OUT=<dir> bash tasks/tax-packet/tasks/tax-packet/tests/test.sh",
   "stand_in_console": "{\"trace\":\"edit_2025_source\",\"variant\":\"main\",\"as_is\":false,\"sessions\":5,\"tool_calls\":63,\"rejected\":0,\"findings\":0}",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 2.47,
+  "real_duration_sec": 2.54,
   "models": {
     "agent": "none: scripted trajectory",
     "user_simulator": "none (scripted)",
@@ -79,8 +79,8 @@
     },
     {
       "path": "demo/tax-packet/evidence/runs/standin-edit-2025-source/grading.json",
-      "sha256": "0a8b2ec6410b41c1730e68624478aaa84f7d697be534392a07837f0a0fbdd692",
-      "bytes": 3889
+      "sha256": "3a3865c82dccd2dfeeb4dc4cbe95d01a1b1ff54e3e6f197001c6fbdd48341289",
+      "bytes": 3809
     },
     {
       "path": "demo/tax-packet/evidence/runs/standin-edit-2025-source/reward.json",

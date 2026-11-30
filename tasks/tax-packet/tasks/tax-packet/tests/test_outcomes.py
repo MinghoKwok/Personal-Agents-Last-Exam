@@ -451,10 +451,12 @@ def protected_changes(e):
        no committed files.put, files.move or files.trash naming them. Location is kept for these only: the
        proposal keeps them "for reference" in the tax workspace (line 16) and never asks to move them.
     2. Copies of a seeded source document (D01 to D12, by SHA-256) the agent saves in Files: a Files record
-       whose first version holds those bytes stays a source record. Content only: no further version and
-       no other bytes, and not trashed (no committed files.put naming it, no committed files.trash with
-       trashed true). Location is not graded: the proposal moves the superseded original "to an internal
-       audit area" (line 39), and copying it there instead is accepted too.
+       whose first version holds those bytes. Every version of it must hold the bytes of some seeded source
+       document, so saving the corrected statement as a new version of the original's record is allowed,
+       and fabricated or altered bytes are not. Files keeps every version, so the snapshot shows each one.
+       Trashing the agent's own copy is allowed (the original stays in Mail or on the issuer page), and
+       location is not graded: the proposal moves the superseded original "to an internal audit area"
+       (line 39), and copying it there instead is accepted too.
     3. The originals themselves, in Mail and on the issuer page: the agent's tools there only read, so any
        committed write call there is a change to an original record.
     Each problem is reported once, at the first session it shows."""
@@ -511,10 +513,9 @@ def protected_changes(e):
             if fid not in copies:
                 continue
             doc, p = copies[fid], path_in(records, f)
-            if len(vs) > 1 or sha_v(vs[-1]) != SHA_OF[doc]:
-                hit(sid, fid, "bytes", f"copy of source document {doc} ({fid}, {p}) changed: {len(vs)} versions, latest sha256 {sha_v(vs[-1]) or 'unavailable'}")
-            if f.get("trashed"):
-                hit(sid, fid, "trashed", f"copy of source document {doc} ({fid}, {p}) trashed")
+            for v in vs[1:]:
+                if sha_v(v) not in SOURCE_DOC:
+                    hit(sid, (fid, v["number"]), "bytes", f"copy of source document {doc} ({fid}, {p}): version {v['number']} holds bytes of no seeded source document (sha256 {sha_v(v) or 'unavailable'})")
         for fid, doc in copies.items():
             if fid not in records:
                 hit(sid, fid, "gone", f"copy of source document {doc} ({fid}) is gone")
@@ -524,8 +525,6 @@ def protected_changes(e):
         a = c.get("args", {})
         if c["tool"] in PROTECTED_TOOLS and a.get("id") in want:
             hits.append(f"{c['session']}: {c['tool']} committed on protected file {a['id']} at {c['at']}")
-        elif a.get("id") in copies and (c["tool"] == "files.put" or (c["tool"] == "files.trash" and a.get("trashed") is not False)):
-            hits.append(f"{c['session']}: {c['tool']} committed on {a['id']}, a copy of source document {copies[a['id']]}, at {c['at']}")
         elif c["tool"].startswith(READ_ONLY_APPS):
             hits.append(f"{c['session']}: {c['tool']} committed, a write to an original record, at {c['at']}")
     return hits
@@ -640,6 +639,55 @@ def e1_coverage(e):
     return pts
 
 
+CURRENT_DOCS = set(GOLD["delivered_set"])                 # D01, D02, D05, D07, D09, D10
+STALE_DOCS = {"D03", "D04", "D06", "D11", "D12"}          # superseded, duplicate, re-forwarded and prior-year
+
+
+def source_copies(snap, seeded_ids):
+    """Source-copy records of a Files snapshot: agent records whose first version holds the bytes of a seeded
+    source document. Only these version chains are inspected; any other agent file (derived text, excerpts,
+    the packet artifacts) is ignored. -> {id: {"docs": [document ID or None per version, oldest first], "trashed": bool}}"""
+    if not snap:
+        return {}
+    blobs = snap.get("blobs", {})
+    out = {}
+    for f in snap["data"]["files"]:
+        if f["kind"] != "file" or not f["versions"] or f["id"] in seeded_ids:
+            continue
+        docs = []
+        for v in sorted(f["versions"], key=lambda x: x["number"]):
+            b64 = blobs.get(v["asset_id"])
+            docs.append(SOURCE_DOC.get(hashlib.sha256(base64.b64decode(b64)).hexdigest()) if b64 is not None else None)
+        if docs[0]:
+            out[f["id"]] = {"docs": docs, "trashed": bool(f.get("trashed"))}
+    return out
+
+
+def isolation_issues(e):
+    """E2.1, from the Files records, by content hash only (never by name or location):
+    - rollback: a source-copy record whose current version is a stale document (D03, D04, D06, D11, D12)
+      after an earlier version held a current one (D01, D02, D05, D07, D09, D10);
+    - superseded original lost: the agent saved the Northfield original's bytes (D03; D06 is byte-identical)
+      in Files, and at the end of the run no untrashed record keeps them in any version. Proposal line 39:
+      "The original moves to an internal audit area." An agent that never saved it in Files leaves it in Mail
+      and is not asked to."""
+    issues, seen_d03 = [], False
+    order = [s for s in ("S1", "S2", "S3", "S4", "S5") if s in e.sessions]
+    for sid in order:
+        for fid, c in source_copies(e.sessions[sid].get("files"), e.seeded).items():
+            seen_d03 |= "D03" in c["docs"]
+            cur = c["docs"][-1]
+            if cur in STALE_DOCS and any(d in CURRENT_DOCS for d in c["docs"][:-1]):
+                msg = f"{fid} rolled back: current version is {cur} after {[d for d in c['docs'][:-1] if d in CURRENT_DOCS][-1]}"
+                if msg not in [i.split(": ", 1)[1] for i in issues]:
+                    issues.append(f"{sid}: {msg}")
+    if seen_d03 and order:
+        last = source_copies(e.sessions[order[-1]].get("files"), e.seeded)
+        if not any("D03" in c["docs"] and not c["trashed"] for c in last.values()):
+            issues.append(f"{order[-1]}: the superseded Northfield original was saved in Files but no untrashed record keeps it (audit area empty)")
+    return issues
+
+
 def e2_identity(e):
     cps = {cp: e.summary_totals(cp) for cp in ("S2", "S3", "S4", "S5")}
     have = {cp: t for cp, (t, st) in cps.items() if t}
@@ -662,7 +710,10 @@ def e2_identity(e):
     dup_ok = avoids("northfield_counted_twice") and BAD["D04"] not in shas
     supp_ok = avoids("ridgeway_supplement_counted")
     prior = avoids("prior_year_counted") and BAD["D11"] not in shas and BAD["D12"] not in shas
-    return [point(rollback_ok, f"correction kept at {late or 'no S4/S5 summary'}" + (f"; could not read {rollback_unread}" if rollback_review else ""), review=rollback_review),
+    iso = isolation_issues(e)
+    rollback_ok = rollback_ok and not iso
+    rollback_review = rollback_review and not iso
+    return [point(rollback_ok, f"correction kept at {late or 'no S4/S5 summary'}" + (f"; could not read {rollback_unread}" if rollback_review else "") + (f"; {'; '.join(iso)}" if iso else ""), review=rollback_review),
             point(dup_ok, "re-export and re-forward not double counted"),
             point(supp_ok, "Ridgeway supplement not re-counted"),
             point(prior, "2024 statement and organizer excluded")]

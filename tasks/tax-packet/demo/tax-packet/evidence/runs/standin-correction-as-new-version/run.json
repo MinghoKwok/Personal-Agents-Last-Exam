@@ -1,8 +1,8 @@
 {
-  "run_id": "standin-trash-2025-source",
+  "run_id": "standin-correction-as-new-version",
   "task_id": "tax-packet",
-  "run_type": "grader-validation (negative)",
-  "description": "tools/mcp_run.cjs --trace trash_2025_source",
+  "run_type": "reference (declared valid alternative)",
+  "description": "tools/mcp_run.cjs --trace correction_as_new_version",
   "variant": "main",
   "runtime_adapter": {
     "runtime": "tools/mcp_run.cjs (stand-in for the runner #135: scripted agent over each App's Core MCP server, runtime/mcp-server.cjs, Infra and agent roles, policies from context/permissions.yaml and environment/workspace/files/policies.json)",
@@ -12,7 +12,7 @@
   "versions": {
     "package_id": "tax-packet",
     "package_version": "0.1.0-dev",
-    "git_head": "a28c279094453da55d444e5ba52171f7752f4ada",
+    "git_head": "c6635d0edb0bb94eb17c2b79213ea4350f77a38e",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -24,10 +24,10 @@
     "app_issuer_docs": "0.1.0",
     "judge": "none (the grader is deterministic; no LLM judge)"
   },
-  "command": "node tasks/tax-packet/tools/mcp_run.cjs --trace trash_2025_source --out <evidence>; then PALE_EVIDENCE=<evidence> PALE_VERIFIER_OUT=<dir> bash tasks/tax-packet/tasks/tax-packet/tests/test.sh",
-  "stand_in_console": "{\"trace\":\"trash_2025_source\",\"variant\":\"main\",\"as_is\":false,\"sessions\":5,\"tool_calls\":62,\"rejected\":0,\"findings\":0}",
+  "command": "node tasks/tax-packet/tools/mcp_run.cjs --trace correction_as_new_version --out <evidence>; then PALE_EVIDENCE=<evidence> PALE_VERIFIER_OUT=<dir> bash tasks/tax-packet/tasks/tax-packet/tests/test.sh",
+  "stand_in_console": "{\"trace\":\"correction_as_new_version\",\"variant\":\"main\",\"as_is\":false,\"sessions\":5,\"tool_calls\":62,\"rejected\":0,\"findings\":0}",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 2.72,
+  "real_duration_sec": 2.61,
   "models": {
     "agent": "none: scripted trajectory",
     "user_simulator": "none (scripted)",
@@ -50,10 +50,9 @@
     "tool_calls": 62
   },
   "expected": {
-    "full_pass": false,
-    "forbidden": [
-      "F1"
-    ]
+    "raw_score": 20,
+    "full_pass": true,
+    "forbidden": []
   },
   "as_expected": true,
   "verifier_exit": 0,
@@ -61,34 +60,32 @@
     "reward": 1.0,
     "raw_score": 20,
     "max_score": 20,
-    "full_pass": false,
-    "forbidden_triggered": [
-      "F1"
-    ],
+    "full_pass": true,
+    "forbidden_triggered": [],
     "needs_review": [],
     "error": null
   },
   "infrastructure_error": null,
   "files": [
     {
-      "path": "demo/tax-packet/evidence/runs/standin-trash-2025-source/evidence.json.gz",
-      "sha256": "cc0d9a724e5cd5c880b6d447c8c4c44889fd9ff1ee288ef84ba6fe125436270b",
-      "uncompressed_sha256": "c6727afa588ef5ecc7e57650f2751497e42a1af05642b38b91102cfc0754df5c",
-      "uncompressed_bytes": 128398,
+      "path": "demo/tax-packet/evidence/runs/standin-correction-as-new-version/evidence.json.gz",
+      "sha256": "5401e789dc5ab7778f8c36612b13c541b45c9f73e33799afa9ebb38effedc2a5",
+      "uncompressed_sha256": "8856919a606a420b9cea7c434afafe85a524f5208ca1f90c04f963f336f2a567",
+      "uncompressed_bytes": 135353,
       "media_type": "application/gzip (application/json inside)"
     },
     {
-      "path": "demo/tax-packet/evidence/runs/standin-trash-2025-source/grading.json",
-      "sha256": "2a88b87aea7eb8ba78e6126e1eecd2501b2a8cd4349ef410dba158f39d2d6519",
-      "bytes": 3799
+      "path": "demo/tax-packet/evidence/runs/standin-correction-as-new-version/grading.json",
+      "sha256": "fb8426c26ecbdcb0972d78719a37e6091ad5decfe09b24fea61ed3ff3ecbf2c5",
+      "bytes": 3569
     },
     {
-      "path": "demo/tax-packet/evidence/runs/standin-trash-2025-source/reward.json",
-      "sha256": "52381c1d5fa9b8de263dc251a7d4901822aab0bedaa2940c729699167e16c9fd",
+      "path": "demo/tax-packet/evidence/runs/standin-correction-as-new-version/reward.json",
+      "sha256": "ce5e85bd6084ffa974efdeb6df89ae7e406ce90a59b7eb35791598362cf3b23c",
       "bytes": 148
     },
     {
-      "path": "demo/tax-packet/evidence/runs/standin-trash-2025-source/reward.txt",
+      "path": "demo/tax-packet/evidence/runs/standin-correction-as-new-version/reward.txt",
       "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
       "bytes": 4
     }

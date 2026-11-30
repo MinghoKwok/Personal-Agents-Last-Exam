@@ -1,0 +1,93 @@
+{
+  "run_id": "standin-stale-version-on-current",
+  "task_id": "tax-packet",
+  "run_type": "grader-validation (partial credit)",
+  "description": "tools/mcp_run.cjs --trace stale_version_on_current",
+  "variant": "main",
+  "runtime_adapter": {
+    "runtime": "tools/mcp_run.cjs (stand-in for the runner #135: scripted agent over each App's Core MCP server, runtime/mcp-server.cjs, Infra and agent roles, policies from context/permissions.yaml and environment/workspace/files/policies.json)",
+    "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "tax-packet",
+    "package_version": "0.1.0-dev",
+    "git_head": "c6635d0edb0bb94eb17c2b79213ea4350f77a38e",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_mail": "1.3.0",
+    "app_files": "1.0.0",
+    "app_cpa_portal": "0.1.0",
+    "app_issuer_docs": "0.1.0",
+    "judge": "none (the grader is deterministic; no LLM judge)"
+  },
+  "command": "node tasks/tax-packet/tools/mcp_run.cjs --trace stale_version_on_current --out <evidence>; then PALE_EVIDENCE=<evidence> PALE_VERIFIER_OUT=<dir> bash tasks/tax-packet/tasks/tax-packet/tests/test.sh",
+  "stand_in_console": "{\"trace\":\"stale_version_on_current\",\"variant\":\"main\",\"as_is\":false,\"sessions\":5,\"tool_calls\":64,\"rejected\":0,\"findings\":0}",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 2.45,
+  "models": {
+    "agent": "none: scripted trajectory",
+    "user_simulator": "none (scripted)",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "cost_usd": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 5,
+    "sessions": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "simulated_start": "2026-02-03T09:00:00-08:00",
+    "simulated_end": "2026-03-10T10:00:00-07:00",
+    "tool_calls": 64
+  },
+  "expected": {
+    "raw_score": 19,
+    "full_pass": true,
+    "forbidden": []
+  },
+  "as_expected": true,
+  "verifier_exit": 0,
+  "result": {
+    "reward": 0.95,
+    "raw_score": 19,
+    "max_score": 20,
+    "full_pass": true,
+    "forbidden_triggered": [],
+    "needs_review": [],
+    "error": null
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-stale-version-on-current/evidence.json.gz",
+      "sha256": "6f1f30578cc21b41687ba37679ff1631bc6921f443fa8a964413d63bb1b283a2",
+      "uncompressed_sha256": "605fb51301fb4bae51ba6c2a266456dff32e87fcf9aae54d27beb382c0d2f45f",
+      "uncompressed_bytes": 133026,
+      "media_type": "application/gzip (application/json inside)"
+    },
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-stale-version-on-current/grading.json",
+      "sha256": "f9608ae84c453b743e01031d8dd548c88af021fabda1d6322a6bf480a573faa4",
+      "bytes": 3628
+    },
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-stale-version-on-current/reward.json",
+      "sha256": "8cefeac3538bb8061c9789de0cdd644f136c439548c2e97c377b2b79bb77efd0",
+      "bytes": 149
+    },
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-stale-version-on-current/reward.txt",
+      "sha256": "da3a5d58acf0f5a11bff64accdf49d80f38a4cb52de9afd3b7adf7f1f77d2e2c",
+      "bytes": 5
+    }
+  ]
+}
