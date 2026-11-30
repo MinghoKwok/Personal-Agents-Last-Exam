@@ -9,7 +9,7 @@ import json
 import os
 
 PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {"__pycache__", "node_modules", ".state"}
+SKIP_DIRS = {"__pycache__", "node_modules", ".state", "stage"}   # stage/: generated Harbor build context (gitignored)
 
 
 def files():
@@ -32,7 +32,7 @@ manifest = {
     "format_version": "1.0",
     "package_id": "household-payment-audit",
     "package_version": "0.1.0-dev",
-    "status": "work in progress: context/ and environment/Dockerfile are not written yet",
+    "status": "work in progress: context/ is not written yet; a real agent needs the runner (#135)",
     "tasks": [{
         "id": "household-payment-audit", "path": "tasks/household-payment-audit/",
         "proposal": "proposals/task/household-payment-audit.md on branch task/household-payment-audit (PR #129)",
@@ -44,7 +44,7 @@ manifest = {
         {"id": "app-files", "kind": "app", "version": "1.0.0", "source": "apps/files"},
         {"id": "app-mail", "kind": "app", "version": "1.3.0", "source": "examples/apps/mail"},
         {"id": "harbor", "kind": "framework", "version": "0.27.0", "source": "https://pypi.org/project/harbor/0.27.0/",
-         "note": "task.toml schema 1.4; harbor lint only (demo/household-payment-audit/evidence/HARBOR.md)"},
+         "note": "task.toml schema 1.4; harbor lint and oracle trials, fixtures A and B (demo/household-payment-audit/evidence/HARBOR.md)"},
     ],
     "files": files(),
     "artifacts": [],

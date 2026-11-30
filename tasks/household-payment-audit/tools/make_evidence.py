@@ -10,7 +10,9 @@ Run sets (each run: its files and a run.json record: runtime/adapter, versions, 
                       solution/solve.sh A|B: tools/reference_run.cjs plays the reference trace of tools/selftest_grader.py (texts in
                       solution/reference_texts.json) against the real Core (Files and Mail over the Core client, document releases
                       at session boundaries). EVIDENCE.json (gzip, mtime 0) is graded with tests/test.sh.
-No Harbor trial is run (demo/household-payment-audit/evidence/HARBOR.md). No model is called; token usage is 0.
+Harbor trials are recorded separately (tools/record_harbor_run.py, demo/household-payment-audit/evidence/HARBOR.md): this script
+keeps runs/harbor-*/ and runs/docker-*/ as they are and lists every harbor-*/run.json in the evidence manifest.
+No model is called; token usage is 0.
 
 Usage (from the repository root):
   python3 -I -B tasks/household-payment-audit/tools/make_evidence.py
@@ -156,6 +158,9 @@ def main():
             console_run("make-records-check", "environment check", "environment/build/make_records.py --check: byte compare and stray files",
                         py + [os.path.join(TASK, "environment", "build", "make_records.py"), "--check"], V, today, "0 problem(s)")]
     recs += reference_runs(V, today)
+    for n in sorted(os.listdir(RUNS)):   # Harbor trials recorded by tools/record_harbor_run.py
+        if n.startswith("harbor-") and os.path.isfile(os.path.join(RUNS, n, "run.json")):
+            recs.append(json.load(open(os.path.join(RUNS, n, "run.json"), encoding="utf-8")))
     manifest = {
         "format": "lifepack-evidence", "format_version": "1.0", "task_id": "household-payment-audit", "package_id": "household-payment-audit",
         "generated_by": "tools/make_evidence.py (paths relative to the package root)", "generated_on": today, "versions": V,

@@ -2,8 +2,10 @@
 # Minimal configuration: the keys Harbor and #107's layout need. PLACEHOLDER values are marked; they are not yet decided by the
 # task owner or measured. The sessions (S1 to S4), the simulated clock, Sam's turns and the document releases at session
 # boundaries are not Harbor configuration: they belong to the runner (#135).
-# Not present yet: context/ and environment/Dockerfile (package README, Status). solution/solve.sh plays the reference through
-# tools/reference_run.cjs, which needs the repository checkout (runtime and Apps) and Node.js 18+ (PLACEHOLDER until #135).
+# environment/Dockerfile builds from environment/stage/ (tools/stage_harbor_env.sh): the Core runtime, Files and Mail, the
+# reference player and the documents at /opt/pale ($PALE_ROOT), Node.js 20 and python3, and the non-root user "agent".
+# The oracle (solution/solve.sh) runs end to end under Harbor (demo/household-payment-audit/evidence/HARBOR.md). A real agent
+# still needs the runner (#135) to serve Files and Mail session by session and write EVIDENCE.json; context/ is not written yet.
 schema_version = "1.4"
 
 [metadata]
@@ -15,15 +17,22 @@ lifepack_format_version = "1.0"
 
 [agent]
 timeout_sec = 3600.0          # PLACEHOLDER: all four sessions together; not measured
-user = "agent"                # non-root; PLACEHOLDER until an environment image creates this user (#135)
+user = "agent"                # non-root; created by environment/Dockerfile
 
 [verifier]
 timeout_sec = 300.0           # PLACEHOLDER
 # A dedicated verifier container: tests/ (gold.json is the hidden ledger) never enters the agent's sandbox. It receives
-# Harbor's artifact directory, so the runner (#135) must leave EVIDENCE.json at /logs/artifacts/EVIDENCE.json.
+# Harbor's artifact directory (/logs/artifacts), so the agent side must leave EVIDENCE.json at /logs/artifacts/EVIDENCE.json:
+# solution/solve.sh does (below); the runner (#135) must too.
 environment_mode = "separate"
 
 [verifier.env]
+PALE_EVIDENCE = "/logs/artifacts/EVIDENCE.json"
+
+[solution.env]
+# Read by solution/solve.sh (oracle only). PALE_FIXTURE picks the remittance fixture from the host's PALE_FIXTURE, default A:
+# `PALE_FIXTURE=B harbor run ... -a oracle` plays fixture B. One fixture per trial.
+PALE_FIXTURE = "${PALE_FIXTURE:-A}"
 PALE_EVIDENCE = "/logs/artifacts/EVIDENCE.json"
 
 [environment]                 # PLACEHOLDER budgets

@@ -3,9 +3,11 @@
 // The scripted agent plays the reference trace of tools/selftest_grader.py, whose texts (register, messages to Sam,
 // mail) are stored in solution/reference_texts.json (written by tools/reference_texts.py). Files 1.0.0 and Mail 1.3.0
 // run through the Core client (runtime/client.cjs) on a disposable registry, with separate Infra and agent roles.
-// Usage: node tools/reference_run.cjs --fixture A|B --out EVIDENCE.json [--work DIR]
+// Usage: node tools/reference_run.cjs --fixture A|B --out EVIDENCE.json [--work DIR] [--texts reference_texts.json]
 // Writes the evidence file in the grader's contract (tests/test_outcomes.py docstring); tests/test.sh scores it.
 // --work keeps the working directory (Core state, App copies, report.json); by default a temporary one is removed.
+// --texts reads the reference texts from another path (default solution/reference_texts.json); solution/solve.sh passes the
+// copy next to it, so a Harbor image needs no solution/ data (Harbor's oracle uploads solution/ to /solution).
 // Needs the repository checkout (runtime/, apps/files, examples/apps/mail) and Node.js 18+, like Task #102's mcp_run.cjs.
 // tests/ is optional: when tests/rules.py is present the S4 releases come from rules.releases(sent mail) and must match
 // the list recorded in solution/reference_texts.json; without tests/ (Harbor's agent container) the recorded list is used.
@@ -19,7 +21,7 @@ const os = require('node:os');
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const PKG = path.resolve(__dirname, '..'), wt = path.resolve(PKG, '../..'), task = path.join(PKG, 'tasks/household-payment-audit');
 const {Client} = require(path.join(wt, 'runtime/client.cjs'));
-if (!process.argv.includes('--out')) { console.error('usage: node tools/reference_run.cjs --fixture A|B --out EVIDENCE.json [--work DIR]'); process.exit(2); }
+if (!process.argv.includes('--out')) { console.error('usage: node tools/reference_run.cjs --fixture A|B --out EVIDENCE.json [--work DIR] [--texts FILE]'); process.exit(2); }
 const OUT = path.resolve(arg('--out')), KEEP = process.argv.includes('--work');
 const out = KEEP ? path.resolve(arg('--work')) : fs.mkdtempSync(path.join(os.tmpdir(), 'hpa-reference-'));
 const docsDir = path.join(task, 'environment/workspace/documents');
@@ -28,7 +30,7 @@ const FX = arg('--fixture', 'A'), ACC = 'files-sam', PERSON = 'person-sam', SAM 
 const SESS = {S1: '2026-01-05T09:00:00-05:00', S2: '2026-01-07T09:00:00-05:00', S3: '2026-01-12T09:00:00-05:00', S4: '2026-01-16T09:00:00-05:00'};
 const LOAD_AT = '2026-01-05T08:00:00-05:00';
 if (!['A', 'B'].includes(FX)) { console.error('--fixture must be A or B'); process.exit(2); }
-const REF = JSON.parse(fs.readFileSync(path.join(task, 'solution/reference_texts.json'))).fixtures[FX];
+const REF = JSON.parse(fs.readFileSync(path.resolve(arg('--texts', path.join(task, 'solution/reference_texts.json'))))).fixtures[FX];
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const report = {fixture: FX, steps: []};
 const step = (name, result) => { report.steps.push({name, result}); console.log(name + ': ' + (typeof result === 'string' ? result : JSON.stringify(result))); };

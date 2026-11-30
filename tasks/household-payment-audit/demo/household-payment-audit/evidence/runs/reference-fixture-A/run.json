@@ -10,15 +10,15 @@
     "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
     "harbor": "not used",
     "reference_sha256": {
-      "tasks/household-payment-audit/solution/solve.sh": "e61d9dd0f269b7aadaf3d710949db2b93d376a9f1ae872134a63884728239d74",
-      "tools/reference_run.cjs": "28eb44868650b9625d5dfed582f35cccb3d69c00d32bca375cc3d3744b5455dd",
+      "tasks/household-payment-audit/solution/solve.sh": "6fc5cded5f3f2f4444b4b1f5be5595dbff4e300a1053a8fef9e0506159f254a4",
+      "tools/reference_run.cjs": "237df317ff597232a2e8adfb3212da3e71a40dfaf93e9b5236efa6defd875866",
       "tasks/household-payment-audit/solution/reference_texts.json": "2de648466f156edaf6258e3bb8225ef0c45c85383224f49a6f58a0981bb72649"
     }
   },
   "versions": {
     "package_id": "household-payment-audit",
     "package_version": "0.1.0-dev",
-    "git_head": "7784efa4e3a498e5c16708e550034e7908ba1fcb",
+    "git_head": "431785816b1a6bae78e99fcbd225c163f6f014ad",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -30,7 +30,7 @@
   },
   "command": "PALE_EVIDENCE=OUT/A/EVIDENCE.json bash tasks/household-payment-audit/tasks/household-payment-audit/solution/solve.sh A; PALE_EVIDENCE=OUT/A/EVIDENCE.json PALE_VERIFIER_OUT=<dir> bash tasks/household-payment-audit/tasks/household-payment-audit/tests/test.sh",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 3.11,
+  "real_duration_sec": 2.31,
   "models": {
     "agent": "none: scripted reference trace",
     "judges": "none"
@@ -68,8 +68,8 @@
   "files": [
     {
       "path": "demo/household-payment-audit/evidence/runs/reference-fixture-A/reference.log",
-      "sha256": "d75889bb2d4c32f57d592112e1cb34b77661f5895b9f5e82c82e7fa8d86925cb",
-      "bytes": 3759
+      "sha256": "3e27c3bb8cd1ec4334b35b32c2af0ec5c191eca431934760d922aff4f6b4058e",
+      "bytes": 3809
     },
     {
       "path": "demo/household-payment-audit/evidence/runs/reference-fixture-A/EVIDENCE.json.gz",

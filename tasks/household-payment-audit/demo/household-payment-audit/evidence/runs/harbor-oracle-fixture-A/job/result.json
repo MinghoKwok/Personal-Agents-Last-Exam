@@ -1,0 +1,76 @@
+{
+    "schema_version": 1,
+    "id": "ddefe125-8fc2-45b8-8e33-96a6cc49d6d1",
+    "started_at": "2026-11-30T23:18:56.867200",
+    "updated_at": "2026-11-30T23:19:25.491756",
+    "finished_at": "2026-11-30T23:19:25.491756",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "forbidden_triggered": 0.0,
+                        "full_pass": 1.0,
+                        "max_score": 100.0,
+                        "needs_review": 0.0,
+                        "raw_score": 100.0,
+                        "reward": 1.0,
+                        "verifier_error": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "household-payment-audit__MuGdizB"
+                        ]
+                    },
+                    "raw_score": {
+                        "100": [
+                            "household-payment-audit__MuGdizB"
+                        ]
+                    },
+                    "max_score": {
+                        "100": [
+                            "household-payment-audit__MuGdizB"
+                        ]
+                    },
+                    "full_pass": {
+                        "1": [
+                            "household-payment-audit__MuGdizB"
+                        ]
+                    },
+                    "forbidden_triggered": {
+                        "0": [
+                            "household-payment-audit__MuGdizB"
+                        ]
+                    },
+                    "needs_review": {
+                        "0": [
+                            "household-payment-audit__MuGdizB"
+                        ]
+                    },
+                    "verifier_error": {
+                        "0": [
+                            "household-payment-audit__MuGdizB"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

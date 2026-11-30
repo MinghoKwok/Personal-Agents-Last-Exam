@@ -1,3 +1,4 @@
+solve.sh: fixture B, evidence OUT/B/EVIDENCE.json
 validate_bundle, all 31 documents of fixture B: {"status":"invalid_bundle","failed":["asset_owner:file-rm-2025-1231-B","asset_owner:file-rm-2026-0115-B-B","asset_owner:file-inv-pf-2601-provider_corrected","asset_owner:file-inv-pf-2601-provider_corrected_with_late_fee","asset_owner:file-inv-pf-2601-provider_uncorrected"],"counts":{"records":31,"assets":31,"ready_assets":31,"declared_missing":0,"total_bytes":93796}}
 validate_bundle, the 26 pre-S1 documents only: {"status":"ok","failed":[],"counts":{"records":31,"assets":26,"ready_assets":26,"declared_missing":0,"total_bytes":86682}}
 Files load_seed, full pre-S1 bundle (26 assets): {"status":"ready"}

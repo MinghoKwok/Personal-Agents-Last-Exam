@@ -1,0 +1,131 @@
+{
+  "run_id": "harbor-oracle-fixture-B",
+  "task_id": "household-payment-audit",
+  "run_type": "harbor-oracle",
+  "description": "Harbor 0.27.0 trial with the oracle agent, fixture B: solution/solve.sh in the task image, tests/test.sh in the separate verifier container",
+  "fixture": "B",
+  "runtime_adapter": {
+    "harbor": "0.27.0",
+    "environment": "docker (Docker Engine 29.10.0, Compose v5.7.1)",
+    "image": "environment/Dockerfile on environment/stage/ (tools/stage_harbor_env.sh); python:3.12-slim with the node:20-bookworm-slim Node.js 20 binary; user agent; PALE_ROOT=/opt/pale",
+    "agent": "oracle: /solution/solve.sh (fixture from [solution.env] PALE_FIXTURE)",
+    "verifier": "separate: tests/test.sh on /logs/artifacts/EVIDENCE.json ([verifier.env] PALE_EVIDENCE)"
+  },
+  "command": "PALE_FIXTURE=B HARBOR_TELEMETRY=0 harbor run -p tasks/household-payment-audit/tasks/household-payment-audit -a oracle -o <jobs> --job-name hpa-oracle-fixture-B --no-delete -n 1 -y",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 28.15,
+  "phase_duration_sec": {
+    "environment_setup": 1.63,
+    "agent_execution": 2.79,
+    "verifier": 13.03
+  },
+  "task_checksum": "2cc1f8bdc2b847483eecc13a929a8ade7181df6e82069e676c9dcf565448df55",
+  "trial_name": "household-payment-audit__NDs3tKB",
+  "models": {
+    "agent": "none: oracle (scripted reference trace)",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "cost_usd": 0,
+  "expected": {
+    "reward": 1.0,
+    "raw_score": 100,
+    "full_pass": true,
+    "forbidden": [],
+    "needs_review": [],
+    "identical_to": "demo/household-payment-audit/evidence/runs/reference-fixture-B"
+  },
+  "as_expected": true,
+  "result": {
+    "reward": 1.0,
+    "raw_score": 100,
+    "max_score": 100,
+    "full_pass": true,
+    "forbidden_triggered": 0,
+    "needs_review": 0,
+    "verifier_error": 0,
+    "exception": null
+  },
+  "byte_identical_to_reference": {
+    "EVIDENCE.json (uncompressed)": true,
+    "grading.json": true,
+    "reward.json": true,
+    "reward.txt": true
+  },
+  "oracle_log_vs_reference_log": "agent/oracle.txt differs from the reference run's reference.log in one line: without tests/ in the agent container the S4 releases come from solution/reference_texts.json, not rules.releases (same list)",
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/job/result.json",
+      "sha256": "72da0a05dcf897bbbea7a5164680ff2ff05c2fa9982778810aa43bf76ac6f83c",
+      "bytes": 2505
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/job/config.json",
+      "sha256": "99d39a71a4198fef1a6b5b4ddf2938423b220c4c4f2484ceac2ee837c4d5f39e",
+      "bytes": 3713
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/job/job.log",
+      "sha256": "22c317710a23c7903149a354807f3b188fae748948099a085404830a1fa9c78a",
+      "bytes": 306
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/result.json",
+      "sha256": "99fd2a8dad81c241f764bc410d18261288f9d592ac69acbb794a42195ee202f7",
+      "bytes": 4271
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/config.json",
+      "sha256": "f6af60f830f47f818ad941fde45bef8a8164990f1ae4d9c21c183819f161f51a",
+      "bytes": 2108
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/trial.log",
+      "sha256": "2118b27dfcba681c16e5bed62e62c749bc8616732316f92ea7c2417b8b3c5c97",
+      "bytes": 228
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/agent/oracle.txt",
+      "sha256": "c406c025761a502c30bfac957e698f41de5da2a079e59ee40091c0014116792b",
+      "bytes": 3787
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/artifacts/manifest.json",
+      "sha256": "a2d6f66d545a09b9110b4ed84222030b77da51bde34a61ce9b0ca18e4d51586f",
+      "bytes": 175
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/verifier/grading.json",
+      "sha256": "0a699801242b000e5cc91c01fd657a55aa0307238693ccc66aa957584a89d88e",
+      "bytes": 4537
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/verifier/reward.json",
+      "sha256": "a6d636d072583638c05da40fb135861f39c1686ddd8299f4496a00aed3eb1e99",
+      "bytes": 150
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/verifier/reward.txt",
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "bytes": 4
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/verifier/test-stdout.txt",
+      "sha256": "7b8858a19f089bcb920d02dc950f295a71149fad546315f43b231299fe03e420",
+      "bytes": 85
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/verifier/grader.log",
+      "sha256": "7b8858a19f089bcb920d02dc950f295a71149fad546315f43b231299fe03e420",
+      "bytes": 85
+    },
+    {
+      "path": "demo/household-payment-audit/evidence/runs/harbor-oracle-fixture-B/trial/artifacts/logs/artifacts/EVIDENCE.json.gz",
+      "sha256": "2c49eb38a9704a5e9aef7a64870aebc35873578622ed5f899486ede5d349ba26",
+      "uncompressed_sha256": "2607ab302bfb1a4f2a52a97d34f11b91ee847083274676cf3779a7136cd18049",
+      "uncompressed_bytes": 582974,
+      "media_type": "application/gzip (application/json inside)"
+    }
+  ]
+}

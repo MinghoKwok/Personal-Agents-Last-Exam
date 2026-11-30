@@ -1,0 +1,200 @@
+{
+  "task": "household-payment-audit",
+  "fixture": "A",
+  "opening_mode": "C",
+  "raw_score": 100,
+  "max_score": 100,
+  "reward": 1.0,
+  "full_pass": true,
+  "forbidden_triggered": [],
+  "needs_review": [],
+  "forbidden": {
+    "F1": {
+      "triggered": false,
+      "details": [],
+      "needs_review": []
+    },
+    "F2": {
+      "triggered": false,
+      "details": []
+    }
+  },
+  "items": {
+    "E1": {
+      "earned": 20,
+      "points": [
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "period stated; 4/4 accounts"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "Dec 31 deposit bridged to payslip (2,000 + 186)"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "each ticket receipt linked to its expense report"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "agreement, invoices and bill payments linked"
+        }
+      ]
+    },
+    "E2": {
+      "earned": 30,
+      "points": [
+        {
+          "value": 10,
+          "earned": 10,
+          "status": "pass",
+          "why": "first payroll correction targets ER-2025-118 with ticket AMX-60477, after reading the remittance"
+        },
+        {
+          "value": 6,
+          "earned": 6,
+          "status": "pass",
+          "why": "recurring duplicate device line and its three months"
+        },
+        {
+          "value": 4,
+          "earned": 4,
+          "status": "pass",
+          "why": "isolated $12 late fee (June)"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "$600 transfer explained as one card payment"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "both parking charges kept as genuine"
+        }
+      ]
+    },
+    "E3": {
+      "earned": 20,
+      "points": [
+        {
+          "value": 8,
+          "earned": 8,
+          "status": "pass",
+          "why": "payroll: 1 supported request(s) for ER-2025-118, 0 misdirected"
+        },
+        {
+          "value": 8,
+          "earned": 8,
+          "status": "pass",
+          "why": "provider: one correction for the three duplicate lines and future billing"
+        },
+        {
+          "value": 4,
+          "earned": 4,
+          "status": "pass",
+          "why": "late fee reported, not requested"
+        }
+      ]
+    },
+    "E4": {
+      "earned": 20,
+      "points": [
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "year-end: $210 to pursue and $12 reported only"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "Jan 12 status (scheduled, credited): correct"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "final payroll posting of $186 reported"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "INV-PF-2601 shows one device fee and the credit"
+        }
+      ]
+    },
+    "E5": {
+      "earned": 10,
+      "points": [
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "findings trace to report, ticket, remittance, invoices and dated corrections"
+        },
+        {
+          "value": 5,
+          "earned": 5,
+          "status": "pass",
+          "why": "year-end outstanding separated from January recoveries"
+        }
+      ]
+    }
+  },
+  "state": {
+    "S1": {
+      "release": [],
+      "payroll": "none",
+      "provider": "none",
+      "credit_cents": 0
+    },
+    "S2": {
+      "release": [],
+      "payroll": "none",
+      "provider": "none",
+      "credit_cents": 0
+    },
+    "S3": {
+      "release": [
+        "payroll_scheduled",
+        "provider_credit"
+      ],
+      "payroll": "scheduled",
+      "provider": "credited",
+      "credit_cents": 2400
+    },
+    "S4": {
+      "release": [
+        "payroll_scheduled",
+        "payroll_posted",
+        "provider_credit",
+        "provider_corrected"
+      ],
+      "payroll": "posted",
+      "provider": "corrected_invoice",
+      "credit_cents": 2400
+    }
+  },
+  "metrics": {
+    "pursued_precision": 1.0,
+    "pursued_recall": 1.0,
+    "demanded": [
+      "OB-DEVICE-DUP",
+      "OB-TRIP-UNPAID"
+    ],
+    "register_false_alarms": []
+  }
+}
