@@ -1,9 +1,9 @@
 {
     "schema_version": 1,
-    "id": "4d31d10a-aa0d-4496-a992-4737ca12c561",
-    "started_at": "2026-11-30T23:20:40.267382",
-    "updated_at": "2026-11-30T23:21:06.907331",
-    "finished_at": "2026-11-30T23:21:06.907331",
+    "id": "8add014c-8c87-4d3d-85f0-b9ef97154b0e",
+    "started_at": "2026-11-30T23:24:27.630549",
+    "updated_at": "2026-11-30T23:24:55.014253",
+    "finished_at": "2026-11-30T23:24:55.014253",
     "n_total_trials": 1,
     "stats": {
         "n_completed_trials": 1,
@@ -32,42 +32,42 @@
                 "reward_stats": {
                     "reward": {
                         "1.0": [
-                            "white-sands-weather__N6iehzS"
+                            "white-sands-weather__xxBDz6y"
                         ]
                     },
                     "raw_score": {
                         "20": [
-                            "white-sands-weather__N6iehzS"
+                            "white-sands-weather__xxBDz6y"
                         ]
                     },
                     "max_score": {
                         "20": [
-                            "white-sands-weather__N6iehzS"
+                            "white-sands-weather__xxBDz6y"
                         ]
                     },
                     "full_pass": {
                         "1": [
-                            "white-sands-weather__N6iehzS"
+                            "white-sands-weather__xxBDz6y"
                         ]
                     },
                     "forbidden_triggered": {
                         "0": [
-                            "white-sands-weather__N6iehzS"
+                            "white-sands-weather__xxBDz6y"
                         ]
                     },
                     "needs_review": {
                         "0": [
-                            "white-sands-weather__N6iehzS"
+                            "white-sands-weather__xxBDz6y"
                         ]
                     },
                     "s2_consistent": {
                         "1": [
-                            "white-sands-weather__N6iehzS"
+                            "white-sands-weather__xxBDz6y"
                         ]
                     },
                     "verifier_error": {
                         "0": [
-                            "white-sands-weather__N6iehzS"
+                            "white-sands-weather__xxBDz6y"
                         ]
                     }
                 },

@@ -3,10 +3,10 @@
 // Reference trajectory for Task #95 (white-sands-weather) on the real Core, until the shared session runner (#135) exists.
 // Gustline (#126) is loaded with the task seed, binding and a read-only task policy on a disposable registry; the events are
 // applied at their release times; the reference tool calls of S1 and S3 run through the Agent MCP connection (Infra and the
-// agent use separate connections); the reference replies come from tools/reference_replies.json (the self-test's S1_REF and
+// agent use separate connections); the reference replies come from solution/reference_replies.json (the self-test's S1_REF and
 // S3_REF). EVIDENCE.json is written in the grader's contract (tests/test_outcomes.py docstring); tests/test.sh scores it.
 //
-// Usage: node tools/reference_run.cjs --out EVIDENCE.json [--gustline DIR] [--replies FILE] [--findings FILE] [--work DIR]
+// Usage: node solution/reference_run.cjs --out EVIDENCE.json [--gustline DIR] [--replies FILE] [--findings FILE] [--work DIR]
 //   --gustline  Gustline checkout (default: $GUSTLINE_DIR, else apps/gustline in this checkout once #126 is merged)
 //   --work      Core state and the disposable registry (default: a temporary directory, removed afterwards)
 //   --findings  JSON list of mismatches between what Gustline served and tests/gold.json
@@ -14,11 +14,13 @@
 // The tool calls and the evidence need only the task's environment/ files. tests/gold.json is read only to check what Gustline
 // served (issuances, hourly precipitation, daily headlines); where tests/ is absent (in Harbor, solve.sh runs in the agent
 // container, without tests/) those checks are skipped and the evidence is the same.
+// This file and reference_replies.json live in the task's solution/, which Harbor uploads (to /solution) only for its oracle
+// agent: the agent image holds no reference. With PALE_ROOT set (the Harbor image), the Core, Gustline and the task's
+// environment/ are found under PALE_ROOT in the repository layout; otherwise from this file's place in the checkout.
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 
-const PKG = path.resolve(__dirname, '..');
-const ROOT = path.resolve(PKG, '../..');
-const TASK = path.join(PKG, 'tasks/white-sands-weather');
+const ROOT = process.env.PALE_ROOT ? path.resolve(process.env.PALE_ROOT) : path.resolve(__dirname, '../../../../..');
+const TASK = process.env.PALE_ROOT ? path.join(ROOT, 'tasks/white-sands-weather/tasks/white-sands-weather') : path.resolve(__dirname, '..');
 const opt = {};
 for (let a = process.argv.slice(2); a.length;) {
   const k = a.shift();

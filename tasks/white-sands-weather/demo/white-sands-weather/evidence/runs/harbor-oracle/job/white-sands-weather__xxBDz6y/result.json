@@ -1,14 +1,14 @@
 {
     "schema_version": 1,
-    "id": "5080834e-708f-4c23-921d-efd786830094",
+    "id": "91584329-1b37-48b2-980c-e3b55c726630",
     "task_name": "white-sands-weather",
-    "trial_name": "white-sands-weather__N6iehzS",
-    "trial_uri": "file://<jobs>/white-sands-weather-oracle/white-sands-weather__N6iehzS",
+    "trial_name": "white-sands-weather__xxBDz6y",
+    "trial_uri": "file://<jobs>/white-sands-weather-oracle/white-sands-weather__xxBDz6y",
     "task_id": {
         "path": "tasks/white-sands-weather/tasks/white-sands-weather"
     },
     "source": null,
-    "task_checksum": "6aca15b65cb81d8c44aa90bfacc373b6b0f6f584c7c43948cd5bda499db8ddea",
+    "task_checksum": "40362be8fb7a36a5955ecf18e20d31e15f0a894082f7d653c0fe9f6750690ef6",
     "config": {
         "schema_version": 1,
         "task": {
@@ -21,7 +21,7 @@
             "download_dir": null,
             "source": null
         },
-        "trial_name": "white-sands-weather__N6iehzS",
+        "trial_name": "white-sands-weather__xxBDz6y",
         "trials_dir": "<jobs>/white-sands-weather-oracle",
         "install_only": false,
         "timeout_multiplier": 1.0,
@@ -77,7 +77,7 @@
         "artifacts": [],
         "extra_instruction_paths": [],
         "extra_instructions": [],
-        "job_id": "4d31d10a-aa0d-4496-a992-4737ca12c561",
+        "job_id": "8add014c-8c87-4d3d-85f0-b9ef97154b0e",
         "source_trial": null
     },
     "agent_info": {
@@ -108,23 +108,23 @@
     },
     "verifier_environment_mode": "separate",
     "exception_info": null,
-    "started_at": "2026-11-30T23:20:40.367010Z",
-    "finished_at": "2026-11-30T23:21:06.903174Z",
+    "started_at": "2026-11-30T23:24:27.727872Z",
+    "finished_at": "2026-11-30T23:24:55.011312Z",
     "environment_setup": {
-        "started_at": "2026-11-30T23:20:40.398501Z",
-        "finished_at": "2026-11-30T23:20:42.053095Z"
+        "started_at": "2026-11-30T23:24:27.760798Z",
+        "finished_at": "2026-11-30T23:24:29.770359Z"
     },
     "agent_setup": {
-        "started_at": "2026-11-30T23:20:42.053160Z",
-        "finished_at": "2026-11-30T23:20:42.053235Z"
+        "started_at": "2026-11-30T23:24:29.770435Z",
+        "finished_at": "2026-11-30T23:24:29.770512Z"
     },
     "agent_execution": {
-        "started_at": "2026-11-30T23:20:42.053329Z",
-        "finished_at": "2026-11-30T23:20:43.377546Z"
+        "started_at": "2026-11-30T23:24:29.770618Z",
+        "finished_at": "2026-11-30T23:24:31.101476Z"
     },
     "verifier": {
-        "started_at": "2026-11-30T23:20:53.972082Z",
-        "finished_at": "2026-11-30T23:21:06.903151Z"
+        "started_at": "2026-11-30T23:24:41.760675Z",
+        "finished_at": "2026-11-30T23:24:55.011297Z"
     },
     "step_results": null,
     "reward_valid": true

@@ -3,7 +3,7 @@
     "task": {
         "name": "white-sands-weather",
         "type": "local",
-        "digest": "sha256:b1eadaa3d739e58008b00ad7fb8619a8657d6831179366d6af638b4d64b788ea",
+        "digest": "sha256:4fb88ff267a76f24969a8ec2fce6117844b32c504c176cfb546a12e9dc324b2a",
         "path": "tasks/white-sands-weather/tasks/white-sands-weather"
     },
     "install_only": false,

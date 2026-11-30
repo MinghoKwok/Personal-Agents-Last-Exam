@@ -9,8 +9,8 @@ Run sets (each run: its files and a run.json record: runtime/adapter, versions, 
   selftest-grader   the self-test's console output.
   check-gustline    environment/build/check_gustline.cjs: the weather pack in Gustline's own App harness (needs Gustline, #126,
                     not on this branch; skipped when it is absent).
-  reference         the reference solution: solution/solve.sh runs tools/reference_run.cjs, which plays the self-test reference
-                    (tools/reference_replies.json) through Gustline on the real Core (Agent MCP connection, read-only task policy,
+  reference         the reference solution: solution/solve.sh runs solution/reference_run.cjs, which plays the self-test reference
+                    (solution/reference_replies.json) through Gustline on the real Core (Agent MCP connection, read-only task policy,
                     events at their times); its EVIDENCE.json is graded with tests/test.sh. Skipped when Gustline is absent.
   harbor-*          Harbor trials, recorded with --harbor-job from a finished `harbor run` job directory (HARBOR.md): the job's
                     files with host paths replaced by <jobs>, and a run.json that compares EVIDENCE.json, grading.json,
@@ -41,7 +41,7 @@ RUNS = os.path.join(EVID, "runs")
 TEST_SH = os.path.join(TASK, "tests", "test.sh")
 GUSTLINE = os.path.abspath(os.environ.get("GUSTLINE_DIR") or os.path.join(ROOT, "apps", "gustline"))
 SOLVE = os.path.join(TASK, "solution", "solve.sh")
-REPLIES = os.path.join(PKG, "tools", "reference_replies.json")
+REPLIES = os.path.join(TASK, "solution", "reference_replies.json")
 REL = lambda p: os.path.relpath(p, PKG).replace(os.sep, "/")
 REPO = lambda p: os.path.relpath(p, ROOT).replace(os.sep, "/")
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -160,13 +160,13 @@ def console_run(rid, rtype, desc, argv, shown, V, today, ok_text, runtime):
 def reference_run(T, V, today):
     replies = json.load(open(REPLIES, encoding="utf-8"))
     if replies != {"S1": T.S1_REF, "S3": T.S3_REF}:
-        raise SystemExit("tools/reference_replies.json differs from S1_REF/S3_REF in tools/selftest_grader.py")
+        raise SystemExit("solution/reference_replies.json differs from S1_REF/S3_REF in tools/selftest_grader.py")
     rid = "reference"
     d = os.path.join(RUNS, rid)
     os.makedirs(d)
     work = tempfile.mkdtemp(prefix="ws-reference-")
     ep, fp = os.path.join(d, "EVIDENCE.json"), os.path.join(work, "findings.json")
-    js = os.path.join(PKG, "tools", "reference_run.cjs")
+    js = os.path.join(TASK, "solution", "reference_run.cjs")
     t0 = time.time()
     p = sh(["node", js, "--gustline", GUSTLINE, "--out", ep, "--findings", fp], cwd=ROOT)
     took = round(time.time() - t0, 2)
@@ -174,10 +174,10 @@ def reference_run(T, V, today):
     with open(log, "w", encoding="utf-8") as fh:
         fh.write((p.stdout + p.stderr).replace(GUSTLINE, "<gustline>").replace(ROOT, "<repo>"))
     files = [file_rec(log)]
-    runtime = {"runtime": "tools/reference_run.cjs, run by solution/solve.sh (not the runner #135): the real Core client "
+    runtime = {"runtime": "solution/reference_run.cjs, run by solution/solve.sh (not the runner #135): the real Core client "
                           "(runtime/client.cjs) with Gustline 1.0.0 (#126, not merged; $GUSTLINE_DIR) on a disposable registry; the task "
                           "seed, binding and a read-only task policy (the package has no context/permissions.yaml); events at their times",
-               "agent": "none: the reference replies (tools/reference_replies.json, the self-test's S1_REF and S3_REF) with the reference tool calls",
+               "agent": "none: the reference replies (solution/reference_replies.json, the self-test's S1_REF and S3_REF) with the reference tool calls",
                "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)", "harbor": "not used",
                "reference_run_sha256": sha(open(js, "rb").read()), "solve_sh_sha256": sha(open(SOLVE, "rb").read())}
     if p.returncode or not os.path.exists(ep):
@@ -248,14 +248,18 @@ def harbor_record(job, rid, command):
     if size.returncode == 0:
         ver = sh(["docker", "run", "--rm", img, "sh", "-c", "node --version; python3 --version"]).stdout.split()
         image |= {"size_bytes": int(size.stdout.strip()), "node": ver[0] if ver else None, "python": ver[-1] if ver else None}
+        # The reference (solution/) must not be in the agent image: Harbor uploads solution/ only for the oracle.
+        leak = sh(["docker", "run", "--rm", img, "find", "/opt/pale", "-name", "reference*"])
+        image["reference_files_check"] = {"command": f"docker run --rm {img} find /opt/pale -name 'reference*'",
+                                          "exit": leak.returncode, "found": leak.stdout.split()}
     exc = res.get("exception_info")
     rec = {
         "run_id": rid, "task_id": "white-sands-weather", "run_type": "reference (Harbor oracle)",
         "description": "Harbor's oracle agent runs solution/solve.sh in the task image; the separate verifier runs tests/test.sh",
         "runtime_adapter": {
             "runtime": "Harbor docker environment: image built from environment/Dockerfile with environment/stage/ (tools/stage_harbor_env.sh); "
-                       "solution/solve.sh runs tools/reference_run.cjs from /opt/pale (the real Core client with Gustline 1.0.0, #126, "
-                       "not merged) and writes /logs/artifacts/EVIDENCE.json",
+                       "solution/solve.sh (uploaded by Harbor to /solution for the oracle only) runs solution/reference_run.cjs on the Core "
+                       "and Gustline 1.0.0 (#126, not merged) under /opt/pale and writes /logs/artifacts/EVIDENCE.json",
             "agent": "oracle (solution/solve.sh as user agent); no model",
             "verifier": "separate verifier container built from the same image; tests/test.sh with PALE_EVIDENCE=/logs/artifacts/EVIDENCE.json",
             "harbor": "harbor " + str((lock.get("harbor") or {}).get("version")), "image": image},
@@ -265,7 +269,8 @@ def harbor_record(job, rid, command):
         "expected": want | {"matches_reference": True},
         "verifier_rewards": (res.get("verifier_result") or {}).get("rewards"),
         "matches_reference": same,
-        "as_expected": not exc and meets(g, want) and all(same.values()),
+        "as_expected": (not exc and meets(g, want) and all(same.values())
+                        and (image.get("reference_files_check") or {}).get("exit") == 0 and not image["reference_files_check"]["found"]),
         "result": result_of(g), "infrastructure_error": None if not exc else exc.get("exception_type"),
         "host_paths": "absolute host paths in the job files are replaced by <jobs> (the --jobs-dir) and <repo>",
         "files": files}

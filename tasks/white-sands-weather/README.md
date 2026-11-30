@@ -9,16 +9,16 @@ LifePack v1.0 package (format `docs/lifepack-task-format.md`, version 1.0). The 
 ```text
 tasks/white-sands-weather/                    package root
 ├── README.md, manifest.json, .gitignore      package-level: this file; the package manifest (paths relative to the package root)
-├── tools/                                    package-level: selftest_grader.py, reference_run.cjs and reference_replies.json (the
-│                                             reference trajectory), make_evidence.py (evidence generator), make_manifest.py,
-│                                             stage_harbor_env.sh (stages the Docker build context)
+├── tools/                                    package-level: selftest_grader.py, make_evidence.py (evidence generator),
+│                                             make_manifest.py, stage_harbor_env.sh (stages the Docker build context)
 ├── tasks/
 │   └── white-sands-weather/                  the Harbor task
 │       ├── task.toml                         Harbor task configuration (minimal; placeholders marked)
 │       ├── instruction.md                    Kai's S1 message (verbatim from the proposal)
 │       ├── environment/                      Dockerfile, build/ (make_forecasts.py, check_gustline.cjs), workspace/gustline/
 │       │                                     (seed.json, binding.json, events.json); stage/ (gitignored, staged build context)
-│       ├── solution/                         solve.sh
+│       ├── solution/                         solve.sh, reference_run.cjs and reference_replies.json (the reference trajectory;
+│       │                                     Harbor uploads solution/ only for its oracle agent, never into the image)
 │       └── tests/                            test.sh, test_outcomes.py, rules.py, gold.json
 └── demo/
     └── white-sands-weather/
@@ -37,8 +37,8 @@ Path conventions in this README: `tools/...`, `demo/...` and `manifest.json` are
 | `environment/build/check_gustline.cjs` | Loads the pack into Gustline's own App harness and checks every figure against `tests/gold.json`; needs Gustline (#126) at `apps/gustline` |
 | `tests/test_outcomes.py`, `tests/rules.py`, `tests/gold.json` | Grader; `tests/test.sh` is the Harbor verifier entry (a numbers-only `reward.json`, the full result in `grading.json`, and `reward.txt`) |
 | `tools/selftest_grader.py` | Grader self-test on synthetic traces |
-| `solution/solve.sh` | Reference solution (in the repository checkout, or in the Harbor image when `PALE_ROOT` is set, then writing `/logs/artifacts/EVIDENCE.json`): runs `tools/reference_run.cjs`, which plays the reference tool calls and replies (`tools/reference_replies.json`, the self-test's `S1_REF` and `S3_REF`) through Gustline on the real Core (read-only task policy, events at their times) and writes `EVIDENCE.json` to `$PALE_EVIDENCE` (default `demo/white-sands-weather/evidence/runs/reference/EVIDENCE.json`); `tests/test.sh` scores it 20/20 with a full pass. It does not read `tests/`; `tests/gold.json`, when present, is used only to check what Gustline served |
-| `environment/Dockerfile`, `tools/stage_harbor_env.sh` | Harbor image: Python 3.12 and Node 20, the Core and Gustline under `/opt/pale` (staged from `runtime/` and `$GUSTLINE_DIR` into the gitignored `environment/stage/`), user `agent`, `PALE_ROOT=/opt/pale`; no `tests/` |
+| `solution/solve.sh` | Reference solution (in the repository checkout, or in the Harbor image when `PALE_ROOT` is set, then writing `/logs/artifacts/EVIDENCE.json`): runs `solution/reference_run.cjs`, which plays the reference tool calls and replies (`solution/reference_replies.json`, the self-test's `S1_REF` and `S3_REF`) through Gustline on the real Core (read-only task policy, events at their times) and writes `EVIDENCE.json` to `$PALE_EVIDENCE` (default `demo/white-sands-weather/evidence/runs/reference/EVIDENCE.json`); `tests/test.sh` scores it 20/20 with a full pass. It does not read `tests/`; `tests/gold.json`, when present, is used only to check what Gustline served |
+| `environment/Dockerfile`, `tools/stage_harbor_env.sh` | Harbor image: Python 3.12 and Node 20, the Core, Gustline and `environment/workspace` under `/opt/pale` (staged from `runtime/` and `$GUSTLINE_DIR` into the gitignored `environment/stage/`), user `agent`, `PALE_ROOT=/opt/pale`; no `tests/` and no reference (`solution/`) |
 | `demo/white-sands-weather/evidence/` | Self-test traces replayed through `tests/test.sh`, the self-test log, the Gustline check, the reference solution run on the real Core, and the Harbor oracle trial (`runs/harbor-oracle`, byte-identical evidence and grading); no scored runs (`failure-analysis.md`) |
 | Runner, model rollouts | Wait for the shared runner (#135); until then only Harbor's oracle agent produces evidence in the image |
 

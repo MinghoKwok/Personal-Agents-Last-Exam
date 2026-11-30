@@ -4,25 +4,30 @@
   "run_type": "reference (Harbor oracle)",
   "description": "Harbor's oracle agent runs solution/solve.sh in the task image; the separate verifier runs tests/test.sh",
   "runtime_adapter": {
-    "runtime": "Harbor docker environment: image built from environment/Dockerfile with environment/stage/ (tools/stage_harbor_env.sh); solution/solve.sh runs tools/reference_run.cjs from /opt/pale (the real Core client with Gustline 1.0.0, #126, not merged) and writes /logs/artifacts/EVIDENCE.json",
+    "runtime": "Harbor docker environment: image built from environment/Dockerfile with environment/stage/ (tools/stage_harbor_env.sh); solution/solve.sh (uploaded by Harbor to /solution for the oracle only) runs solution/reference_run.cjs on the Core and Gustline 1.0.0 (#126, not merged) under /opt/pale and writes /logs/artifacts/EVIDENCE.json",
     "agent": "oracle (solution/solve.sh as user agent); no model",
     "verifier": "separate verifier container built from the same image; tests/test.sh with PALE_EVIDENCE=/logs/artifacts/EVIDENCE.json",
     "harbor": "harbor 0.27.0",
     "image": {
-      "name": "white-sands-weather__n6iehzs__env-main",
+      "name": "white-sands-weather__xxbdz6y__env-main",
       "from": [
         "node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0",
         "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
       ],
-      "size_bytes": 315257840,
+      "size_bytes": 315233286,
       "node": "v20.20.2",
-      "python": "3.12.16"
+      "python": "3.12.16",
+      "reference_files_check": {
+        "command": "docker run --rm white-sands-weather__xxbdz6y__env-main find /opt/pale -name 'reference*'",
+        "exit": 0,
+        "found": []
+      }
     }
   },
   "versions": {
     "package_id": "white-sands-weather",
     "package_version": "0.1.0-dev",
-    "git_head": "d6bf2a6b7596dbc0f037ce7dc65c2dc354338776",
+    "git_head": "19e4981ec044fad692bda0705b70dd316a21fa9c",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -34,19 +39,19 @@
   "command": "GUSTLINE_DIR=<gustline> bash tasks/white-sands-weather/tools/stage_harbor_env.sh; HARBOR_TELEMETRY=0 harbor run -p tasks/white-sands-weather/tasks/white-sands-weather -a oracle -e docker --no-delete -o <jobs> --job-name white-sands-weather-oracle",
   "execution_date": "2026-11-30",
   "harbor_timing": {
-    "started_at": "2026-11-30T23:20:40.367010Z",
-    "finished_at": "2026-11-30T23:21:06.903174Z",
+    "started_at": "2026-11-30T23:24:27.727872Z",
+    "finished_at": "2026-11-30T23:24:55.011312Z",
     "environment_setup": {
-      "started_at": "2026-11-30T23:20:40.398501Z",
-      "finished_at": "2026-11-30T23:20:42.053095Z"
+      "started_at": "2026-11-30T23:24:27.760798Z",
+      "finished_at": "2026-11-30T23:24:29.770359Z"
     },
     "agent_execution": {
-      "started_at": "2026-11-30T23:20:42.053329Z",
-      "finished_at": "2026-11-30T23:20:43.377546Z"
+      "started_at": "2026-11-30T23:24:29.770618Z",
+      "finished_at": "2026-11-30T23:24:31.101476Z"
     },
     "verifier": {
-      "started_at": "2026-11-30T23:20:53.972082Z",
-      "finished_at": "2026-11-30T23:21:06.903151Z"
+      "started_at": "2026-11-30T23:24:41.760675Z",
+      "finished_at": "2026-11-30T23:24:55.011297Z"
     }
   },
   "models": {
@@ -105,76 +110,76 @@
     },
     {
       "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/job.log",
-      "sha256": "69dec803c237ad9ef6c438d1567573aef82aa8e7f7b57e1bbfba9f2d4764eb5b",
+      "sha256": "69869a7bc3b13f953fa2bc74f8932b422433a2fb79851c8396108492431ddfaa",
       "bytes": 306
     },
     {
       "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/lock.json",
-      "sha256": "b135d7b3a5f77063b44459fba6f401b637dc1d7d61ad9cdf171d5062bc88e708",
+      "sha256": "7f494a213f611358511dc351dff32639f8f0b90189d912c6f7d95325565ee762",
       "bytes": 2932
     },
     {
       "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/result.json",
-      "sha256": "dd495d7c9ef05116da6bafce941cdbc860061231961e050b484f1dfde0c1be13",
+      "sha256": "80d57b29feafaa6bed8c1010c25f8114751d3e1e8fba69ac3c1b45fbabfba5e5",
       "bytes": 2697
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/config.json",
-      "sha256": "491e4d6e25ea8786e9493cd5091bb895d6c7c5d43d60c0ed0706fe045ab7f3ee",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/config.json",
+      "sha256": "36caff542d28c3a6bee98fa6e29885e6fd73c113b8a8d16b2df3d497161aa69b",
       "bytes": 2102
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/lock.json",
-      "sha256": "2f7afbac8d96684b0e43bd38cc0d856cd0f6c7079f60f0645e471ebd9c60458d",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/lock.json",
+      "sha256": "a329b5733ebecbc184e4dabd927c500640ae453fd74e0259fabee468524e4301",
       "bytes": 1059
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/result.json",
-      "sha256": "d56d66bd0522e5de22352006f6b4e9662764a089bdc4e6669f5e293c45fa8ca0",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/result.json",
+      "sha256": "8dca540de381c7d7f57bf78913a1ba0ec482cde9b08263d7b443fd5d577f11c7",
       "bytes": 4281
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/trial.log",
-      "sha256": "64aaf23671176874fe82d8be0c5c3c470df6c0f12ccfd70dd843470bb777127b",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/trial.log",
+      "sha256": "3c2f3cc35e34ca4b8046ccf8d40020bb0654b1d096cac4b049dc131af28d218b",
       "bytes": 228
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/agent/oracle.txt",
-      "sha256": "e055c8abfc8cfdf1e2576c08639fc0575cf1e5d71a39d6514b8f877849be6ed8",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/agent/oracle.txt",
+      "sha256": "2d4d882eb5937c84f48e4cdb0d1faed7e3c09814140994a146c2cfbcd8ab733c",
       "bytes": 2715
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/artifacts/manifest.json",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/artifacts/manifest.json",
       "sha256": "a2d6f66d545a09b9110b4ed84222030b77da51bde34a61ce9b0ca18e4d51586f",
       "bytes": 175
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/artifacts/logs/artifacts/EVIDENCE.json",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/artifacts/logs/artifacts/EVIDENCE.json",
       "sha256": "2c4158bae4eb4543d3d690b4139ea5ea2ef20a9e76f9981fe10ef0387999b5ee",
       "bytes": 4446
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/verifier/grader.log",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/verifier/grader.log",
       "sha256": "2dcbc2e5248cc787f9c53fdeef6f922a5bfce0708c2ecd96522777a390a1d67c",
       "bytes": 107
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/verifier/grading.json",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/verifier/grading.json",
       "sha256": "10add291bfe7007adb530ea92961fbf16dcadb1aeaae0750c15aac5534530ef4",
       "bytes": 3241
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/verifier/reward.json",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/verifier/reward.json",
       "sha256": "1b789d387fe1542bb0c4d219c7f62a661ce8c25fce8a30fb5dae0a97c649f14d",
       "bytes": 170
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/verifier/reward.txt",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/verifier/reward.txt",
       "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
       "bytes": 4
     },
     {
-      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__N6iehzS/verifier/test-stdout.txt",
+      "path": "demo/white-sands-weather/evidence/runs/harbor-oracle/job/white-sands-weather__xxBDz6y/verifier/test-stdout.txt",
       "sha256": "2dcbc2e5248cc787f9c53fdeef6f922a5bfce0708c2ecd96522777a390a1d67c",
       "bytes": 107
     }

@@ -4,9 +4,9 @@
 #   runtime/                                         the PALE Core (without its tests/, ci/ and web/)
 #   apps/gustline/                                   Gustline (#126, not merged) from $GUSTLINE_DIR, default apps/gustline in
 #                                                    this checkout (without its evidence/, tests/ and examples/)
-#   tasks/white-sands-weather/tools/                 reference_run.cjs and reference_replies.json (what solution/solve.sh runs)
 #   tasks/white-sands-weather/tasks/white-sands-weather/environment/workspace/   the Gustline seed, binding and events
-# tests/ and the grader are never staged. environment/stage/ is gitignored (the package .gitignore); never commit it.
+# tests/, the grader and the reference (solution/: reference_run.cjs, reference_replies.json) are never staged: Harbor
+# uploads solution/ only for its oracle agent and tests/ only to the verifier. environment/stage/ is gitignored (the package .gitignore); never commit it.
 #
 # Usage (from anywhere):  [GUSTLINE_DIR=/path/to/apps/gustline] bash tasks/white-sands-weather/tools/stage_harbor_env.sh
 set -euo pipefail
@@ -31,8 +31,7 @@ rm -rf "$STAGE"
 mkdir -p "$STAGE"
 copy "$ROOT/runtime" "$STAGE/runtime" tests ci web
 copy "$GUSTLINE" "$STAGE/apps/gustline" evidence tests examples
-mkdir -p "$STAGE/tasks/white-sands-weather/tools"
-cp "$PKG/tools/reference_run.cjs" "$PKG/tools/reference_replies.json" "$STAGE/tasks/white-sands-weather/tools/"
 copy "$TASK/environment/workspace" "$STAGE/tasks/white-sands-weather/tasks/white-sands-weather/environment/workspace"
 if find "$STAGE" -type l | grep -q .; then echo "stage_harbor_env.sh: symlinks in the stage" >&2; exit 1; fi
+if find "$STAGE" -name 'reference*' | grep -q .; then echo "stage_harbor_env.sh: reference files in the stage" >&2; exit 1; fi
 echo "staged $(find "$STAGE" -type f | wc -l) files ($(du -sh "$STAGE" | cut -f1)) in ${STAGE#"$ROOT"/}; Gustline from $GUSTLINE"
