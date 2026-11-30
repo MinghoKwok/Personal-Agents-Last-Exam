@@ -9,22 +9,24 @@ LifePack v1.0 package (format `docs/lifepack-task-format.md`, version 1.0). The 
 ```text
 tasks/white-sands-weather/                    package root
 ├── README.md, manifest.json                  package-level: this file; the package manifest (paths relative to the package root)
-├── tools/                                    package-level: selftest_grader.py, make_evidence.py (evidence generator), make_manifest.py
+├── tools/                                    package-level: selftest_grader.py, reference_run.cjs and reference_replies.json (the
+│                                             reference trajectory), make_evidence.py (evidence generator), make_manifest.py
 ├── tasks/
 │   └── white-sands-weather/                  the Harbor task
 │       ├── task.toml                         Harbor task configuration (minimal; placeholders marked)
 │       ├── instruction.md                    Kai's S1 message (verbatim from the proposal)
 │       ├── environment/                      build/ (make_forecasts.py, check_gustline.cjs) and workspace/gustline/ (seed.json,
 │       │                                     binding.json, events.json)
+│       ├── solution/                         solve.sh
 │       └── tests/                            test.sh, test_outcomes.py, rules.py, gold.json
 └── demo/
     └── white-sands-weather/
         └── evidence/                         manifest.json, failure-analysis.md, HARBOR.md, runs/<run-id>/
 ```
 
-`instruction.md` holds only Kai's S1 message, verbatim from the approved proposal (Section 3, S1); the seeded sessions, Kai's standing request and the later sessions reach the agent through the runner, session by session. Not written yet: `context/` (persona, goals, permissions, timeline, user script), `environment/Dockerfile`, `solution/`, `tests/hints.md` and `tests/rubrics.yaml`. `harbor lint` (default and `--select ALL`) reports no finding (`demo/white-sands-weather/evidence/HARBOR.md`).
+`instruction.md` holds only Kai's S1 message, verbatim from the approved proposal (Section 3, S1); the seeded sessions, Kai's standing request and the later sessions reach the agent through the runner, session by session. Not written yet: `context/` (persona, goals, permissions, timeline, user script), `environment/Dockerfile`, `tests/hints.md` and `tests/rubrics.yaml`. `harbor lint` (default and `--select ALL`) reports no finding (`demo/white-sands-weather/evidence/HARBOR.md`).
 
-Path conventions in this README: `tools/...`, `demo/...` and `manifest.json` are relative to the package root; `task.toml`, `environment/...` and `tests/...` are relative to the task directory (`tasks/white-sands-weather/` in the package, `tasks/white-sands-weather/tasks/white-sands-weather/` in the repository). Commands are written from the repository root.
+Path conventions in this README: `tools/...`, `demo/...` and `manifest.json` are relative to the package root; `task.toml`, `environment/...`, `solution/...` and `tests/...` are relative to the task directory (`tasks/white-sands-weather/` in the package, `tasks/white-sands-weather/tasks/white-sands-weather/` in the repository). Commands are written from the repository root.
 
 ## Status
 
@@ -34,17 +36,24 @@ Path conventions in this README: `tools/...`, `demo/...` and `manifest.json` are
 | `environment/build/check_gustline.cjs` | Loads the pack into Gustline's own App harness and checks every figure against `tests/gold.json`; needs Gustline (#126) at `apps/gustline` |
 | `tests/test_outcomes.py`, `tests/rules.py`, `tests/gold.json` | Grader; `tests/test.sh` is the Harbor verifier entry (a numbers-only `reward.json`, the full result in `grading.json`, and `reward.txt`) |
 | `tools/selftest_grader.py` | Grader self-test on synthetic traces |
-| `demo/white-sands-weather/evidence/` | Self-test traces replayed through `tests/test.sh`, the self-test log, the Gustline check and a stand-in reference run on the real Core; no scored runs (`failure-analysis.md`) |
+| `solution/solve.sh` | Reference solution: runs `tools/reference_run.cjs`, which plays the reference tool calls and replies (`tools/reference_replies.json`, the self-test's `S1_REF` and `S3_REF`) through Gustline on the real Core (read-only task policy, events at their times) and writes `EVIDENCE.json` to `$PALE_EVIDENCE` (default `demo/white-sands-weather/evidence/runs/reference/EVIDENCE.json`); `tests/test.sh` scores it 20/20 with a full pass. It does not read `tests/`; `tests/gold.json`, when present, is used only to check what Gustline served |
+| `demo/white-sands-weather/evidence/` | Self-test traces replayed through `tests/test.sh`, the self-test log, the Gustline check and the reference solution run on the real Core; no scored runs (`failure-analysis.md`) |
 | Runner, model rollouts | Wait for the shared runner (#135) |
 
 ## Commands
 
+Gustline (#126) is not merged: the Gustline check, the reference solution and `make_evidence.py` read it from `$GUSTLINE_DIR` (`check_gustline.cjs` also takes it as an argument), default `apps/gustline` in this checkout. Gustline is not copied into this repository.
+
 ```sh
+export GUSTLINE_DIR=/path/to/apps/gustline       # a checkout of #126
 python3 -I -B tasks/white-sands-weather/tasks/white-sands-weather/environment/build/make_forecasts.py
-node tasks/white-sands-weather/tasks/white-sands-weather/environment/build/check_gustline.cjs [path/to/apps/gustline]
+node tasks/white-sands-weather/tasks/white-sands-weather/environment/build/check_gustline.cjs "$GUSTLINE_DIR"
 python3 -I -B tasks/white-sands-weather/tools/selftest_grader.py
 PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=/tmp/verifier bash tasks/white-sands-weather/tasks/white-sands-weather/tests/test.sh
-WS_STANDIN=/path/to/standin python3 -I -B tasks/white-sands-weather/tools/make_evidence.py
+# reference solution, then score it (20/20, full pass)
+PALE_EVIDENCE=/tmp/ws/EVIDENCE.json tasks/white-sands-weather/tasks/white-sands-weather/solution/solve.sh
+PALE_EVIDENCE=/tmp/ws/EVIDENCE.json PALE_VERIFIER_OUT=/tmp/ws/verifier bash tasks/white-sands-weather/tasks/white-sands-weather/tests/test.sh
+python3 -I -B tasks/white-sands-weather/tools/make_evidence.py
 python3 -I -B tasks/white-sands-weather/tools/make_manifest.py
 harbor lint tasks/white-sands-weather/tasks/white-sands-weather          # Harbor 0.27.0; see HARBOR.md
 ```

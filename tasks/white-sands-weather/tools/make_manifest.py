@@ -30,7 +30,7 @@ manifest = {
     "format_version": "1.0",
     "package_id": "white-sands-weather",
     "package_version": "0.1.0-dev",
-    "status": "work in progress: context/, environment/Dockerfile and solution/ are not written yet",
+    "status": "work in progress: context/ and environment/Dockerfile are not written yet",
     "tasks": [{
         "id": "white-sands-weather", "path": "tasks/white-sands-weather/",
         "proposal_url": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/95",
@@ -39,7 +39,7 @@ manifest = {
     }],
     "dependencies": [
         {"id": "pale-runtime", "kind": "runtime", "version": "1.6.0 (Core API 1.2.0)", "source": "runtime/"},
-        {"id": "app-gustline", "kind": "app", "version": "TBD: Gustline (#126), not merged", "source": "apps/gustline (#126)"},
+        {"id": "app-gustline", "kind": "app", "version": "TBD: Gustline (#126), not merged", "source": "apps/gustline (#126); $GUSTLINE_DIR until merged"},
         {"id": "harbor", "kind": "framework", "version": "0.27.0", "source": "https://pypi.org/project/harbor/0.27.0/",
          "note": "task.toml schema 1.4; harbor lint only (demo/white-sands-weather/evidence/HARBOR.md)"},
     ],

@@ -8,7 +8,7 @@ What runs where today. Paths are from the repository root unless stated.
 - Harbor's `TaskConfig.model_validate_toml` accepts `task.toml` (schema 1.4, verifier `separate`, agent user `agent`).
 - `tests/test.sh` writes the files Harbor reads: `reward.json` with numbers only (`reward`, `raw_score`, `max_score`, `full_pass`, `forbidden_triggered`, `needs_review`, `s2_consistent`, `verifier_error`), `reward.txt`, and the full result in `grading.json`. Every graded run in `runs/` was graded this way.
 
-No Harbor trial was run: there is no `environment/Dockerfile` and no `solution/solve.sh` yet.
+No Harbor trial was run: there is no `environment/Dockerfile` yet. `solution/solve.sh` exists and was run here outside Harbor (`runs/reference`); in a Harbor trial it runs in the agent container, which needs the package `tools/`, the Core and Gustline from an environment image (#135). It does not need `tests/`.
 
 ## What a Harbor run would cover, and what it would not
 
@@ -28,6 +28,6 @@ No Harbor trial was run: there is no `environment/Dockerfile` and no `solution/s
 export HARBOR_TELEMETRY=0
 harbor lint tasks/white-sands-weather/tasks/white-sands-weather
 harbor lint --select ALL tasks/white-sands-weather/tasks/white-sands-weather
-WS_STANDIN=/path/to/standin python3 -I -B tasks/white-sands-weather/tools/make_evidence.py
+GUSTLINE_DIR=/path/to/apps/gustline python3 -I -B tasks/white-sands-weather/tools/make_evidence.py
 python3 -I -B tasks/white-sands-weather/tools/make_manifest.py
 ```

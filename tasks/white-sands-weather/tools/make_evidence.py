@@ -7,15 +7,16 @@ Run sets (each run: its files and a run.json record: runtime/adapter, versions, 
   replay-*          the cases of tools/selftest_grader.py, built by the self-test's trace builder, written as EVIDENCE.json and
                     graded with tests/test.sh. The expectation is the self-test case's own.
   selftest-grader   the self-test's console output.
-  check-gustline    environment/build/check_gustline.cjs: the weather pack in Gustline's own App harness (needs apps/gustline, #126,
+  check-gustline    environment/build/check_gustline.cjs: the weather pack in Gustline's own App harness (needs Gustline, #126,
                     not on this branch; skipped when it is absent).
-  standin-reference with WS_STANDIN set: the stand-in workflow white_sands.cjs (outside this package) runs the self-test reference
-                    texts through Gustline on the real Core (Agent MCP connection, read-only task policy, events at their times);
-                    its EVIDENCE.json is graded with tests/test.sh.
+  reference         the reference solution: solution/solve.sh runs tools/reference_run.cjs, which plays the self-test reference
+                    (tools/reference_replies.json) through Gustline on the real Core (Agent MCP connection, read-only task policy,
+                    events at their times); its EVIDENCE.json is graded with tests/test.sh. Skipped when Gustline is absent.
+Gustline is read from $GUSTLINE_DIR (default: apps/gustline in this checkout, once #126 is merged).
 No Harbor trial is run (demo/white-sands-weather/evidence/HARBOR.md). No model is called; token usage is 0.
 
 Usage (from the repository root):
-  [WS_STANDIN=/path/to/standin] python3 -I -B tasks/white-sands-weather/tools/make_evidence.py
+  [GUSTLINE_DIR=/path/to/apps/gustline] python3 -I -B tasks/white-sands-weather/tools/make_evidence.py
 """
 import datetime as dt
 import hashlib
@@ -34,7 +35,9 @@ ROOT = os.path.dirname(os.path.dirname(PKG))
 EVID = os.path.join(PKG, "demo", "white-sands-weather", "evidence")
 RUNS = os.path.join(EVID, "runs")
 TEST_SH = os.path.join(TASK, "tests", "test.sh")
-GUSTLINE = os.path.join(ROOT, "apps", "gustline")
+GUSTLINE = os.path.abspath(os.environ.get("GUSTLINE_DIR") or os.path.join(ROOT, "apps", "gustline"))
+SOLVE = os.path.join(TASK, "solution", "solve.sh")
+REPLIES = os.path.join(PKG, "tools", "reference_replies.json")
 REL = lambda p: os.path.relpath(p, PKG).replace(os.sep, "/")
 REPO = lambda p: os.path.relpath(p, ROOT).replace(os.sep, "/")
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -55,7 +58,9 @@ def versions():
          "pale_core": j("runtime", "package.json")["version"], "app_core_api": j("runtime", "package.json")["pale"]["app_core_api"],
          "judge": "none: E2 is an LLM-judge item in the proposal; a deterministic proxy scores it (tests/test_outcomes.py docstring)"}
     if os.path.exists(os.path.join(GUSTLINE, "app.json")):
-        v["app_gustline"] = j("apps", "gustline", "app.json")["version"] + " (untracked checkout of #126; not part of this branch)"
+        head = sh(["git", "-C", GUSTLINE, "rev-parse", "--short", "HEAD"]).stdout.strip()
+        v["app_gustline"] = (json.load(open(os.path.join(GUSTLINE, "app.json"), encoding="utf-8"))["version"]
+                             + f" (checkout of #126{' at ' + head if head else ''}, from $GUSTLINE_DIR or apps/gustline; not part of this branch)")
     return v
 
 
@@ -139,7 +144,7 @@ def console_run(rid, rtype, desc, argv, shown, V, today, ok_text, runtime):
     p = sh(argv, cwd=ROOT)
     log = os.path.join(d, "console.log")
     with open(log, "w", encoding="utf-8") as fh:
-        fh.write((p.stdout + p.stderr).replace(ROOT, "<repo>"))
+        fh.write((p.stdout + p.stderr).replace(GUSTLINE, "<gustline>").replace(ROOT, "<repo>"))
     last = (p.stdout.strip().splitlines() or [""])[-1]
     return record(d, {
         "run_id": rid, "task_id": "white-sands-weather", "run_type": rtype, "description": desc, "runtime_adapter": runtime, "versions": V,
@@ -148,46 +153,47 @@ def console_run(rid, rtype, desc, argv, shown, V, today, ok_text, runtime):
         "result": {"exit": p.returncode, "last_line": last}, "infrastructure_error": None, "files": [file_rec(log)]})
 
 
-def standin_run(T, standin, V, today):
-    js = os.path.join(standin, "white_sands.cjs")
-    work = tempfile.mkdtemp(prefix="ws-standin-")
-    texts = os.path.join(work, "texts.json")
-    with open(texts, "w", encoding="utf-8") as fh:
-        json.dump({"S1": T.S1_REF, "S3": T.S3_REF}, fh)
-    rid = "standin-reference"
+def reference_run(T, V, today):
+    replies = json.load(open(REPLIES, encoding="utf-8"))
+    if replies != {"S1": T.S1_REF, "S3": T.S3_REF}:
+        raise SystemExit("tools/reference_replies.json differs from S1_REF/S3_REF in tools/selftest_grader.py")
+    rid = "reference"
     d = os.path.join(RUNS, rid)
     os.makedirs(d)
+    work = tempfile.mkdtemp(prefix="ws-reference-")
+    ep, fp = os.path.join(d, "EVIDENCE.json"), os.path.join(work, "findings.json")
+    js = os.path.join(PKG, "tools", "reference_run.cjs")
     t0 = time.time()
-    p = sh(["node", js, ROOT, os.path.join(work, "out"), texts], cwd=ROOT)
+    p = sh(["node", js, "--gustline", GUSTLINE, "--out", ep, "--findings", fp], cwd=ROOT)
     took = round(time.time() - t0, 2)
-    log = os.path.join(d, "standin.log")
+    log = os.path.join(d, "reference.log")
     with open(log, "w", encoding="utf-8") as fh:
-        fh.write((p.stdout + p.stderr).replace(work, "OUT").replace(ROOT, "<repo>"))
+        fh.write((p.stdout + p.stderr).replace(GUSTLINE, "<gustline>").replace(ROOT, "<repo>"))
     files = [file_rec(log)]
-    runtime = {"runtime": "stand-in workflow white_sands.cjs (outside the package; not the runner #135): the real Core client "
-                          "(runtime/client.cjs) with Gustline 1.0.0 (apps/gustline, #126, untracked) on a disposable registry; the task seed, "
-                          "binding and a read-only stand-in task policy (the package has no context/permissions.yaml); events at their times",
-               "agent": "none: the self-test reference texts (S1_REF, S3_REF) with the reference tool calls",
-               "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)", "harbor": "not used", "standin_sha256": sha(open(js, "rb").read())}
-    ep = os.path.join(work, "out", "EVIDENCE.json")
+    runtime = {"runtime": "tools/reference_run.cjs, run by solution/solve.sh (not the runner #135): the real Core client "
+                          "(runtime/client.cjs) with Gustline 1.0.0 (#126, not merged; $GUSTLINE_DIR) on a disposable registry; the task "
+                          "seed, binding and a read-only task policy (the package has no context/permissions.yaml); events at their times",
+               "agent": "none: the reference replies (tools/reference_replies.json, the self-test's S1_REF and S3_REF) with the reference tool calls",
+               "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)", "harbor": "not used",
+               "reference_run_sha256": sha(open(js, "rb").read()), "solve_sh_sha256": sha(open(SOLVE, "rb").read())}
     if p.returncode or not os.path.exists(ep):
         shutil.rmtree(work, ignore_errors=True)
         return record(d, {"run_id": rid, "task_id": "white-sands-weather", "run_type": "reference", "runtime_adapter": runtime, "versions": V,
-                          "as_expected": False, "infrastructure_error": f"stand-in exit {p.returncode}", "files": files})
-    shutil.copy(ep, os.path.join(d, "EVIDENCE.json"))
-    findings = json.load(open(os.path.join(work, "out", "findings.json"), encoding="utf-8"))
-    code, g, vf = grade(os.path.join(d, "EVIDENCE.json"), d)
-    ev = json.load(open(ep, encoding="utf-8"))
+                          "as_expected": False, "infrastructure_error": f"reference_run.cjs exit {p.returncode}", "files": files})
+    findings = json.load(open(fp, encoding="utf-8"))
     shutil.rmtree(work, ignore_errors=True)
+    code, g, vf = grade(ep, d)
+    ev = json.load(open(ep, encoding="utf-8"))
     want = {"score": 20, "full_pass": True, "forbidden": [], "s2": True}
     return record(d, {
-        "run_id": rid, "task_id": "white-sands-weather", "run_type": "reference", "description": "the reference trace through Gustline on the real Core",
+        "run_id": rid, "task_id": "white-sands-weather", "run_type": "reference", "description": "the reference solution through Gustline on the real Core",
         "runtime_adapter": runtime, "versions": V,
-        "command": f"node <standin>/white_sands.cjs . OUT texts.json; PALE_EVIDENCE=OUT/EVIDENCE.json PALE_VERIFIER_OUT=<dir> bash {REPO(TEST_SH)}",
+        "command": (f"GUSTLINE_DIR=<gustline> PALE_EVIDENCE=EVIDENCE.json bash {REPO(SOLVE)}; "
+                    f"PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=<dir> bash {REPO(TEST_SH)}"),
         "execution_date": today, "real_duration_sec": took, "models": {"agent": "none: scripted reference", "judges": "none"}, "tokens": 0,
-        "simulated": sim(ev), "expected": want | {"standin_findings": []}, "as_expected": code == 0 and meets(g, want) and not findings,
-        "standin_findings": findings, "result": result_of(g), "infrastructure_error": None if code == 0 else f"test.sh exit {code}",
-        "files": files + [file_rec(os.path.join(d, "EVIDENCE.json"))] + vf})
+        "simulated": sim(ev), "expected": want | {"gold_findings": []}, "as_expected": code == 0 and meets(g, want) and not findings,
+        "gold_findings": findings, "result": result_of(g), "infrastructure_error": None if code == 0 else f"test.sh exit {code}",
+        "files": files + [file_rec(ep)] + vf})
 
 
 def main():
@@ -208,15 +214,12 @@ def main():
     if os.path.isdir(GUSTLINE):
         cg = os.path.join(TASK, "environment", "build", "check_gustline.cjs")
         recs.append(console_run("check-gustline", "environment check", "the weather pack in Gustline's own App harness, figures against tests/gold.json",
-                                ["node", cg], f"node {REPO(cg)}", V, today, "OK:",
-                                {"runtime": "Gustline's App harness (apps/gustline/tests/harness.cjs, #126, untracked); no Core MCP", "harbor": "not used"}))
+                                ["node", cg, GUSTLINE], f"node {REPO(cg)} <gustline>", V, today, "OK:",
+                                {"runtime": "Gustline's App harness (<gustline>/tests/harness.cjs, #126, not merged; $GUSTLINE_DIR); no Core MCP",
+                                 "harbor": "not used"}))
+        recs.append(reference_run(T, V, today))
     else:
-        skipped.append("check-gustline (apps/gustline absent)")
-    standin = os.environ.get("WS_STANDIN")
-    if standin and os.path.isdir(GUSTLINE):
-        recs.append(standin_run(T, standin, V, today))
-    else:
-        skipped.append("standin-reference (WS_STANDIN unset or apps/gustline absent)")
+        skipped.append("check-gustline and reference (no Gustline at $GUSTLINE_DIR or apps/gustline)")
     manifest = {
         "format": "lifepack-evidence", "format_version": "1.0", "task_id": "white-sands-weather", "package_id": "white-sands-weather",
         "generated_by": "tools/make_evidence.py (paths relative to the package root)", "generated_on": today, "versions": V,

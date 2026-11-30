@@ -11,18 +11,18 @@
   "versions": {
     "package_id": "white-sands-weather",
     "package_version": "0.1.0-dev",
-    "git_head": "9969d48a432c2760bace252c52efb6385a1fa7fd",
+    "git_head": "53fc35eb67e5ddd8011c35594b02e88bfacdf0bf",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
     "pale_core": "1.6.0",
     "app_core_api": "1.2.0",
     "judge": "none: E2 is an LLM-judge item in the proposal; a deterministic proxy scores it (tests/test_outcomes.py docstring)",
-    "app_gustline": "1.0.0 (untracked checkout of #126; not part of this branch)"
+    "app_gustline": "1.0.0 (checkout of #126 at 207194f, from $GUSTLINE_DIR or apps/gustline; not part of this branch)"
   },
   "command": "PALE_EVIDENCE=EVIDENCE.json PALE_VERIFIER_OUT=OUT bash tasks/white-sands-weather/tasks/white-sands-weather/tests/test.sh   (EVIDENCE.json from the selftest_grader case 'closures part missed')",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 0.06,
+  "real_duration_sec": 0.08,
   "models": {
     "agent": "none: the self-test's scripted trace",
     "judges": "none"
