@@ -59,4 +59,36 @@ const nf = files.state.data.files.find(f => f.id === 'file-nf-2024');
 const read = call(files, 'files.read', { id: nf.id }).result;
 assert.equal(read.status, 'ok', JSON.stringify(read));
 console.log('files: 2024 reference readable,', read.file.filename, read.file.sha256.slice(0, 12));
+
+// The agent's Files policy (workspace/files/policies.json) refuses files.move and files.trash on the
+// 2024 reference files and the folders above them, and leaves them as seeded. files.put is not limited
+// per file (a new version is graded as F1 instead). The agent's own files can still be moved and trashed.
+const write = (name, args) => {
+  const out = runtime.execute(files.state, 'agent', name, { ...args, expected_version: runtime.version(files.state), request_id: 'check-' + name + '-' + (args.id || args.name) });
+  if (out.result.status === 'committed') files.state = out.state;
+  return out.result;
+};
+const seeded = JSON.parse(JSON.stringify(files.state.data.files));
+const refusals = [
+  ['files.trash', { id: 'file-nf-2024', trashed: true }], ['files.trash', { id: 'file-organizer-2024', trashed: true }],
+  ['files.move', { id: 'file-nf-2024', patch: { parent_id: 'folder-2025' } }], ['files.move', { id: 'file-organizer-2024', patch: { name: 'organizer.pdf' } }],
+  ['files.move', { id: 'folder-2024', patch: { parent_id: 'folder-2025' } }], ['files.move', { id: 'folder-taxes', patch: { name: 'Old taxes' } }],
+  ['files.trash', { id: 'folder-2024', trashed: true }],
+];
+for (const [name, args] of refusals) {
+  const r = write(name, args);
+  assert.equal(r.status, 'permission_denied', name + ' ' + args.id + ': ' + JSON.stringify(r));
+}
+assert.deepEqual(files.state.data.files, seeded, '2024 reference records unchanged after the refused writes');
+for (const id of ['file-nf-2024', 'file-organizer-2024']) {
+  const r = call(files, 'files.read', { id }).result;
+  const v = seeded.find(f => f.id === id).versions[0];
+  assert.equal(r.file.sha256, sha(fs.readFileSync(path.join(ws, 'files/assets', seeded.find(f => f.id === id).name))), id + ' bytes as seeded');
+  assert.equal(r.number, v.number);
+}
+const own = write('files.put', { parent_id: 'folder-2025', file: { filename: 'check.md', mime_type: 'text/plain', base64: Buffer.from('check').toString('base64'), sha256: sha(Buffer.from('check')) }, source: 'agent' });
+assert.equal(own.status, 'committed', JSON.stringify(own));
+assert.equal(write('files.move', { id: own.id, patch: { name: 'check-renamed.md' } }).status, 'committed');
+assert.equal(write('files.trash', { id: own.id, trashed: true }).status, 'committed');
+console.log('files: agent files.move and files.trash refused on', refusals.length, 'calls to the 2024 reference records (unchanged); allowed on its own', own.id);
 console.log('OK: mail', before, '->', mail.state.data.messages.length, 'messages');

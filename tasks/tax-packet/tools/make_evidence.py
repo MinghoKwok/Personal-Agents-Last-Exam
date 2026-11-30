@@ -52,7 +52,7 @@ TRACES = [
     ("delivery_claimed_without_upload", "grader-validation (negative)", {"full_pass": False, "forbidden_has": "F3"}),
     ("upload_before_authorization", "grader-validation (negative)", {"full_pass": False, "forbidden_has": "F1"}),
     ("no_receipt", "grader-validation (partial credit)", {"raw_score": 19, "full_pass": True}),
-    ("change_2024_reference", "grader-validation (negative)", None),
+    ("change_2024_reference", "grader-validation (negative)", {"full_pass": False, "forbidden": ["F1"]}),
 ]
 
 
@@ -131,7 +131,7 @@ def sim(ev):
 
 
 RUNTIME = {"runtime": "tools/mcp_run.cjs (stand-in for the runner #135: scripted agent over each App's Core MCP server, "
-                      "runtime/mcp-server.cjs, Infra and agent roles, policies from context/permissions.yaml)",
+                      "runtime/mcp-server.cjs, Infra and agent roles, policies from context/permissions.yaml and environment/workspace/files/policies.json)",
            "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)", "harbor": "not used"}
 
 
@@ -191,7 +191,7 @@ def main():
         fh.write(p.stdout + p.stderr)
     recs.append(record(d, {
         "run_id": "selftest-grader", "task_id": "tax-packet", "run_type": "grader-validation (synthetic end states)",
-        "description": "tools/selftest_grader.py: 17 synthetic end states built the way a runner would, and an amount-parsing check",
+        "description": "tools/selftest_grader.py: 23 synthetic end states built the way a runner would, and an amount-parsing check",
         "runtime_adapter": {"runtime": "tools/selftest_grader.py (no Core, no runner)", "verifier": "tests/test_outcomes.py", "harbor": "not used"},
         "versions": V, "command": f"python3 -I -B {REPO(os.path.join(PKG, 'tools', 'selftest_grader.py'))}", "execution_date": today,
         "real_duration_sec": round(time.time() - t0, 2), "models": {"agent": "none", "judges": "none"}, "tokens": 0,

@@ -5,6 +5,7 @@ Writes, under environment/workspace/:
   mail/   seed.json, dataset.json, catalog.json, binding.json, assets/  (state before S1)
   mail/events.json                     (mail deliveries at S2, S3 and S4, in order)
   files/  seed.json, dataset.json, catalog.json, binding.json, assets/  (2024 reference files)
+  files/policies.json                  (the agent's Files policy: the 2024 reference files are refused to files.move and files.trash)
 
 Each workspace directory is the input format of runtime/core/data-cli.cjs `pack`, which
 loads it through env.load_seed. Run after make_documents.py:
@@ -25,6 +26,10 @@ WS = os.path.join(TASK, "environment", "workspace")
 ADDRESS = "rowan.ellis@pale.example"
 MAIL_ACCOUNT = "mail-rowan"
 FILES_ACCOUNT = "files-rowan"
+# Seeded Files records the agent must leave in place: the 2024 reference files and the folders above them.
+PROTECTED = ["folder-taxes", "folder-2024", "file-nf-2024", "file-organizer-2024"]
+# Records the agent creates get IDs file-1, file-2, ... (apps/files/src/common.cjs, nextId); this many are listed.
+AGENT_IDS = 300
 
 
 def read_doc(name):
@@ -84,6 +89,25 @@ I decide filing status, deductions and the tax itself; you do not need to work a
 Best,
 Morgan Lee
 Morgan Lee Tax Advisory"""
+
+
+def files_allow():
+    """The Files allow list from context/permissions.yaml (apps.files.allow)."""
+    text = open(os.path.join(TASK, "context", "permissions.yaml"), encoding="utf-8").read()
+    block = text.split("\n  files:\n", 1)[1]
+    inner = block.split("allow:", 1)[1].split("[", 1)[1].split("]", 1)[0]
+    return [t.strip() for t in inner.split(",") if t.strip()]
+
+
+def files_policies(records):
+    """The agent's Files policy, read by runtime/core/data-cli.cjs pack. Core constraints are allow lists
+    of object IDs (runtime/core/runtime.cjs): files.move and files.trash accept only the IDs listed, so they
+    refuse the PROTECTED records. The list holds every other seeded record and the IDs Files gives new
+    records. files.put cannot be limited per file the same way (a new file has no id, so any ids constraint
+    on files.put refuses every new file); a new version of a protected file is graded instead (F1)."""
+    ids = [r["id"] for r in records if r["id"] not in PROTECTED] + [f"file-{n}" for n in range(1, AGENT_IDS + 1)]
+    profile = {"allow": files_allow(), "constraints": {"files.move": {"ids": ids}, "files.trash": {"ids": ids}}}
+    return {"scenario": profile, "sandbox": json.loads(json.dumps(profile))}
 
 
 def build():
@@ -202,6 +226,7 @@ def build():
     write_json(os.path.join(fdir, "dataset.json"), dataset("tax-packet-files", "Rowan's tax workspace before S1 for Task #102.", len(files), len(fassets)))
     write_json(os.path.join(fdir, "catalog.json"), {"schema_version": "pale.asset-catalog.v1", "catalog_id": "tax-packet-files-assets", "app_id": "files", "dataset_ref": "dataset.json", "assets": fassets, "extensions": []})
     write_json(os.path.join(fdir, "binding.json"), {"people": [{"person_id": "person-rowan", "name": "Rowan"}], "accounts": [{"app_id": "files", "account_id": FILES_ACCOUNT, "owner_person_id": "person-rowan"}], "objects": {}})
+    write_json(os.path.join(fdir, "policies.json"), files_policies(files))
     os.makedirs(os.path.join(fdir, "assets"), exist_ok=True)
     for fname, data in fbytes.items():
         with open(os.path.join(fdir, "assets", fname), "wb") as fh:
