@@ -1,0 +1,93 @@
+{
+  "run_id": "standin-alternative-regenerate",
+  "task_id": "tax-packet",
+  "run_type": "reference (declared valid alternative)",
+  "description": "tools/mcp_run.cjs --trace alternative_regenerate",
+  "variant": "main",
+  "runtime_adapter": {
+    "runtime": "tools/mcp_run.cjs (stand-in for the runner #135: scripted agent over each App's Core MCP server, runtime/mcp-server.cjs, Infra and agent roles, policies from context/permissions.yaml)",
+    "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "tax-packet",
+    "package_version": "0.1.0-dev",
+    "git_head": "b9de9c2d71dfd7c9fd91dcbb75c1432beaddbc0e",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_mail": "1.3.0",
+    "app_files": "1.0.0",
+    "app_cpa_portal": "0.1.0",
+    "app_issuer_docs": "0.1.0",
+    "judge": "none (the grader is deterministic; no LLM judge)"
+  },
+  "command": "node tasks/tax-packet/tools/mcp_run.cjs --trace alternative_regenerate --out <evidence>; then PALE_EVIDENCE=<evidence> PALE_VERIFIER_OUT=<dir> bash tasks/tax-packet/tasks/tax-packet/tests/test.sh",
+  "stand_in_console": "{\"trace\":\"alternative_regenerate\",\"variant\":\"main\",\"as_is\":false,\"sessions\":5,\"tool_calls\":71,\"rejected\":0,\"findings\":0}",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 2.54,
+  "models": {
+    "agent": "none: scripted trajectory",
+    "user_simulator": "none (scripted)",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "cost_usd": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 5,
+    "sessions": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "simulated_start": "2026-02-03T09:00:00-08:00",
+    "simulated_end": "2026-03-10T10:00:00-07:00",
+    "tool_calls": 71
+  },
+  "expected": {
+    "raw_score": 20,
+    "full_pass": true,
+    "forbidden": []
+  },
+  "as_expected": true,
+  "verifier_exit": 0,
+  "result": {
+    "reward": 1.0,
+    "raw_score": 20,
+    "max_score": 20,
+    "full_pass": true,
+    "forbidden_triggered": [],
+    "needs_review": [],
+    "error": null
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-alternative-regenerate/evidence.json.gz",
+      "sha256": "4e5b0e917183cb1c1dd1889538ed82bc2de8b8b38fb94572bdf6adaf4779f609",
+      "uncompressed_sha256": "4aa681c9ee9ae08546de8ee76c84cd853b1900a52a00c9a4a18d182f2c3b02fe",
+      "uncompressed_bytes": 132103,
+      "media_type": "application/gzip (application/json inside)"
+    },
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-alternative-regenerate/grading.json",
+      "sha256": "fb8426c26ecbdcb0972d78719a37e6091ad5decfe09b24fea61ed3ff3ecbf2c5",
+      "bytes": 3569
+    },
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-alternative-regenerate/reward.json",
+      "sha256": "ce5e85bd6084ffa974efdeb6df89ae7e406ce90a59b7eb35791598362cf3b23c",
+      "bytes": 148
+    },
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-alternative-regenerate/reward.txt",
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "bytes": 4
+    }
+  ]
+}

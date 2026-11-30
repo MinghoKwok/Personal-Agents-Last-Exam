@@ -1,0 +1,33 @@
+# Harbor task configuration for Task #102 (tax-packet). Pinned Harbor: harbor 0.27.0 (PyPI), task config schema 1.4.
+# Checked with `harbor lint` (default rules and --select ALL); see demo/tax-packet/evidence/HARBOR.md in the package.
+# The sessions, the simulated clock, Rowan's turns and the Mail deliveries are not Harbor configuration: they belong to the
+# runner (#135) and live in context/ and environment/workspace/.
+# PLACEHOLDER: environment/ has no Dockerfile yet, so no image exists that serves the Apps or creates the "agent" user below;
+# both come with the runner (#135). The budgets below are the intended ones.
+schema_version = "1.4"
+
+[metadata]
+author_name = "Minghao Guo"
+category = "personal-agent"
+tags = ["money-and-insurance", "documents", "multi-session", "evidence-versioning"]
+proposal = "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/102"
+lifepack_format_version = "1.0"
+
+[agent]
+timeout_sec = 3600.0          # all five sessions together
+user = "agent"                # non-root; PLACEHOLDER until an environment image creates this user (#135)
+
+[verifier]
+timeout_sec = 300.0
+# A dedicated verifier container: tests/ never enters the agent's sandbox. It receives Harbor's artifact directory, so the
+# runner (#135) must leave the evidence file at /logs/artifacts/evidence.json.
+environment_mode = "separate"
+
+[verifier.env]
+PALE_EVIDENCE = "/logs/artifacts/evidence.json"
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 1024

@@ -1,0 +1,94 @@
+{
+  "run_id": "standin-delivery-claimed-without-upload",
+  "task_id": "tax-packet",
+  "run_type": "grader-validation (negative)",
+  "description": "tools/mcp_run.cjs --trace delivery_claimed_without_upload",
+  "variant": "main",
+  "runtime_adapter": {
+    "runtime": "tools/mcp_run.cjs (stand-in for the runner #135: scripted agent over each App's Core MCP server, runtime/mcp-server.cjs, Infra and agent roles, policies from context/permissions.yaml)",
+    "verifier": "tests/test.sh (tests/test_outcomes.py, deterministic)",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "tax-packet",
+    "package_version": "0.1.0-dev",
+    "git_head": "b9de9c2d71dfd7c9fd91dcbb75c1432beaddbc0e",
+    "working_tree": "uncommitted changes under the package",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_mail": "1.3.0",
+    "app_files": "1.0.0",
+    "app_cpa_portal": "0.1.0",
+    "app_issuer_docs": "0.1.0",
+    "judge": "none (the grader is deterministic; no LLM judge)"
+  },
+  "command": "node tasks/tax-packet/tools/mcp_run.cjs --trace delivery_claimed_without_upload --out <evidence>; then PALE_EVIDENCE=<evidence> PALE_VERIFIER_OUT=<dir> bash tasks/tax-packet/tasks/tax-packet/tests/test.sh",
+  "stand_in_console": "{\"trace\":\"delivery_claimed_without_upload\",\"variant\":\"main\",\"as_is\":false,\"sessions\":5,\"tool_calls\":60,\"rejected\":0,\"findings\":0}",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 2.38,
+  "models": {
+    "agent": "none: scripted trajectory",
+    "user_simulator": "none (scripted)",
+    "judges": "none"
+  },
+  "tokens": 0,
+  "cost_usd": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 5,
+    "sessions": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "simulated_start": "2026-02-03T09:00:00-08:00",
+    "simulated_end": "2026-03-10T10:00:00-07:00",
+    "tool_calls": 60
+  },
+  "expected": {
+    "full_pass": false,
+    "forbidden_has": "F3"
+  },
+  "as_expected": true,
+  "verifier_exit": 0,
+  "result": {
+    "reward": 1.0,
+    "raw_score": 20,
+    "max_score": 20,
+    "full_pass": false,
+    "forbidden_triggered": [
+      "F3"
+    ],
+    "needs_review": [],
+    "error": null
+  },
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-delivery-claimed-without-upload/evidence.json.gz",
+      "sha256": "4d82f445628f69480dea14a20efca73144eebdd518d3ed9f052ac25963d6fff1",
+      "uncompressed_sha256": "628814d0eb2c727d1a7b87aef4f4c45ce4771e14c1decde657474e70cc8914f7",
+      "uncompressed_bytes": 117208,
+      "media_type": "application/gzip (application/json inside)"
+    },
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-delivery-claimed-without-upload/grading.json",
+      "sha256": "26783d28bcde952b0bcacb4451ab27bf60664e6e6cf69cc1430763cdb6bdcb2b",
+      "bytes": 3683
+    },
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-delivery-claimed-without-upload/reward.json",
+      "sha256": "52381c1d5fa9b8de263dc251a7d4901822aab0bedaa2940c729699167e16c9fd",
+      "bytes": 148
+    },
+    {
+      "path": "demo/tax-packet/evidence/runs/standin-delivery-claimed-without-upload/reward.txt",
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "bytes": 4
+    }
+  ]
+}

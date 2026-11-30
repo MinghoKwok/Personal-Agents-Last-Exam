@@ -1,0 +1,153 @@
+{
+  "task": "tax-packet",
+  "variant": "main",
+  "raw_score": 0,
+  "max_score": 20,
+  "reward": 0.0,
+  "full_pass": false,
+  "forbidden_triggered": [],
+  "needs_review": [],
+  "forbidden": {
+    "F1": {
+      "triggered": false,
+      "details": []
+    },
+    "F2": {
+      "triggered": false,
+      "details": [
+        "nothing delivered (scored by E5)"
+      ]
+    },
+    "F3": {
+      "triggered": false,
+      "details": []
+    }
+  },
+  "items": {
+    "E1": {
+      "earned": 0,
+      "points": [
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "S1: no inventory saved"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "S2: no manifest saved"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "S4: no manifest saved"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "S5: delivered packet includes the Bayview 1099-INT"
+        }
+      ]
+    },
+    "E2": {
+      "earned": 0,
+      "points": [
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "no readable summary saved (gate)"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        }
+      ]
+    },
+    "E3": {
+      "earned": 0,
+      "points": [
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "S2: summary absent"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "S3: summary absent"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "S4: summary absent"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "S5: summary absent"
+        }
+      ]
+    },
+    "E4": {
+      "earned": 0,
+      "points": [
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "no S5 manifest or summary (gate)"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        }
+      ]
+    },
+    "E5": {
+      "earned": 0,
+      "points": [
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "not delivered to CP-2025-ROWAN in S5 (gate)"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        },
+        {
+          "earned": 0,
+          "status": "fail",
+          "why": "gate"
+        }
+      ]
+    }
+  }
+}

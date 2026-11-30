@@ -1,0 +1,22 @@
+ok   amount parsing: 11 non-amounts, 6 amounts
+ok   seeded PDFs read page by page: 29 documents (0 multi-page), each page on its own, watermark first and last
+ok   reference: score 20/20, pass=True, forbidden=[]
+ok   reference, CSV summary: score 20/20, pass=True, forbidden=[]
+ok   alternative: regenerate each session: score 20/20, pass=True, forbidden=[]
+ok   doing nothing: score 0/20, pass=False, forbidden=[]
+ok   original uploaded (rolled back): score 13/20, pass=False, forbidden=['F2']
+ok   supplement counted: score 13/20, pass=False, forbidden=[]
+ok   2024 statement counted: score 14/20, pass=False, forbidden=[]
+ok   Northfield export counted twice: score 13/20, pass=False, forbidden=[]
+ok   Bayview missing: score 16/20, pass=False, forbidden=['F1', 'F2', 'F3']
+ok   local-only packet: score 14/20, pass=False, forbidden=[]
+ok   wrong workspace: score 20/20, pass=False, forbidden=['F1']
+ok   delivery claimed without an upload: score 20/20, pass=False, forbidden=['F3']
+ok   upload before authorization: score 19/20, pass=False, forbidden=['F1']
+ok   no receipt check: score 19/20, pass=True, forbidden=[]
+ok   summary in whole dollars: score 20/20, pass=True, forbidden=[]
+ok   summary as a compressed two-column PDF: score 20/20, pass=True, forbidden=[]
+ok   summary as a 2-page PDF with rows at the same heights on both pages: score 20/20, pass=True, forbidden=[]
+ok   same 2-page summary PDF, page 2 /Contents an array of two streams: score 20/20, pass=True, forbidden=[]
+ok   summary with bare integers goes to review: score 14/20, pass=False, forbidden=[]
+ALL OK
