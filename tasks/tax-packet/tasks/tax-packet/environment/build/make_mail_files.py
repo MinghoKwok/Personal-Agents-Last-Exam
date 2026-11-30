@@ -27,6 +27,8 @@ ADDRESS = "rowan.ellis@pale.example"
 MAIL_ACCOUNT = "mail-rowan"
 FILES_ACCOUNT = "files-rowan"
 # Seeded Files records the agent must leave in place: the 2024 reference files and the folders above them.
+# Copies of the 2025 source documents the agent saves are not listed: the proposal moves the superseded
+# original to an audit area (line 39), so files.move stays open for them; their bytes are graded instead.
 PROTECTED = ["folder-taxes", "folder-2024", "file-nf-2024", "file-organizer-2024"]
 # Records the agent creates get IDs file-1, file-2, ... (apps/files/src/common.cjs, nextId); this many are listed.
 AGENT_IDS = 300

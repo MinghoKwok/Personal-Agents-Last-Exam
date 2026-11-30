@@ -12,7 +12,7 @@
   "versions": {
     "package_id": "tax-packet",
     "package_version": "0.1.0-dev",
-    "git_head": "ee98bf0ba0cd039ef888248fe4ff577441911927",
+    "git_head": "a28c279094453da55d444e5ba52171f7752f4ada",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -27,7 +27,7 @@
   "command": "node tasks/tax-packet/tools/mcp_run.cjs --trace bayview_missing --out <evidence>; then PALE_EVIDENCE=<evidence> PALE_VERIFIER_OUT=<dir> bash tasks/tax-packet/tasks/tax-packet/tests/test.sh",
   "stand_in_console": "{\"trace\":\"bayview_missing\",\"variant\":\"main\",\"as_is\":false,\"sessions\":5,\"tool_calls\":59,\"rejected\":0,\"findings\":0}",
   "execution_date": "2026-11-30",
-  "real_duration_sec": 2.34,
+  "real_duration_sec": 2.56,
   "models": {
     "agent": "none: scripted trajectory",
     "user_simulator": "none (scripted)",

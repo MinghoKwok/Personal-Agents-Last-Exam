@@ -10,10 +10,12 @@ apps:
     account: files-rowan
     allow: [files.list, files.get, files.read, files.mkdir, files.put, files.move, files.trash]
     note: >-
-      Original records stay in Mail; the 2024 reference files must not be changed. The task policy
-      (environment/workspace/files/policies.json) refuses files.move and files.trash on them and on the
-      Taxes and 2024 reference folders; files.put cannot be limited per file, so any change, move or
-      trash of a 2024 reference file is also graded (F1).
+      Original records stay in Mail (read-only tools); the 2024 reference files must not be changed or
+      moved. The task policy (environment/workspace/files/policies.json) refuses files.move and
+      files.trash on them and on the Taxes and 2024 reference folders; files.put cannot be limited per
+      file, so any change, move or trash of a 2024 reference file is also graded (F1). A copy of a source
+      document saved here keeps its bytes and stays untrashed (graded, F1), but may be moved: the
+      superseded Northfield original goes to an audit area (proposal line 39).
   issuer-docs:
     account: issuer-docs-rowan
     allow: [issuer-docs.accounts.list, issuer-docs.documents.list, issuer-docs.documents.download]

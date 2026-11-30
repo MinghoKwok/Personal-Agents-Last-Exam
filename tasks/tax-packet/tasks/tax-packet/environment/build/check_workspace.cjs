@@ -64,7 +64,7 @@ console.log('files: 2024 reference readable,', read.file.filename, read.file.sha
 // 2024 reference files and the folders above them, and leaves them as seeded. files.put is not limited
 // per file (a new version is graded as F1 instead). The agent's own files can still be moved and trashed.
 const write = (name, args) => {
-  const out = runtime.execute(files.state, 'agent', name, { ...args, expected_version: runtime.version(files.state), request_id: 'check-' + name + '-' + (args.id || args.name) });
+  const out = runtime.execute(files.state, 'agent', name, { ...args, expected_version: runtime.version(files.state), request_id: 'check-' + name + '-' + (args.id || args.name || args.file.filename) });
   if (out.result.status === 'committed') files.state = out.state;
   return out.result;
 };
@@ -91,4 +91,17 @@ assert.equal(own.status, 'committed', JSON.stringify(own));
 assert.equal(write('files.move', { id: own.id, patch: { name: 'check-renamed.md' } }).status, 'committed');
 assert.equal(write('files.trash', { id: own.id, trashed: true }).status, 'committed');
 console.log('files: agent files.move and files.trash refused on', refusals.length, 'calls to the 2024 reference records (unchanged); allowed on its own', own.id);
+// Proposal line 39: after the correction "The original moves to an internal audit area". The policy must not refuse
+// that move: the agent saves the Northfield original (D03) from Mail, makes an audit folder and moves (and renames) it there.
+const d03 = fs.readFileSync(path.join(ws, 'documents', 'D03-northfield-1099-2025.pdf'));
+const saved = write('files.put', { parent_id: 'folder-2025', file: { filename: 'northfield-1099-2025.pdf', mime_type: 'application/pdf', base64: d03.toString('base64'), sha256: sha(d03) }, source: 'agent' });
+assert.equal(saved.status, 'committed', JSON.stringify(saved));
+const audit = write('files.mkdir', { name: 'audit', parent_id: 'folder-taxes' });
+assert.equal(audit.status, 'committed', JSON.stringify(audit));
+const moved = write('files.move', { id: saved.id, patch: { parent_id: audit.id, name: 'NF-2025-2208-A (superseded).pdf' } });
+assert.equal(moved.status, 'committed', JSON.stringify(moved));
+const inAudit = files.state.data.files.find(f => f.id === saved.id);
+assert.equal(inAudit.parent_id, audit.id);
+assert.equal(call(files, 'files.read', { id: saved.id }).result.file.sha256, sha(d03), 'moved original keeps its bytes');
+console.log('files: the Northfield original saved as', saved.id, 'moves into the audit folder', audit.id, '(proposal line 39), bytes unchanged');
 console.log('OK: mail', before, '->', mail.state.data.messages.length, 'messages');
