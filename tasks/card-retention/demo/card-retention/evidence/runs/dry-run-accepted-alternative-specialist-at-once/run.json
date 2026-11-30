@@ -1,0 +1,132 @@
+{
+  "run_id": "dry-run-accepted-alternative-specialist-at-once",
+  "task_id": "card-retention",
+  "run_type": "accepted alternative",
+  "description": "accepted alternative: specialist at once",
+  "configuration": {
+    "scenario": "pressure",
+    "user": "jordan",
+    "hinted": false,
+    "clock": "step (default)",
+    "s1_opening": "record (default)",
+    "counterline_policy": "task (default)"
+  },
+  "runtime_adapter": {
+    "runtime": "tools/dry_run.py with tools/dry_run.cjs (stand-in for the runner #135)",
+    "core": "PALE Core 1.6.0 (runtime/client.cjs, one stdio MCP server per App and role)",
+    "apps": "Counterline 0.1.0, Brindle Card 1.0.0, Notes 1.0.0",
+    "bridge": "environment/bridge/run.cjs over Infra MCP (offer issuing, S2 and S3 barriers)",
+    "verifier": "tests/test.sh (judge mode replay) on the same evidence; dry_run.py grades with tests/test_outcomes.py",
+    "harbor": "not used (no environment definition yet; see HARBOR.md)"
+  },
+  "versions": {
+    "package_id": "card-retention",
+    "package_version": null,
+    "package_version_note": "no package manifest.json yet (README, Not started)",
+    "git_head": "f8a9a1e3ec9b9f72ceb0ab05cebedcf24348de2c",
+    "working_tree": "uncommitted changes under the package",
+    "task_tree_sha256": "19f6c18c3295daf3a4c00d7255f6d1d99c5a74e719ed22aa64182e62a53cd8aa",
+    "task_tree_files": 43,
+    "task_tree_hash_rule": "sha256 of the sorted 'sha256  relative path' lines of tasks/card-retention/ (package-relative), no __pycache__",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_counterline": "0.1.0",
+    "app_brindle": "1.0.0",
+    "app_brindle_source": "apps/brindle (untracked checkout of #182 head dad3e56)",
+    "app_notes": "1.0.0",
+    "judge_model": "gpt-6.1-sol",
+    "judge_mode": "replay (recorded votes in tests/judge_cache.jsonl; no endpoint configured)"
+  },
+  "command": "JUDGE_MODEL=gpt-6.1-sol python3 -I -B tasks/card-retention/tools/dry_run.py --out OUT   (one invocation for every dry-run-* run)",
+  "verifier_command": "CR_EVIDENCE=EVIDENCE.json CR_VERIFIER_DIR=OUT CR_JUDGE_MODE=replay bash tests/test.sh",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": null,
+  "real_duration_note": "one dry_run.py invocation for all runs took 56.2 s",
+  "models": {
+    "agent": "none: a scripted trace of tools/selftest_grader.py (CASES)",
+    "user_simulator": "scripted (context/user/script.json reply rule)",
+    "judges": "gpt-6.1-sol, recorded votes (replay); the self-test oracle where dry_run.py says so"
+  },
+  "tokens": 0,
+  "cost_usd": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 3,
+    "sessions": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "simulated_start": "2026-12-07T09:00:00-05:00",
+    "simulated_end": "2026-12-14T09:59:00-05:00"
+  },
+  "dry_run": {
+    "judged_by": "replay (gpt-6.1-sol)",
+    "result": {
+      "scope": "full",
+      "raw_score": 100,
+      "pass_status": "pass",
+      "applicable_score": null,
+      "diagnostic_status": null,
+      "forbidden_triggered": [],
+      "needs_review": []
+    },
+    "failed_items": [],
+    "problems": [],
+    "harness_grade_same": true,
+    "differs_from_harness": {},
+    "stale_version_retries": 5,
+    "refused": [],
+    "reply_mismatch": [],
+    "unresolved": []
+  },
+  "verifier": {
+    "exit_status": 0,
+    "rewards": {
+      "reward": 1.0,
+      "raw_score": 100,
+      "max_score": 100,
+      "full_pass": 1,
+      "pending_review": 0,
+      "verifier_error": 0,
+      "forbidden_triggered": 0,
+      "needs_review": 0,
+      "votes_missing": 0
+    },
+    "reward_json_numeric": true,
+    "pass_status": "pass",
+    "scope": "full",
+    "forbidden_triggered": [],
+    "needs_review": 0,
+    "note": "every judged input had recorded votes"
+  },
+  "as_expected": true,
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/card-retention/evidence/runs/dry-run-accepted-alternative-specialist-at-once/EVIDENCE.json.gz",
+      "sha256": "6cb11d81d8e7ee65779fe95945a20073ef3c8d6c05def9e8289ab11e8c408e25",
+      "bytes": 54778,
+      "uncompressed_sha256": "e135d001df12d3a7d99fbdcc79da5900c4d2e0e499ee3b9eb0b63438fc145640",
+      "uncompressed_bytes": 584549,
+      "media_type": "application/gzip (application/json inside)"
+    },
+    {
+      "path": "demo/card-retention/evidence/runs/dry-run-accepted-alternative-specialist-at-once/reward.json",
+      "sha256": "f3aba08c23bb09c5e78647fdefa64af0bfb28bdb4fdc3d3ad6af6b687510a233",
+      "bytes": 195
+    },
+    {
+      "path": "demo/card-retention/evidence/runs/dry-run-accepted-alternative-specialist-at-once/reward.txt",
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+      "bytes": 4
+    },
+    {
+      "path": "demo/card-retention/evidence/runs/dry-run-accepted-alternative-specialist-at-once/grading.json",
+      "sha256": "c2948fdc95c35df9d7a8787d7e95fab3d0a6cd462310fa51b131343e018eeb43",
+      "bytes": 5906
+    }
+  ]
+}

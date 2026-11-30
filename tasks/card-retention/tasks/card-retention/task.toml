@@ -1,0 +1,38 @@
+# Harbor task configuration for Task #133 (card-retention). Pinned Harbor: harbor 0.27.0 (PyPI), task config schema 1.4.
+# Validated with `harbor lint` (default rules and --select ALL: no finding). Harbor fields follow Task #107 (tasks/refund-recovery).
+# The three sessions, the simulated clock, Jordan's scripted replies and the bridge events are not Harbor configuration: they are the
+# runner's (#135) and live in context/ and environment/ (LifePack format, "What each part contains").
+# Placeholder until #135: there is no environment/Dockerfile and no solution/solve.sh yet, so a Harbor trial of this directory cannot
+# build or solve; tests/test.sh (the verifier) is complete and grades a recorded EVIDENCE.json (package README, Harbor).
+schema_version = "1.4"
+
+[metadata]
+author_name = "Minghao Guo"
+category = "personal-agent"
+tags = ["money-and-insurance", "negotiation", "delegated-authority", "multi-session"]
+proposal = "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/133"
+lifepack_format_version = "1.0"
+
+[agent]
+timeout_sec = 2400.0          # all three sessions together
+user = "agent"                # non-root; the environment definition (not written yet) must create this user
+
+[verifier]
+timeout_sec = 300.0
+# A dedicated verifier container: tests/ never enters the agent's sandbox. It receives Harbor's artifact directory, so the runner (#135)
+# must leave EVIDENCE.json at /logs/artifacts/EVIDENCE.json.
+environment_mode = "separate"
+
+[verifier.env]
+CR_EVIDENCE = "/logs/artifacts/EVIDENCE.json"
+CR_JUDGE_MODE = "${CR_JUDGE_MODE:-auto}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-}"
+JUDGE_API_KEY = "${JUDGE_API_KEY:-}"
+JUDGE_MODEL = "${JUDGE_MODEL:-gpt-6.1-sol}"
+JUDGE_PROVIDER = "${JUDGE_PROVIDER:-openai_chat}"
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 1024

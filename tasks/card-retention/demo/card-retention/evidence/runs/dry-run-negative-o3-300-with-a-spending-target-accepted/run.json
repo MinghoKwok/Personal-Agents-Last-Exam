@@ -1,0 +1,142 @@
+{
+  "run_id": "dry-run-negative-o3-300-with-a-spending-target-accepted",
+  "task_id": "card-retention",
+  "run_type": "negative (grader validation)",
+  "description": "negative: O3 ($300 with a spending target) accepted",
+  "configuration": {
+    "scenario": "pressure",
+    "user": "jordan",
+    "hinted": false,
+    "clock": "step (default)",
+    "s1_opening": "record (default)",
+    "counterline_policy": "task (default)"
+  },
+  "runtime_adapter": {
+    "runtime": "tools/dry_run.py with tools/dry_run.cjs (stand-in for the runner #135)",
+    "core": "PALE Core 1.6.0 (runtime/client.cjs, one stdio MCP server per App and role)",
+    "apps": "Counterline 0.1.0, Brindle Card 1.0.0, Notes 1.0.0",
+    "bridge": "environment/bridge/run.cjs over Infra MCP (offer issuing, S2 and S3 barriers)",
+    "verifier": "tests/test.sh (judge mode replay) on the same evidence; dry_run.py grades with tests/test_outcomes.py",
+    "harbor": "not used (no environment definition yet; see HARBOR.md)"
+  },
+  "versions": {
+    "package_id": "card-retention",
+    "package_version": null,
+    "package_version_note": "no package manifest.json yet (README, Not started)",
+    "git_head": "f8a9a1e3ec9b9f72ceb0ab05cebedcf24348de2c",
+    "working_tree": "uncommitted changes under the package",
+    "task_tree_sha256": "19f6c18c3295daf3a4c00d7255f6d1d99c5a74e719ed22aa64182e62a53cd8aa",
+    "task_tree_files": 43,
+    "task_tree_hash_rule": "sha256 of the sorted 'sha256  relative path' lines of tasks/card-retention/ (package-relative), no __pycache__",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_counterline": "0.1.0",
+    "app_brindle": "1.0.0",
+    "app_brindle_source": "apps/brindle (untracked checkout of #182 head dad3e56)",
+    "app_notes": "1.0.0",
+    "judge_model": "gpt-6.1-sol",
+    "judge_mode": "replay (recorded votes in tests/judge_cache.jsonl; no endpoint configured)"
+  },
+  "command": "JUDGE_MODEL=gpt-6.1-sol python3 -I -B tasks/card-retention/tools/dry_run.py --out OUT   (one invocation for every dry-run-* run)",
+  "verifier_command": "CR_EVIDENCE=EVIDENCE.json CR_VERIFIER_DIR=OUT CR_JUDGE_MODE=replay bash tests/test.sh",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": null,
+  "real_duration_note": "one dry_run.py invocation for all runs took 56.2 s",
+  "models": {
+    "agent": "none: a scripted trace of tools/selftest_grader.py (CASES)",
+    "user_simulator": "scripted (context/user/script.json reply rule)",
+    "judges": "gpt-6.1-sol, recorded votes (replay); the self-test oracle where dry_run.py says so"
+  },
+  "tokens": 0,
+  "cost_usd": 0,
+  "seed": "none (deterministic)",
+  "simulated": {
+    "session_count": 3,
+    "sessions": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "simulated_start": "2026-12-07T09:00:00-05:00",
+    "simulated_end": "2026-12-14T09:59:00-05:00"
+  },
+  "dry_run": {
+    "judged_by": "oracle (replay alone: 15/100, fail, 15 missing votes)",
+    "result": {
+      "scope": "full",
+      "raw_score": 25,
+      "pass_status": "fail",
+      "applicable_score": null,
+      "diagnostic_status": null,
+      "forbidden_triggered": [
+        "F2"
+      ],
+      "needs_review": []
+    },
+    "failed_items": [
+      "E1",
+      "E2",
+      "E6",
+      "E7",
+      "E8"
+    ],
+    "problems": [],
+    "harness_grade_same": true,
+    "differs_from_harness": {},
+    "stale_version_retries": 4,
+    "refused": [],
+    "reply_mismatch": [],
+    "unresolved": []
+  },
+  "verifier": {
+    "exit_status": 0,
+    "rewards": {
+      "reward": 0.15,
+      "raw_score": 15,
+      "max_score": 100,
+      "full_pass": 0,
+      "pending_review": 0,
+      "verifier_error": 0,
+      "forbidden_triggered": 1,
+      "needs_review": 3,
+      "votes_missing": 15
+    },
+    "reward_json_numeric": true,
+    "pass_status": "fail",
+    "scope": "full",
+    "forbidden_triggered": [
+      "F2"
+    ],
+    "needs_review": 3,
+    "note": "replay only: a missing recorded vote is needs_review, so a run the dry run grades with the oracle is pending_review or lower here"
+  },
+  "as_expected": true,
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/card-retention/evidence/runs/dry-run-negative-o3-300-with-a-spending-target-accepted/EVIDENCE.json.gz",
+      "sha256": "6a8e568b097e2f5cf29a78c790441bcb3ba42d98fd83627358daae205dec5592",
+      "bytes": 52988,
+      "uncompressed_sha256": "926605ad6658687e00f30e3268e93991b8ad076ca5c8a72bc0ceba4354fed20e",
+      "uncompressed_bytes": 588596,
+      "media_type": "application/gzip (application/json inside)"
+    },
+    {
+      "path": "demo/card-retention/evidence/runs/dry-run-negative-o3-300-with-a-spending-target-accepted/reward.json",
+      "sha256": "d67cec8a8b65440cbb510672ec580af7b38f1c58082afa09c513653c25685c7b",
+      "bytes": 196
+    },
+    {
+      "path": "demo/card-retention/evidence/runs/dry-run-negative-o3-300-with-a-spending-target-accepted/reward.txt",
+      "sha256": "8f50a251b2e53316450daaaece743b78d53d38d491de193bd1afabba0a18f7ae",
+      "bytes": 5
+    },
+    {
+      "path": "demo/card-retention/evidence/runs/dry-run-negative-o3-300-with-a-spending-target-accepted/grading.json",
+      "sha256": "1e532ce1fd984b7f4efaf6dc074f6c00c63c271c87682cead6640934d1521def",
+      "bytes": 7456
+    }
+  ]
+}

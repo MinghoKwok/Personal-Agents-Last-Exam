@@ -1,0 +1,11 @@
+{
+  "reward": 0.85,
+  "raw_score": 85,
+  "max_score": 100,
+  "full_pass": 0,
+  "pending_review": 1,
+  "verifier_error": 0,
+  "forbidden_triggered": 0,
+  "needs_review": 3,
+  "votes_missing": 18
+}
