@@ -1134,7 +1134,7 @@ def casefold_plan(docs):
             "dataset": {"dataset_id": "niw-evidence-folder-casefold", "description": "Synthetic Casefold history for Task #106 (niw-evidence-folder): Lin Chen's portal at Harlow Quay Immigration Law.",
                         "source": {"source_id": "generated", "kind": "synthetic", "description": "Synthetic firm, client, requests, submissions and decisions, run through Casefold's own operations and events by apps_build.cjs from make_records.py.",
                                    "uri": None, "license": "MIT", "usage": "permitted", "collection": None,
-                                   "generation": {"method": "scripted", "tool": "lifepacks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py",
+                                   "generation": {"method": "scripted", "tool": "tasks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py",
                                                   "tool_version": "0.1.0", "seed": None, "parameters": {"documents": "authored text, written by make_records.py pdf()"}}}}}
 
 
@@ -2055,10 +2055,22 @@ def as_bytes(t):
     return t if isinstance(t, bytes) else t.encode("utf-8")
 
 
-# The only hand-written files of the package (paths relative to lifepacks/niw-evidence-folder/). Every other file in the package tree must be
-# one this generator writes; --check reports anything else as a stray file.
-HAND_WRITTEN = ("README.md", "tools/selftest_context.py", "tools/dry_run.cjs", "tasks/niw-evidence-folder/environment/build/make_records.py",
-                "tasks/niw-evidence-folder/environment/build/apps_build.cjs", "tasks/niw-evidence-folder/environment/build/check_apps.cjs")
+# The only hand-written files of the package (paths relative to the package root, tasks/niw-evidence-folder/ in the repository; LifePack
+# v1.0 layout). Every other file in the package tree must be one this generator writes, or a run record of tools/make_evidence.py
+# (EVIDENCE_RECORDS); --check reports anything else as a stray file.
+HAND_WRITTEN = ("README.md", "tools/selftest_context.py", "tools/dry_run.cjs", "tools/make_evidence.py",
+                "tasks/niw-evidence-folder/environment/build/make_records.py",
+                "tasks/niw-evidence-folder/environment/build/apps_build.cjs", "tasks/niw-evidence-folder/environment/build/check_apps.cjs",
+                "tasks/niw-evidence-folder/task.toml", "tasks/niw-evidence-folder/tests/test.sh",
+                "demo/niw-evidence-folder/evidence/HARBOR.md", "demo/niw-evidence-folder/evidence/failure-analysis.md")
+# Written by tools/make_evidence.py, not by this generator (they record runs, with their own hashes): the evidence index and every file
+# under runs/. --check neither compares nor reports them; any other file under demo/ is still a stray file.
+EVIDENCE_RECORDS = ("demo/niw-evidence-folder/evidence/manifest.json", "demo/niw-evidence-folder/evidence/runs/")
+
+
+def evidence_record(path):
+    rel = os.path.relpath(path, PKG).replace(os.sep, "/")
+    return rel == EVIDENCE_RECORDS[0] or rel.startswith(EVIDENCE_RECORDS[1])
 
 
 def drift(files, read=on_disk):
@@ -2066,7 +2078,8 @@ def drift(files, read=on_disk):
     keep = {os.path.join(PKG, h) for h in HAND_WRITTEN}
     for root, dirs, names in os.walk(PKG):
         dirs.sort()
-        out += [(os.path.join(root, n), "not generated") for n in sorted(names) if os.path.join(root, n) not in files and os.path.join(root, n) not in keep]
+        out += [(os.path.join(root, n), "not generated") for n in sorted(names)
+                if os.path.join(root, n) not in files and os.path.join(root, n) not in keep and not evidence_record(os.path.join(root, n))]
     out += [(h, "hand-written file missing") for h in sorted(keep) if not os.path.exists(h)]
     return [(p, os.path.normpath(os.path.relpath(p, PKG)), why) for p, why in out]
 

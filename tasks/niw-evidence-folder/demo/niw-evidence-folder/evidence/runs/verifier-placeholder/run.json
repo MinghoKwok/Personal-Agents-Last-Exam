@@ -1,0 +1,72 @@
+{
+  "run_id": "verifier-placeholder",
+  "task_id": "niw-evidence-folder",
+  "run_type": "infrastructure check (placeholder verifier)",
+  "description": "tests/test.sh with no evidence: the placeholder verifier grades nothing and says so",
+  "runtime_adapter": {
+    "runtime": "bash tests/test.sh on the host",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "niw-evidence-folder",
+    "package_version": null,
+    "package_version_note": "no package manifest.json yet (README, Status)",
+    "git_head": "1c680cb13e11453f14db0ed8034b55cc68b19000",
+    "working_tree": "uncommitted changes under the package",
+    "task_tree_sha256": "b347e09274b542aad3c640294c80bf9341cae10cd0b356016bedcf30d8d6add9",
+    "task_tree_files": 83,
+    "task_tree_hash_rule": "sha256 of the sorted 'sha256  relative path' lines of tasks/niw-evidence-folder/ (package-relative), no __pycache__",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_casefold": "0.1.0",
+    "app_mail": "1.3.0",
+    "app_files": "1.0.0",
+    "app_notes": "1.0.0"
+  },
+  "command": "NIW_EVIDENCE=<none> NIW_VERIFIER_DIR=OUT bash tasks/niw-evidence-folder/tasks/niw-evidence-folder/tests/test.sh",
+  "execution_date": "2026-11-30",
+  "tokens": 0,
+  "cost_usd": 0,
+  "result": {
+    "exit_status": 1,
+    "rewards": {
+      "reward": 0.0,
+      "raw_score": 0,
+      "max_score": 100,
+      "full_pass": 0,
+      "pending_review": 0,
+      "verifier_error": 1,
+      "forbidden_triggered": 0,
+      "needs_review": 0,
+      "votes_missing": 0
+    },
+    "reward_json_numeric": true
+  },
+  "expected": {
+    "exit_status": 1,
+    "reward": 0.0,
+    "verifier_error": 1
+  },
+  "scored": false,
+  "as_expected": true,
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/niw-evidence-folder/evidence/runs/verifier-placeholder/reward.json",
+      "sha256": "83572c7cdbbc0ee801c5663544306e954f83dc119d58f90a2767bfd46f5c36d3",
+      "bytes": 173
+    },
+    {
+      "path": "demo/niw-evidence-folder/evidence/runs/verifier-placeholder/reward.txt",
+      "sha256": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4",
+      "bytes": 4
+    },
+    {
+      "path": "demo/niw-evidence-folder/evidence/runs/verifier-placeholder/grading.json",
+      "sha256": "f2a5f7fa9dee46a7b7bfb605748587f5af7e5d624a0a2a2be30ca2d3bc122847",
+      "bytes": 343
+    }
+  ]
+}

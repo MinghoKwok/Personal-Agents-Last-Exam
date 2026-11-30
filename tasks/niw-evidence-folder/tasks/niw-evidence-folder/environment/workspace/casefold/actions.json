@@ -1,7 +1,7 @@
 {
  "scenario": "niw-evidence-folder",
  "time_zone": "America/Los_Angeles",
- "generator": "lifepacks/niw-evidence-folder/.../make_records.py via apps_build.cjs",
+ "generator": "tasks/niw-evidence-folder/.../make_records.py via apps_build.cjs",
  "synthetic": true,
  "virtual_now": "2026-01-21T16:05:00-08:00",
  "actions": [

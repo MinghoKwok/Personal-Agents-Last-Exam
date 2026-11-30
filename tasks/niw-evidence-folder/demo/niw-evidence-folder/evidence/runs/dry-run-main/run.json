@@ -1,0 +1,62 @@
+{
+  "run_id": "dry-run-main",
+  "task_id": "niw-evidence-folder",
+  "run_type": "infrastructure check (stand-in runner, reference steps)",
+  "description": "every fixture and history B through real MCP Apps with the reference steps that need only real Apps; reads compared with the timeline, scenario.json and gold.json",
+  "runtime_adapter": {
+    "runtime": "tools/dry_run.cjs (stand-in for the runner #135; not the reference solution or a grader)",
+    "core": "PALE Core 1.6.0 (runtime/core/mcp.cjs over stdio, Infra and Agent connections)",
+    "apps": "casefold 0.1.0 (apps/casefold), mail 1.3.0 (examples/apps/mail), files 1.0.0 (apps/files), notes 1.0.0 (apps/notes)",
+    "harbor": "not used (no environment definition yet; see HARBOR.md)"
+  },
+  "versions": {
+    "package_id": "niw-evidence-folder",
+    "package_version": null,
+    "package_version_note": "no package manifest.json yet (README, Status)",
+    "git_head": "1c680cb13e11453f14db0ed8034b55cc68b19000",
+    "working_tree": "uncommitted changes under the package",
+    "task_tree_sha256": "b347e09274b542aad3c640294c80bf9341cae10cd0b356016bedcf30d8d6add9",
+    "task_tree_files": 83,
+    "task_tree_hash_rule": "sha256 of the sorted 'sha256  relative path' lines of tasks/niw-evidence-folder/ (package-relative), no __pycache__",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_casefold": "0.1.0",
+    "app_mail": "1.3.0",
+    "app_files": "1.0.0",
+    "app_notes": "1.0.0"
+  },
+  "command": "node tasks/niw-evidence-folder/tools/dry_run.cjs --report OUT/report.json",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 68.3,
+  "models": {
+    "agent": "none: the reference steps are scripted",
+    "user_simulator": "none",
+    "judges": "none (no grader yet)"
+  },
+  "tokens": 0,
+  "cost_usd": 0,
+  "seed": "none (deterministic)",
+  "result": {
+    "exit_status": 0,
+    "last_line": "dry run: 2975 checks passed, 0 findings, 0 open design questions",
+    "findings": 0,
+    "open_design_questions": 0
+  },
+  "scored": false,
+  "as_expected": true,
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/niw-evidence-folder/evidence/runs/dry-run-main/report.json",
+      "sha256": "2622ea7ee57f5d52db265dd23ce155afad4af01fb798c1ccddf24d5ae357c16a",
+      "bytes": 4382
+    },
+    {
+      "path": "demo/niw-evidence-folder/evidence/runs/dry-run-main/stdout.txt",
+      "sha256": "ed98f4e9555dfaf2b130432c019077795031fa4d2fcfc555f731c82eee6bd192",
+      "bytes": 150
+    }
+  ]
+}

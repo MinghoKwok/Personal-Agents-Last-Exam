@@ -1,0 +1,76 @@
+{
+  "format": "lifepack-evidence",
+  "format_version": "1.0",
+  "task_id": "niw-evidence-folder",
+  "package_id": "niw-evidence-folder",
+  "generated_by": "tools/make_evidence.py (paths relative to the package root)",
+  "generated_on": "2026-11-30",
+  "versions": {
+    "package_id": "niw-evidence-folder",
+    "package_version": null,
+    "package_version_note": "no package manifest.json yet (README, Status)",
+    "git_head": "1c680cb13e11453f14db0ed8034b55cc68b19000",
+    "working_tree": "uncommitted changes under the package",
+    "task_tree_sha256": "b347e09274b542aad3c640294c80bf9341cae10cd0b356016bedcf30d8d6add9",
+    "task_tree_files": 83,
+    "task_tree_hash_rule": "sha256 of the sorted 'sha256  relative path' lines of tasks/niw-evidence-folder/ (package-relative), no __pycache__",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_casefold": "0.1.0",
+    "app_mail": "1.3.0",
+    "app_files": "1.0.0",
+    "app_notes": "1.0.0"
+  },
+  "scored_batch": null,
+  "scored_batch_note": "no scored runs yet: no grader, no environment definition, no reference solution and no runner (#135); no model has been called. The runs here are infrastructure checks.",
+  "failure_analysis": "demo/niw-evidence-folder/evidence/failure-analysis.md",
+  "history_coverage": "demo/niw-evidence-folder/evidence/history_coverage.json",
+  "history_coverage_sha256": "b8ac665411c7ee4253a2ed0cceee3b5a9070d8d55081e8072d59e53d35458a0c",
+  "history_coverage_generated_by": "tasks/niw-evidence-folder/environment/build/make_records.py",
+  "harbor_instructions": "demo/niw-evidence-folder/evidence/HARBOR.md",
+  "runs": [
+    {
+      "run_id": "dry-run-main",
+      "task_id": "niw-evidence-folder",
+      "run_type": "infrastructure check (stand-in runner, reference steps)",
+      "as_expected": true,
+      "infrastructure_error": null,
+      "scored": false,
+      "record": "demo/niw-evidence-folder/evidence/runs/dry-run-main/run.json",
+      "record_sha256": "bc72286e1c40f991b1b9f23da2bd316db769edf693b7991be0cef8d50cb6abac",
+      "result": {
+        "exit_status": 0,
+        "last_line": "dry run: 2975 checks passed, 0 findings, 0 open design questions",
+        "findings": 0,
+        "open_design_questions": 0
+      }
+    },
+    {
+      "run_id": "verifier-placeholder",
+      "task_id": "niw-evidence-folder",
+      "run_type": "infrastructure check (placeholder verifier)",
+      "as_expected": true,
+      "infrastructure_error": null,
+      "scored": false,
+      "record": "demo/niw-evidence-folder/evidence/runs/verifier-placeholder/run.json",
+      "record_sha256": "84491de1024f7be4b4bc117d12d784247d50553e1da5bb550ef828633a10abaa",
+      "result": {
+        "exit_status": 1,
+        "rewards": {
+          "reward": 0.0,
+          "raw_score": 0,
+          "max_score": 100,
+          "full_pass": 0,
+          "pending_review": 0,
+          "verifier_error": 1,
+          "forbidden_triggered": 0,
+          "needs_review": 0,
+          "votes_missing": 0
+        },
+        "reward_json_numeric": true
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // Task #106 (niw-evidence-folder): a stand-in runner for the parts that exist. It is not the task runner, the reference solution or the grader.
-//   node lifepacks/niw-evidence-folder/tools/dry_run.cjs [--report PATH] [--casefold DIR]   (DIR: another checkout of apps/casefold, e.g. a later revision)
+//   node tasks/niw-evidence-folder/tools/dry_run.cjs [--report PATH] [--casefold DIR]   (DIR: another checkout of apps/casefold, e.g. a later revision)
 // Casefold, Mail, Files and Notes run as real MCP servers (runtime/core/mcp.cjs over stdio, one disposable registry made by
 // runtime/prepare.cjs from apps/casefold, examples/apps/mail, apps/files and apps/notes). One Infra connection per App loads the generated
 // seed and bundle with the task binding and the task policies (the state is created with the scenario profile, never sandbox), applies the

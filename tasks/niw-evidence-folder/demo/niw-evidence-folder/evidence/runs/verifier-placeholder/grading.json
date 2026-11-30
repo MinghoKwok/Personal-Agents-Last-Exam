@@ -1,0 +1,1 @@
+{"task": "niw-evidence-folder", "scope": "error", "reward": 0.0, "raw_score": 0, "max_score": 100, "full_pass": false, "pass_status": "verifier_error", "error": "no grader yet (milestone 1): tests/test.sh is a placeholder", "evidence": "<tmp>/none.json", "evidence_present": false, "verifier": {"entry": "tests/test.sh", "placeholder": true}}

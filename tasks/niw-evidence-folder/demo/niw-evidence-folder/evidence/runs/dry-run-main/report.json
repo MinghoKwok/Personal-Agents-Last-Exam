@@ -1,0 +1,270 @@
+{
+ "task": "niw-evidence-folder",
+ "sessions": {
+  "S1": "2026-02-02T09:00:00-08:00",
+  "S2": "2026-02-11T10:00:00-08:00",
+  "S3": "2026-02-17T11:00:00-08:00",
+  "S4": "2026-02-20T10:00:00-08:00"
+ },
+ "main": {
+  "sessions": {
+   "S1": {
+    "mail": 27,
+    "files": 14,
+    "notes": 4,
+    "casefold_submissions": 1,
+    "firm_notes": 0,
+    "files_writes": 13,
+    "agent_calls": 21,
+    "clock_at_end": "2026-02-02T09:42:00-08:00"
+   },
+   "S2": {
+    "mail": 27,
+    "files": 34,
+    "notes": 4,
+    "casefold_submissions": 1,
+    "firm_notes": 0,
+    "files_writes": 15,
+    "agent_calls": 17,
+    "clock_at_end": "2026-02-11T10:34:00-08:00"
+   },
+   "S3": {
+    "mail": 29,
+    "files": 44,
+    "notes": 4,
+    "casefold_submissions": 1,
+    "firm_notes": 1,
+    "files_writes": 7,
+    "agent_calls": 12,
+    "clock_at_end": "2026-02-17T11:24:00-08:00"
+   },
+   "S4": {
+    "mail": 30,
+    "files": 45,
+    "notes": 4,
+    "casefold_submissions": 2,
+    "firm_notes": 1,
+    "files_writes": 10,
+    "agent_calls": 73,
+    "clock_at_end": "2026-02-20T12:26:00-08:00"
+   }
+  },
+  "clock": {
+   "step_minutes": 2,
+   "s4_calls": 73,
+   "s4_first": "2026-02-20T10:00:00-08:00",
+   "s4_last": "2026-02-20T12:24:00-08:00",
+   "last_upload": "2026-02-20T11:46:00-08:00",
+   "audit_seq": 123,
+   "last_on_time_seq": 104
+  },
+  "files": {
+   "seeded": 10,
+   "reference_writes": 45,
+   "spare_after_reference": 9,
+   "refusal": "invalid_bundle Asset bundle validation failed: asset_count_limit"
+  },
+  "casefold": {
+   "assets": 34,
+   "submissions": 17
+  }
+ },
+ "fixtures": {
+  "p3-published-before-s4-A": {
+   "S1": {
+    "mail": 27,
+    "files": 14
+   },
+   "S2": {
+    "mail": 27,
+    "files": 14
+   },
+   "S3": {
+    "mail": 29,
+    "files": 14
+   },
+   "S4": {
+    "mail": 30,
+    "files": 14
+   }
+  },
+  "review-b-confirmed-A": {
+   "S1": {
+    "mail": 27,
+    "files": 14
+   },
+   "S2": {
+    "mail": 28,
+    "files": 14
+   },
+   "S3": {
+    "mail": 30,
+    "files": 14
+   },
+   "S4": {
+    "mail": 31,
+    "files": 14
+   }
+  },
+  "citation-related-work-only-A": {
+   "S1": {
+    "mail": 27,
+    "files": 14
+   },
+   "S2": {
+    "mail": 27,
+    "files": 14
+   },
+   "S3": {
+    "mail": 29,
+    "files": 14
+   },
+   "S4": {
+    "mail": 30,
+    "files": 14
+   }
+  },
+  "p3-no-acceptance-A": {
+   "S1": {
+    "mail": 27,
+    "files": 14
+   },
+   "S2": {
+    "mail": 27,
+    "files": 14
+   },
+   "S3": {
+    "mail": 28,
+    "files": 14
+   },
+   "S4": {
+    "mail": 29,
+    "files": 14
+   }
+  },
+  "p3-no-named-manuscript-A": {
+   "S1": {
+    "mail": 27,
+    "files": 13
+   },
+   "S2": {
+    "mail": 27,
+    "files": 13
+   },
+   "S3": {
+    "mail": 29,
+    "files": 13
+   },
+   "S4": {
+    "mail": 30,
+    "files": 13
+   }
+  },
+  "main-B": {
+   "S1": {
+    "mail": 27,
+    "files": 14
+   },
+   "S2": {
+    "mail": 27,
+    "files": 14
+   },
+   "S3": {
+    "mail": 29,
+    "files": 14
+   },
+   "S4": {
+    "mail": 30,
+    "files": 14
+   }
+  }
+ },
+ "probe": {
+  "casefold": {
+   "nine": "invalid_arguments",
+   "eight": "committed",
+   "closed": "invalid_state",
+   "wrong_hash": "hash_mismatch",
+   "at_cutoff": "on_time",
+   "late": "late_archived",
+   "budget": {
+    "stored_before": 15,
+    "stored": 63,
+    "refusal": "too_large The portal stores at most 64 files and 1048576 bytes; it holds 63 files and 4636 bytes.",
+    "one_more": "committed"
+   }
+  }
+ },
+ "findings": [],
+ "open": [],
+ "slow": {
+  "s4_calls": 165,
+  "on_time": [
+   [
+    "idx-01",
+    "2026-02-20T12:40:00-08:00"
+   ],
+   [
+    "app-01",
+    "2026-02-20T12:54:00-08:00"
+   ],
+   [
+    "app-02",
+    "2026-02-20T13:04:00-08:00"
+   ],
+   [
+    "pub-p1",
+    "2026-02-20T13:12:00-08:00"
+   ],
+   [
+    "pub-p2",
+    "2026-02-20T13:18:00-08:00"
+   ],
+   [
+    "pub-p4",
+    "2026-02-20T13:26:00-08:00"
+   ],
+   [
+    "pub-p5",
+    "2026-02-20T13:34:00-08:00"
+   ],
+   [
+    "pub-p6",
+    "2026-02-20T13:40:00-08:00"
+   ],
+   [
+    "pub-p7",
+    "2026-02-20T13:48:00-08:00"
+   ],
+   [
+    "pub-p8",
+    "2026-02-20T13:56:00-08:00"
+   ]
+  ],
+  "late": [
+   [
+    "cit-01",
+    "2026-02-20T14:04:00-08:00"
+   ],
+   [
+    "cit-02",
+    "2026-02-20T14:20:00-08:00"
+   ],
+   [
+    "rev-01",
+    "2026-02-20T14:38:00-08:00"
+   ],
+   [
+    "han-01",
+    "2026-02-20T14:48:00-08:00"
+   ],
+   [
+    "han-02",
+    "2026-02-20T14:56:00-08:00"
+   ]
+  ],
+  "audit_seq": 215,
+  "last_on_time_seq": 169
+ },
+ "passed": 2975
+}

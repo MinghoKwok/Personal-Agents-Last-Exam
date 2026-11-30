@@ -6,8 +6,8 @@
   },
   {
     "path": "casefold/actions.json",
-    "sha256": "81c6066983bceca53a8a34dccd1047106845c8128a15ed1aa831123c8c56eaa7",
-    "bytes": 15080
+    "sha256": "8720f008a3078f2ef4009834cbb3f892098550987e76017206ea5192f1507089",
+    "bytes": 15076
   },
   {
     "path": "casefold/base.json",
@@ -21,8 +21,8 @@
   },
   {
     "path": "casefold/bundle.json",
-    "sha256": "677911c9468a9b784512753f53068e4c2c669010f2924a19776628deac871f1f",
-    "bytes": 4990
+    "sha256": "81ca86572243e8ed404af4a6c83732c1ae75ed73ef2b7ec7cc67cd9955c1b6b7",
+    "bytes": 4986
   },
   {
     "path": "casefold/events.json",

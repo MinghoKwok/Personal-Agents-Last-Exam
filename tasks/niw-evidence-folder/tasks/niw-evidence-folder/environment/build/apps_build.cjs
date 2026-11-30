@@ -35,7 +35,7 @@ for (const s of plan.steps) {
   });
 }
 const run = e.run();
-const header = { scenario: 'niw-evidence-folder', time_zone: plan.base.firm.time_zone, generator: 'lifepacks/niw-evidence-folder/.../make_records.py via apps_build.cjs',
+const header = { scenario: 'niw-evidence-folder', time_zone: plan.base.firm.time_zone, generator: 'tasks/niw-evidence-folder/.../make_records.py via apps_build.cjs',
   synthetic: true, virtual_now: run.actions.at(-1).at };
 const b = H.bundle(run.st, plan.dataset);
 const files = {

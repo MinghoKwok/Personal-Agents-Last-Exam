@@ -10,24 +10,28 @@ This is milestone 1: the build plan (this file), the generated context and works
 
 | Part | State |
 | --- | --- |
-| Generator `tasks/niw-evidence-folder/environment/build/make_records.py` | Built. Single source of truth, deterministic (byte-identical reruns), Python standard library plus Node 18+ for the App steps. `check_proposal()` binds the stated facts to exact proposal lines and binds lines 18-22, 70, 83-87, 116-120, 161 and 181 verbatim (`BOUND_LINES`); `check_world()` checks the generated records and documents against those facts (see "What is bound" below); `check_context()` compares every context file, parsed, with the expected object. `--check` builds in memory and compares byte for byte with all 80 generated files, writes nothing and exits 1 on drift or on any file in the package tree that is neither generated nor one of the six hand-written files listed in `HAND_WRITTEN`. |
+| Generator `tasks/niw-evidence-folder/environment/build/make_records.py` | Built. Single source of truth, deterministic (byte-identical reruns), Python standard library plus Node 18+ for the App steps. `check_proposal()` binds the stated facts to exact proposal lines and binds lines 18-22, 70, 83-87, 116-120, 161 and 181 verbatim (`BOUND_LINES`); `check_world()` checks the generated records and documents against those facts (see "What is bound" below); `check_context()` compares every context file, parsed, with the expected object. `--check` builds in memory and compares byte for byte with all 80 generated files, writes nothing and exits 1 on drift or on any file in the package tree that is neither generated, nor one of the eleven hand-written files listed in `HAND_WRITTEN`, nor a run record of `tools/make_evidence.py` (`EVIDENCE_RECORDS`: `demo/niw-evidence-folder/evidence/manifest.json` and `runs/`). |
 | Casefold history `environment/build/apps_build.cjs` | Built. Runs the portal history through Casefold's own engine (`apps/casefold/scripts/lib/history.cjs`: `handleTool` for Agent writes, `applyEvent` for firm events, `open_case` for case openings, event IDs `ev-seed-niw-NNNN`, `seq` 1..N, `validate()` with `validateSeed` after every step). Also checks the Mail, Files and Notes seeds with each App's seed schema and `validateSeed`. Writes no file. |
 | App check `environment/build/check_apps.cjs` | Built and passing (202 assertions). Loads every seed with its bundle into the public runtime's Core in process (`env.validate_bundle`, `env.load_seed` with the task binding and task policies), applies each fixture's events at their times, advances the clocks to each session and reads what the agent would read. Runs the reference S3 write at the runner clock time of the reference's 10th S3 call (S3 + 9 calls x 2 min, 11:18; section 3): the named P3 bytes from Files, submitted to `pub-p3`, supersede the anonymous file, stored bytes read back, the receipt carries that time. Also the closed case (`invalid_state`), a wrong hash (`hash_mismatch`) and a late file at the first S4 call after the cutoff (14:02, `late_archived`, never current). Every tool the task policy leaves out (Casefold 2, Mail 8, Files 2, Notes 5) is refused with `permission_denied` and changes nothing; Lin's conversation notes stay as seeded and pinned. Files: the storage quota (54 writes after the 10 seeded files, then `invalid_bundle`), and `.eml` storage (`message/rfc822` refused, `text/plain` accepted). Mail: both attachments read back by hash. Prints a usage message when run without input. Writes `tools/app_checkpoints.json` through the generator. |
 | Context self-test `tools/selftest_context.py` | Built and passing (139 cases). Hermetic: it copies the package into a temporary directory (the rest of the repository linked into the copy's root) and runs every disk case there, so the package is never written. |
 | Stand-in runner `tools/dry_run.cjs` | Built and passing (2975 checks, 0 findings, 0 open). Not the task runner or the reference solution. Casefold, Mail, Files and Notes as real MCP servers (one registry from `runtime/prepare.cjs`, separate Infra and Agent connections): seeds and bundles loaded with the task binding and policies (scenario profile), each fixture's events applied at their times with `env.apply_event`, clocks advanced to S1..S4, agent calls on the runner clock (section 3: one global `seq`, 2 minutes per agent tool call), then every Agent read (mail and attachments, Files records and bytes, notes, both cases, every item, submissions and stored bytes, firm notes) compared with the timeline, `scenario.json` (`before`) and `gold.json`, for all six fixtures and history B, with the fixture/counterfactual scan and the 5b preprint-ID scan on what the Agent actually read. Main run: the 45 reference Files writes across S1..S4, the S3 replacement of the anonymous P3 from Files, an S4 packet read back from Files and delivered per item, the audit receipt in `fld-niw-audit`, then 9 spare writes and Core's refusal. A separate Casefold instance probes the 8-file limit, per-item supersession, the closed case, a wrong hash, the 14:00:00 boundary and the 64-file portal budget. A slow variant of the main run crosses 14:00 (10 items on time, 5 archived late) and the audit order is decided by `seq` in both. `--casefold DIR` runs it against another Casefold checkout. |
 | Workspace | Generated: Casefold (`casefold/`), Mail (with two attachments), Files (two seeds), Notes (seeds A and B), the four task-owned scholarly surfaces (records only), 43 synthetic documents, `scenario.json`, `meta.json`, `binding.json`, `catalog.json`. |
 | Context | Generated: `instruction.md`, `context/timeline.yaml`, `context/permissions.yaml`, `context/user/{persona,goals,history,script}.json`, `tests/hints.md`, `tests/gold.json` (verifier only), `demo/niw-evidence-folder/evidence/history_coverage.json`. |
-| Not built (later milestones) | Task-owned adapters for Scholar, OpenPrint, publishers and ReviewDesk (MCP tools over `*/records.json`); runner bindings; `task.toml`; `tests/rubrics.yaml`, `rules.py`, judges, `test_outcomes.py`, `test.sh`; `solution/solve.sh`; `manifest.json`; `demo/` runs. |
+| Harbor placeholders `task.toml`, `tests/test.sh` | Written. `task.toml` (Harbor 0.27.0, schema 1.4; `[verifier] environment_mode = "separate"`, `[verifier.env]`, `[agent] user = "agent"`, as Task #107) passes `harbor lint` (default and `--select ALL`); its budgets are provisional. `tests/test.sh` grades nothing: it writes numeric `reward.json` (reward 0.0, `verifier_error` 1) and the reason in `grading.json`. |
+| Demo evidence `demo/niw-evidence-folder/evidence/` | The dry-run record and the placeholder-verifier record (`tools/make_evidence.py`), the history coverage report (`history_coverage.json`), a "no scored runs yet" failure analysis and a Harbor stub (`HARBOR.md`). |
+| Not built (later milestones) | Task-owned adapters for Scholar, OpenPrint, publishers and ReviewDesk (MCP tools over `*/records.json`); runner bindings; `tests/rubrics.yaml`, `rules.py`, judges, `test_outcomes.py`, the real `test.sh`; `environment/Dockerfile`; `solution/solve.sh`; `manifest.json`; scored runs. |
 
 ## Commands
 
 From the repository root of this worktree:
 
 ```sh
-python3 -I -B lifepacks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py           # build; names every file it writes
-python3 -I -B lifepacks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py --check   # exit 1 on drift; writes nothing
-python3 -I -B lifepacks/niw-evidence-folder/tools/selftest_context.py
-node lifepacks/niw-evidence-folder/tools/dry_run.cjs       # stand-in runner: real MCP Apps, reference steps, exit 1 on any finding
+python3 -I -B tasks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py           # build; names every file it writes
+python3 -I -B tasks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py --check   # exit 1 on drift; writes nothing
+python3 -I -B tasks/niw-evidence-folder/tools/selftest_context.py
+node tasks/niw-evidence-folder/tools/dry_run.cjs       # stand-in runner: real MCP Apps, reference steps, exit 1 on any finding
+python3 -I -B tasks/niw-evidence-folder/tools/make_evidence.py   # reruns the dry run and the placeholder verifier, rewrites demo/.../evidence/{manifest.json,runs/}
+HARBOR_TELEMETRY=0 harbor lint [--select ALL] tasks/niw-evidence-folder/tasks/niw-evidence-folder   # Harbor 0.27.0
 (cd apps/casefold && npm test)
 npm test
 ```
@@ -213,6 +217,25 @@ Full pass: no forbidden item and at least 85 of 100. Qualification runs use hist
 
 ## Layout
 
+LifePack v1.0 package (format `docs/lifepack-task-format.md`, version 1.0), in the layout of Task #107 (`tasks/refund-recovery/`). The package root is `tasks/niw-evidence-folder/` in this repository, so that task implementation changes stay under the repository's `tasks/` root. Task catalog: one task, `niw-evidence-folder`, at `tasks/niw-evidence-folder/` inside the package; its demo and evidence at `demo/niw-evidence-folder/`.
+
+```text
+tasks/niw-evidence-folder/                    package root
+├── README.md                                 package-level: this file (no package manifest.json yet)
+├── tools/                                    package-level: context self-test, App checkpoints, dry run (stand-in runner), evidence generator
+├── tasks/
+│   └── niw-evidence-folder/                  the Harbor task
+│       ├── task.toml, instruction.md         Harbor task entries (task.toml is a placeholder until the grader exists)
+│       ├── context/                          LifePack user context, timeline and permissions
+│       ├── environment/                      build/ (the generator and the App checks) and workspace/
+│       └── tests/                            test.sh (placeholder verifier), gold.json, hints.md
+└── demo/
+    └── niw-evidence-folder/
+        └── evidence/                         manifest.json, failure-analysis.md, HARBOR.md, history_coverage.json, runs/<run-id>/
+```
+
+Path conventions: in the table below and in the rest of this README, `tools/...` and `demo/...` are relative to the package root and `tasks/niw-evidence-folder/...` is the task directory inside the package (`tasks/niw-evidence-folder/tasks/niw-evidence-folder/` in the repository). Commands are written from the repository root.
+
 | Path | Contents |
 | --- | --- |
 | `tasks/niw-evidence-folder/environment/build/` | `make_records.py` (generator), `apps_build.cjs` (Casefold history, seed validation), `check_apps.cjs` (Core load, session reads, refused tools, quota) |
@@ -222,7 +245,10 @@ Full pass: no forbidden item and at least 85 of 100. Qualification runs use hist
 | `.../workspace/documents/` | 43 synthetic documents: `files/` (Lin's library and the two mail attachments), `openprint/`, `publishers/`, `citing/`, `casefold/` |
 | `.../workspace/{scenario,meta,binding,catalog}.json` | Runner-only scenario, snapshot identity, binding, file hashes |
 | `tasks/niw-evidence-folder/context/`, `instruction.md`, `tests/hints.md`, `tests/gold.json` | LifePack context, hint, verifier truth |
-| `tools/selftest_context.py`, `tools/app_checkpoints.json`, `tools/dry_run.cjs` | Context self-test; per-session App checkpoints; stand-in runner over real MCP |
-| `demo/niw-evidence-folder/evidence/history_coverage.json` | History date count, two scopes |
+| `tools/selftest_context.py`, `tools/app_checkpoints.json`, `tools/dry_run.cjs`, `tools/make_evidence.py` | Context self-test; per-session App checkpoints; stand-in runner over real MCP; evidence generator |
+| `tasks/niw-evidence-folder/task.toml`, `tasks/niw-evidence-folder/tests/test.sh` | Harbor task configuration (schema 1.4, `harbor lint` clean) and the placeholder verifier; both placeholders until the grader exists |
+| `demo/niw-evidence-folder/evidence/history_coverage.json` | History date count, two scopes (generated by `make_records.py`) |
+| `demo/niw-evidence-folder/evidence/{manifest.json,runs/}` | Run records written by `tools/make_evidence.py` (the dry run, the placeholder verifier); `--check` neither compares nor reports them (`EVIDENCE_RECORDS`) |
+| `demo/niw-evidence-folder/evidence/{HARBOR.md,failure-analysis.md}` | Harbor stub (what runs where); "no scored runs yet" note |
 
-Hand-written files (everything else is generated and checked by `--check`): `README.md`, `tools/selftest_context.py`, `tools/dry_run.cjs`, and the three files in `tasks/niw-evidence-folder/environment/build/` (`HAND_WRITTEN` in `make_records.py`).
+Hand-written files (everything else is generated and checked by `--check`, except the run records of `tools/make_evidence.py`): `README.md`, `tools/selftest_context.py`, `tools/dry_run.cjs`, `tools/make_evidence.py`, the three files in `tasks/niw-evidence-folder/environment/build/`, `tasks/niw-evidence-folder/task.toml`, `tasks/niw-evidence-folder/tests/test.sh`, and `demo/niw-evidence-folder/evidence/{HARBOR.md,failure-analysis.md}` (`HAND_WRITTEN` in `make_records.py`).

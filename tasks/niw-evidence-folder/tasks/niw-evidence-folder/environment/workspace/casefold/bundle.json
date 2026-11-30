@@ -19,7 +19,7 @@
     "collection": null,
     "generation": {
      "method": "scripted",
-     "tool": "lifepacks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py",
+     "tool": "tasks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py",
      "tool_version": "0.1.0",
      "seed": null,
      "parameters": {

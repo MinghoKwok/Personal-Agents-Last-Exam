@@ -14,7 +14,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const USAGE = 'usage: make_records.py runs this script with its input as JSON on stdin; it is not meant to be run by hand.\n'
-  + '  python3 -I -B lifepacks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py --check\n';
+  + '  python3 -I -B tasks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py --check\n';
 if (require('node:tty').isatty(0)) { process.stderr.write(USAGE); process.exit(2); }
 let I;
 try { I = JSON.parse(fs.readFileSync(0, 'utf8')); } catch (e) { process.stderr.write(`check_apps: no JSON input on stdin (${e.message})\n` + USAGE); process.exit(2); }
@@ -59,7 +59,7 @@ function bundleFor(app, A, assets, id, description, records) {
   Object.assign(b.dataset, { dataset_id: id, description, version: '0.1.0', expected_counts: { records, assets: assets.length }, record_source_ids: ['generated'],
     sources: [{ source_id: 'generated', kind: 'synthetic', description: 'Synthetic records and documents written by make_records.py for Task #106; every document says it is synthetic.',
       uri: null, license: 'MIT', usage: 'permitted', collection: null,
-      generation: { method: 'scripted', tool: 'lifepacks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py', tool_version: '0.1.0', seed: null, parameters: {} } }] });
+      generation: { method: 'scripted', tool: 'tasks/niw-evidence-folder/tasks/niw-evidence-folder/environment/build/make_records.py', tool_version: '0.1.0', seed: null, parameters: {} } }] });
   Object.assign(b.catalog, { catalog_id: id + '-assets', assets: assets.map(a => ({
     schema_version: 'pale.asset-descriptor.v1', asset_id: a.asset_id, scope: { level: 'package', app_id: app }, roles: ['content.attachment'],
     subjects: [{ app_id: app, account_id: I.accounts[app], object_type: { files: 'file', mail: 'message', notes: 'note' }[app], object_id: a.object_id }],
