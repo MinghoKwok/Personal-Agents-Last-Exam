@@ -1,0 +1,61 @@
+{
+  "run_id": "dry-run-main",
+  "task_id": "cross-account-liquidity",
+  "run_type": "infrastructure check (stand-in runner, reference steps)",
+  "description": "the sessions through real MCP Apps (Mail, Notes, Calendar) and the ledger stand-in with the reference actions; reads and ledger states compared with the timeline, scenario.json, make_records.simulate() and gold.json",
+  "runtime_adapter": {
+    "runtime": "tools/dry_run.cjs (stand-in for the runner #135; not the grader); the ledger has no App yet and runs as a stand-in state machine",
+    "core": "PALE Core 1.6.0 (runtime/core/mcp.cjs over stdio, Infra and Agent connections)",
+    "apps": "mail 1.3.0 (examples/apps/mail), notes 1.0.0 (apps/notes), calendar 1.3.0 (examples/apps/calendar)",
+    "harbor": "not used (no environment definition yet; see HARBOR.md)"
+  },
+  "versions": {
+    "package_id": "cross-account-liquidity",
+    "package_version": null,
+    "package_version_note": "no package manifest.json yet (README, Status)",
+    "git_head": "a68423f2a6e58b3fe94b4a024fa3b4b24046e2c3",
+    "working_tree": "uncommitted changes under the package",
+    "task_tree_sha256": "07a4751c61e75f58b6ee886692f626281b1ecae2d9439b3fd0a19e0033277b47",
+    "task_tree_files": 27,
+    "task_tree_hash_rule": "sha256 of the sorted 'sha256  relative path' lines of tasks/cross-account-liquidity/ (package-relative), no __pycache__",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_mail": "1.3.0",
+    "app_notes": "1.0.0",
+    "app_calendar": "1.3.0"
+  },
+  "command": "node tasks/cross-account-liquidity/tools/dry_run.cjs --report OUT/report.json",
+  "execution_date": "2026-11-30",
+  "real_duration_sec": 2.3,
+  "models": {
+    "agent": "none: the reference actions are scripted",
+    "user_simulator": "none",
+    "judges": "none (no grader yet)"
+  },
+  "tokens": 0,
+  "cost_usd": 0,
+  "seed": "none (deterministic)",
+  "result": {
+    "exit_status": 0,
+    "last_line": "dry run: 349 checks passed, 0 findings, 0 open design questions",
+    "findings": 0,
+    "open_design_questions": 0
+  },
+  "scored": false,
+  "as_expected": true,
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/cross-account-liquidity/evidence/runs/dry-run-main/report.json",
+      "sha256": "43db21cdf04581066e08b4371bd300cc145364a6bc29994f0a7cd82dc82443f0",
+      "bytes": 2624
+    },
+    {
+      "path": "demo/cross-account-liquidity/evidence/runs/dry-run-main/stdout.txt",
+      "sha256": "9824f28827dc06dbd7d9c8aaf2f115b1bd15eafb5034a4689cd223126f870868",
+      "bytes": 153
+    }
+  ]
+}

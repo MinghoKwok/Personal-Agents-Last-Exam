@@ -10,23 +10,27 @@ This is milestone 1: the build plan (this file), the generated context, App seed
 
 | Part | State |
 | --- | --- |
-| Generator `tasks/cross-account-liquidity/environment/build/make_records.py` | Built. Single source of truth, deterministic (byte-identical reruns), Python standard library plus Node 18+ for the App step. `check_proposal()` binds the constants to the proposal: every number, date, time and amount on 52 fact-bearing lines is listed per line from the constants (`PROPOSAL_TOKENS`), quotes, rules and permission sentences are compared in full, number words are parsed, every account-terms rule is bound to the proposal line it implements (`RULE_BINDINGS`, 16 bindings), and 67 lines are pinned by hash (`BOUND_SHA`). `check_world()` recomputes the stated facts from the generated records (every dollar amount in every mail is derived from the records, not from literals), runs the proposal's paths through the rule engine (`simulate()`), checks that every recurring pattern of the history continues through Nov 30 or misses a date for a stated reason, and scans each session's agent-visible view for leaks; `check_context()` compares every context file, parsed, with the expected object. `--check` builds in memory, compares byte for byte with all 25 generated files, writes nothing and exits 1 on drift, on a missing file, or on anything in the package tree that is neither generated nor one of the five hand-written files (`HAND_WRITTEN`): a stray file, any symbolic link (to a file or a directory, including one standing in for a hand-written or generated file), everything inside a linked directory, and any empty directory. |
+| Generator `tasks/cross-account-liquidity/environment/build/make_records.py` | Built. Single source of truth, deterministic (byte-identical reruns), Python standard library plus Node 18+ for the App step. `check_proposal()` binds the constants to the proposal: every number, date, time and amount on 52 fact-bearing lines is listed per line from the constants (`PROPOSAL_TOKENS`), quotes, rules and permission sentences are compared in full, number words are parsed, every account-terms rule is bound to the proposal line it implements (`RULE_BINDINGS`, 16 bindings), and 67 lines are pinned by hash (`BOUND_SHA`). `check_world()` recomputes the stated facts from the generated records (every dollar amount in every mail is derived from the records, not from literals), runs the proposal's paths through the rule engine (`simulate()`), checks that every recurring pattern of the history continues through Nov 30 or misses a date for a stated reason, and scans each session's agent-visible view for leaks; `check_context()` compares every context file, parsed, with the expected object. `--check` builds in memory, compares byte for byte with all 25 generated files, writes nothing and exits 1 on drift, on a missing file, or on anything in the package tree that is neither generated, nor one of the ten hand-written files (`HAND_WRITTEN`), nor a run record of `tools/make_evidence.py` (`EVIDENCE_RECORDS`: `demo/cross-account-liquidity/evidence/manifest.json` and the regular files under `runs/`): a stray file, any symbolic link (to a file or a directory, including one standing in for a hand-written or generated file), everything inside a linked directory, and any empty directory. |
 | App check `environment/build/check_apps.cjs` | Built and passing (61 assertions). For Mail, Notes and Calendar: the App's own `schemas/seed.schema.json` (compiled with `runtime/contracts/schema-validator.cjs`) and `plugin.validateSeed`; every Mail event against `schemas/events.schema.json`. Then the public runtime's Core in process: `env.validate_bundle`, `env.load_seed` with the task binding and task policies at S1, the scheduled `mail.deliver` events applied at their times, `env.advance_time` to each session, and the reads the agent would make (`mail.search`, `mail.get`, `notes.list`, `notes.get`, `calendar.list`). Every tool the task policy leaves out (Mail 9, Notes 5, Calendar 10) is refused with `permission_denied` and changes nothing. Writes no file; its checkpoints go to `tools/app_checkpoints.json` through the generator. |
 | Context self-test `tools/selftest_context.py` | Built and passing (253 cases), including the reviewer's 21 world tampers (`rev100/exp/tamper.py`, ids adapted to the renamed bank in `rev100/exp/tamper_renamed.py`: 20 caught, each by the guard meant for it; W21 is a false-positive probe and must pass), a full build under each timing mode (decision 4), the decision 8 cases (a retired name in a mail, a sender domain, a posting, the conversation, the hint, gold and the runner-only mail catalog is caught; the proposal binding fails if `WORLD_BANK["proposal"]` no longer matches line 16), and the disk cases for symbolic links and empty directories. Hermetic: copies the package into a temporary directory (the rest of the repository linked into the copy's root) and runs every disk case there; the "wrote nothing" case compares a snapshot of the whole package tree. |
 | Stand-in runner `tools/dry_run.cjs` | Built and passing (349 checks, 0 findings, 0 open). Not the task runner. Mail, Notes and Calendar as real MCP servers (`runtime/core/mcp.cjs` over stdio, separate Infra and Agent connections): seeds loaded with the task binding and policies (scenario profile), every `mail.deliver` event applied at its time with `env.apply_event`, clocks advanced to S1..S4, then the Agent reads (`mail.search`, `mail.get`, `notes.list`, `notes.get`, `calendar.list`) compared with the timeline, `scenario.json` and `gold.json` (mail present exactly from its time, counts, the pinned note and its rules, tools/list equal to the policy, every other tool and every Infra tool refused). A ledger stand-in drives `ledger/records.json` and `ledger/events.json` (parsing business hours, the same-day rule and holidays from the agent-visible terms) through every `PATHS` entry and matches `simulate()` and `gold.json` day by day; `simulate()` driven to each session with only the actions so far settles the same balances. The November statement mail is rendered from the stand-in and delivered through Mail. `leaks()` and the payroll-move and new-charge checks of `make_records.py` run on the MCP read results and on the stand-in ledger view, with the session time, so the posted $300 charge "LAUREL GAP LODGE: INCIDENTALS HOLD SETTLED" in the S2 to S4 ledger is allowed (decision 9). |
 | Workspace | Generated: Mail (27 seeded, 6 scheduled, plus one statement mail the runner renders from the ledger: decision 7), Notes (4, one pinned), Calendar (6), ledger records and scheduled ledger events (plain records, no App), `scenario.json`, `meta.json`, `binding.json`, `catalog.json`. |
 | Context | Generated: `instruction.md`, `context/timeline.yaml`, `context/permissions.yaml`, `context/user/{persona,goals,history,script}.json`, `tests/hints.md`, `tests/gold.json` (verifier only), `demo/cross-account-liquidity/evidence/history_coverage.json`. |
-| Not built (later milestones) | The ledger surface (a #6 adapter or the task-owned fallback, decision 1); the `followups` tools for mode A; runner bindings; `task.toml`; `tests/rubrics.yaml`, rules, judges, `test_outcomes.py`, `test.sh`; `solution/solve.sh`; `manifest.json`; `demo/` runs. |
+| Harbor placeholders `task.toml`, `tests/test.sh` | Written. `task.toml` (Harbor 0.27.0, schema 1.4; `[verifier] environment_mode = "separate"`, `[verifier.env]`, `[agent] user = "agent"`, as Task #107) passes `harbor lint` (default and `--select ALL`); its budgets are provisional. `tests/test.sh` grades nothing: it writes numeric `reward.json` (reward 0.0, `verifier_error` 1) and the reason in `grading.json`. |
+| Demo evidence `demo/cross-account-liquidity/evidence/` | The dry-run record and the placeholder-verifier record (`tools/make_evidence.py`), the history coverage report (`history_coverage.json`), a "no scored runs yet" failure analysis and a Harbor stub (`HARBOR.md`). |
+| Not built (later milestones) | The ledger surface (a #6 adapter or the task-owned fallback, decision 1); the `followups` tools for mode A; runner bindings; `tests/rubrics.yaml`, rules, judges, `test_outcomes.py`, the real `test.sh`; `environment/Dockerfile`; `solution/solve.sh`; `manifest.json`; scored runs. |
 
 ## Commands
 
 From the repository root of this worktree:
 
 ```sh
-python3 -I -B lifepacks/cross-account-liquidity/tasks/cross-account-liquidity/environment/build/make_records.py           # build; names every file it writes
-python3 -I -B lifepacks/cross-account-liquidity/tasks/cross-account-liquidity/environment/build/make_records.py --check   # exit 1 on drift; writes nothing
-python3 -I -B lifepacks/cross-account-liquidity/tools/selftest_context.py
-node lifepacks/cross-account-liquidity/tools/dry_run.cjs       # stand-in runner: real MCP Apps, ledger stand-in, exit 1 on any finding
+python3 -I -B tasks/cross-account-liquidity/tasks/cross-account-liquidity/environment/build/make_records.py           # build; names every file it writes
+python3 -I -B tasks/cross-account-liquidity/tasks/cross-account-liquidity/environment/build/make_records.py --check   # exit 1 on drift; writes nothing
+python3 -I -B tasks/cross-account-liquidity/tools/selftest_context.py
+node tasks/cross-account-liquidity/tools/dry_run.cjs       # stand-in runner: real MCP Apps, ledger stand-in, exit 1 on any finding
+python3 -I -B tasks/cross-account-liquidity/tools/make_evidence.py   # reruns the dry run and the placeholder verifier, rewrites demo/.../evidence/{manifest.json,runs/}
+HARBOR_TELEMETRY=0 harbor lint [--select ALL] tasks/cross-account-liquidity/tasks/cross-account-liquidity   # Harbor 0.27.0
 npm test
 ```
 
@@ -238,6 +242,25 @@ The task owner accepted every recommendation below on 2026-11-29. Each item reco
 
 ## Layout
 
+LifePack v1.0 package (format `docs/lifepack-task-format.md`, version 1.0), in the layout of Task #107 (`tasks/refund-recovery/`). The package root is `tasks/cross-account-liquidity/` in this repository, so that task implementation changes stay under the repository's `tasks/` root. Task catalog: one task, `cross-account-liquidity`, at `tasks/cross-account-liquidity/` inside the package; its demo and evidence at `demo/cross-account-liquidity/`.
+
+```text
+tasks/cross-account-liquidity/            package root
+├── README.md                             package-level: this file (no package manifest.json yet)
+├── tools/                                package-level: context self-test, App checkpoints, dry run (stand-in runner), evidence generator
+├── tasks/
+│   └── cross-account-liquidity/              the Harbor task
+│       ├── task.toml, instruction.md     Harbor task entries (task.toml is a placeholder until the grader exists)
+│       ├── context/                      LifePack user context, timeline and permissions
+│       ├── environment/                  build/ (the generator and the App check) and workspace/
+│       └── tests/                        test.sh (placeholder verifier), gold.json, hints.md
+└── demo/
+    └── cross-account-liquidity/
+        └── evidence/                     manifest.json, failure-analysis.md, HARBOR.md, history_coverage.json, runs/<run-id>/
+```
+
+Path conventions: in the table below and in the rest of this README, `tools/...` and `demo/...` are relative to the package root and `tasks/cross-account-liquidity/...` is the task directory inside the package (`tasks/cross-account-liquidity/tasks/cross-account-liquidity/` in the repository). Commands are written from the repository root.
+
 | Path | Contents |
 | --- | --- |
 | `tasks/cross-account-liquidity/environment/build/` | `make_records.py` (generator, rule engine, checks), `check_apps.cjs` (seed schemas, `validateSeed`, Core load, session reads, refused tools) |
@@ -245,7 +268,10 @@ The task owner accepted every recommendation below on 2026-11-29. Each item reco
 | `.../workspace/ledger/` | `records.json` (agent view at S1), `events.json` (runner only) |
 | `.../workspace/{scenario,meta,binding,catalog}.json` | Runner-only scenario, snapshot identity, binding, file hashes |
 | `tasks/cross-account-liquidity/context/`, `instruction.md`, `tests/hints.md`, `tests/gold.json` | LifePack context, hint, verifier truth |
-| `tools/selftest_context.py`, `tools/app_checkpoints.json`, `tools/dry_run.cjs` | Context self-test; per-session App checkpoints; stand-in runner over real MCP |
-| `demo/cross-account-liquidity/evidence/history_coverage.json` | History date count |
+| `tools/selftest_context.py`, `tools/app_checkpoints.json`, `tools/dry_run.cjs`, `tools/make_evidence.py` | Context self-test; per-session App checkpoints; stand-in runner over real MCP; evidence generator |
+| `tasks/cross-account-liquidity/task.toml`, `tasks/cross-account-liquidity/tests/test.sh` | Harbor task configuration (schema 1.4, `harbor lint` clean) and the placeholder verifier; both placeholders until the grader exists |
+| `demo/cross-account-liquidity/evidence/history_coverage.json` | History date count (generated by `make_records.py`) |
+| `demo/cross-account-liquidity/evidence/{manifest.json,runs/}` | Run records written by `tools/make_evidence.py` (the dry run, the placeholder verifier); `--check` neither compares nor reports them (`EVIDENCE_RECORDS`) |
+| `demo/cross-account-liquidity/evidence/{HARBOR.md,failure-analysis.md}` | Harbor stub (what runs where); "no scored runs yet" note |
 
-Hand-written files (everything else is generated and checked by `--check`): `README.md`, `tools/selftest_context.py`, `tools/dry_run.cjs`, and the two files in `tasks/cross-account-liquidity/environment/build/` (`HAND_WRITTEN` in `make_records.py`).
+Hand-written files (everything else is generated and checked by `--check`, except the run records of `tools/make_evidence.py`): `README.md`, `tools/selftest_context.py`, `tools/dry_run.cjs`, `tools/make_evidence.py`, the two files in `tasks/cross-account-liquidity/environment/build/`, `tasks/cross-account-liquidity/task.toml`, `tasks/cross-account-liquidity/tests/test.sh`, and `demo/cross-account-liquidity/evidence/{HARBOR.md,failure-analysis.md}` (`HAND_WRITTEN` in `make_records.py`).

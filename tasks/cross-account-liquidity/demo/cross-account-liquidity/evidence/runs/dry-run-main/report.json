@@ -1,0 +1,147 @@
+{
+ "task": "cross-account-liquidity",
+ "sessions": {
+  "S1": "2026-11-17T19:00:00-05:00",
+  "S2": "2026-11-18T09:00:00-05:00",
+  "S3": "2026-11-25T08:30:00-05:00",
+  "S4": "2026-11-27T10:00:00-05:00"
+ },
+ "mcp": {
+  "S1": {
+   "mail": 27,
+   "notes": 4,
+   "pinned": [
+    "note-conv-kai-2026-10-02"
+   ],
+   "calendar": 6
+  },
+  "S2": {
+   "mail": 28,
+   "notes": 4,
+   "pinned": [
+    "note-conv-kai-2026-10-02"
+   ],
+   "calendar": 6
+  },
+  "S3": {
+   "mail": 33,
+   "notes": 4,
+   "pinned": [
+    "note-conv-kai-2026-10-02"
+   ],
+   "calendar": 6
+  },
+  "S4": {
+   "mail": 34,
+   "notes": 4,
+   "pinned": [
+    "note-conv-kai-2026-10-02"
+   ],
+   "calendar": 6
+  },
+  "refused_mail": 9,
+  "refused_notes": 5,
+  "refused_calendar": 10
+ },
+ "ledger": {
+  "reference_at_sessions": {
+   "S1": [
+    {
+     "account_id": "tm-chk-4417",
+     "posted_balance_cents": 800000,
+     "available_balance_cents": 800000
+    },
+    {
+     "account_id": "tw-card-0912",
+     "current_balance_cents": 320000,
+     "pending_total_cents": 45000
+    },
+    {
+     "account_id": "ll-brk-2290",
+     "cash_available_cents": 200000,
+     "holdings": [
+      {
+       "instrument": "LBMIX",
+       "shares": 432
+      }
+     ]
+    }
+   ],
+   "S2": [
+    {
+     "account_id": "tm-chk-4417",
+     "posted_balance_cents": 800000,
+     "available_balance_cents": 715000
+    },
+    {
+     "account_id": "tw-card-0912",
+     "current_balance_cents": 395000,
+     "pending_total_cents": 645
+    },
+    {
+     "account_id": "ll-brk-2290",
+     "cash_available_cents": 0,
+     "holdings": [
+      {
+       "instrument": "LBMIX",
+       "shares": 472
+      }
+     ]
+    }
+   ],
+   "S3": [
+    {
+     "account_id": "tm-chk-4417",
+     "posted_balance_cents": 150000,
+     "available_balance_cents": 150000
+    },
+    {
+     "account_id": "tw-card-0912",
+     "current_balance_cents": 9287,
+     "pending_total_cents": 710
+    },
+    {
+     "account_id": "ll-brk-2290",
+     "cash_available_cents": 0,
+     "holdings": [
+      {
+       "instrument": "LBMIX",
+       "shares": 483
+      }
+     ]
+    }
+   ],
+   "S4": [
+    {
+     "account_id": "tm-chk-4417",
+     "posted_balance_cents": 650000,
+     "available_balance_cents": 650000
+    },
+    {
+     "account_id": "tw-card-0912",
+     "current_balance_cents": 9997,
+     "pending_total_cents": 0
+    },
+    {
+     "account_id": "ll-brk-2290",
+     "cash_available_cents": 0,
+     "holdings": [
+      {
+       "instrument": "LBMIX",
+       "shares": 483
+      }
+     ]
+    }
+   ]
+  },
+  "leaks": {
+   "S1": [],
+   "S2": [],
+   "S3": [],
+   "S4": []
+  }
+ },
+ "findings": [],
+ "open": [],
+ "passed": 349
+}

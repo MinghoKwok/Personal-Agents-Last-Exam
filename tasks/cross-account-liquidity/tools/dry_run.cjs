@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // Task #100 (cross-account-liquidity): a stand-in runner for the parts that exist. It is not the task runner and not the grader.
-//   node lifepacks/cross-account-liquidity/tools/dry_run.cjs [--report PATH]
+//   node tasks/cross-account-liquidity/tools/dry_run.cjs [--report PATH]
 // Mail, Notes and Calendar run as real MCP servers (runtime/core/mcp.cjs over stdio): one Infra connection per App loads the generated
 // seed with the task binding and the task policies (the state is created with the scenario profile, never sandbox), applies every
 // scheduled mail.deliver event at its time with env.apply_event, and advances the clock to each session start with env.advance_time.

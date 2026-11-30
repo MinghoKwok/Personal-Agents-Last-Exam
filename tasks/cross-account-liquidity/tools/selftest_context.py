@@ -19,7 +19,7 @@ linked directory and an empty directory anywhere in the package tree must be rep
 Hermetic: everything runs on a temporary copy of the package (the rest of the repository is linked into the copy's root), so the package
 itself is never written, even when a case fails or the run is interrupted.
 
-Run:  python3 -I -B lifepacks/cross-account-liquidity/tools/selftest_context.py
+Run:  python3 -I -B tasks/cross-account-liquidity/tools/selftest_context.py
 """
 import atexit
 import contextlib
@@ -39,10 +39,10 @@ REAL_ROOT = os.path.dirname(os.path.dirname(REAL_PKG))
 TMP = tempfile.mkdtemp(prefix="cal-selftest-")
 atexit.register(shutil.rmtree, TMP, True)
 for name in os.listdir(REAL_ROOT):
-    if name != "lifepacks":
+    if name != "tasks":
         os.symlink(os.path.join(REAL_ROOT, name), os.path.join(TMP, name))
-os.makedirs(os.path.join(TMP, "lifepacks"))
-PKG = os.path.join(TMP, "lifepacks", os.path.basename(REAL_PKG))
+os.makedirs(os.path.join(TMP, "tasks"))
+PKG = os.path.join(TMP, "tasks", os.path.basename(REAL_PKG))
 shutil.copytree(REAL_PKG, PKG, symlinks=True)
 TASK = os.path.join(PKG, "tasks", "cross-account-liquidity")
 GEN = os.path.join(TASK, "environment", "build", "make_records.py")

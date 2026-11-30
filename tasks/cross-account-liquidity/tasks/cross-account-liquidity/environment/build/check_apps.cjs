@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const USAGE = 'usage: make_records.py runs this script with its input as JSON on stdin; it is not meant to be run by hand.\n'
-  + '  python3 -I -B lifepacks/cross-account-liquidity/tasks/cross-account-liquidity/environment/build/make_records.py --check\n';
+  + '  python3 -I -B tasks/cross-account-liquidity/tasks/cross-account-liquidity/environment/build/make_records.py --check\n';
 if (require('node:tty').isatty(0)) { process.stderr.write(USAGE); process.exit(2); }
 let I;
 try { I = JSON.parse(fs.readFileSync(0, 'utf8')); } catch (e) { process.stderr.write(`check_apps: no JSON input on stdin (${e.message})\n` + USAGE); process.exit(2); }
@@ -50,7 +50,7 @@ function bundleFor(A, app, records) {
   Object.assign(b.dataset, { dataset_id: id, description: `Synthetic ${app} records of Kai Lin for Task #100.`, version: '0.1.0', expected_counts: { records, assets: 0 },
     record_source_ids: ['generated'],
     sources: [{ source_id: 'generated', kind: 'synthetic', description: 'Synthetic records written by make_records.py for Task #100.', uri: null, license: 'MIT', usage: 'permitted',
-      collection: null, generation: { method: 'scripted', tool: 'lifepacks/cross-account-liquidity/tasks/cross-account-liquidity/environment/build/make_records.py', tool_version: '0.1.0', seed: null, parameters: {} } }] });
+      collection: null, generation: { method: 'scripted', tool: 'tasks/cross-account-liquidity/tasks/cross-account-liquidity/environment/build/make_records.py', tool_version: '0.1.0', seed: null, parameters: {} } }] });
   Object.assign(b.catalog, { catalog_id: id + '-assets', assets: [] });
   b.blobs = {};
   return b;

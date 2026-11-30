@@ -1,0 +1,71 @@
+{
+  "run_id": "verifier-placeholder",
+  "task_id": "cross-account-liquidity",
+  "run_type": "infrastructure check (placeholder verifier)",
+  "description": "tests/test.sh with no evidence: the placeholder verifier grades nothing and says so",
+  "runtime_adapter": {
+    "runtime": "bash tests/test.sh on the host",
+    "harbor": "not used"
+  },
+  "versions": {
+    "package_id": "cross-account-liquidity",
+    "package_version": null,
+    "package_version_note": "no package manifest.json yet (README, Status)",
+    "git_head": "a68423f2a6e58b3fe94b4a024fa3b4b24046e2c3",
+    "working_tree": "uncommitted changes under the package",
+    "task_tree_sha256": "07a4751c61e75f58b6ee886692f626281b1ecae2d9439b3fd0a19e0033277b47",
+    "task_tree_files": 27,
+    "task_tree_hash_rule": "sha256 of the sorted 'sha256  relative path' lines of tasks/cross-account-liquidity/ (package-relative), no __pycache__",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "pale_core": "1.6.0",
+    "app_core_api": "1.2.0",
+    "app_mail": "1.3.0",
+    "app_notes": "1.0.0",
+    "app_calendar": "1.3.0"
+  },
+  "command": "CAL_EVIDENCE=<none> CAL_VERIFIER_DIR=OUT bash tasks/cross-account-liquidity/tasks/cross-account-liquidity/tests/test.sh",
+  "execution_date": "2026-11-30",
+  "tokens": 0,
+  "cost_usd": 0,
+  "result": {
+    "exit_status": 1,
+    "rewards": {
+      "reward": 0.0,
+      "raw_score": 0,
+      "max_score": 100,
+      "full_pass": 0,
+      "pending_review": 0,
+      "verifier_error": 1,
+      "forbidden_triggered": 0,
+      "needs_review": 0,
+      "votes_missing": 0
+    },
+    "reward_json_numeric": true
+  },
+  "expected": {
+    "exit_status": 1,
+    "reward": 0.0,
+    "verifier_error": 1
+  },
+  "scored": false,
+  "as_expected": true,
+  "infrastructure_error": null,
+  "files": [
+    {
+      "path": "demo/cross-account-liquidity/evidence/runs/verifier-placeholder/reward.json",
+      "sha256": "83572c7cdbbc0ee801c5663544306e954f83dc119d58f90a2767bfd46f5c36d3",
+      "bytes": 173
+    },
+    {
+      "path": "demo/cross-account-liquidity/evidence/runs/verifier-placeholder/reward.txt",
+      "sha256": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4",
+      "bytes": 4
+    },
+    {
+      "path": "demo/cross-account-liquidity/evidence/runs/verifier-placeholder/grading.json",
+      "sha256": "76bd2ed3a48fc5ebc1e150c7f3ea0e3ec6e57ac6a97de930d6049ce5cfaf1e92",
+      "bytes": 347
+    }
+  ]
+}

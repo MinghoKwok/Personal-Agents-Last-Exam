@@ -1,0 +1,3 @@
+$ node tasks/cross-account-liquidity/tools/dry_run.cjs --report OUT/report.json
+(exit 0)
+dry run: 349 checks passed, 0 findings, 0 open design questions

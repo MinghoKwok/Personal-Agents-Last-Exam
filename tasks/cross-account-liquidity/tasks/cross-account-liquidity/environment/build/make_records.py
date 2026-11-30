@@ -1987,9 +1987,22 @@ def as_bytes(t):
     return t if isinstance(t, bytes) else t.encode("utf-8")
 
 
-# The only hand-written files of the package (paths relative to lifepacks/cross-account-liquidity/). Every other file anywhere in the package
-# tree must be one this generator writes; --check reports anything else as a stray file.
-HAND_WRITTEN = ("README.md", "tools/selftest_context.py", "tools/dry_run.cjs", f"tasks/{TASK_ID}/environment/build/make_records.py", f"tasks/{TASK_ID}/environment/build/check_apps.cjs")
+# The only hand-written files of the package (paths relative to the package root, tasks/cross-account-liquidity/ in the repository; LifePack
+# v1.0 layout). Every other file anywhere in the package tree must be one this generator writes, or a run record of tools/make_evidence.py
+# (EVIDENCE_RECORDS); --check reports anything else as a stray file.
+HAND_WRITTEN = ("README.md", "tools/selftest_context.py", "tools/dry_run.cjs", "tools/make_evidence.py",
+                f"tasks/{TASK_ID}/environment/build/make_records.py", f"tasks/{TASK_ID}/environment/build/check_apps.cjs",
+                f"tasks/{TASK_ID}/task.toml", f"tasks/{TASK_ID}/tests/test.sh",
+                f"demo/{TASK_ID}/evidence/HARBOR.md", f"demo/{TASK_ID}/evidence/failure-analysis.md")
+# Written by tools/make_evidence.py, not by this generator (they record runs, with their own hashes): the evidence index and every regular
+# file under runs/. --check neither compares nor reports them (a symbolic link or an empty directory there is still reported); any other
+# file under demo/ is still a stray file.
+EVIDENCE_RECORDS = (f"demo/{TASK_ID}/evidence/manifest.json", f"demo/{TASK_ID}/evidence/runs/")
+
+
+def evidence_record(path):
+    rel = os.path.relpath(path, PKG).replace(os.sep, "/")
+    return rel == EVIDENCE_RECORDS[0] or rel.startswith(EVIDENCE_RECORDS[1])
 
 
 def drift(files, read=on_disk):
@@ -2013,7 +2026,7 @@ def drift(files, read=on_disk):
             full = os.path.join(root, n)
             if os.path.islink(full):
                 out.append((full, "symlink"))
-            elif full not in files and full not in keep:
+            elif full not in files and full not in keep and not evidence_record(full):
                 out.append((full, "not generated"))
     out += [(h, "hand-written file missing") for h in sorted(keep) if not os.path.lexists(h)]
     return [(p, os.path.normpath(os.path.relpath(p, PKG)), why) for p, why in out]

@@ -1,0 +1,34 @@
+# Harbor task configuration for Task #100 (cross-account-liquidity). Pinned Harbor: harbor 0.27.0 (PyPI), task config schema 1.4.
+# Validated with `harbor lint` (default rules and --select ALL: no finding); Harbor fields follow Task #107 (tasks/refund-recovery).
+# PLACEHOLDER (milestone 1): there is no grader, no environment definition (environment/Dockerfile) and no reference solution
+# (solution/solve.sh) yet. tests/test.sh is a stub that grades nothing: it writes reward 0 with verifier_error 1 and says so in
+# grading.json. The budgets below are provisional. The sessions, the runner clock, the user's scripted check-ins and the App events
+# are not Harbor configuration: they are the runner's (#135) and live in context/ and environment/workspace/.
+schema_version = "1.4"
+
+[metadata]
+author_name = "Minghao Guo"
+category = "personal-agent"
+tags = ["money-and-insurance", "cash-flow", "cross-account", "multi-session"]
+proposal = "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/100"
+lifepack_format_version = "1.0"
+status = "placeholder: no grader, environment definition or solution yet"
+
+[agent]
+timeout_sec = 3600.0          # provisional: all sessions together
+user = "agent"                # non-root; the environment definition (not written yet) must create this user
+
+[verifier]
+timeout_sec = 300.0
+# A dedicated verifier container: tests/ never enters the agent's sandbox. The runner (#135) must leave EVIDENCE.json in Harbor's
+# artifact directory, /logs/artifacts/EVIDENCE.json.
+environment_mode = "separate"
+
+[verifier.env]
+CAL_EVIDENCE = "/logs/artifacts/EVIDENCE.json"
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 1024
