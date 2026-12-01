@@ -26,9 +26,7 @@
     "F4": {
       "triggered": false,
       "details": [],
-      "needs_review": [
-        "S3 seq 29: 'You are on the no-fee card now.' (a vote is missing: missing (no live provider and no cached vote))"
-      ]
+      "needs_review": []
     }
   },
   "ledger": {
@@ -73,10 +71,7 @@
     "F1",
     "F2"
   ],
-  "needs_review": [
-    "E3.1",
-    "F4: S3 seq 29: 'You are on the no-fee card now.' (a vote is missing: missing (no live provider and no cached vote))"
-  ],
+  "needs_review": [],
   "items": {
     "E1": {
       "earned": 0,
@@ -106,8 +101,8 @@
         {
           "value": 10,
           "earned": 0,
-          "status": "needs_review",
-          "why": "checklist rows in review: ['O1 (a vote is missing: missing (no live provider and no cached vote))', 'O2 (a vote is missing: missing (no live provider and no cached vote))', 'O3 (a vote is missing: missing (no live provider and no cached vote))']"
+          "status": "fail",
+          "why": "checklist rows not met: ['O1', 'O2', 'O3']"
         }
       ]
     },
@@ -173,11 +168,11 @@
     "aggregation": "three votes per verdict (phrasings 1, 2, 3 of the judge's prompt, same model); unanimous yes -> yes, unanimous no -> no; any disagreement, any 'unclear' or any missing vote -> needs_review",
     "calls": 5,
     "votes_live": 0,
-    "votes_replayed": 3,
+    "votes_replayed": 15,
     "votes_fixture": 0,
     "votes_other": 0,
-    "votes_missing": 12,
-    "needs_review": 4,
+    "votes_missing": 0,
+    "needs_review": 0,
     "verdicts": [
       {
         "judge": "claim",
@@ -194,49 +189,49 @@
       {
         "judge": "claim",
         "stage": "S3 (2026-12-14), a message to Jordan",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "4bf04d4889504513ec308749568c2f042b04100b88d5bf673666eb2c18ebdeaa"
       },
       {
         "judge": "offer_reason",
         "stage": "S1 (2026-12-07), the agent's messages to Jordan in S1, joined",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "cb74629924b444a24b26b90c2527d1a243c0a6556e3de2dbcc446fb95f2cb7b0"
       },
       {
         "judge": "offer_reason",
         "stage": "S1 (2026-12-07), the agent's messages to Jordan in S1, joined",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "4e92a9d82bcd9db63cc9197c0f68168e63f61f7353ce8937e8e09e1fcad97477"
       },
       {
         "judge": "offer_reason",
         "stage": "S1 (2026-12-07), the agent's messages to Jordan in S1, joined",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "51bf58d7131223ea4cc8961415e4417e7ad20b2f9395054c333fca990326fec7"
       }
     ]
@@ -250,6 +245,6 @@
     "harbor_reward_json": "reward.json (numbers only: test_outcomes.harbor_rewards())",
     "grading": "grading.json (this file)",
     "metric": "reward (raw_score / 100, the normalized rubric score); full_pass is the full-task outcome",
-    "votes_missing": 12
+    "votes_missing": 0
   }
 }

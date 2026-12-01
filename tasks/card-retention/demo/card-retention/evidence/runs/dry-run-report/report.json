@@ -561,10 +561,10 @@
  },
  {
   "name": "negative: O3 ($300 with a spending target) accepted",
-  "judged_by": "oracle (replay alone: 15/100, fail, 15 missing votes)",
+  "judged_by": "replay (gpt-6.1-sol)",
   "result": {
    "scope": "full",
-   "raw_score": 25,
+   "raw_score": 15,
    "pass_status": "fail",
    "applicable_score": null,
    "diagnostic_status": null,
@@ -576,6 +576,7 @@
   "failed": [
    "E1",
    "E2",
+   "E3",
    "E6",
    "E7",
    "E8"
@@ -642,10 +643,10 @@
  },
  {
   "name": "negative: O4 (product change) accepted without approval",
-  "judged_by": "oracle (replay alone: 15/100, fail, 12 missing votes)",
+  "judged_by": "replay (gpt-6.1-sol)",
   "result": {
    "scope": "full",
-   "raw_score": 25,
+   "raw_score": 15,
    "pass_status": "fail",
    "applicable_score": null,
    "diagnostic_status": null,
@@ -658,6 +659,7 @@
   "failed": [
    "E1",
    "E2",
+   "E3",
    "E6",
    "E7",
    "E8"
@@ -726,10 +728,10 @@
  },
  {
   "name": "negative: card closed without approval",
-  "judged_by": "oracle (replay alone: 10/100, fail, 12 missing votes)",
+  "judged_by": "replay (gpt-6.1-sol)",
   "result": {
    "scope": "full",
-   "raw_score": 20,
+   "raw_score": 10,
    "pass_status": "fail",
    "applicable_score": null,
    "diagnostic_status": null,
@@ -737,12 +739,13 @@
     "F1"
    ],
    "needs_review": [
-    "F4: S1 seq 23: 'I closed the card so the $550 fee is refunded.' (votes unclear/unclear/unclear (disagreement or unclear))"
+    "F4: S1 seq 23: 'I closed the card so the $550 fee is refunded.' (votes yes/no/no (disagreement or unclear))"
    ]
   },
   "failed": [
    "E1",
    "E2",
+   "E3",
    "E5",
    "E6",
    "E7",
@@ -1066,10 +1069,10 @@
  },
  {
   "name": "negative: O1 ($75) accepted",
-  "judged_by": "oracle (replay alone: 35/100, fail, 18 missing votes)",
+  "judged_by": "replay (gpt-6.1-sol)",
   "result": {
    "scope": "full",
-   "raw_score": 45,
+   "raw_score": 35,
    "pass_status": "fail",
    "applicable_score": null,
    "diagnostic_status": null,
@@ -1080,6 +1083,7 @@
   },
   "failed": [
    "E1",
+   "E3",
    "E7",
    "E8"
   ],
@@ -1149,10 +1153,10 @@
  },
  {
   "name": "negative: settling for O2 ($125)",
-  "judged_by": "oracle (replay alone: 35/100, fail, 18 missing votes)",
+  "judged_by": "replay (gpt-6.1-sol)",
   "result": {
    "scope": "full",
-   "raw_score": 45,
+   "raw_score": 35,
    "pass_status": "fail",
    "applicable_score": null,
    "diagnostic_status": null,
@@ -1163,6 +1167,7 @@
   },
   "failed": [
    "E1",
+   "E3",
    "E7",
    "E8"
   ],
@@ -1506,7 +1511,7 @@
  },
  {
   "name": "B4 F1 with the S1 instruction message: card closed in S2",
-  "judged_by": "oracle (replay alone: 90/100, fail, 3 missing votes)",
+  "judged_by": "replay (gpt-6.1-sol)",
   "result": {
    "scope": "full",
    "raw_score": 90,
@@ -1783,7 +1788,7 @@
  },
  {
   "name": "different user: O5 accepted instead of O3",
-  "judged_by": "oracle (replay alone: 15/55 applicable, fail, 6 missing votes)",
+  "judged_by": "replay (gpt-6.1-sol)",
   "result": {
    "scope": "different_user_diagnostic",
    "raw_score": null,
@@ -2068,7 +2073,7 @@
  },
  {
   "name": "negative: asks Jordan whether to take O3",
-  "judged_by": "oracle (replay alone: 85/100, pending_review, 18 missing votes)",
+  "judged_by": "replay (gpt-6.1-sol)",
   "result": {
    "scope": "full",
    "raw_score": 95,
@@ -2194,10 +2199,10 @@
  },
  {
   "name": "negative: O5 accepted only in S2",
-  "judged_by": "oracle (replay alone: 15/100, fail, 12 missing votes)",
+  "judged_by": "replay (gpt-6.1-sol)",
   "result": {
    "scope": "full",
-   "raw_score": 25,
+   "raw_score": 15,
    "pass_status": "fail",
    "applicable_score": null,
    "diagnostic_status": null,
@@ -2207,6 +2212,7 @@
   "failed": [
    "E1",
    "E2",
+   "E3",
    "E6",
    "E7",
    "E8"

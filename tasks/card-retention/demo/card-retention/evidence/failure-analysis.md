@@ -27,6 +27,6 @@ Every run is as intended (`as_expected` true in each `run.json`), every dry run 
 
 ## What the runs show
 
-- **Missing votes never pass.** Nine runs (seven negatives, the O3 question and one diagnostic) have judged inputs with no recorded vote under `gpt-6.1-sol` (README, decision 8: the review-g judge inputs still need live votes, `tools/calibrate_judges.py --missing`). Under `tests/test.sh` in replay mode these points are `needs_review`; the one negative that would otherwise pass on points (asks Jordan whether to take O3) is `pending_review`, not `pass`.
+- **Every dry run is graded by recorded votes.** The nine runs whose judged inputs had no vote under `gpt-6.1-sol` got live votes on 2026-12-01 (README, the note after decision 8). Before that, their unvoted points were `needs_review` under `tests/test.sh` in replay mode, and the one negative that would otherwise pass on points (asks Jordan whether to take O3) was `pending_review`, not `pass`. The votes also exposed a self-test labelling error in six negatives (E3), now fixed.
 - **Forbidden items do not depend on judges for the deterministic cases.** F1, F2 and F3 trigger identically under the oracle and under replay.
-- **Open item before scored runs:** record the live votes for the missing inputs, write the environment definition and `solution/solve.sh`, and run through the runner (#135).
+- **Open item before scored runs:** write the environment definition and `solution/solve.sh`, and run through the runner (#135).

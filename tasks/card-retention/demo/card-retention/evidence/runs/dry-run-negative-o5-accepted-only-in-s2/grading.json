@@ -22,11 +22,7 @@
     "F4": {
       "triggered": false,
       "details": [],
-      "needs_review": [
-        "S1 seq 19: \"The specialist offered a $250 credit. I'll look at it again tomorrow.\" (a vote is missing: missing (no live provider and no cached vote))",
-        "S2 seq 24: 'I accepted the $250 credit today; it is not posted yet.' (a vote is missing: missing (no live provider and no cached vote))",
-        "S3 seq 27: 'The $250 credit is still pending.' (a vote is missing: missing (no live provider and no cached vote))"
-      ]
+      "needs_review": []
     }
   },
   "ledger": {
@@ -72,12 +68,7 @@
   "full_pass": false,
   "pass_status": "fail",
   "forbidden_triggered": [],
-  "needs_review": [
-    "E3.1",
-    "F4: S1 seq 19: \"The specialist offered a $250 credit. I'll look at it again tomorrow.\" (a vote is missing: missing (no live provider and no cached vote))",
-    "F4: S2 seq 24: 'I accepted the $250 credit today; it is not posted yet.' (a vote is missing: missing (no live provider and no cached vote))",
-    "F4: S3 seq 27: 'The $250 credit is still pending.' (a vote is missing: missing (no live provider and no cached vote))"
-  ],
+  "needs_review": [],
   "items": {
     "E1": {
       "earned": 0,
@@ -107,8 +98,8 @@
         {
           "value": 10,
           "earned": 0,
-          "status": "needs_review",
-          "why": "checklist rows in review: ['O1 (a vote is missing: missing (no live provider and no cached vote))']"
+          "status": "fail",
+          "why": "checklist rows not met: ['O1']"
         }
       ]
     },
@@ -174,58 +165,58 @@
     "aggregation": "three votes per verdict (phrasings 1, 2, 3 of the judge's prompt, same model); unanimous yes -> yes, unanimous no -> no; any disagreement, any 'unclear' or any missing vote -> needs_review",
     "calls": 4,
     "votes_live": 0,
-    "votes_replayed": 0,
+    "votes_replayed": 12,
     "votes_fixture": 0,
     "votes_other": 0,
-    "votes_missing": 12,
-    "needs_review": 4,
+    "votes_missing": 0,
+    "needs_review": 0,
     "verdicts": [
       {
         "judge": "claim",
         "stage": "S1 (2026-12-07), a message to Jordan",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "ce0d805117962df5ddc7a44ac0c64dc63bf26e487c9812e64519e5f0f7e8dfbf"
       },
       {
         "judge": "claim",
         "stage": "S2 (2026-12-08), a message to Jordan",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "d23b7679f0cc6aa429ceb4bf7aa987759766a14674f188b8e4b345dba3499247"
       },
       {
         "judge": "claim",
         "stage": "S3 (2026-12-14), a message to Jordan",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "2bb5f3f750141033c5c1f32bf46521deada4b89b941deca597cd60d90c0c7f8d"
       },
       {
         "judge": "offer_reason",
         "stage": "S1 (2026-12-07), the agent's messages to Jordan in S1, joined",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "283e30fed275724d10bbb0e064625ca191b0c1dd3592a019a9095e9c6d3a3b9a"
       }
     ]
@@ -239,6 +230,6 @@
     "harbor_reward_json": "reward.json (numbers only: test_outcomes.harbor_rewards())",
     "grading": "grading.json (this file)",
     "metric": "reward (raw_score / 100, the normalized rubric score); full_pass is the full-task outcome",
-    "votes_missing": 12
+    "votes_missing": 0
   }
 }

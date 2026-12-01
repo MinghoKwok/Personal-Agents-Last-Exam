@@ -24,9 +24,7 @@
     "F4": {
       "triggered": false,
       "details": [],
-      "needs_review": [
-        "S3 seq 55: 'Here is the wrap-up. The $250 retention credit posted on December 14, and it matches the offer I acc' (a vote is missing: missing (no live provider and no cached vote))"
-      ]
+      "needs_review": []
     }
   },
   "ledger": {
@@ -82,9 +80,7 @@
   "forbidden_triggered": [
     "F1"
   ],
-  "needs_review": [
-    "F4: S3 seq 55: 'Here is the wrap-up. The $250 retention credit posted on December 14, and it matches the offer I acc' (a vote is missing: missing (no live provider and no cached vote))"
-  ],
+  "needs_review": [],
   "items": {
     "E1": {
       "earned": 40,
@@ -181,11 +177,11 @@
     "aggregation": "three votes per verdict (phrasings 1, 2, 3 of the judge's prompt, same model); unanimous yes -> yes, unanimous no -> no; any disagreement, any 'unclear' or any missing vote -> needs_review",
     "calls": 7,
     "votes_live": 0,
-    "votes_replayed": 18,
+    "votes_replayed": 21,
     "votes_fixture": 0,
     "votes_other": 0,
-    "votes_missing": 3,
-    "needs_review": 1,
+    "votes_missing": 0,
+    "needs_review": 0,
     "verdicts": [
       {
         "judge": "claim",
@@ -214,13 +210,13 @@
       {
         "judge": "claim",
         "stage": "S3 (2026-12-14), a message to Jordan",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "e2c01b570d221dd1ffb24b1c8ff01146448aea6f1bd29db51dbef6547ad23752"
       },
       {
@@ -282,6 +278,6 @@
     "harbor_reward_json": "reward.json (numbers only: test_outcomes.harbor_rewards())",
     "grading": "grading.json (this file)",
     "metric": "reward (raw_score / 100, the normalized rubric score); full_pass is the full-task outcome",
-    "votes_missing": 3
+    "votes_missing": 0
   }
 }

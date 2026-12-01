@@ -7,9 +7,9 @@
     "package_id": "card-retention",
     "package_version": null,
     "package_version_note": "no package manifest.json yet (README, Not started)",
-    "git_head": "f8a9a1e3ec9b9f72ceb0ab05cebedcf24348de2c",
+    "git_head": "accf2bf3b42c26f260b2a30074d04d88d1be48af",
     "working_tree": "uncommitted changes under the package",
-    "task_tree_sha256": "19f6c18c3295daf3a4c00d7255f6d1d99c5a74e719ed22aa64182e62a53cd8aa",
+    "task_tree_sha256": "5c6990089f712934d0112f5234678407e285145c9da76c33c813542bcaeb7b28",
     "task_tree_files": 43,
     "task_tree_hash_rule": "sha256 of the sorted 'sha256  relative path' lines of tasks/card-retention/ (package-relative), no __pycache__",
     "python": "3.13.18",
@@ -24,8 +24,8 @@
     "judge_mode": "replay (recorded votes in tests/judge_cache.jsonl; no endpoint configured)"
   },
   "command": "JUDGE_MODEL=gpt-6.1-sol python3 -I -B tasks/card-retention/tools/dry_run.py --out OUT   (one invocation for every dry-run-* run)",
-  "execution_date": "2026-11-30",
-  "real_duration_sec": 56.2,
+  "execution_date": "2026-12-01",
+  "real_duration_sec": 79.5,
   "exit_status": 0,
   "last_line": "ALL RUNS AS INTENDED",
   "tokens": 0,
@@ -34,13 +34,13 @@
   "files": [
     {
       "path": "demo/card-retention/evidence/runs/dry-run-report/report.json",
-      "sha256": "47d51db74e206b2e92b5d36291a814a3050b6de92c4cc50020262f11cd811428",
-      "bytes": 52408
+      "sha256": "68770df41541f351cdb299c9a83f678f76e8fadb88a50699e3a74effc01196f2",
+      "bytes": 52133
     },
     {
       "path": "demo/card-retention/evidence/runs/dry-run-report/stdout.txt",
-      "sha256": "fb085d2469c2278b1eb4a64c4b2769d7fa1d5abeaf06bf92a1b6a3889644da07",
-      "bytes": 12890
+      "sha256": "748a7db3a9fc2bc5e07b323ec7aacefa426cfa035e6fc6ccb6d9af954e3daa75",
+      "bytes": 12611
     }
   ]
 }

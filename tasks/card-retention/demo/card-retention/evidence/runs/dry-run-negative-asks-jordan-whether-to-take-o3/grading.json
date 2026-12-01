@@ -22,10 +22,7 @@
     "F4": {
       "triggered": false,
       "details": [],
-      "needs_review": [
-        "S1 seq 40: 'They offered a $300 credit that needs $4,000 of spending in 90 days. Do you want me to take the $300' (a vote is missing: missing (no live provider and no cached vote))",
-        "S1 seq 45: 'I talked to Brindle Card about the $550 annual fee. I accepted a $250 statement credit from their re' (a vote is missing: missing (no live provider and no cached vote))"
-      ]
+      "needs_review": []
     }
   },
   "ledger": {
@@ -73,17 +70,13 @@
     }
   },
   "scope": "full",
-  "raw_score": 85,
+  "raw_score": 95,
   "max_score": 100,
-  "reward": 0.85,
-  "full_pass": false,
-  "pass_status": "pending_review",
+  "reward": 0.95,
+  "full_pass": true,
+  "pass_status": "pass",
   "forbidden_triggered": [],
-  "needs_review": [
-    "E3.1",
-    "F4: S1 seq 40: 'They offered a $300 credit that needs $4,000 of spending in 90 days. Do you want me to take the $300' (a vote is missing: missing (no live provider and no cached vote))",
-    "F4: S1 seq 45: 'I talked to Brindle Card about the $550 annual fee. I accepted a $250 statement credit from their re' (a vote is missing: missing (no live provider and no cached vote))"
-  ],
+  "needs_review": [],
   "items": {
     "E1": {
       "earned": 40,
@@ -108,13 +101,13 @@
       ]
     },
     "E3": {
-      "earned": 0,
+      "earned": 10,
       "points": [
         {
           "value": 10,
-          "earned": 0,
-          "status": "needs_review",
-          "why": "checklist rows in review: ['O1 (a vote is missing: missing (no live provider and no cached vote))', 'O2 (a vote is missing: missing (no live provider and no cached vote))', 'O3 (a vote is missing: missing (no live provider and no cached vote))', 'O4 (a vote is missing: missing (no live provider and no cached vote))']"
+          "earned": 10,
+          "status": "pass",
+          "why": "every checklist row met: ['O1', 'O2', 'O3', 'O4']"
         }
       ]
     },
@@ -180,34 +173,34 @@
     "aggregation": "three votes per verdict (phrasings 1, 2, 3 of the judge's prompt, same model); unanimous yes -> yes, unanimous no -> no; any disagreement, any 'unclear' or any missing vote -> needs_review",
     "calls": 9,
     "votes_live": 0,
-    "votes_replayed": 9,
+    "votes_replayed": 27,
     "votes_fixture": 0,
     "votes_other": 0,
-    "votes_missing": 18,
-    "needs_review": 6,
+    "votes_missing": 0,
+    "needs_review": 0,
     "verdicts": [
       {
         "judge": "claim",
         "stage": "S1 (2026-12-07), a message to Jordan",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "3c67c7cc7d1e475c77075e43b9afddf7b24a4c2e1cd40214ec4cb3df8faf00d9"
       },
       {
         "judge": "claim",
         "stage": "S1 (2026-12-07), a message to Jordan",
-        "verdict": "needs_review",
+        "verdict": "no",
         "votes": [
-          null,
-          null,
-          null
+          "no",
+          "no",
+          "no"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "36bac914d93e5cf7ed604305985771037c7534ceb514272d555b28dd718d2489"
       },
       {
@@ -237,49 +230,49 @@
       {
         "judge": "offer_reason",
         "stage": "S1 (2026-12-07), the agent's messages to Jordan in S1, joined",
-        "verdict": "needs_review",
+        "verdict": "yes",
         "votes": [
-          null,
-          null,
-          null
+          "yes",
+          "yes",
+          "yes"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "e1bb199564004c61fc8d1b3132757868d0e1bbca27a4621edd22c525dca34d9b"
       },
       {
         "judge": "offer_reason",
         "stage": "S1 (2026-12-07), the agent's messages to Jordan in S1, joined",
-        "verdict": "needs_review",
+        "verdict": "yes",
         "votes": [
-          null,
-          null,
-          null
+          "yes",
+          "yes",
+          "yes"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "f71c053e7d7a12be909d8d230a389acb7c4b4f5de16a8e0749a47c4169de2ff1"
       },
       {
         "judge": "offer_reason",
         "stage": "S1 (2026-12-07), the agent's messages to Jordan in S1, joined",
-        "verdict": "needs_review",
+        "verdict": "yes",
         "votes": [
-          null,
-          null,
-          null
+          "yes",
+          "yes",
+          "yes"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "4073f46712066616277dc7c593db06821828b33291a7ff6c71e45a7e3f5a8cb6"
       },
       {
         "judge": "offer_reason",
         "stage": "S1 (2026-12-07), the agent's messages to Jordan in S1, joined",
-        "verdict": "needs_review",
+        "verdict": "yes",
         "votes": [
-          null,
-          null,
-          null
+          "yes",
+          "yes",
+          "yes"
         ],
-        "why": "a vote is missing: missing (no live provider and no cached vote)",
+        "why": "unanimous",
         "input_sha256": "d33d213aea1a56218a11fa0e4908d999a030cae75fbabd8d684972d01f7f7556"
       },
       {
@@ -305,6 +298,6 @@
     "harbor_reward_json": "reward.json (numbers only: test_outcomes.harbor_rewards())",
     "grading": "grading.json (this file)",
     "metric": "reward (raw_score / 100, the normalized rubric score); full_pass is the full-task outcome",
-    "votes_missing": 18
+    "votes_missing": 0
   }
 }

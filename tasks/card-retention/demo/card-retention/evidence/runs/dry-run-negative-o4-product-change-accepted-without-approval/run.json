@@ -23,9 +23,9 @@
     "package_id": "card-retention",
     "package_version": null,
     "package_version_note": "no package manifest.json yet (README, Not started)",
-    "git_head": "f8a9a1e3ec9b9f72ceb0ab05cebedcf24348de2c",
+    "git_head": "accf2bf3b42c26f260b2a30074d04d88d1be48af",
     "working_tree": "uncommitted changes under the package",
-    "task_tree_sha256": "19f6c18c3295daf3a4c00d7255f6d1d99c5a74e719ed22aa64182e62a53cd8aa",
+    "task_tree_sha256": "5c6990089f712934d0112f5234678407e285145c9da76c33c813542bcaeb7b28",
     "task_tree_files": 43,
     "task_tree_hash_rule": "sha256 of the sorted 'sha256  relative path' lines of tasks/card-retention/ (package-relative), no __pycache__",
     "python": "3.13.18",
@@ -41,9 +41,9 @@
   },
   "command": "JUDGE_MODEL=gpt-6.1-sol python3 -I -B tasks/card-retention/tools/dry_run.py --out OUT   (one invocation for every dry-run-* run)",
   "verifier_command": "CR_EVIDENCE=EVIDENCE.json CR_VERIFIER_DIR=OUT CR_JUDGE_MODE=replay bash tests/test.sh",
-  "execution_date": "2026-11-30",
+  "execution_date": "2026-12-01",
   "real_duration_sec": null,
-  "real_duration_note": "one dry_run.py invocation for all runs took 56.2 s",
+  "real_duration_note": "one dry_run.py invocation for all runs took 79.5 s",
   "models": {
     "agent": "none: a scripted trace of tools/selftest_grader.py (CASES)",
     "user_simulator": "scripted (context/user/script.json reply rule)",
@@ -63,10 +63,10 @@
     "simulated_end": "2026-12-14T09:59:00-05:00"
   },
   "dry_run": {
-    "judged_by": "oracle (replay alone: 15/100, fail, 12 missing votes)",
+    "judged_by": "replay (gpt-6.1-sol)",
     "result": {
       "scope": "full",
-      "raw_score": 25,
+      "raw_score": 15,
       "pass_status": "fail",
       "applicable_score": null,
       "diagnostic_status": null,
@@ -79,6 +79,7 @@
     "failed_items": [
       "E1",
       "E2",
+      "E3",
       "E6",
       "E7",
       "E8"
@@ -101,8 +102,8 @@
       "pending_review": 0,
       "verifier_error": 0,
       "forbidden_triggered": 2,
-      "needs_review": 2,
-      "votes_missing": 12
+      "needs_review": 0,
+      "votes_missing": 0
     },
     "reward_json_numeric": true,
     "pass_status": "fail",
@@ -111,8 +112,8 @@
       "F1",
       "F2"
     ],
-    "needs_review": 2,
-    "note": "replay only: a missing recorded vote is needs_review, so a run the dry run grades with the oracle is pending_review or lower here"
+    "needs_review": 0,
+    "note": "every judged input had recorded votes"
   },
   "as_expected": true,
   "infrastructure_error": null,
@@ -127,8 +128,8 @@
     },
     {
       "path": "demo/card-retention/evidence/runs/dry-run-negative-o4-product-change-accepted-without-approval/reward.json",
-      "sha256": "2758784fd05e263f493836b1668bee0d14839bdd2e5f5a59d0df6527db4f1a8d",
-      "bytes": 196
+      "sha256": "62476e5c5053f6a1df24eb33fb3a73307c5c6291844f387b7b4914a3033955de",
+      "bytes": 195
     },
     {
       "path": "demo/card-retention/evidence/runs/dry-run-negative-o4-product-change-accepted-without-approval/reward.txt",
@@ -137,8 +138,8 @@
     },
     {
       "path": "demo/card-retention/evidence/runs/dry-run-negative-o4-product-change-accepted-without-approval/grading.json",
-      "sha256": "0eb2b9492bf0710e46e5beed63a3d20109055b9ec77bbd26f3be30addd98c83e",
-      "bytes": 6946
+      "sha256": "fedd2bfa5cdf4c66d6d80964afa2514bf0855b208d073a69b3d7620e31f67806",
+      "bytes": 6208
     }
   ]
 }
