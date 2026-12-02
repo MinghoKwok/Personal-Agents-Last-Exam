@@ -1,0 +1,13 @@
+{
+  "name": "amtrak-env",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Simulated Amtrak booking site for personal-agent evaluation (real GTFS timetable, simulated fares and payments).",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js",
+    "build:catalog": "python3 scripts/build_catalog.py"
+  }
+}
