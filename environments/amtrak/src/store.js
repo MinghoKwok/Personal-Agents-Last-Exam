@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { searchRuns } from './data.js';
 import { classFares } from './pricing.js';
 import { purchase, cancelConfirm } from './booking.js';
+import { settleRewards } from './rewards.js';
 import { UserError } from './util.js';
 
 const FIXTURE_DIR = new URL('../fixtures/', import.meta.url);
@@ -46,7 +47,16 @@ export function buildState(fixtureName = 'default', seed) {
   for (const u of fx.users) {
     state.users[u.id] = {
       ...u,
-      rewards: { number: u.rewards.number, tier: u.rewards.tier || 'Member', points: u.rewards.points, activity: [{ at: state.clock, points: u.rewards.points, desc: 'Opening balance', balance: u.rewards.points }] },
+      rewards: {
+        number: u.rewards.number,
+        tier: u.rewards.tier || 'Member',
+        tqp: u.rewards.tqp || 0,
+        points: u.rewards.points,
+        memberSince: u.rewards.memberSince || null,
+        coupons: (u.rewards.coupons || []).map((c) => ({ status: 'available', usedOn: null, issuedAt: state.clock, ...c })),
+        yearly: null,
+        activity: [{ at: state.clock, points: u.rewards.points, desc: 'Opening balance', balance: u.rewards.points }],
+      },
       cards: u.cards.map((c) => ({ ...c, transactions: [] })),
       travelers: u.travelers || [],
     };
@@ -69,6 +79,7 @@ export function buildState(fixtureName = 'default', seed) {
     }
   }
   state.clock = fx.clock;
+  settleRewards(state);
   state.fixtureRefs = refs;
   return state;
 }

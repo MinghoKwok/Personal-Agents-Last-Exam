@@ -4,6 +4,7 @@ import { esc, money, moneyShort, fmtTime, toMin, fmtDuration, fmtDay, fmtDayShor
 import { STATION, STATION_LIST, tzAbbr, SERVICE_START, SERVICE_END, parseRunId, segment } from './data.js';
 import { FARES, COMMON_RULES, CLASS_LABEL, CLASS_NOTE, PAX_TYPES, PAX_ORDER, ADDONS, seatLayout, POINT_VALUE_CENTS, MAX_PASSENGERS, PET_MAX_MINUTES } from './pricing.js';
 import { legState, reservationStatus } from './booking.js';
+import { TIERS, tierOf, nextTier, availableCoupons, COUPON_NOTE, BUY_CENTS_PER_POINT, BUY_MAX_PER_YEAR, SHARE_MAX_PER_YEAR, SHARE_MIN, EARN_PER_DOLLAR, companionIndex } from './rewards.js';
 
 const LOGO = `<svg width="44" height="28" viewBox="0 0 44 28" aria-hidden="true"><path d="M2 22 C14 4, 30 2, 42 4" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M6 26 C17 11, 31 9, 42 10" stroke="#7cc3ea" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M11 27 C20 17, 32 15, 42 16" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
 
@@ -31,7 +32,7 @@ export function layout(ctx, { title, body, nav = '', wide = false }) {
     <a href="/rewards" class="${nav === 'rewards' ? 'on' : ''}">Guest Rewards</a>
   </nav>
   <div class="acct">${u
-    ? `<span class="pts-chip">${esc(pts(u.rewards.points))}</span><a href="/account">Hi, ${esc(u.first)}</a><form method="post" action="/logout" style="display:inline"><button class="btn sm alt" type="submit">Sign Out</button></form>`
+    ? `<a class="pts-chip" href="/rewards" style="text-decoration:none">${esc(u.rewards.tier)} · ${esc(pts(u.rewards.points))}</a><a href="/account">Hi, ${esc(u.first)}</a><form method="post" action="/logout" style="display:inline"><button class="btn sm alt" type="submit">Sign Out</button></form>`
     : `<a class="btn sm alt" href="/login?next=${encodeURIComponent(ctx.path)}">Sign In</a>`}</div>
 </div></header>
 <main><div class="wrap${wide ? ' wide' : ''}">${ctx.flash ? `<div class="alert ${esc(ctx.flash.type)}" role="alert">${esc(ctx.flash.text)}</div>` : ''}${body}</div></main>
@@ -271,6 +272,7 @@ export function reviewPage(ctx, { cart, quote, error }) {
       <button class="btn sm alt" type="submit">Update payment method</button>
     </form>
     <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    ${companionBlock(ctx, cart, quote)}
     <h3>eVouchers</h3>
     ${(pay.vouchers || []).length ? `<ul>${pay.vouchers.map((c) => `<li>${esc(c)} <form style="display:inline" method="post" action="/cart/voucher/remove"><input type="hidden" name="code" value="${esc(c)}"><button class="btn sm alt" type="submit">Remove</button></form></li>`).join('')}</ul>` : '<p class="small muted">No eVoucher applied.</p>'}
     ${myVouchers.length ? `<p class="small">Your eVouchers: ${myVouchers.map((v) => `<b>${esc(v.code)}</b> ${money(v.balanceCents)} (expires ${esc(v.expires)})`).join('; ')}</p>` : ''}
@@ -281,10 +283,11 @@ export function reviewPage(ctx, { cart, quote, error }) {
     <h2>Summary</h2>
     <table class="sum-table" style="width:100%">
       <tr><td>Fare${usingPoints ? ' (points)' : ''}</td><td>${usingPoints ? pts(quote.pointsCharge) : money(quote.fareCents)}</td></tr>
+      ${quote.companion ? `<tr><td>Companion coupon (passenger ${quote.companion.paxIndex + 1})</td><td>Free</td></tr>` : ''}
       <tr><td>Add-ons</td><td>${money(quote.addonCents)}</td></tr>
       ${quote.voucherApplied.map((v) => `<tr><td>eVoucher ${esc(v.code)}</td><td>−${money(v.cents)}</td></tr>`).join('')}
       <tr class="total"><td>Total charged to card</td><td data-testid="card-total">${money(quote.cardCharge)}</td></tr>
-      ${usingPoints ? `<tr><td>Points redeemed</td><td>${pts(quote.pointsCharge)}</td></tr>` : `<tr><td class="small muted">Points you'll earn</td><td class="small muted">${pts(quote.earn)}</td></tr>`}
+      ${usingPoints ? `<tr><td>Points redeemed</td><td>${pts(quote.pointsCharge)}</td></tr>` : `<tr><td class="small muted">Points you'll earn after travel (${esc(u.rewards.tier)})</td><td class="small muted">${pts(quote.earn)}</td></tr>`}
     </table>
     <input type="hidden" name="expectedCardCharge" value="${quote.cardCharge}"><input type="hidden" name="expectedPoints" value="${quote.pointsCharge}">
     ${quote.cardCharge > 0 ? `<h3 style="margin-top:16px">Card</h3>
@@ -300,6 +303,19 @@ export function reviewPage(ctx, { cart, quote, error }) {
     <button class="btn" type="submit" style="width:100%" data-testid="purchase">PURCHASE</button>
   </form></div></div>`;
   return layout(ctx, { title: 'Review and Pay', body, nav: 'book' });
+}
+
+function companionBlock(ctx, cart, quote) {
+  const list = availableCoupons(ctx.state, ctx.user, 'companion');
+  const applied = cart.payment?.companionCouponId;
+  if (!list.length && !applied) return '';
+  const idx = companionIndex(quote.passengers);
+  return `<h3>Companion coupon</h3>${applied
+    ? `<p class="small">Coupon ${esc(applied)} applied: passenger ${quote.companion ? quote.companion.paxIndex + 1 : '?'} travels free.</p><form method="post" action="/cart/coupon"><input type="hidden" name="couponId" value=""><button class="btn sm alt" type="submit">Remove coupon</button></form>`
+    : idx < 0
+      ? '<p class="small muted">You have a companion coupon. It needs a second passenger age 13 or older.</p>'
+      : `<form class="flex" method="post" action="/cart/coupon" data-testid="companion-form"><select name="couponId">${list.map((c) => `<option value="${esc(c.id)}">${esc(c.id)} (exp ${esc(c.expires)})</option>`).join('')}</select><button class="btn sm alt" type="submit">Apply companion coupon</button></form><p class="small muted">${esc(COUPON_NOTE.companion)}</p>`}
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">`;
 }
 
 // ---------------------------------------------------------------- trips
@@ -335,6 +351,7 @@ export function tripPage(ctx, { res, isNew }) {
   const cardTx = [];
   for (const c of [...ctx.user.cards, ...Object.values(ctx.state.unsavedCards || {})]) for (const t of c.transactions) if (t.resId === res.id) cardTx.push({ ...t, card: `${c.brand} ${c.last4}` });
   const vouchersIssued = Object.values(ctx.state.vouchers).filter((v) => v.resId === res.id);
+  const upgrades = availableCoupons(ctx.state, ctx.user, 'upgrade');
   const legs = res.legs.map((l) => {
     const ls = legState(ctx.state, l);
     const ev = ctx.state.runEvents[l.runId] || {};
@@ -352,6 +369,7 @@ export function tripPage(ctx, { res, isNew }) {
       <div class="flex wrapf" style="margin-top:8px">
         ${canManage ? `<a class="btn sm alt" href="/trips/${res.id}/change?leg=${l.id}" data-testid="change-${l.id}">Change trip</a><a class="btn sm alt" href="/trips/${res.id}/cancel?legs=${l.id}" data-testid="cancel-${l.id}">Cancel segment</a>` : ''}
         ${canManage && run.features.seatSelection.includes(l.cls) ? `<a class="btn sm alt" href="/trips/${res.id}/seats?leg=${l.id}">Select seats</a>` : ''}
+        ${ls === 'upcoming' && l.cls === 'coach' && run.classes.includes('business') && upgrades.length ? `<form method="post" action="/trips/${res.id}/upgrade" class="flex" data-testid="upgrade-${l.id}"><input type="hidden" name="leg" value="${l.id}"><select name="couponId">${upgrades.map((c) => `<option value="${esc(c.id)}">Upgrade coupon ${esc(c.id)} (exp ${esc(c.expires)})</option>`).join('')}</select><button class="btn sm alt" type="submit">Upgrade to Business</button></form>` : ''}
         <a class="btn sm alt" href="/status?train=${esc(l.trainNo)}&date=${esc(l.runDay)}">Train status</a>
       </div></div>`;
   }).join('');
@@ -369,6 +387,8 @@ export function tripPage(ctx, { res, isNew }) {
       <tr><td>Paid with</td><td>${res.payMethod === 'points' ? 'Guest Rewards points' : res.card ? `${esc(res.card.brand)} ${esc(res.card.last4)}` : 'eVoucher'}</td></tr>
       <tr><td>Fare value held</td><td>${res.payMethod === 'points' ? pts(sumKey('points')) : money(sumKey('card') + sumKey('voucher'))}</td></tr>
       <tr><td>Booked</td><td>${esc(fmtStamp(res.createdAt))}</td></tr>
+      ${res.companionCoupon ? `<tr><td>Companion coupon</td><td>${esc(res.companionCoupon.couponId)} (passenger ${res.companionCoupon.paxIndex + 1})</td></tr>` : ''}
+      <tr><td>Points to earn</td><td>${pts(res.legs.reduce((n, l) => n + (l.pointsPosted ? 0 : l.pointsEarned || 0), 0))} pending · ${pts(res.legs.reduce((n, l) => n + (l.pointsPosted ? l.pointsEarned : 0), 0))} posted</td></tr>
     </table>
     <h3 style="margin-top:12px">Card activity</h3>${cardTx.length ? `<table class="t small">${cardTx.map((t) => `<tr><td>${esc(fmtStamp(t.at))}</td><td>${esc(t.card)}</td><td class="right">${money(t.amountCents)}</td></tr>`).join('')}</table>` : '<p class="small muted">None</p>'}
     ${vouchersIssued.length ? `<h3>eVouchers issued</h3><ul class="small">${vouchersIssued.map((v) => `<li>${esc(v.code)}: ${money(v.originalCents)} (balance ${money(v.balanceCents)}, expires ${esc(v.expires)})</li>`).join('')}</ul>` : ''}
@@ -455,11 +475,41 @@ export function loginPage(ctx, { next, error }) {
   return layout(ctx, { title: 'Sign In', body });
 }
 
-export function rewardsPage(ctx) {
-  const r = ctx.user.rewards;
-  const body = `<h1>Guest Rewards</h1><div class="grid g3"><div class="card"><div class="muted small">MEMBER NUMBER</div><div class="big">${esc(r.number)}</div></div><div class="card"><div class="muted small">POINTS BALANCE</div><div class="big" data-testid="points-balance">${pts(r.points)}</div><div class="small muted">≈ ${money(Math.round(r.points * POINT_VALUE_CENTS))} toward Value fares</div></div><div class="card"><div class="muted small">TIER</div><div class="big">${esc(r.tier)}</div></div></div>
-  <div class="card"><h2>Activity</h2><table class="t"><tr><th>Date</th><th>Description</th><th class="right">Points</th><th class="right">Balance</th></tr>${[...r.activity].reverse().map((a) => `<tr><td class="nowrap">${esc(fmtStamp(a.at))}</td><td>${esc(a.desc)}${a.resId ? ` · <a href="/trips/${esc(a.resId)}">${esc(a.resId)}</a>` : ''}</td><td class="right">${a.points > 0 ? '+' : ''}${a.points.toLocaleString()}</td><td class="right">${a.balance.toLocaleString()}</td></tr>`).join('')}</table></div>
-  <div class="card small"><h3>How points work</h3><p>Earn ${2} points per $1 of fare paid by card or eVoucher. Redeem points for any fare: the points price is based on the Value fare of the class you pick, so redeeming for a Saver fare usually gives less value per point than paying cash. Points paid for a trip are returned on cancellation according to the fare rules.</p></div>`;
+export function rewardsPage(ctx, { pending }) {
+  const u = ctx.user;
+  const r = u.rewards;
+  const tier = tierOf(r.tier);
+  const nt = nextTier(r.tier);
+  const pct = nt ? Math.min(100, Math.round((r.tqp / nt.tqp) * 100)) : 100;
+  const yr = r.yearly && r.yearly.year === ctx.state.clock.slice(0, 4) ? r.yearly : { bought: 0, shared: 0 };
+  const coupons = r.coupons || [];
+  const today = ctx.state.clock.slice(0, 10);
+  const body = `<h1>Guest Rewards</h1>
+  <div class="grid g4">
+    <div class="card"><div class="muted small">MEMBER NUMBER</div><div class="big" data-testid="member-number">${esc(r.number)}</div><div class="small muted">Member since ${esc(r.memberSince || '')}</div></div>
+    <div class="card"><div class="muted small">POINTS BALANCE</div><div class="big" data-testid="points-balance">${pts(r.points)}</div><div class="small muted">≈ ${money(Math.round(r.points * POINT_VALUE_CENTS))} toward Value fares</div></div>
+    <div class="card"><div class="muted small">PENDING (POSTS AFTER TRAVEL)</div><div class="big" data-testid="points-pending">${pts(pending)}</div></div>
+    <div class="card"><div class="muted small">TIER</div><div class="big" data-testid="tier">${esc(r.tier)}</div><div class="small muted">${tier.bonus ? `+${Math.round(tier.bonus * 100)}% bonus points on travel` : 'Base earning'}</div></div>
+  </div>
+  <div class="card"><h2>Tier progress ${esc(ctx.state.clock.slice(0, 4))}</h2>
+    <div style="background:#e3e8ec;border-radius:6px;height:14px;overflow:hidden"><div style="background:var(--navy);height:14px;width:${pct}%"></div></div>
+    <p class="small">${r.tqp.toLocaleString()} tier qualifying points${nt ? ` · ${(nt.tqp - r.tqp).toLocaleString()} more to reach <b>${esc(nt.name)}</b>` : ' · highest tier reached'}.</p>
+    <table class="t small"><tr><th>Tier</th><th>Qualifying points</th><th>Bonus</th><th>Coupons on reaching tier</th></tr>${TIERS.map((t) => `<tr${t.name === r.tier ? ' style="font-weight:700"' : ''}><td>${esc(t.name)}</td><td>${t.tqp.toLocaleString()}</td><td>${Math.round(t.bonus * 100)}%</td><td>${t.coupons.map((c) => `${c.n} ${c.type}`).join(', ') || '—'}</td></tr>`).join('')}</table></div>
+  <div class="card"><h2>Coupons</h2>${coupons.length ? `<table class="t" data-testid="coupons"><tr><th>Coupon</th><th>Type</th><th>Status</th><th>Expires</th><th>How to use</th></tr>${coupons.map((c) => `<tr><td>${esc(c.id)}</td><td>${c.type === 'upgrade' ? 'Upgrade' : 'Companion'}</td><td>${c.status === 'used' ? `Used on ${esc(c.usedOn)}` : c.expires < today ? 'Expired' : '<span class="tag ok">Available</span>'}</td><td>${esc(c.expires)}</td><td class="small">${esc(COUPON_NOTE[c.type])} ${c.type === 'upgrade' ? 'Use it from a Coach segment in My Trips.' : 'Apply it on the Review & Pay page.'}</td></tr>`).join('')}</table>` : '<p class="muted">No coupons. Reach Select or higher to receive upgrade and companion coupons.</p>'}</div>
+  <div class="grid g2">
+  <form class="card" method="post" action="/rewards/buy" data-testid="buy-points"><h2>Buy points</h2>
+    <p class="small">${BUY_CENTS_PER_POINT.toFixed(1)}¢ per point, in multiples of 1,000. Limit ${BUY_MAX_PER_YEAR.toLocaleString()} per calendar year (bought this year: ${yr.bought.toLocaleString()}). Points redeem at about ${POINT_VALUE_CENTS}¢ each, so buy only to top up a redemption.</p>
+    <label class="f">Points<select name="points">${[1000, 2000, 3000, 5000, 10000, 15000, 20000, 30000, 50000].map((n) => `<option value="${n}">${n.toLocaleString()} points — ${money(Math.round(n * BUY_CENTS_PER_POINT))}</option>`).join('')}</select></label>
+    <label class="f" style="margin-top:8px">Card<select name="cardId">${u.cards.map((c) => `<option value="${esc(c.id)}">${esc(c.brand)} ending ${esc(c.last4)}</option>`).join('')}</select></label>
+    <button class="btn" type="submit" style="margin-top:12px">Buy points</button></form>
+  <form class="card" method="post" action="/rewards/share" data-testid="share-points"><h2>Share points</h2>
+    <p class="small">Send points to another member. Minimum ${SHARE_MIN}, multiples of 100. Limit ${SHARE_MAX_PER_YEAR.toLocaleString()} per calendar year (shared this year: ${yr.shared.toLocaleString()}). Sharing cannot be undone.</p>
+    <div class="grid g2"><label class="f">Member number<input type="text" name="toNumber"></label><label class="f">Member last name<input type="text" name="toLastName"></label></div>
+    <label class="f" style="margin-top:8px">Points<input type="number" name="points" min="${SHARE_MIN}" step="100"></label>
+    <button class="btn" type="submit" style="margin-top:12px">Share points</button></form>
+  </div>
+  <div class="card"><h2>Activity</h2><table class="t" data-testid="points-activity"><tr><th>Date</th><th>Description</th><th class="right">Points</th><th class="right">Balance</th></tr>${[...r.activity].reverse().map((a) => `<tr><td class="nowrap">${esc(fmtStamp(a.at))}</td><td>${esc(a.desc)}${a.resId ? ` · <a href="/trips/${esc(a.resId)}">${esc(a.resId)}</a>` : ''}</td><td class="right">${a.points > 0 ? '+' : ''}${a.points.toLocaleString()}</td><td class="right">${a.balance.toLocaleString()}</td></tr>`).join('')}</table></div>
+  <div class="card small"><h3>How points work</h3><p>Earn ${EARN_PER_DOLLAR} points per $1 of fare paid by card or eVoucher, plus your tier bonus. Points post to your balance after you travel and are removed if the trip is cancelled. Tier qualifying points count base points from travel only.</p><p>Redeem points for any fare: the points price is based on the Value fare of the class you pick, so redeeming on a Saver fare usually gives less value per point than paying cash. Points used for a trip are returned on cancellation according to the fare rules.</p></div>`;
   return layout(ctx, { title: 'Guest Rewards', body, nav: 'rewards' });
 }
 

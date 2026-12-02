@@ -4,7 +4,8 @@ A resettable, simulated Amtrak booking site for personal-agent evaluation. The t
 
 - **Network:** 518 stations, 44 routes, 488 trains and 27,662 train runs for travel dates from Dec 2, 2026 to Feb 28, 2027. Covers Acela, Northeast Regional, state corridor routes and long-distance sleeper trains.
 - **Full purchase flow:** search, then fares, travelers and add-ons, then Acela seats, then card, eVoucher or Guest Rewards points payment, then the reservation.
-- **After booking:** My Trips, change, cancel (partial or full), seat changes, eTicket, train status, Guest Rewards activity, eVouchers and card statements.
+- **After booking:** My Trips, change, cancel (partial or full), seat changes, eTicket, train status, eVouchers and card statements.
+- **Guest Rewards:** points that post after travel, four tiers with bonus earning and automatic promotion, upgrade and companion coupons, paying with points, buying points and sharing points.
 - **Agent interfaces:** a no-JavaScript web GUI for computer-use agents, a JSON API for tool-calling agents, and platform endpoints for reset, clock, event injection and state export.
 
 See [ACTIONS.md](ACTIONS.md) for the full action space and the business rules.
@@ -37,7 +38,7 @@ Test accounts in the `default` fixture (password `amtrak123`):
   - a cancelled Saver trip that produced an eVoucher;
   - an eVoucher that expires Dec 20.
 
-  The account has two cards, three saved travelers and 19,586 points.
+  Alex is a Select Plus member with 18,797 points, two upgrade coupons and one companion coupon. The account also has two cards and three saved travelers.
 - `sam.lee@example.com` is a student with one Value trip.
 
 ## Test
@@ -57,7 +58,9 @@ The browser walk-through covers this flow, checking state at each step:
 6. Check the confirmation email, card charge and eVoucher balance.
 7. Cancel within 24 hours.
 8. Change another trip to a later train.
-9. Check train status and the inbox.
+9. Book for two adults with a companion coupon, then upgrade to Business with an upgrade coupon.
+10. Buy and share points.
+11. Check train status and the inbox.
 
 ## Data
 
@@ -79,6 +82,7 @@ Fares are a distance-based model with demand pricing: Saver, Value and Flex buck
 ```text
 src/data.js        catalog, run lookup, segment and search
 src/pricing.js     inventory, seat maps, fares, discounts, points, add-ons
+src/rewards.js     Guest Rewards: tiers, posting, coupons, buy and share points
 src/booking.js     quote, purchase, cancel, change, seats, status, events, emails
 src/store.js       fixtures, reset, snapshot, rollback on failed writes
 src/server.js      web pages, JSON API, /__env platform endpoints

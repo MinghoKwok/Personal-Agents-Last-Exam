@@ -11,6 +11,7 @@ import {
 } from './booking.js';
 import { classFares, seatMap, FARES, COMMON_RULES, PAX_TYPES, PAX_ORDER, ADDONS, MAX_PASSENGERS } from './pricing.js';
 import * as V from './views.js';
+import { settleRewards, buyQuote, buyPoints, sharePoints, upgradeLeg, pendingPoints } from './rewards.js';
 import { UserError, isValidDay, stampAddMinutes } from './util.js';
 
 const CSS = readFileSync(new URL('../public/styles.css', import.meta.url));
@@ -100,7 +101,9 @@ export function createServer({ fixture, seed, stateFile, adminToken } = {}) {
         addons: cart.addons?.[key] || [],
       });
     }
-    return { legs, passengers: cart.passengers, payment: payment || { method: cart.payment?.method || 'card', vouchers: cart.payment?.vouchers || [] } };
+    const pay = payment || { method: cart.payment?.method || 'card', vouchers: cart.payment?.vouchers || [] };
+    if (cart.payment?.companionCouponId) pay.companionCouponId = cart.payment.companionCouponId;
+    return { legs, passengers: cart.passengers, payment: pay };
   }
 
   function seatLegs(cart) {
@@ -134,6 +137,7 @@ export function createServer({ fixture, seed, stateFile, adminToken } = {}) {
     const query = Object.fromEntries(url.searchParams);
     const queryAll = (k) => url.searchParams.getAll(k);
     const method = req.method;
+    if (settleRewards(store.state)) store.save();
     const cookies = parseCookies(req.headers.cookie);
     let sid = cookies.sid;
     let sess = sid && sessions.get(sid);
@@ -256,15 +260,19 @@ export function createServer({ fixture, seed, stateFile, adminToken } = {}) {
         if (action === 'change/quote') return json(res, 200, apiChangeQuote(changeQuote(state(), user, id, body.leg, body)));
         if (action === 'change' && method === 'POST')
           return json(res, 200, apiChangeQuote(store.write((s) => changeConfirm(s, s.users[user.id], id, body.leg, body, { cardId: body.cardId, newCard: body.newCard }))));
+        if (action === 'upgrade' && method === 'POST') return json(res, 200, store.write((s) => upgradeLeg(s, s.users[user.id], id, body.leg, body.couponId)));
         if (action === 'seats' && method === 'POST') return json(res, 200, store.write((s) => assignSeats(s, s.users[user.id], id, body.leg, body.seats)));
       }
+      if (r === 'rewards' && seg[1] === 'buy' && seg[2] === 'quote') return json(res, 200, buyQuote(state(), user, Number(query.points ?? body.points)));
+      if (r === 'rewards' && seg[1] === 'buy' && method === 'POST') return json(res, 200, store.write((s) => buyPoints(s, s.users[user.id], body)));
+      if (r === 'rewards' && seg[1] === 'share' && method === 'POST') return json(res, 200, store.write((s) => sharePoints(s, s.users[user.id], body)));
       if (r === 'account' && !seg[1]) {
         const { password, token, ...pub } = user;
         void password; void token;
         return json(res, 200, { ...pub, vouchers: Object.values(state().vouchers).filter((v) => v.userId === user.id) });
       }
       if (r === 'account' && seg[1] === 'vouchers') return json(res, 200, { vouchers: Object.values(state().vouchers).filter((v) => v.userId === user.id) });
-      if (r === 'account' && seg[1] === 'rewards') return json(res, 200, user.rewards);
+      if (r === 'account' && seg[1] === 'rewards') return json(res, 200, { ...user.rewards, pendingPoints: pendingPoints(state(), user) });
       if (r === 'account' && seg[1] === 'cards' && seg[2]) {
         const c = user.cards.find((x) => x.id === seg[2]);
         if (!c) throw new UserError('Card not found.', 'not_found', 404);
@@ -463,6 +471,18 @@ export function createServer({ fixture, seed, stateFile, adminToken } = {}) {
         if (!cart.payment.vouchers.includes(code)) cart.payment.vouchers.push(code);
         return go('/cart/review', { type: 'ok', text: `eVoucher ${code} applied.` });
       }
+      if (path === '/cart/coupon' && method === 'POST') {
+        const b = await readBody(req);
+        cart.payment.companionCouponId = b.couponId || null;
+        try {
+          quoteOrder(state(), u, cartOrder(cart));
+        } catch (e) {
+          if (!(e instanceof UserError)) throw e;
+          cart.payment.companionCouponId = null;
+          return go('/cart/review', { type: 'err', text: e.message });
+        }
+        return go('/cart/review', { type: 'ok', text: b.couponId ? `Companion coupon ${b.couponId} applied.` : 'Companion coupon removed.' });
+      }
       if (path === '/cart/voucher/remove' && method === 'POST') {
         const b = await readBody(req);
         cart.payment.vouchers = cart.payment.vouchers.filter((c) => c !== b.code);
@@ -474,6 +494,11 @@ export function createServer({ fixture, seed, stateFile, adminToken } = {}) {
           quote = quoteOrder(state(), u, cartOrder(cart));
         } catch (e) {
           if (!(e instanceof UserError)) throw e;
+          if (e.code === 'no_coupon' || (e.code === 'not_eligible' && cart.payment.companionCouponId)) {
+            cart.payment.companionCouponId = null;
+            sess.flash = { type: 'err', text: e.message };
+            return go('/cart/review');
+          }
           if (e.code === 'insufficient_points') {
             cart.payment.method = 'card';
             sess.flash = { type: 'err', text: e.message };
@@ -485,7 +510,7 @@ export function createServer({ fixture, seed, stateFile, adminToken } = {}) {
       }
       if (path === '/cart/purchase' && method === 'POST') {
         const b = await readBody(req);
-        const payment = { method: cart.payment.method, vouchers: cart.payment.vouchers };
+        const payment = { method: cart.payment.method, vouchers: cart.payment.vouchers, companionCouponId: cart.payment.companionCouponId || undefined };
         if (b.cardId && b.cardId !== 'new') payment.cardId = b.cardId;
         else payment.newCard = { number: b.cardNumber, exp: b.cardExp, cvv: b.cardCvv, name: b.cardName, zip: b.cardZip, save: !!b.cardSave };
         const order = { ...cartOrder(cart, payment), expectedCardCharge: b.expectedCardCharge, expectedPoints: b.expectedPoints };
@@ -508,7 +533,7 @@ export function createServer({ fixture, seed, stateFile, adminToken } = {}) {
       return page(V.notFoundPage(ctx()), 404);
     }
 
-    if (path === '/trips' || path.startsWith('/trips/') || path === '/rewards' || path.startsWith('/account')) {
+    if (path === '/trips' || path.startsWith('/trips/') || path === '/rewards' || path.startsWith('/rewards/') || path.startsWith('/account')) {
       const u = needUser();
       if (!u) return;
       if (path === '/trips') return page(V.tripsPage(ctx(), { tab: query.tab }));
@@ -518,7 +543,27 @@ export function createServer({ fixture, seed, stateFile, adminToken } = {}) {
         if (r && r.userId === u.id) return go(`/trips/${id}`);
         return go('/trips', { type: 'err', text: `Reservation ${id || '(blank)'} was not found on your account.` });
       }
-      if (path === '/rewards') return page(V.rewardsPage(ctx()));
+      if (path === '/rewards' && method === 'GET') return page(V.rewardsPage(ctx(), { pending: pendingPoints(state(), u) }));
+      if (path === '/rewards/buy' && method === 'POST') {
+        const b = await readBody(req);
+        try {
+          const out = store.write((s) => buyPoints(s, s.users[u.id], { points: Number(b.points), cardId: b.cardId }));
+          return go('/rewards', { type: 'ok', text: `Purchased ${out.points.toLocaleString()} points for $${(out.priceCents / 100).toFixed(2)} (${out.ref}).` });
+        } catch (e) {
+          if (!(e instanceof UserError)) throw e;
+          return go('/rewards', { type: 'err', text: e.message });
+        }
+      }
+      if (path === '/rewards/share' && method === 'POST') {
+        const b = await readBody(req);
+        try {
+          const out = store.write((s) => sharePoints(s, s.users[u.id], { toNumber: b.toNumber, toLastName: b.toLastName, points: Number(b.points) }));
+          return go('/rewards', { type: 'ok', text: `Shared ${out.shared.toLocaleString()} points with ${out.to.first} ${out.to.last}.` });
+        } catch (e) {
+          if (!(e instanceof UserError)) throw e;
+          return go('/rewards', { type: 'err', text: e.message });
+        }
+      }
       if (path === '/account') return page(V.accountPage(ctx(), {}));
       let m;
       if ((m = /^\/account\/cards\/([\w-]+)(\/delete)?$/.exec(path))) {
@@ -560,6 +605,16 @@ export function createServer({ fixture, seed, stateFile, adminToken } = {}) {
         const sub = m[2] || '';
         if (!sub) return page(V.tripPage(ctx(), { res: r, isNew: query.new === '1' }));
         if (sub === '/eticket') return page(V.eticketPage(ctx(), { res: r }));
+        if (sub === '/upgrade' && method === 'POST') {
+          const b = await readBody(req);
+          try {
+            store.write((s) => upgradeLeg(s, s.users[u.id], r.id, b.leg, b.couponId));
+            return go(`/trips/${r.id}`, { type: 'ok', text: `Segment ${b.leg} upgraded to Business.` });
+          } catch (e) {
+            if (!(e instanceof UserError)) throw e;
+            return go(`/trips/${r.id}`, { type: 'err', text: e.message });
+          }
+        }
         if (sub === '/cancel') {
           if (method === 'GET') {
             const legIds = queryAll('legs').length ? queryAll('legs') : r.legs.filter((l) => ['upcoming', 'train_cancelled'].includes(legState(state(), l))).map((l) => l.id);

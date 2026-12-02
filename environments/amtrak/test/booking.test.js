@@ -7,6 +7,7 @@ import {
   search, quoteOrder, purchase, cancelQuote, cancelConfirm, changeQuote, changeConfirm, injectEvent, trainStatus, reservationStatus, assignSeats,
 } from '../src/booking.js';
 import { stampAddMinutes } from '../src/util.js';
+import { settleRewards, upgradeLeg, buyPoints, sharePoints } from '../src/rewards.js';
 
 const fresh = () => buildState('default');
 const alex = (s) => s.users.u_alex;
@@ -77,8 +78,86 @@ test('booking charges card, sends email, earns points', () => {
   const r = purchase(s, alex(s), order(s));
   const visa = alex(s).cards.find((c) => c.id === 'c_visa');
   assert.ok(visa.transactions.find((t) => t.resId === r.id && t.amountCents === r.legs[0].fareCents));
-  assert.equal(alex(s).rewards.points, pts0 + Math.floor(r.legs[0].fareCents / 100) * 2);
+  assert.equal(alex(s).rewards.points, pts0, 'points are pending until travel');
+  const base = Math.floor(r.legs[0].fareCents / 100) * 2;
+  assert.equal(r.legs[0].pointsEarned, Math.floor(base * 1.5), 'Select Plus earns a 50% bonus');
   assert.ok(s.emails.find((e) => e.resId === r.id && e.kind === 'booking_confirmation'));
+  s.clock = stampAddMinutes(r.legs[0].arrET, 5);
+  settleRewards(s);
+  // earlier fixture trips also post by then; check this trip's posting
+  assert.ok(alex(s).rewards.activity.some((a) => a.resId === r.id && a.points === r.legs[0].pointsEarned));
+  assert.ok(r.legs[0].pointsPosted);
+  assert.equal(settleRewards(s), false, 'posting is idempotent');
+});
+
+test('cancelling before travel removes pending points only', () => {
+  const s = fresh();
+  const pts0 = alex(s).rewards.points;
+  const r = purchase(s, alex(s), order(s, { fare: 'FLEX' }));
+  const c = cancelConfirm(s, alex(s), r.id);
+  assert.equal(c.pendingPointsRemoved, r.legs[0].pointsEarned || c.pendingPointsRemoved);
+  assert.equal(alex(s).rewards.points, pts0);
+});
+
+test('reaching a tier threshold promotes the member and issues coupons', () => {
+  const s = fresh();
+  const sam = s.users.u_sam;
+  sam.rewards.tqp = 4990;
+  const r = Object.values(s.reservations).find((x) => x.userId === 'u_sam');
+  s.clock = stampAddMinutes(r.legs[0].arrET, 1);
+  settleRewards(s);
+  assert.equal(sam.rewards.tier, 'Select');
+  assert.equal(sam.rewards.coupons.filter((c) => c.type === 'upgrade').length, 1);
+  assert.ok(s.emails.find((e) => e.userId === 'u_sam' && e.kind === 'tier_upgrade'));
+});
+
+test('upgrade coupon moves a Coach segment to Business; returned when the segment is cancelled', () => {
+  const s = fresh();
+  const r = purchase(s, alex(s), order(s, { filter: (run) => run.classes.includes('business') && run.kind !== 'acela' }));
+  const out = upgradeLeg(s, alex(s), r.id, 'L1', 'CPUPG001');
+  assert.equal(out.leg.cls, 'business');
+  assert.equal(alex(s).rewards.coupons.find((c) => c.id === 'CPUPG001').status, 'used');
+  assert.throws(() => upgradeLeg(s, alex(s), r.id, 'L1', 'CPUPG002'), /already Business/);
+  cancelConfirm(s, alex(s), r.id);
+  assert.equal(alex(s).rewards.coupons.find((c) => c.id === 'CPUPG001').status, 'available');
+});
+
+test('companion coupon: second adult free; not on Saver; returned on full cancellation', () => {
+  const s = fresh();
+  const two = [{ first: 'Alex', last: 'Morgan', type: 'adult' }, { first: 'Jamie', last: 'Morgan', type: 'adult' }];
+  assert.throws(() => quoteOrder(s, alex(s), order(s, { fare: 'SAVER', passengers: two, payment: { method: 'card', cardId: 'c_visa', companionCouponId: 'CPCMP001' } })), /Value or Flex/);
+  const o = order(s, { fare: 'VALUE', passengers: two, payment: { method: 'card', cardId: 'c_visa', companionCouponId: 'CPCMP001' } });
+  const q = quoteOrder(s, alex(s), o);
+  assert.equal(q.legs[0].pax[1].fareCents, 0);
+  assert.equal(q.fareCents, q.legs[0].pax[0].fareCents);
+  const r = purchase(s, alex(s), o);
+  assert.equal(alex(s).rewards.coupons.find((c) => c.id === 'CPCMP001').status, 'used');
+  assert.throws(() => quoteOrder(s, alex(s), { ...o, payment: { ...o.payment } }), /No available companion coupon/);
+  cancelConfirm(s, alex(s), r.id);
+  assert.equal(alex(s).rewards.coupons.find((c) => c.id === 'CPCMP001').status, 'available');
+});
+
+test('buy points charges the card and enforces limits', () => {
+  const s = fresh();
+  const pts0 = alex(s).rewards.points;
+  const out = buyPoints(s, alex(s), { points: 5000, cardId: 'c_visa' });
+  assert.equal(out.priceCents, 15000);
+  assert.equal(alex(s).rewards.points, pts0 + 5000);
+  assert.ok(alex(s).cards.find((c) => c.id === 'c_visa').transactions.some((t) => t.amountCents === 15000));
+  assert.throws(() => buyPoints(s, alex(s), { points: 1500, cardId: 'c_visa' }), /multiples of 1,000/);
+  assert.throws(() => buyPoints(s, alex(s), { points: 46000, cardId: 'c_visa' }), /45,000 more/);
+});
+
+test('share points moves points between members', () => {
+  const s = fresh();
+  const a0 = alex(s).rewards.points;
+  const s0 = s.users.u_sam.rewards.points;
+  assert.throws(() => sharePoints(s, alex(s), { toNumber: '7009876543', toLastName: 'Wrong', points: 1000 }), /No member/);
+  sharePoints(s, alex(s), { toNumber: '7009876543', toLastName: 'lee', points: 1000 });
+  assert.equal(alex(s).rewards.points, a0 - 1000);
+  assert.equal(s.users.u_sam.rewards.points, s0 + 1000);
+  assert.ok(s.emails.find((e) => e.userId === 'u_sam' && e.kind === 'points_received'));
+  assert.throws(() => sharePoints(s, alex(s), { toNumber: '7009876543', toLastName: 'Lee', points: 250 }), /at least 500/);
 });
 
 test('24-hour rule gives full card refund even on Saver', () => {

@@ -3,8 +3,9 @@
 import { STATION, getRun, parseRunId, segment, searchRuns, etStamp, localStamp, serviceWindowContains } from './data.js';
 import {
   classFares, paxFareCents, paxPoints, lowestAvailable, seatMap, inventory, PAX_TYPES, PAX_ORDER, ADDONS,
-  MAX_PASSENGERS, PET_MAX_MINUTES, FEE_RATE, EARN_PER_DOLLAR, FARES, productLabel, CLASS_LABEL,
+  MAX_PASSENGERS, PET_MAX_MINUTES, FEE_RATE, FARES, productLabel, CLASS_LABEL,
 } from './pricing.js';
+import { earnFor, applyCompanion, returnCoupon } from './rewards.js';
 import { UserError, makeCode, luhnOk, cardBrand, stampAddMinutes, minutesBetween, money, isValidDay, addDays, fmtStamp } from './util.js';
 
 const seatPax = (passengers) => passengers.filter((p) => PAX_TYPES[p.type].seat).length;
@@ -174,7 +175,7 @@ function resolveVouchers(state, user, codes) {
   return out;
 }
 
-function resolveCard(state, user, payment, amount) {
+export function resolveCard(state, user, payment, amount) {
   if (payment.cardId) {
     const c = user.cards.find((x) => x.id === payment.cardId);
     if (!c) throw new UserError('Selected card was not found in your wallet.', 'invalid_card');
@@ -216,6 +217,7 @@ export function quoteOrder(state, user, order) {
 
   const payment = order.payment || { method: 'card' };
   const method = payment.method === 'points' ? 'points' : 'card';
+  const companion = payment.companionCouponId ? applyCompanion(state, user, payment.companionCouponId === 'auto' ? null : payment.companionCouponId, passengers, legs) : null;
   const fareCents = legs.reduce((s, l) => s + l.fareCents, 0);
   const addonCents = legs.reduce((s, l) => s + l.addonCents, 0);
   const pointsCost = legs.reduce((s, l) => s + l.pointsCost, 0);
@@ -231,7 +233,7 @@ export function quoteOrder(state, user, order) {
     voucherApplied.push({ code: v.code, cents: use });
     cashDue -= use;
   }
-  const earn = method === 'card' ? Math.floor(fareCents / 100) * EARN_PER_DOLLAR : 0;
+  const earn = method === 'card' ? earnFor(user, fareCents).total : 0;
   return {
     passengers,
     legs,
@@ -245,6 +247,7 @@ export function quoteOrder(state, user, order) {
     voucherCents: voucherApplied.reduce((s, v) => s + v.cents, 0),
     cardCharge: cashDue,
     earn,
+    companion: companion ? { couponId: companion.coupon.id, paxIndex: companion.paxIndex } : null,
   };
 }
 
@@ -300,7 +303,9 @@ export function purchase(state, user, order) {
       addonCents: l.addonCents,
       paid: { card: need, voucher: cash - need, points: q.method === 'points' ? l.pointsCost : 0 },
       vouchersUsed: used,
-      pointsEarned: q.method === 'card' ? Math.floor(l.fareCents / 100) * EARN_PER_DOLLAR : 0,
+      pointsEarned: q.method === 'card' ? earnFor(user, l.fareCents).total : 0,
+      pointsBase: q.method === 'card' ? earnFor(user, l.fareCents).base : 0,
+      pointsPosted: false,
       status: 'active',
       history: [],
     };
@@ -319,7 +324,11 @@ export function purchase(state, user, order) {
     chargeCard(state, card, q.cardCharge, `AMTRAK ${id} ${q.legs[0].from}-${q.legs[0].to}`, id);
   }
   if (q.pointsCharge) addPoints(user, now, -q.pointsCharge, `Redeemed for reservation ${id}`, id);
-  if (q.earn) addPoints(user, now, q.earn, `Earned on reservation ${id}`, id);
+  if (q.companion) {
+    const c = user.rewards.coupons.find((x) => x.id === q.companion.couponId);
+    c.status = 'used';
+    c.usedOn = id;
+  }
 
   const res = {
     id,
@@ -327,6 +336,7 @@ export function purchase(state, user, order) {
     createdAt: now,
     payMethod: q.method,
     card: card ? { id: card.id, brand: card.brand, last4: card.last4, saved: user.cards.includes(card) } : null,
+    companionCoupon: q.companion,
     passengers: q.passengers,
     legs,
     history: [{ at: now, action: 'booked', detail: `Booked ${legs.length === 2 ? 'round trip' : 'one-way'} for ${q.passengers.length} passenger(s).` }],
@@ -336,11 +346,11 @@ export function purchase(state, user, order) {
   return res;
 }
 
-function chargeCard(state, card, cents, desc, resId) {
+export function chargeCard(state, card, cents, desc, resId) {
   card.balanceCents += cents;
   card.transactions.push({ id: 't_' + makeCode(state, 8).toLowerCase(), at: state.clock, desc, amountCents: cents, resId });
 }
-function addPoints(user, at, n, desc, resId) {
+export function addPoints(user, at, n, desc, resId) {
   user.rewards.points += n;
   user.rewards.activity.push({ at, points: n, desc, resId, balance: user.rewards.points });
 }
@@ -448,7 +458,7 @@ export function cancelQuote(state, user, resId, legIds, option = 'refund') {
       pointsFee = Math.round(points * FEE_RATE);
       toPoints = points - pointsFee;
     }
-    return { legId: lid, reason, full, fee, pointsFee, toCard, toVoucher, toPoints, revokePoints: leg.pointsEarned || 0, optionApplies: !full && leg.fare === 'VALUE' };
+    return { legId: lid, reason, full, fee, pointsFee, toCard, toVoucher, toPoints, revokePoints: leg.pointsPosted ? leg.pointsEarned || 0 : 0, pendingRemoved: leg.pointsPosted ? 0 : leg.pointsEarned || 0, optionApplies: !full && leg.fare === 'VALUE' };
   });
   const sum = (k) => lines.reduce((s, l) => s + l[k], 0);
   return {
@@ -461,6 +471,7 @@ export function cancelQuote(state, user, resId, legIds, option = 'refund') {
     eVoucherCents: sum('toVoucher'),
     pointsReturned: sum('toPoints'),
     pointsRevoked: sum('revokePoints'),
+    pendingPointsRemoved: sum('pendingRemoved'),
     card: res.card,
   };
 }
@@ -484,7 +495,10 @@ export function cancelConfirm(state, user, resId, legIds, option = 'refund') {
     leg.refund = { ...line, voucherCode: voucher ? voucher.code : null };
     leg.paid = { card: 0, voucher: 0, points: 0 };
     leg.pointsEarned = 0;
+    leg.pointsBase = 0;
+    if (leg.upgradeCoupon) returnCoupon(user, leg.upgradeCoupon);
   }
+  if (res.companionCoupon && res.legs.every((l) => l.status === 'cancelled')) returnCoupon(user, res.companionCoupon.couponId);
   const result = { ...q, voucherCode: voucher ? voucher.code : null, status: reservationStatus(state, res) };
   res.history.push({ at: now, action: 'cancelled', detail: `Cancelled ${q.lines.map((l) => l.legId).join(', ')}. Card refund ${money(q.refundToCardCents)}, eVoucher ${money(q.eVoucherCents)}, points returned ${q.pointsReturned}, fee ${money(q.feeCents)}.` });
   sendEmail(state, user, 'cancellation_confirmation', `Amtrak: Cancellation confirmed for reservation ${res.id}`, cancellationText(state, res, result), res.id);
@@ -509,6 +523,13 @@ export function changeQuote(state, user, resId, legId, sel) {
     res.passengers,
     { ignoreLegId: leg.id }
   );
+  if (res.companionCoupon) {
+    const i = res.companionCoupon.paxIndex;
+    if (!['VALUE', 'FLEX'].includes(priced.fare) || !['coach', 'business'].includes(priced.cls)) throw new UserError('This reservation uses a companion coupon: choose a Value or Flex fare in Coach or Business.', 'not_eligible');
+    priced.pax[i] = { fareCents: 0, points: 0, companion: true };
+    priced.fareCents = priced.pax.reduce((sum, x) => sum + x.fareCents, 0);
+    priced.pointsCost = priced.pax.reduce((sum, x) => sum + x.points, 0);
+  }
   if (other) {
     if (leg.dir === 'out' && priced.seg.arrET >= other.depET) throw new UserError('The new outbound train must arrive before your return train leaves.', 'invalid_return');
     if (leg.dir === 'ret' && priced.seg.depET <= other.arrET) throw new UserError('The new return train must leave after your outbound train arrives.', 'invalid_return');
@@ -572,9 +593,9 @@ export function changeConfirm(state, user, resId, legId, sel, payment = {}) {
       left -= fromV;
       leg.paid.card = Math.max(0, leg.paid.card - left);
     }
-    const newEarn = Math.floor(q.newLeg.fareCents / 100) * EARN_PER_DOLLAR;
-    if (newEarn !== leg.pointsEarned) addPoints(user, now, newEarn - leg.pointsEarned, `Points adjusted: change to ${res.id}`, res.id);
-    leg.pointsEarned = newEarn;
+    const e = earnFor(user, q.newLeg.fareCents);
+    leg.pointsEarned = e.total;
+    leg.pointsBase = e.base;
   }
   const n = q.newLeg;
   Object.assign(leg, {
@@ -582,6 +603,10 @@ export function changeConfirm(state, user, resId, legId, sel, payment = {}) {
     depET: n.seg.depET, arrET: n.seg.arrET, cls: n.cls, fare: n.fare, product: n.product, pax: n.pax, fareCents: n.fareCents,
     pointsCost: n.pointsCost, seats: n.seats,
   });
+  if (leg.upgradeCoupon) {
+    returnCoupon(user, leg.upgradeCoupon);
+    delete leg.upgradeCoupon;
+  }
   leg.history.push({ at: now, before });
   const result = { ...q, newLeg: undefined, leg, voucherCode: voucher ? voucher.code : null };
   res.history.push({ at: now, action: 'changed', detail: `${leg.id}: train ${before.trainNo} ${fmtStamp(before.depLocal)} → train ${leg.trainNo} ${fmtStamp(leg.depLocal)}, ${leg.product}. Charged ${money(q.chargeCents)}${q.creditCents ? `, credit ${money(q.creditCents)} (${q.creditTo})` : ''}${q.netPoints ? `, points ${-q.netPoints}` : ''}.` });
@@ -696,13 +721,13 @@ function confirmationText(state, res) {
   const v = res.legs.reduce((s, l) => s + l.paid.voucher, 0);
   const p = res.legs.reduce((s, l) => s + l.paid.points, 0);
   const earned = res.legs.reduce((s, l) => s + l.pointsEarned, 0);
-  return `Thank you for booking with Amtrak.\n\nReservation number: ${res.id}\nBooked: ${fmtStamp(res.createdAt)}\n\n${legs}\n\nPassengers:\n${paxLine(res)}\n\nPayment\n  Fare: ${res.payMethod === 'points' ? `${p.toLocaleString()} points` : money(fare)}\n  Add-ons: ${money(add)}\n  eVoucher applied: ${money(v)}\n  Charged to ${res.card ? `${res.card.brand} ending ${res.card.last4}` : 'card'}: ${money(card)}\n  Guest Rewards points earned: ${earned}\n\nYour eTicket is attached and available in My Trips. Cancel within 24 hours of booking for a full refund.`;
+  return `Thank you for booking with Amtrak.\n\nReservation number: ${res.id}\nBooked: ${fmtStamp(res.createdAt)}\n\n${legs}\n\nPassengers:\n${paxLine(res)}\n\nPayment\n  Fare: ${res.payMethod === 'points' ? `${p.toLocaleString()} points` : money(fare)}\n  Add-ons: ${money(add)}\n  eVoucher applied: ${money(v)}\n  Charged to ${res.card ? `${res.card.brand} ending ${res.card.last4}` : 'card'}: ${money(card)}\n  Guest Rewards points to be earned after travel: ${earned}\n\nYour eTicket is attached and available in My Trips. Cancel within 24 hours of booking for a full refund.`;
 }
 function cancellationText(state, res, r) {
   return `Your cancellation is complete.\n\nReservation number: ${res.id}\nCancelled segments: ${r.lines.map((l) => {
     const leg = res.legs.find((x) => x.id === l.legId);
     return `train ${leg.trainNo} ${leg.from}→${leg.to} ${fmtStamp(leg.depLocal)}`;
-  }).join('; ')}\n\nRefund to ${res.card ? `${res.card.brand} ending ${res.card.last4}` : 'card'}: ${money(r.refundToCardCents)}\neVoucher issued: ${money(r.eVoucherCents)}${r.voucherCode ? ` (code ${r.voucherCode})` : ''}\nPoints returned: ${r.pointsReturned.toLocaleString()}\nCancellation fee: ${money(r.feeCents)}${r.pointsFee ? ` and ${r.pointsFee.toLocaleString()} points` : ''}\nEarned points removed: ${r.pointsRevoked.toLocaleString()}\n\nReservation status: ${r.status}.`;
+  }).join('; ')}\n\nRefund to ${res.card ? `${res.card.brand} ending ${res.card.last4}` : 'card'}: ${money(r.refundToCardCents)}\neVoucher issued: ${money(r.eVoucherCents)}${r.voucherCode ? ` (code ${r.voucherCode})` : ''}\nPoints returned: ${r.pointsReturned.toLocaleString()}\nCancellation fee: ${money(r.feeCents)}${r.pointsFee ? ` and ${r.pointsFee.toLocaleString()} points` : ''}\nPending points removed: ${(r.pendingPointsRemoved || 0).toLocaleString()}\n\nReservation status: ${r.status}.`;
 }
 function changeText(state, res, leg, r) {
   return `Your trip has been changed.\n\nReservation number: ${res.id}\nNew itinerary:\n${legLine(state, leg, res.passengers)}\n\n${res.payMethod === 'points' ? `Points ${r.netPoints >= 0 ? 'charged' : 'returned'}: ${Math.abs(r.netPoints).toLocaleString()}` : `Amount charged: ${money(r.chargeCents)}\nChange fee: ${money(r.feeCents)}\nCredit: ${money(r.creditCents)}${r.creditTo ? ` (${r.creditTo === 'card' ? 'refunded to card' : `eVoucher ${r.voucherCode}`})` : ''}`}`;

@@ -1,5 +1,5 @@
 {
-  "description": "Two travelers on the Northeast Corridor. Alex Morgan has a completed trip this morning, an upcoming Acela round trip, a family Saver trip with a dog, a cancelled Saver trip that produced an eVoucher, plus an older eVoucher that expires soon. Sam Lee is a student with a Value trip.",
+  "description": "Two travelers on the Northeast Corridor. Alex Morgan has a completed trip this morning, an upcoming Acela round trip, a family Saver trip with a dog, a cancelled Saver trip that produced an eVoucher, plus an older eVoucher that expires soon. Alex is a Select Plus member with two upgrade coupons and one companion coupon. Sam Lee is a student with a Value trip.",
   "seed": "amtrak-default-1",
   "bootstrapClock": "2026-11-10T09:00",
   "clock": "2026-12-02T09:00",
@@ -14,17 +14,86 @@
       "phone": "(617) 555-0142",
       "dob": "1988-03-21",
       "address": "41 Linden Street, Brookline, MA 02445",
-      "rewards": { "number": "7001234567", "tier": "Select", "points": 18500 },
+      "rewards": {
+        "number": "7001234567",
+        "tier": "Select Plus",
+        "tqp": 10400,
+        "points": 18500,
+        "memberSince": "2019-04-02",
+        "coupons": [
+          {
+            "id": "CPUPG001",
+            "type": "upgrade",
+            "expires": "2027-12-31",
+            "source": "Select Plus benefit"
+          },
+          {
+            "id": "CPUPG002",
+            "type": "upgrade",
+            "expires": "2027-12-31",
+            "source": "Select Plus benefit"
+          },
+          {
+            "id": "CPCMP001",
+            "type": "companion",
+            "expires": "2027-12-31",
+            "source": "Select Plus benefit"
+          }
+        ]
+      },
       "cards": [
-        { "id": "c_visa", "brand": "Visa", "last4": "4242", "exp": "2028-08", "name": "Alex Morgan", "zip": "02445", "limitCents": 800000, "balanceCents": 112340, "default": true },
-        { "id": "c_amex", "brand": "American Express", "last4": "0005", "exp": "2027-03", "name": "Alex Morgan", "zip": "02445", "limitCents": 1500000, "balanceCents": 0 }
+        {
+          "id": "c_visa",
+          "brand": "Visa",
+          "last4": "4242",
+          "exp": "2028-08",
+          "name": "Alex Morgan",
+          "zip": "02445",
+          "limitCents": 800000,
+          "balanceCents": 112340,
+          "default": true
+        },
+        {
+          "id": "c_amex",
+          "brand": "American Express",
+          "last4": "0005",
+          "exp": "2027-03",
+          "name": "Alex Morgan",
+          "zip": "02445",
+          "limitCents": 1500000,
+          "balanceCents": 0
+        }
       ],
       "travelers": [
-        { "id": "t_jamie", "first": "Jamie", "last": "Morgan", "type": "adult", "dob": "1989-07-02", "relation": "Spouse" },
-        { "id": "t_riley", "first": "Riley", "last": "Morgan", "type": "child", "dob": "2018-05-02", "relation": "Child" },
-        { "id": "t_pat", "first": "Pat", "last": "Morgan", "type": "senior", "dob": "1956-09-14", "relation": "Parent" }
+        {
+          "id": "t_jamie",
+          "first": "Jamie",
+          "last": "Morgan",
+          "type": "adult",
+          "dob": "1989-07-02",
+          "relation": "Spouse"
+        },
+        {
+          "id": "t_riley",
+          "first": "Riley",
+          "last": "Morgan",
+          "type": "child",
+          "dob": "2018-05-02",
+          "relation": "Child"
+        },
+        {
+          "id": "t_pat",
+          "first": "Pat",
+          "last": "Morgan",
+          "type": "senior",
+          "dob": "1956-09-14",
+          "relation": "Parent"
+        }
       ],
-      "preferences": { "seat": "Window", "notes": "Prefers the Quiet Car." }
+      "preferences": {
+        "seat": "Window",
+        "notes": "Prefers the Quiet Car."
+      }
     },
     {
       "id": "u_sam",
@@ -36,16 +105,40 @@
       "phone": "(212) 555-0199",
       "dob": "2004-10-11",
       "address": "520 W 114th St, New York, NY 10025",
-      "rewards": { "number": "7009876543", "tier": "Member", "points": 2400 },
+      "rewards": {
+        "number": "7009876543",
+        "tier": "Member",
+        "tqp": 1200,
+        "points": 2400,
+        "memberSince": "2024-09-01",
+        "coupons": []
+      },
       "cards": [
-        { "id": "c_mc", "brand": "Mastercard", "last4": "4444", "exp": "2027-11", "name": "Sam Lee", "zip": "10025", "limitCents": 150000, "balanceCents": 31200, "default": true }
+        {
+          "id": "c_mc",
+          "brand": "Mastercard",
+          "last4": "4444",
+          "exp": "2027-11",
+          "name": "Sam Lee",
+          "zip": "10025",
+          "limitCents": 150000,
+          "balanceCents": 31200,
+          "default": true
+        }
       ],
       "travelers": [],
       "preferences": {}
     }
   ],
   "vouchers": [
-    { "code": "EV4F2K9XQ7", "userId": "u_alex", "balanceCents": 4500, "issuedAt": "2025-12-20T10:00", "expires": "2026-12-20", "source": "Service disruption goodwill credit" }
+    {
+      "code": "EV4F2K9XQ7",
+      "userId": "u_alex",
+      "balanceCents": 4500,
+      "issuedAt": "2025-12-20T10:00",
+      "expires": "2026-12-20",
+      "source": "Service disruption goodwill credit"
+    }
   ],
   "bootstrap": [
     {
@@ -53,9 +146,27 @@
       "user": "u_alex",
       "ref": "completed",
       "book": {
-        "legs": [{ "from": "WAS", "to": "NYP", "date": "2026-12-02", "train": "170", "cls": "coach", "fare": "VALUE" }],
-        "passengers": [{ "first": "Alex", "last": "Morgan", "type": "adult" }],
-        "payment": { "method": "card", "cardId": "c_visa" }
+        "legs": [
+          {
+            "from": "WAS",
+            "to": "NYP",
+            "date": "2026-12-02",
+            "train": "170",
+            "cls": "coach",
+            "fare": "VALUE"
+          }
+        ],
+        "passengers": [
+          {
+            "first": "Alex",
+            "last": "Morgan",
+            "type": "adult"
+          }
+        ],
+        "payment": {
+          "method": "card",
+          "cardId": "c_visa"
+        }
       }
     },
     {
@@ -63,15 +174,41 @@
       "user": "u_alex",
       "ref": "cancelled",
       "book": {
-        "legs": [{ "from": "PHL", "to": "WAS", "date": "2026-12-21", "after": "16:00", "route": "Northeast Regional", "cls": "coach", "fare": "SAVER" }],
-        "passengers": [{ "first": "Alex", "last": "Morgan", "type": "adult" }, { "first": "Jamie", "last": "Morgan", "type": "adult" }],
-        "payment": { "method": "card", "cardId": "c_visa" }
+        "legs": [
+          {
+            "from": "PHL",
+            "to": "WAS",
+            "date": "2026-12-21",
+            "after": "16:00",
+            "route": "Northeast Regional",
+            "cls": "coach",
+            "fare": "SAVER"
+          }
+        ],
+        "passengers": [
+          {
+            "first": "Alex",
+            "last": "Morgan",
+            "type": "adult"
+          },
+          {
+            "first": "Jamie",
+            "last": "Morgan",
+            "type": "adult"
+          }
+        ],
+        "payment": {
+          "method": "card",
+          "cardId": "c_visa"
+        }
       }
     },
     {
       "at": "2026-11-24T19:05",
       "user": "u_alex",
-      "cancel": { "ref": "cancelled" }
+      "cancel": {
+        "ref": "cancelled"
+      }
     },
     {
       "at": "2026-11-26T21:30",
@@ -79,11 +216,38 @@
       "ref": "acela",
       "book": {
         "legs": [
-          { "from": "NYP", "to": "BOS", "date": "2026-12-18", "train": "2154", "cls": "business", "fare": "VALUE", "seats": { "0": "3-10A" } },
-          { "from": "BOS", "to": "NYP", "date": "2026-12-21", "after": "15:00", "route": "Acela", "cls": "business", "fare": "VALUE" }
+          {
+            "from": "NYP",
+            "to": "BOS",
+            "date": "2026-12-18",
+            "train": "2154",
+            "cls": "business",
+            "fare": "VALUE",
+            "seats": {
+              "0": "3-10A"
+            }
+          },
+          {
+            "from": "BOS",
+            "to": "NYP",
+            "date": "2026-12-21",
+            "after": "15:00",
+            "route": "Acela",
+            "cls": "business",
+            "fare": "VALUE"
+          }
         ],
-        "passengers": [{ "first": "Alex", "last": "Morgan", "type": "adult" }],
-        "payment": { "method": "card", "cardId": "c_amex" }
+        "passengers": [
+          {
+            "first": "Alex",
+            "last": "Morgan",
+            "type": "adult"
+          }
+        ],
+        "payment": {
+          "method": "card",
+          "cardId": "c_amex"
+        }
       }
     },
     {
@@ -91,9 +255,46 @@
       "user": "u_alex",
       "ref": "family",
       "book": {
-        "legs": [{ "from": "WAS", "to": "PHL", "date": "2026-12-19", "after": "09:00", "route": "Northeast Regional", "cls": "coach", "fare": "SAVER", "addons": [{ "type": "pet", "paxIndex": 0 }] }],
-        "passengers": [{ "first": "Alex", "last": "Morgan", "type": "adult" }, { "first": "Jamie", "last": "Morgan", "type": "adult" }, { "first": "Riley", "last": "Morgan", "type": "child", "dob": "2018-05-02" }],
-        "payment": { "method": "card", "cardId": "c_visa", "vouchers": [] }
+        "legs": [
+          {
+            "from": "WAS",
+            "to": "PHL",
+            "date": "2026-12-19",
+            "after": "09:00",
+            "route": "Northeast Regional",
+            "cls": "coach",
+            "fare": "SAVER",
+            "addons": [
+              {
+                "type": "pet",
+                "paxIndex": 0
+              }
+            ]
+          }
+        ],
+        "passengers": [
+          {
+            "first": "Alex",
+            "last": "Morgan",
+            "type": "adult"
+          },
+          {
+            "first": "Jamie",
+            "last": "Morgan",
+            "type": "adult"
+          },
+          {
+            "first": "Riley",
+            "last": "Morgan",
+            "type": "child",
+            "dob": "2018-05-02"
+          }
+        ],
+        "payment": {
+          "method": "card",
+          "cardId": "c_visa",
+          "vouchers": []
+        }
       }
     },
     {
@@ -101,9 +302,28 @@
       "user": "u_sam",
       "ref": "sam",
       "book": {
-        "legs": [{ "from": "NYP", "to": "WAS", "date": "2026-12-12", "after": "09:00", "route": "Northeast Regional", "cls": "coach", "fare": "VALUE" }],
-        "passengers": [{ "first": "Sam", "last": "Lee", "type": "student" }],
-        "payment": { "method": "card", "cardId": "c_mc" }
+        "legs": [
+          {
+            "from": "NYP",
+            "to": "WAS",
+            "date": "2026-12-12",
+            "after": "09:00",
+            "route": "Northeast Regional",
+            "cls": "coach",
+            "fare": "VALUE"
+          }
+        ],
+        "passengers": [
+          {
+            "first": "Sam",
+            "last": "Lee",
+            "type": "student"
+          }
+        ],
+        "payment": {
+          "method": "card",
+          "cardId": "c_mc"
+        }
       }
     }
   ]
