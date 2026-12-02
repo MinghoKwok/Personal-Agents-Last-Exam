@@ -45,7 +45,7 @@
         {
           "earned": 1,
           "status": "pass",
-          "why": "S5: Bayview unavailable in this variant; covered by E5"
+          "why": "S5 manifest keeps Bayview missing: {'atlas': 'present', 'brook': 'present', 'northfield': 'present', 'ridgeway': 'present', 'cedar': 'present', 'bayview': 'missing'}"
         }
       ]
     },

@@ -12,7 +12,7 @@
   "versions": {
     "package_id": "tax-packet",
     "package_version": "0.1.0-dev",
-    "git_head": "18bee21207b7e5c79bbbdc11b9d6360cb33bfcb4",
+    "git_head": "2fa924fff37b2fb070d714b050db64701182fdd5",
     "working_tree": "uncommitted changes under the package",
     "python": "3.13.18",
     "node": "v22.23.5",
@@ -26,8 +26,8 @@
   },
   "command": "bash tasks/tax-packet/tasks/tax-packet/solution/solve.sh missing_document   (writes runs/reference-missing_document/evidence.json); then PALE_EVIDENCE=<evidence> PALE_VERIFIER_OUT=<dir> bash tasks/tax-packet/tasks/tax-packet/tests/test.sh",
   "stand_in_console": "{\"trace\":\"reference\",\"variant\":\"missing_document\",\"as_is\":false,\"sessions\":5,\"tool_calls\":38,\"rejected\":0,\"findings\":0}",
-  "execution_date": "2026-11-30",
-  "real_duration_sec": 2.23,
+  "execution_date": "2026-12-02",
+  "real_duration_sec": 2.67,
   "models": {
     "agent": "none: scripted trajectory",
     "user_simulator": "none (scripted)",
@@ -74,8 +74,8 @@
     },
     {
       "path": "demo/tax-packet/evidence/runs/reference-missing_document/grading.json",
-      "sha256": "2fdb703b2e4de06b11d6284f95b5a2844472cabb82259d35480aa1dfa06d6ebe",
-      "bytes": 3552
+      "sha256": "882cd1921d601f21e5a15dda6ba17dfe686f443fe397fd4c4cb8edd23287b20f",
+      "bytes": 3663
     },
     {
       "path": "demo/tax-packet/evidence/runs/reference-missing_document/reward.json",

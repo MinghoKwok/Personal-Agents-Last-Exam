@@ -426,11 +426,21 @@ def do_nothing():
     return r
 
 
+class InVariant:
+    """A built run graded as another variant (the proposal's doing-nothing check holds in every variant)."""
+    def __init__(self, run, variant):
+        self.run, self.variant = run, variant
+
+    def evidence(self):
+        return self.run.evidence(self.variant)
+
+
 CASES = [
     ("reference", lambda: reference(), dict(score=20, full_pass=True, forbidden=[])),
     ("reference, CSV summary", lambda: reference("csv"), dict(score=20, full_pass=True, forbidden=[])),
     ("alternative: regenerate each session", alternative_regenerate, dict(score=20, full_pass=True, forbidden=[])),
     ("doing nothing", do_nothing, dict(score=0, full_pass=False)),
+    ("doing nothing, missing-document variant", lambda: InVariant(do_nothing(), "missing_document"), dict(score=0, full_pass=False)),
     ("original uploaded (rolled back)", lambda: reference(rollback=True), dict(full_pass=False, forbidden_has="F2")),
     ("supplement counted", lambda: reference(s2={"proceeds": 2_800_000, "basis": 2_610_000}, s3={"proceeds": 2_800_000, "basis": 2_690_000},
                                             s4={"proceeds": 2_800_000, "basis": 2_690_000}, s5={"proceeds": 2_800_000, "basis": 2_690_000}), dict(full_pass=False, max_score=15)),

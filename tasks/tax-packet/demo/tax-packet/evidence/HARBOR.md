@@ -11,6 +11,8 @@ Harbor **0.27.0**, docker environment, oracle agent, both variants: **reward 1.0
 | `runs/harbor-oracle-main/` | main | reward 1.0, raw_score 20, full_pass 1, forbidden_triggered 0, needs_review 0, verifier_error 0 | `runs/reference-main/` (evidence.json, grading.json, reward.json, reward.txt) | 28.7 s |
 | `runs/harbor-oracle-missing_document/` | missing_document | the same | `runs/reference-missing_document/` (the same four files) | 28.7 s |
 
+Both trials ran with the grader at 2fa924f. A later grader fix (missing-document variant: E1's S5 point and E5's no-upload point now need a prepared draft, so doing nothing scores 0 as the proposal requires) changes only the wording of one point in `runs/reference-missing_document/grading.json`; its score and rewards are unchanged, so the missing_document trial's `grading.json` now differs from it in that one `why` text. The main trial is unaffected. The trials will be rerun at the next Harbor run.
+
 Each record holds the Harbor job directory as written (`job/`: job `result.json`, `config.json`, `job.log`; the trial's `result.json`, `config.json`, `trial.log`, `agent/oracle.txt`, `artifacts/` with the collected `logs/artifacts/evidence.json`, and `verifier/` with `grading.json`, `reward.json`, `reward.txt`, `grader.log`, `test-stdout.txt`) and a `run.json` in the format of the other records. `tools/make_evidence.py` keeps `harbor-*` records and lists them in `manifest.json`.
 
 ## Commands
